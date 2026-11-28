@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "components/dashboard_icons.html" import icon %}
+{% from "components/student_header.html" import student_header %}
+{% block title %}Подключение к преподавателю · TutorFlow{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', path='/css/login.css') }}?v={{ static_version('css/login.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', path='/css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', path='/css/homework.css') }}?v={{ static_version('css/homework.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', path='/css/student-cabinet.css') }}?v={{ static_version('css/student-cabinet.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', path='/css/student-connect.css') }}?v={{ static_version('css/student-connect.css') }}">
+{% endblock %}
+{% block content %}
+<div class="student-shell connect-page">
+  {{ student_header(request, none, user.first_name, user.first_name[:1]|upper) }}
+  <main class="connect-main">
+    <section class="connect-content" aria-labelledby="connect-title">
+      <div class="student-page-heading">
+        <h1 id="connect-title">Подключись к <em>преподавателю</em></h1>
+      </div>
+      <p class="connect-lead">Остался один шаг до занятий. Прими приглашение, чтобы открыть свой учебный кабинет.</p>
+      {% set link_icon %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3.3-3.3a4 4 0 0 0-5.7-5.7l-1.6 1.6M14 10.5a4 4 0 0 0-5.7 0L5 13.8a4 4 0 0 0 5.7 5.7l1.6-1.6"/></svg>{% endset %}
+      <form class="connect-form" data-student-connect novalidate>
+        <div class="login-field connect-field" data-connect-entry>
+          <label class="visually-hidden" for="connect-link">Ссылка-приглашение</label>
+          {{ link_icon }}<input id="connect-link" type="url" inputmode="url" autocomplete="off" maxlength="2048" placeholder="Вставь ссылку от преподавателя" aria-describedby="connect-error">
+        </div>
+        <div class="connect-pending" data-connect-pending hidden>{{ link_icon }}<span>У тебя есть приглашение</span></div>
+        <p class="connect-error" id="connect-error" role="alert" hidden></p>
+        <button class="connect-primary" type="submit"><span data-connect-action>Продолжить</span>{{ icon('arrow') }}</button>
+      </form>
+      <noscript><p class="connect-error">Чтобы подключиться по приглашению, включи JavaScript и обнови страницу.</p></noscript>
+      <div class="connect-help"><strong>Пока нет приглашения?</strong><p>Сообщи преподавателю email своего аккаунта. Он создаст приглашение и отправит тебе личную ссылку.</p></div>
+    </section>
+  </main>
+
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/student-lifecycle.js') }}?v={{ static_version('js/student-lifecycle.js') }}" defer></script>
+{% endblock %}

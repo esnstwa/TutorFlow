@@ -704,8 +704,8 @@
       try { sessionStorage.removeItem(storageKey); } catch { /* Storage may be unavailable. */ }
       try { localStorage.removeItem(storageKey); } catch { /* Storage may be unavailable. */ }
       nameInput.value = emailInput.value = passwordInput.value = passwordConfirmationInput.value = "";
-      const destination = ["/dashboard", "/student/homework"].includes(data.redirect)
-        ? data.redirect : submitted.role === "student" ? "/student/homework" : "/dashboard";
+      const destination = ["/dashboard", "/student/connect", "/student", "/student/homework"].includes(data.redirect)
+        ? data.redirect : submitted.role === "student" ? "/student" : "/dashboard";
       completeLink?.setAttribute("href", destination);
       await transitionStep(5);
     } catch {

@@ -1,6 +1,37 @@
 {% extends "base.html" %}
 {% from "components/dashboard_icons.html" import icon %}
-{% block title %}{% block student_title %}Домашние задания{% endblock %} · TutorFlow{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{{ url_for('static', path='/css/dashboard.css') }}"><link rel="stylesheet" href="{{ url_for('static', path='/css/homework.css') }}?v={{ static_version('css/homework.css') }}">{% endblock %}
-{% block content %}<div class="student-shell"><header class="student-header"><a class="dashboard-wordmark" href="{{ url_for('student_homework_list') }}"><span>Tutor</span><em>Flow</em></a><nav><a href="{{ url_for('student_homework_list') }}">Мои задания</a><span class="dashboard-avatar dashboard-avatar--student">{{ student.initials }}</span><form method="post" action="{{ url_for('auth_logout') }}"><input type="hidden" name="csrf_token" value="{{ request.state.csrf_token|default('', true) }}"><button type="submit" class="dashboard-secondary">Выйти</button></form></nav></header><main class="student-main">{% block student_content %}{% endblock %}</main><div class="dashboard-toast" data-toast role="status" hidden></div></div>{% endblock %}
-{% block scripts %}<script src="{{ url_for('static', path='/js/student-lifecycle.js') }}?v={{ static_version('js/student-lifecycle.js') }}" defer></script><script src="{{ url_for('static', path='/js/homework.js') }}?v={{ static_version('js/homework.js') }}" defer></script>{% endblock %}
+{% from "components/student_header.html" import student_header %}
+{% block title %}{% block student_title %}Кабинет ученика{% endblock %} · TutorFlow{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', path='/css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', path='/css/homework.css') }}?v={{ static_version('css/homework.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', path='/css/student-cabinet.css') }}?v={{ static_version('css/student-cabinet.css') }}">
+{% endblock %}
+{% block content %}
+{% set on_home = request.url.path == '/student' %}
+<div class="student-shell">
+  <a class="student-skip" href="#student-main">Перейти к содержимому</a>
+  <aside class="student-sidebar">
+    <a class="app-wordmark" href="/student" aria-label="TutorFlow — главная ученика"><span>Tutor</span><em>Flow</em></a>
+    <span class="student-sidebar-caption">КАБИНЕТ УЧЕНИКА</span>
+    <nav class="student-navigation" aria-label="Кабинет ученика">
+      <a class="student-nav-item{% if on_home %} is-current{% endif %}" href="/student"{% if on_home %} aria-current="page"{% endif %}>{{ icon('home') }}<span>Главная</span></a>
+      <span class="student-nav-item is-disabled" aria-disabled="true">{{ icon('calendar') }}<span>Расписание</span><small>Скоро</small></span>
+      <a class="student-nav-item{% if not on_home %} is-current{% endif %}" href="/student/homework"{% if not on_home %} aria-current="page"{% endif %}>{{ icon('assignment') }}<span>Задания</span></a>
+      <span class="student-nav-item is-disabled" aria-disabled="true">{{ icon('clock') }}<span>История</span><small>Скоро</small></span>
+      <span class="student-nav-item is-disabled" aria-disabled="true">{{ icon('users') }}<span>Профиль</span><small>Скоро</small></span>
+    </nav>
+    <div class="student-sidebar-note">Всё для твоего обучения.<br>В одном месте.</div>
+  </aside>
+  <div class="student-workspace">
+    {{ student_header(request, 'Главная' if on_home else 'Задания', student.first_name, student.initials) }}
+    <main class="student-main" id="student-main" tabindex="-1">{% block student_content %}{% endblock %}</main>
+    <footer class="student-footer">TutorFlow <span>Учись в своём ритме</span></footer>
+  </div>
+  <div class="dashboard-toast" data-toast role="status" hidden></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/student-lifecycle.js') }}?v={{ static_version('js/student-lifecycle.js') }}" defer></script>
+<script src="{{ url_for('static', path='/js/homework.js') }}?v={{ static_version('js/homework.js') }}" defer></script>
+{% endblock %}

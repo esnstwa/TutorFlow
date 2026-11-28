@@ -12,32 +12,8 @@
   overflow: hidden;
 }
 
-.login-header {
-  position: absolute;
-  z-index: 10;
-  top: 0;
-  left: 0;
-  padding: 1.5rem var(--container-gutter);
-}
 
-.login-wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  color: var(--color-text);
-  font-size: 1.55rem;
-  font-weight: 760;
-  letter-spacing: -.055em;
-  line-height: 1;
-  text-decoration: none;
-}
 
-.login-wordmark em {
-  color: var(--color-primary);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.12em;
-  font-weight: 400;
-  letter-spacing: -.06em;
-}
 
 .login-main {
   display: grid;
@@ -345,13 +321,7 @@
 }
 
 @media (min-width: 1024px) {
-  .login-header {
-    padding: 2rem clamp(3.5rem, 5vw, 5.25rem);
-  }
 
-  .login-wordmark {
-    font-size: 1.9rem;
-  }
 }
 
 @media (max-width: 640px) {

@@ -1,0 +1,62 @@
+{% extends "student_layout.html" %}
+{% block student_title %}Главная{% endblock %}
+{% block student_content %}
+<div data-student-dashboard>
+  {% if load_error %}
+  <section class="student-panel student-state student-error-page" role="alert">
+    <span class="student-state-icon">{{ icon('alert') }}</span><p class="student-eyebrow">Не всё пошло по плану</p>
+    <h1>Не удалось загрузить кабинет</h1><p>Данные не потерялись. Попробуйте открыть страницу ещё раз.</p>
+    <a class="student-button" href="/student">Попробовать снова {{ icon('sync') }}</a>
+  </section>
+  {% else %}
+  <div class="student-page-heading student-heading-row">
+    <div><p class="student-eyebrow">Твоё пространство для учёбы</p><h1>Привет, {{ dashboard.student.first_name }}!</h1><p>{{ dashboard.student.subject }}{% if dashboard.student.grade %} · {{ dashboard.student.grade }}{% endif %}<span class="student-heading-separator">/</span>{{ dashboard.teacher.name }}</p></div>
+    <button class="student-button student-button-secondary student-refresh" type="button" data-student-refresh aria-label="Обновить данные кабинета">{{ icon('sync') }}<span>Обновить</span></button>
+  </div>
+  <p class="student-refresh-status" data-student-refresh-status role="status" aria-live="polite"></p>
+  <div class="student-refresh-error" data-student-refresh-error role="alert" hidden><strong>Не удалось обновить данные.</strong> Показаны предыдущие данные. Проверь соединение и повтори попытку. Если сессия завершилась, <a href="/login">войди снова</a>.</div>
+  <section class="student-action" aria-labelledby="student-action-title">
+    <div class="student-action-mark">{{ icon('arrow') }}</div><div class="student-action-copy"><p class="student-eyebrow">Следующий шаг</p><h2 id="student-action-title">{{ dashboard.next_action.title }}</h2><p>{{ dashboard.next_action.description }}</p></div>
+    <a class="student-button" href="{{ dashboard.next_action.url }}">{{ dashboard.next_action.label }} {{ icon('arrow') }}</a>
+  </section>
+  <div class="student-overview">
+    <section class="student-panel student-lessons" id="student-next-lesson" tabindex="-1" aria-labelledby="student-lessons-title">
+      <div class="student-section-heading"><h2 id="student-lessons-title">Ближайшие занятия</h2><span class="student-meta">Московское время</span></div>
+      {% if dashboard.upcoming_lessons %}
+      {% for lesson in dashboard.upcoming_lessons %}
+      <article class="student-lesson{% if loop.first %} is-next{% endif %}">
+        <div class="student-lesson-date"><span>{{ lesson.start_at.strftime('%d') }}</span><small>{{ lesson.start_at.strftime('%m.%Y') }}</small></div>
+        <div class="student-lesson-copy"><p class="student-eyebrow">{% if loop.first %}Ближайшее занятие{% else %}Далее{% endif %}</p><h3>{{ lesson.topic }}</h3><p>{{ lesson.subject }} · {{ lesson.teacher_name }}</p><div class="student-lesson-details"><time datetime="{{ lesson.start_at.isoformat() }}">{{ icon('clock') }}{{ lesson.time_label }}</time><span>{{ lesson.location }}</span></div></div>
+      </article>
+      {% endfor %}
+      {% else %}<div class="student-state"><span class="student-state-icon">{{ icon('calendar') }}</span><h3>Пока без занятий</h3><p>Когда преподаватель добавит занятие, здесь появятся его дата, время и тема.</p></div>{% endif %}
+    </section>
+    <section class="student-panel student-progress" aria-labelledby="student-progress-title">
+      <div class="student-section-heading"><h2 id="student-progress-title">Твои задания</h2><a class="student-text-link" href="/student/homework">Все {{ icon('arrow') }}</a></div>
+      <div class="student-assignment-total"><strong>{{ dashboard.active_assignments }}</strong><span>требуют твоего внимания<br><small>Всего заданий: {{ dashboard.total_assignments }}</small></span></div>
+      <dl class="student-status-list">
+        {% for status, label in [('ASSIGNED', 'К выполнению'), ('REVISION_REQUIRED', 'На доработке'), ('OVERDUE', 'Просрочено'), ('SUBMITTED', 'На проверке'), ('COMPLETED', 'Выполнено')] %}
+        <div><dt><span class="student-status-dot student-status-dot--{{ status|lower }}"></span>{{ label }}</dt><dd>{{ dashboard.counts[status] }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+  </div>
+  <div class="student-bottom-grid">
+    <section class="student-panel" aria-labelledby="student-assignments-title">
+      <div class="student-section-heading"><h2 id="student-assignments-title">Задания и результаты</h2></div>
+      {% if dashboard.assignments %}<ul class="student-assignment-list">
+        {% for item in dashboard.assignments %}<li><a href="{{ item.url }}"><span class="student-task-icon">{{ icon('assignment') }}</span><span class="student-task-copy"><strong>{{ item.title }}</strong><small>{{ item.due_label }}</small></span><span class="homework-status homework-status--{{ item.status|lower }}">{{ item.status_label }}</span>{{ icon('chevron') }}</a></li>{% endfor %}
+      </ul>{% else %}<div class="student-state student-state-compact"><span class="student-state-icon">{{ icon('book') }}</span><h3>Заданий пока нет</h3><p>Здесь будут твои работы и результаты проверки.</p></div>{% endif %}
+    </section>
+    <section class="student-panel" aria-labelledby="student-deadlines-title">
+      <div class="student-section-heading"><h2 id="student-deadlines-title">Ближайшие сроки</h2>{{ icon('clock') }}</div>
+      {% if dashboard.deadlines %}<ol class="student-deadlines">
+        {% for item in dashboard.deadlines %}<li><span class="student-deadline-marker{% if item.status == 'OVERDUE' %} is-overdue{% endif %}" aria-hidden="true"></span><div><a href="{{ item.url }}">{{ item.title }}</a><time datetime="{{ item.due_at.isoformat() }}">{{ item.due_label }}{% if item.status == 'OVERDUE' %} · Просрочено{% endif %}</time></div></li>{% endfor %}
+      </ol>{% else %}<div class="student-state student-state-compact"><h3>Без срочных дедлайнов</h3><p>Для активных заданий пока нет сроков. Даты появятся, когда преподаватель их назначит.</p></div>{% endif %}
+    </section>
+  </div>
+  <p class="student-data-note">{{ icon('check') }} Данные из твоих занятий и заданий. Обнови страницу, чтобы увидеть изменения преподавателя.</p>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}{{ super() }}<script src="{{ url_for('static', path='/js/student-dashboard.js') }}?v={{ static_version('js/student-dashboard.js') }}" defer></script>{% endblock %}

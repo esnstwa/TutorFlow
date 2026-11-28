@@ -53,10 +53,9 @@ def preview(data: TokenBody, db: Session = Depends(get_db), user: User = Depends
     if user.role != 'student':
         raise HTTPException(403, 'Требуется роль ученика')
     try:
-        invitation = invitation_for_token(db, data.token)
+        _, student = invitation_for_token(db, data.token, user)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    student = db.get(Student, invitation.student_id)
     return {'ok': True, 'student': {'name': student_dict(student)['name']}, 'teacher': {'name': teacher_dict(student.teacher)['name']}}
 
 

@@ -13,7 +13,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 from starlette.concurrency import run_in_threadpool
 
-from app.core.auth import get_current_student, get_current_teacher, get_current_user, optional_current_user
+from app.core.auth import authenticated_destination, get_current_student, get_current_teacher, get_current_user, get_student_for_page, optional_current_user
 from app.core.database import get_db
 from app.homework.schemas import HomeworkCreate, HomeworkReviewCreate, HomeworkSubmissionCreate
 from app.homework.service import (
@@ -181,12 +181,7 @@ def homework_recipient_page(request: Request, recipient_id: int, db: Session = D
 
 
 @router.get("/student/homework", response_class=HTMLResponse, name="student_homework_list")
-def student_homework_list(request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    if user.role != "student":
-        raise HTTPException(status_code=403, detail="Требуется роль ученика")
-    student = db.scalar(select(Student).where(Student.user_id == user.id))
-    if student is None:
-        return templates.TemplateResponse(request=request, name="pages/student_unlinked.html", context={"student": {"initials": user.first_name[:1]}})
+def student_homework_list(request: Request, db: Session = Depends(get_db), student: Student = Depends(get_student_for_page)):
     rows = []
     for item in student_recipients(db, student.id):
         row = recipient_dict(item)
@@ -196,7 +191,7 @@ def student_homework_list(request: Request, db: Session = Depends(get_db), user:
 
 
 @router.get("/student/homework/{recipient_id}", response_class=HTMLResponse, name="student_homework")
-def student_homework_page(request: Request, recipient_id: int, db: Session = Depends(get_db), student: Student = Depends(get_current_student)):
+def student_homework_page(request: Request, recipient_id: int, db: Session = Depends(get_db), student: Student = Depends(get_student_for_page)):
     item = student_recipient(db, student.id, recipient_id)
     if not item:
         raise HTTPException(status_code=404, detail="Задание не найдено")
@@ -700,9 +695,9 @@ async def student_invite(request: Request, user: User | None = Depends(optional_
 
 
 @router.get("/login", response_class=HTMLResponse, name="auth_login")
-async def login(request: Request, user: User | None = Depends(optional_current_user)):
+def login(request: Request, user: User | None = Depends(optional_current_user), db: Session = Depends(get_db)):
     if user is not None:
-        return RedirectResponse("/dashboard" if user.role == "teacher" else "/student/homework", status_code=303)
+        return RedirectResponse(authenticated_destination(db, user), status_code=303)
     return templates.TemplateResponse(
         request=request,
         name="pages/login.html",
@@ -711,9 +706,9 @@ async def login(request: Request, user: User | None = Depends(optional_current_u
 
 
 @router.get("/register", response_class=HTMLResponse, name="auth_register")
-async def register(request: Request, user: User | None = Depends(optional_current_user)):
+def register(request: Request, user: User | None = Depends(optional_current_user), db: Session = Depends(get_db)):
     if user is not None:
-        return RedirectResponse("/dashboard" if user.role == "teacher" else "/student/homework", status_code=303)
+        return RedirectResponse(authenticated_destination(db, user), status_code=303)
     return templates.TemplateResponse(
         request=request,
         name="pages/register.html",

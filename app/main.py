@@ -10,6 +10,7 @@ from app.auth.router import router as auth_router
 from app.core.config import settings
 from app.core.runtime_diagnostics import runtime_info
 from app.students.router import router as students_router
+from app.student.router import router as student_router
 from app.web.router import router as web_router
 from app.web.templating import STATIC_DIR
 
@@ -45,6 +46,7 @@ app = FastAPI(title=settings.app_name, lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.include_router(auth_router)
 app.include_router(students_router)
+app.include_router(student_router)
 app.include_router(web_router)
 
 

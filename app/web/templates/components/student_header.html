@@ -1,0 +1,13 @@
+{% from "components/dashboard_icons.html" import icon %}
+{% macro student_header(request, section, first_name, initials) -%}
+<header class="{{ 'student-header app-header app-header--workspace' if section else 'site-header app-header--flow' }}">
+  {% if section %}
+    <span class="student-header-label">Моё обучение <span>/ {{ section }}</span></span>
+  {% else %}
+    <span class="app-wordmark"><span>Tutor</span><em>Flow</em></span>
+  {% endif %}
+  <div class="student-account app-header-account"><span class="app-header-name" title="{{ first_name|default('Ученик', true) }}">{{ first_name|default('Ученик', true) }}</span><span class="dashboard-avatar dashboard-avatar--student app-header-avatar" aria-hidden="true">{{ initials }}</span>
+    <form method="post" action="{{ request.url_for('auth_logout') }}"><input type="hidden" name="csrf_token" value="{{ request.state.csrf_token|default('', true) }}"><button type="submit" class="student-logout app-header-action" aria-label="Выйти из аккаунта">{{ icon('logout') }}</button></form>
+  </div>
+</header>
+{%- endmacro %}

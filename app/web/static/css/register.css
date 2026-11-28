@@ -24,31 +24,8 @@ body {
   background: var(--register-page);
 }
 
-.register-header {
-  position: fixed;
-  z-index: 10;
-  top: clamp(1.35rem, 3.2vh, 2rem);
-  left: clamp(2rem, 5vw, 5.25rem);
-}
 
-.register-wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  color: var(--color-text);
-  font-size: clamp(1.55rem, 2.1vw, 1.9rem);
-  font-weight: 760;
-  letter-spacing: -.055em;
-  line-height: 1;
-  text-decoration: none;
-}
 
-.register-wordmark em {
-  color: var(--register-blue);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.12em;
-  font-weight: 400;
-  letter-spacing: -.06em;
-}
 
 .register-main {
   display: grid;
@@ -800,15 +777,7 @@ body {
     overflow: visible;
   }
 
-  .register-header {
-    position: absolute;
-    top: 1.25rem;
-    left: 1.25rem;
-  }
 
-  .register-wordmark {
-    font-size: 1.35rem;
-  }
 
   .register-main {
     display: block;

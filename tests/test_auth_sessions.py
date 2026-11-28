@@ -159,7 +159,7 @@ def test_student_registration_is_unlinked_until_canonical_profile_link(client):
     teacher = register(client).json()["user"]
     teacher_cookie = client.cookies.get("tutorflow_session")
     created = register(client, role="student", first_name="Анна-Мария").json()
-    assert created["redirect"] == "/student/homework"
+    assert created["redirect"] == "/student/connect"
     assert client.get("/api/protected/teacher").status_code == 403
     assert client.get("/api/protected/student").status_code == 403
     with TestingSessionLocal() as db:

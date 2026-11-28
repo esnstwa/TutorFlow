@@ -117,6 +117,13 @@ def test_invitation_rejects_invalid_acceptance_without_stealing_links(ctx, inval
     db.commit()
     before = s.user_id
     authenticated = real_client(ctx, ctx['user'])
+    preview = authenticated.post('/api/student/invitations/preview', json={'token': token})
+    assert preview.status_code == (403 if invalid == 'wrong_role' else 422)
+    assert 'teacher' not in preview.json()
+    messages = {'expired': 'истёк', 'reused': 'использовано', 'revoked': 'отозвано',
+                'wrong_email': 'другому аккаунту', 'linked_elsewhere': 'уже связан'}
+    if invalid in messages:
+        assert messages[invalid] in preview.json()['detail']
     response = authenticated.post('/api/student/invitations/accept', json={'token': token})
     assert response.status_code in (403, 409, 422)
     db.expire_all()

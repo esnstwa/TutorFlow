@@ -67,7 +67,7 @@ jobs:
         run: uv run --locked --no-sync python -m pytest -q
       - name: Run JavaScript tests
         run: |
-          node --test tests/auth-wizard.test.cjs tests/student-lifecycle.test.cjs
+          node --test tests/auth-wizard.test.cjs tests/student-lifecycle.test.cjs tests/test_student_cabinet_dashboard.cjs
           node tests/test_session_fetch.cjs
       - name: Validate migrations on PostgreSQL
         run: |

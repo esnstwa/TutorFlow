@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="{{ url_for('static', path='/css/tokens.css') }}?v={{ static_version('css/tokens.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', path='/css/base.css') }}?v={{ static_version('css/base.css') }}">
     {% block styles %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/headers.css') }}?v={{ static_version('css/headers.css') }}">
     {% block head %}{% endblock %}
   </head>
   <body>

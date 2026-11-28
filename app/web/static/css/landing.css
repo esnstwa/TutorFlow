@@ -1,12 +1,13 @@
 .landing-page { overflow: clip; }
-.site-header { position: fixed; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.6rem var(--container-gutter); }
-.wordmark { display: inline-flex; align-items: baseline; color: var(--color-text); font-size: 1.55rem; font-weight: 760; letter-spacing: -.055em; line-height: 1; text-decoration: none; }
-.wordmark em { color: var(--color-primary); font-family: Georgia, "Times New Roman", serif; font-size: 1.12em; font-weight: 400; letter-spacing: -.06em; }
+
+
+
 .auth-actions { display: flex; align-items: center; gap: .75rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; padding: .9rem 1.3rem; border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); font-size: .875rem; font-weight: 650; line-height: 1; text-decoration: none; white-space: nowrap; }
 .button--primary { color: #fff; background: var(--color-primary); border-color: var(--color-primary); }
 .is-disabled { cursor: not-allowed; opacity: .56; user-select: none; }
 .auth-actions .button { font-size: 1rem; font-weight: 400; }
+.auth-actions .button--primary { min-height: var(--header-row); }
 .auth-actions .is-disabled { opacity: 1; }
 .auth-actions .button--secondary { min-height: auto; padding-inline: .5rem; border-color: transparent; background: transparent; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -92,11 +93,11 @@
 .story.is-animated .chapter-copy { will-change: transform, opacity; }
 
 @media (min-width: 1024px) {
-  .site-header { padding: 1.5rem clamp(3.5rem, 5vw, 5.25rem); }
-  .wordmark { font-size: 1.9rem; }
+
+
   .auth-actions { gap: 1rem; }
   .auth-actions .button--secondary { padding-block: .8rem; }
-  .auth-actions .button--primary { min-height: 3.4rem; padding-inline: 1.65rem; }
+  .auth-actions .button--primary { padding-inline: 1.65rem; }
   .story.is-animated .augustin-position { top: 45%; left: 50%; width: min(39vw, 37.5rem); }
   .story.is-animated .chapter-copy { width: 43%; }
   .story.is-animated .hero { padding: 0 clamp(3.5rem, 5vw, 5.25rem); }
@@ -132,7 +133,7 @@
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  .site-header { padding-inline: 2.5rem; }
+
   .story.is-animated .augustin-position { top: 39%; left: 57%; width: min(42vw, 23rem); }
   .story.is-animated .chapter { min-height: 45rem; }
   .story.is-animated .hero { padding: 0 2.5rem; }
@@ -161,11 +162,11 @@
 }
 
 @media (max-width: 767px) {
-  .site-header { padding-top: 1.1rem; }
+
   .auth-actions { gap: .4rem; }
-  .auth-actions .button { min-height: 2.25rem; padding: .65rem .75rem; font-size: .74rem; }
+  .auth-actions .button { min-height: var(--header-row); padding: .65rem .75rem; font-size: .74rem; }
   .auth-actions .button--secondary { padding-inline: .35rem; }
-  .wordmark { font-size: 1.15rem; }
+
   .feature-elements { display: none; }
   .story:not(.is-animated) .story-stage { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: 42rem; margin: 0; }
   .story:not(.is-animated) .story-chapters { position: relative; z-index: 2; }
