@@ -74,7 +74,7 @@ class CalendarEventSource(Protocol):
 
 def localize(value: datetime) -> datetime:
     """Interpret naive stored datetimes as Moscow time; convert aware values."""
-    if value.tzinfo is None:
+    if date_time.tzinfo is None:
         # SQLite used by tests drops tzinfo; app datetimes are authored in Moscow.
         return value.replace(tzinfo=MOSCOW)
     return value.astimezone(MOSCOW)
