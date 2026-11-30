@@ -1,0 +1,124 @@
+Git HEAD: 6a069767a91583c2b26a4b4b8b1e426be7f26633
+Python 3.12.13
+uv 0.11.21 (5aa65dd7a 2026-06-11 x86_64-pc-windows-msvc)
+v24.22.3
+
+Command: uvx --python 3.12 --from ruff==0.15.9 ruff check --config docs/mdk03.02/pz03/artem/ruff.toml --output-format github app/schedule/calendar.py
+Exit code: 0
+
+Command: uv run --locked --no-sync python -m compileall -q app
+Exit code: 0
+
+Command: uv run --locked --no-sync python scripts/check_component.py
+component_check PASS version=0.1.0 git_sha=6a069767a915 valid_config=0 invalid_config=2
+Exit code: 0
+
+Command: uv run --locked --no-sync python -m pytest -q tests/test_schedule_calendar.py tests/test_schedule_calendar_sqlalchemy.py tests/test_teacher_schedule.py tests/test_schedule_pz02.py
+........................................................................ [ 60%]
+................................................                         [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  <repo>\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+120 passed, 1 warning in 20.91s
+Exit code: 0
+
+Command: uv run --locked --no-sync python -m pytest -q
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 34%]
+...ss............................................................s...... [ 45%]
+........................................................................ [ 57%]
+........................................................................ [ 68%]
+........................................................................ [ 80%]
+........................................................................ [ 91%]
+...................................................                      [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  <repo>\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+624 passed, 3 skipped, 1 warning in 86.71s (0:01:26)
+Exit code: 0
+
+Command: node --test tests/auth-wizard.test.cjs tests/student-lifecycle.test.cjs
+✔ registration waits for real success, sends contract once and clears only registration state (9.9465ms)
+✔ duplicate email routes to step 3; 422 fields route to their inputs; network stays on password alert (5.6741ms)
+✔ login submits on form event, guards pending, uses remember and generic 401 then role redirect (2.3115ms)
+✔ unknown hashes are replaced without adding history entries (1.5635ms)
+✔ invalid password submit explains missing requirements instead of silently failing (1.389ms)
+✔ password input never writes secrets; valid refresh resumes only to password; malformed storage is safe (5.2106ms)
+✔ login 422 field messages are text-only; network retry preserves email and re-enables submit (2.1294ms)
+✔ legacy secrets purged from both stores; typed whitelist and prerequisites prevent fake success (0.9067ms)
+✔ forward steps push history; Back/Forward and hash synchronize without loops and focus role (1.2863ms)
+✔ fatal preview clears pending invitation and shows a discard escape (5.33ms)
+✔ discard escapes a fatal preview even when storage cleanup throws (2.1288ms)
+✔ discard returns a teacher to dashboard and an anonymous visitor to login (1.3893ms)
+✔ wrong-account preview offers discard without enabling accept (0.8874ms)
+✔ accept success navigates once even when sessionStorage cleanup is unavailable (1.6084ms)
+✔ preview 400 cannot leave a fatal pending invitation (1.6902ms)
+✔ accept 400 clears pending state instead of retrying an invalid invitation (1.1787ms)
+✔ preview 404 cannot leave a fatal pending invitation (0.9084ms)
+✔ accept 404 clears pending state instead of retrying an invalid invitation (0.9563ms)
+✔ preview 410 cannot leave a fatal pending invitation (0.9618ms)
+✔ accept 410 clears pending state instead of retrying an invalid invitation (0.8962ms)
+✔ preview 422 cannot leave a fatal pending invitation (0.709ms)
+✔ accept 422 clears pending state instead of retrying an invalid invitation (0.8146ms)
+✔ preview 403 cannot leave a fatal pending invitation (1.3382ms)
+✔ accept 403 clears pending state instead of retrying an invalid invitation (0.7581ms)
+✔ anonymous auth preserves pending invitation for retry (0.75ms)
+✔ preview unauthorized preserves pending invitation for retry (0.6447ms)
+✔ preview network failure preserves pending invitation for retry (0.719ms)
+✔ preview server failure preserves pending invitation for retry (0.6753ms)
+✔ accept unauthorized preserves pending invitation and permits retry (0.8548ms)
+✔ accept network failure preserves pending invitation and permits retry (0.7947ms)
+✔ accept success clears pending and uses the normal student destination (1.1661ms)
+✔ invite template exposes discard using the existing dashboard button style (0.7447ms)
+✔ student landing resumes pending invitation after login/register (1.1665ms)
+✔ invalid pending state cannot redirect and teacher cabinet stays independent (1.4834ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.6643
+Exit code: 0
+
+Command: node tests/test_session_fetch.cjs
+6 session fetch checks passed
+Exit code: 0
+
+Command: node --test tests/teacher-schedule.test.cjs
+✔ edit form sends complete canonical payload and adopts the returned lesson, not stale event fields (57.8569ms)
+✔ save is single-flight and blocks close, reopen, delete, escape and SPA navigation until settled (5.4209ms)
+✔ cancel status and deletion ask confirmation; rejected/network failures never remove the lesson (9.6389ms)
+✔ delete is single-flight and protects the active lesson while pending (8.4432ms)
+✔ duration and wall-time edits stay synchronized across midnight without local timezone conversion (5.7929ms)
+✔ cross-midnight lesson appears on both days, not with a negative or artificial duration (7.9259ms)
+✔ review ending at midnight stays visible in week and month without bleeding into the next day (10.6678ms)
+✔ more than three lessons remain reachable in month view (8.075ms)
+✔ empty period has an honest state and no excluded integration UI (6.8832ms)
+✔ lesson deep-link opens its date and editor (5.6293ms)
+✔ creation posts canonically, is single-flight, and preserves the form on validation errors (2.6217ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.695
+Exit code: 0
+
+Command: uv run --locked --no-sync python -m pytest -q -rs tests/test_material_storage.py tests/test_material_storage_audit.py -k "symlink or junction"
+sss.                                                                     [100%]
+=========================== short test summary info ===========================
+SKIPPED [2] tests\test_material_storage.py:317: symlinks unavailable: 1314
+SKIPPED [1] tests\test_material_storage_audit.py:494: OS disallows symlink creation: OSError
+1 passed, 3 skipped, 134 deselected in 0.30s
+Exit code: 0

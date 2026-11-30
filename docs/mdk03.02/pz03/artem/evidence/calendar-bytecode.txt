@@ -1,0 +1,32 @@
+Python 3.12.13
+
+Python source used for comparison:
+
+import dis
+import os
+import types
+from pathlib import Path
+
+def named_child(code, name):
+    return next(item for item in code.co_consts
+                if isinstance(item, types.CodeType) and item.co_name == name)
+
+for label, path in [
+    ("before b7ff4fac", Path(os.environ["PZ03_CALENDAR_BEFORE"])),
+    ("after 6a06976", Path("app/schedule/calendar.py")),
+]:
+    module = compile(path.read_text(encoding="utf-8"), "calendar.py", "exec")
+    method = named_child(named_child(module, "CalendarEventService"), "list_events")
+    print(label)
+    for instruction in dis.get_instructions(method):
+        if instruction.argval == "append" or instruction.opname == "LIST_APPEND":
+            print(instruction.positions.lineno, instruction.opname, instruction.argval)
+
+Actual output:
+before b7ff4fac
+144 LOAD_ATTR append
+159 LOAD_ATTR append
+after 6a06976
+143 LIST_APPEND 2
+158 LOAD_ATTR append
+Exit code: 0

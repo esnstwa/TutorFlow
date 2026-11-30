@@ -1,0 +1,46 @@
+Git HEAD: 6a069767a91583c2b26a4b4b8b1e426be7f26633
+postgres (PostgreSQL) 18.4
+Disposable local database, loopback only, port 55436.
+
+Command: uv run --locked --no-sync python -m alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 2cc15ffc8185, initial persistent tutorflow schema
+INFO  [alembic.runtime.migration] Running upgrade 2cc15ffc8185 -> 9b2c4e7f1a30, replace per-student assignments with shared homework workflow
+INFO  [alembic.runtime.migration] Running upgrade 9b2c4e7f1a30 -> c1a2b3c4d5e6, Add opaque server-side authentication sessions.
+INFO  [alembic.runtime.migration] Running upgrade c1a2b3c4d5e6 -> d2b3c4d5e6f7, Add soft archive and hashed one-use student invitations.
+Exit code: 0
+
+Command: uv run --locked --no-sync python -m alembic heads
+d2b3c4d5e6f7 (head)
+Exit code: 0
+
+Command: uv run --locked --no-sync python -m alembic current
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+d2b3c4d5e6f7 (head)
+Exit code: 0
+
+Command: uv run --locked --no-sync python -m alembic check
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.ddl.postgresql] Detected sequence named 'users_id_seq' as owned by integer column 'users(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'homework_reviews_id_seq' as owned by integer column 'homework_reviews(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'auth_sessions_id_seq' as owned by integer column 'auth_sessions(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'conversations_id_seq' as owned by integer column 'conversations(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'students_id_seq' as owned by integer column 'students(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'messages_id_seq' as owned by integer column 'messages(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'homework_recipients_id_seq' as owned by integer column 'homework_recipients(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'student_invitations_id_seq' as owned by integer column 'student_invitations(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'lessons_id_seq' as owned by integer column 'lessons(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'homeworks_id_seq' as owned by integer column 'homeworks(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'homework_submissions_id_seq' as owned by integer column 'homework_submissions(id)', assuming SERIAL and omitting
+INFO  [alembic.ddl.postgresql] Detected sequence named 'files_id_seq' as owned by integer column 'files(id)', assuming SERIAL and omitting
+No new upgrade operations detected.
+Exit code: 0

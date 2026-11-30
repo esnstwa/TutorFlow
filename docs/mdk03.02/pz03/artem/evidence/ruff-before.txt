@@ -1,0 +1,28 @@
+Git HEAD: b7ff4fac21af5e370cd32a32c8e102ecaadbae96
+Tool: ruff 0.15.9
+Command: uvx --python 3.12 --from ruff==0.15.9 ruff check --config docs/mdk03.02/pz03/artem/ruff.toml --extend-select PERF401 --output-format full app/schedule/calendar.py
+
+PERF401 Use a list comprehension to create a transformed list
+   --> app\schedule\calendar.py:144:13
+    |
+142 |           events: list[CalendarEvent] = []
+143 |           for item in lessons:
+144 | /             events.append(
+145 | |                 CalendarEvent(
+146 | |                     kind="lesson",
+147 | |                     entity_id=item.lesson_id,
+148 | |                     start_at=localize(item.start_at),
+149 | |                     end_at=localize(item.end_at),
+150 | |                     status=item.status,
+151 | |                     details=item.lesson,
+152 | |                 )
+153 | |             )
+    | |_____________^
+154 |
+155 |           submissions = self._source.submissions_for_teacher(teacher_id)
+    |
+help: Replace for loop with list comprehension
+
+Found 1 error.
+
+Exit code: 1

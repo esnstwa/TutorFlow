@@ -1,0 +1,8 @@
+Git branch: codex/tmp-mdk0302-pz03-ruff-f821
+Git HEAD: 841f479e5095133587b3c77fd049b0b0729595cf
+Git parent: 6a069767a91583c2b26a4b4b8b1e426be7f26633
+Command: uvx --python 3.12 --from ruff==0.15.9 ruff check --config docs/mdk03.02/pz03/artem/ruff.toml --output-format github app/schedule/calendar.py
+
+::error title=ruff (F821),file=<repo>\app\schedule\calendar.py,line=77,col=8,endLine=77,endColumn=17::app\schedule\calendar.py:77:8: F821 Undefined name `date_time`
+
+Exit code: 1
