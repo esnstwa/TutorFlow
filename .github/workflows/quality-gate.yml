@@ -2,6 +2,7 @@ name: Quality Gate
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -9,12 +10,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: quality-gate-${{ github.ref }}
+  group: quality-gate-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   verify:
     name: verify
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -23,7 +25,7 @@ jobs:
         env:
           POSTGRES_DB: tutorflow_test
           POSTGRES_USER: tutorflow
-          POSTGRES_PASSWORD: tutorflow_test
+          POSTGRES_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
         ports:
           - 5432:5432
         options: >-
@@ -32,7 +34,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
-      DATABASE_URL: postgresql+psycopg://tutorflow:tutorflow_test@localhost:5432/tutorflow_test
+      DATABASE_URL: postgresql+psycopg://tutorflow:${{ github.run_id }}-${{ github.run_attempt }}@localhost:5432/tutorflow_test
       FILE_STORAGE_PATH: /tmp/tutorflow-uploads
       TMPDIR: /tmp
     steps:
@@ -46,6 +48,11 @@ jobs:
           node-version: "24"
       - name: Install locked Python dependencies
         run: python -m pip install uv==0.11.21 && uv sync --locked --extra dev
+      - name: Run blocking Ruff rules on the calendar projection
+        run: >-
+          uvx --python 3.12 --from ruff==0.15.9 ruff check
+          --config docs/mdk03.02/pz03/artem/ruff.toml --output-format github
+          app/schedule/calendar.py
       - name: Compile Python sources
         run: uv run --locked --no-sync python -m compileall -q app
       - name: Verify minimal runtime component
@@ -75,15 +82,6 @@ jobs:
           test "$(uv run --locked --no-sync python -m alembic heads | grep -c '(head)')" -eq 1
           uv run --locked --no-sync python -m alembic current
           uv run --locked --no-sync python -m alembic check
-      - name: Measure schedule coverage
-        run: >-
-          uv run --locked --no-sync python -m pytest tests/test_schedule_pz02.py -q
-          --cov=app.services
-          --cov=app.web.router
-          --cov-branch
-          --cov-report=term-missing
-          --cov-report=xml:coverage-schedule.xml
-          --cov-report=json:coverage-schedule.json
       - name: Build and verify wheel package
         run: >-
           uv run --locked --no-sync python scripts/build_component.py wheel
@@ -94,6 +92,35 @@ jobs:
           uv run --locked --no-sync python scripts/verify_wheel_runtime.py
           --wheel "$RUNNER_TEMP/tutorflow-wheel/tutorflow-0.1.0-py3-none-any.whl"
           --expected-sha "$(git rev-parse --short=12 HEAD)"
+
+  schedule-extended:
+    name: schedule-extended
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install locked Python dependencies
+        run: python -m pip install uv==0.11.21 && uv sync --locked --extra dev
+      - name: Report calendar performance advisories
+        run: >-
+          uvx --python 3.12 --from ruff==0.15.9 ruff check
+          --config docs/mdk03.02/pz03/artem/ruff.toml
+          --select PERF401 --exit-zero --output-format concise
+          app/schedule/calendar.py
+      - name: Measure schedule coverage
+        run: >-
+          uv run --locked --no-sync python -m pytest tests/test_schedule_pz02.py -q
+          --cov=app.services
+          --cov=app.web.router
+          --cov-branch
+          --cov-report=term-missing
+          --cov-report=xml:coverage-schedule.xml
+          --cov-report=json:coverage-schedule.json
       - name: Upload schedule coverage
         if: always()
         uses: actions/upload-artifact@v7

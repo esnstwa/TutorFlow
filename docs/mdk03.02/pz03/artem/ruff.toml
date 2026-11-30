@@ -1,0 +1,5 @@
+target-version = "py312"
+include = ["app/schedule/calendar.py"]
+
+[lint]
+select = ["F821", "F823", "B012", "B015"]
