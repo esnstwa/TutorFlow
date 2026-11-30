@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "components/dashboard_icons.html" import icon %}
 {% from "components/student_header.html" import student_header %}
+{% block viewport %}{{ super() }}, viewport-fit=cover{% endblock %}
 {% block title %}{% block student_title %}Кабинет ученика{% endblock %} · TutorFlow{% endblock %}
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', path='/css/dashboard.css') }}">
@@ -11,22 +12,11 @@
 {% set on_home = request.url.path == '/student' %}
 <div class="student-shell">
   <a class="student-skip" href="#student-main">Перейти к содержимому</a>
-  <aside class="student-sidebar">
-    <a class="app-wordmark" href="/student" aria-label="TutorFlow — главная ученика"><span>Tutor</span><em>Flow</em></a>
-    <span class="student-sidebar-caption">КАБИНЕТ УЧЕНИКА</span>
-    <nav class="student-navigation" aria-label="Кабинет ученика">
-      <a class="student-nav-item{% if on_home %} is-current{% endif %}" href="/student"{% if on_home %} aria-current="page"{% endif %}>{{ icon('home') }}<span>Главная</span></a>
-      <span class="student-nav-item is-disabled" aria-disabled="true">{{ icon('calendar') }}<span>Расписание</span><small>Скоро</small></span>
-      <a class="student-nav-item{% if not on_home %} is-current{% endif %}" href="/student/homework"{% if not on_home %} aria-current="page"{% endif %}>{{ icon('assignment') }}<span>Задания</span></a>
-      <span class="student-nav-item is-disabled" aria-disabled="true">{{ icon('clock') }}<span>История</span><small>Скоро</small></span>
-      <span class="student-nav-item is-disabled" aria-disabled="true">{{ icon('users') }}<span>Профиль</span><small>Скоро</small></span>
-    </nav>
-    <div class="student-sidebar-note">Всё для твоего обучения.<br>В одном месте.</div>
-  </aside>
+  {% include "components/student_navigation.html" %}
   <div class="student-workspace">
-    {{ student_header(request, 'Главная' if on_home else 'Задания', student.first_name, student.initials) }}
+    {{ student_header(request, 'Главная' if on_home else 'Задания', student.first_name, student.first_name[:1]|upper) }}
     <main class="student-main" id="student-main" tabindex="-1">{% block student_content %}{% endblock %}</main>
-    <footer class="student-footer">TutorFlow <span>Учись в своём ритме</span></footer>
+    {% with footer_home = '/student' %}{% include "components/footer.html" %}{% endwith %}
   </div>
   <div class="dashboard-toast" data-toast role="status" hidden></div>
 </div>

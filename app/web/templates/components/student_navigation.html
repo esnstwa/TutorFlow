@@ -1,0 +1,19 @@
+{% macro nav_icon(name) %}
+<svg class="student-nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% if name == 'home' %}<path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/>
+  {% elif name == 'calendar' %}<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>
+  {% elif name == 'assignment' %}<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1m-6 8 2 2 4-4"/>
+  {% elif name == 'history' %}<path d="M3 12a9 9 0 1 1 2.8 6.5M3 12V6m0 6h6m3-5v5l3 2"/>
+  {% elif name == 'profile' %}<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>{% endif %}
+</svg>
+{% endmacro %}
+<aside class="student-sidebar">
+  <a class="app-wordmark" href="/student" aria-label="TutorFlow — главная ученика"><span>Tutor</span><em>Flow</em></a>
+  <nav class="student-navigation" aria-label="Кабинет ученика">
+    <a class="student-nav-item" href="/student"{% if on_home %} aria-current="page"{% endif %}>{{ nav_icon('home') }}<span>Главная</span></a>
+    <span class="student-nav-item" aria-disabled="true">{{ nav_icon('calendar') }}<span>Расписание</span><small>Скоро</small></span>
+    <a class="student-nav-item" href="/student/homework"{% if not on_home %} aria-current="page"{% endif %}>{{ nav_icon('assignment') }}<span>Задания</span></a>
+    <span class="student-nav-item" aria-disabled="true">{{ nav_icon('history') }}<span>История</span><small>Скоро</small></span>
+    <span class="student-nav-item" aria-disabled="true">{{ nav_icon('profile') }}<span>Профиль</span><small>Скоро</small></span>
+  </nav>
+</aside>

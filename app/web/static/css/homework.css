@@ -35,7 +35,7 @@
 .homework-recipient-list small { margin-top: 4px; color: #7b8190; font-size: 11px; }
 .homework-recipient-list > a > svg { width: 15px; color: #a7acb8; }
 .homework-status { display: inline-flex; align-items: center; min-height: 27px; padding: 5px 10px; border-radius: 999px; background: #eef1ff; color: #4052db; font-size: 10px; font-style: normal; white-space: nowrap; }
-.homework-status--submitted { background: #fff5df; color: #9b6812; }.homework-status--revision_required { background: #fff0e8; color: #b45d31; }.homework-status--completed { background: #eaf8f1; color: #27805c; }.homework-status--overdue { background: #ffeded; color: #bd4040; }
+.homework-status--submitted { background: #fff5df; color: #9b6812; }.homework-status--revision_required { background: #fff0e8; color: var(--color-status-warning); }.homework-status--completed { background: #eaf8f1; color: var(--color-status-success); }.homework-status--overdue { background: #ffeded; color: var(--color-status-error); }
 .homework-review-student { margin-bottom: 28px; }.homework-review-student > div { flex: 1; }.homework-review-student h2 { margin: 0; }
 .homework-history { display: grid; gap: 12px; margin-top: 18px; }
 .homework-history article { padding: 15px; border: 1px solid #eceef4; border-radius: 11px; }

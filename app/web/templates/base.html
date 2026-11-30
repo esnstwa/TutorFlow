@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="{% block viewport %}width=device-width, initial-scale=1{% endblock %}">
     <meta name="color-scheme" content="light">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231a2cff' d='m16 2 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3C/svg%3E">
     <title>{% block title %}TutorFlow{% endblock %}</title>
@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{{ url_for('static', path='/css/base.css') }}?v={{ static_version('css/base.css') }}">
     {% block styles %}{% endblock %}
     <link rel="stylesheet" href="{{ url_for('static', path='/css/headers.css') }}?v={{ static_version('css/headers.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/footer.css') }}?v={{ static_version('css/footer.css') }}">
     {% block head %}{% endblock %}
   </head>
   <body>

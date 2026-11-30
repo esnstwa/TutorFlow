@@ -14,6 +14,7 @@ from app.core.database import Base, get_db
 from app.main import app
 from app.models import Homework, HomeworkRecipient, Lesson, Student, User
 from app.homework.service import MOSCOW
+from app.web.templating import templates
 
 
 @pytest.fixture
@@ -80,6 +81,38 @@ def add_lesson(cabinet, topic, start, status="scheduled", student=None):
     cabinet["db"].add(item)
     cabinet["db"].commit()
     return item
+
+
+def test_shared_footer_is_rendered_only_on_existing_pages(cabinet, monkeypatch):
+    monkeypatch.setitem(templates.env.globals, "current_year", lambda: 2031)
+    client = cabinet["client"]
+    for path in ("/login", "/register", "/invite"):
+        response = client.get(path)
+        assert response.status_code == 200
+        assert 'class="app-footer"' not in response.text
+
+    recipient = add_homework(cabinet, "Задание для проверки подвала")
+    for path in ("/", "/student", "/student/homework", f"/student/homework/{recipient.id}"):
+        response = cabinet["login"]().get(path)
+        assert response.status_code == 200
+        assert response.text.count('<footer class="app-footer">') == 1
+        assert 'Учись в своём ритме.' in response.text
+        assert '© 2031 TutorFlow. Все права защищены.' in response.text
+
+    for account, path in (("unlinked", "/student/connect"), ("teacher", "/dashboard")):
+        response = cabinet["login"](cabinet[account]).get(path)
+        assert response.status_code == 200
+        assert 'class="app-footer"' not in response.text
+
+
+@pytest.mark.parametrize(('account', 'destination'), [(None, '/'), ('user', '/student'), ('teacher', '/dashboard'), ('unlinked', '/student/connect')])
+def test_landing_footer_logo_links_to_role_home(cabinet, account, destination):
+    client = cabinet['login'](cabinet[account]) if account else cabinet['client']
+    footer = client.get('/').text.split('<footer class="app-footer">', 1)[1].split('</footer>', 1)[0]
+    assert f'<a class="app-wordmark" href="{destination}"' in footer
+    if account == 'user':
+        footer = client.get('/student/homework').text.split('<footer class="app-footer">', 1)[1].split('</footer>', 1)[0]
+        assert '<a class="app-wordmark" href="/student"' in footer
 
 
 def test_dashboard_aggregates_real_data_and_keeps_other_students_private(cabinet):
@@ -149,7 +182,10 @@ def test_dashboard_html_has_shared_navigation_and_safe_content(cabinet):
     assert page.text.count('aria-disabled="true"') == 3
     assert 'href="/schedule"' not in page.text and 'href="/profile"' not in page.text
     assert 'href="#student-main"' in page.text
-    assert 'data-student-refresh' in page.text
+    assert 'data-study-content' in page.text
+    assert ' data-student-refresh ' not in page.text
+    assert 'aria-current="page">Главная</span>' in page.text
+    assert 'app-header-avatar" aria-hidden="true">С</span>' in page.text
     assert page.headers["cache-control"] == "no-store"
     homework = cabinet["client"].get("/student/homework")
     assert homework.status_code == 200
@@ -157,11 +193,61 @@ def test_dashboard_html_has_shared_navigation_and_safe_content(cabinet):
     assert 'aria-label="Кабинет ученика"' in homework.text
 
 
+def test_assignments_workspace_keeps_queue_on_direct_link_and_scopes_each_task(cabinet):
+    first = add_homework(cabinet, 'Первая работа', 'REVISION_REQUIRED')
+    second = add_homework(cabinet, 'Вторая работа', 'COMPLETED')
+    foreign = add_homework(cabinet, 'Чужая работа', student=cabinet['other'])
+    client = cabinet['login']()
+    for path, selected in (('/student/homework', first), (f'/student/homework/{second.id}', second)):
+        page = client.get(path)
+        assert page.status_code == 200
+        assert page.headers['cache-control'] == 'no-store'
+        assert 'data-assignment-workspace' in page.text
+        assert 'data-assignment-search' in page.text
+        assert f'data-assignment-row="{first.id}"' in page.text
+        assert f'data-assignment-row="{second.id}"' in page.text
+        assert f'data-recipient-id="{selected.id}"' in page.text
+        assert 'Чужая работа' not in page.text
+        assert ('data-student-submission-form' in page.text) == (selected == first)
+        assert 'aria-current="page">Задания</span>' in page.text
+        assert 'app-header-avatar" aria-hidden="true">С</span>' in page.text
+    assert client.get(f'/student/homework/{foreign.id}').status_code == 404
+
+
+def test_dashboard_week_and_task_groups_use_complete_scoped_data(cabinet):
+    today = datetime.now(MOSCOW).replace(hour=0, minute=0, second=0, microsecond=0)
+    week = [add_lesson(cabinet, f"Своё занятие {i}", today + timedelta(days=i, hours=12)) for i in (1, 2, 3, 6)]
+    add_lesson(cabinet, "ЧУЖОЕ ЗАНЯТИЕ", today + timedelta(days=4), student=cabinet["other"])
+    add_lesson(cabinet, "ОТМЕНЁННОЕ ЗАНЯТИЕ", today + timedelta(days=5), "cancelled")
+    add_lesson(cabinet, "ЗА ПРЕДЕЛАМИ НЕДЕЛИ", today + timedelta(days=7))
+    task = add_homework(cabinet, "Доработать доказательство", "REVISION_REQUIRED", today + timedelta(days=2))
+    week[0].subject = "Геометрия"
+    task.homework.lesson_id = week[0].id
+    cabinet["db"].commit()
+    completed = add_homework(cabinet, "Принятое решение", "COMPLETED")
+    client = cabinet["login"]()
+    page = client.get("/student")
+    assert page.status_code == 200
+    assert page.text.count('data-week-day=') == 7
+    for i in range(7):
+        assert f'data-week-day="{(today + timedelta(days=i)).date()}"' in page.text
+    for lesson in week:
+        assert f'href="#student-lesson-{lesson.id}"' in page.text
+        assert page.text.count(f'id="student-lesson-{lesson.id}"') == 1
+    assert all(label not in page.text for label in ("ЧУЖОЕ ЗАНЯТИЕ", "ОТМЕНЁННОЕ ЗАНЯТИЕ", "ЗА ПРЕДЕЛАМИ НЕДЕЛИ"))
+    assert 'Требуют внимания' in page.text and 'На проверке и завершённые' in page.text
+    assert f'data-priority-task="{task.id}"' in page.text
+    assert f'href="/student/homework/{completed.id}"' in page.text
+    assert 'Геометрия · Анна Миронова' in page.text
+    assert 'Математика · Анна Миронова' not in page.text.split('Принятое решение', 1)[1]
+    assert len(client.get('/api/student/dashboard').json()['upcoming_lessons']) == 3
+
+
 def test_dashboard_database_error_has_safe_retry_ui(cabinet, monkeypatch):
     from sqlalchemy.exc import SQLAlchemyError
     import app.student.router as student_router
 
-    def unavailable(*args):
+    def unavailable(*args, **kwargs):
         raise SQLAlchemyError("PRIVATE-DATABASE-DETAIL")
 
     monkeypatch.setattr(student_router, "dashboard_data", unavailable)
@@ -241,5 +327,4 @@ def test_archived_student_keeps_access_and_zero_rows_are_truthful(cabinet):
     assert client.get("/api/student/dashboard").status_code == 200
     page = client.get("/student")
     assert "Пока без занятий" in page.text and "Заданий пока нет" in page.text
-    assert "Без срочных дедлайнов" in page.text
-    assert "<strong>0</strong>" in page.text
+    assert page.text.count('data-week-day=') == 7

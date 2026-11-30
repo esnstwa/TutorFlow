@@ -35,7 +35,7 @@ def dashboard_page(request: Request, db: Session = Depends(get_db), user: User =
         student = linked_student(db, user)
         if student is None:
             return RedirectResponse("/student/connect", status_code=303, headers=NO_STORE)
-        data = dashboard_data(db, student)
+        data = dashboard_data(db, student, page_context=context)
         context.update(student=data.student, dashboard=data)
     except SQLAlchemyError:
         db.rollback()

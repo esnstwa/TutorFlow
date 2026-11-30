@@ -2,7 +2,7 @@
 {% macro student_header(request, section, first_name, initials) -%}
 <header class="{{ 'student-header app-header app-header--workspace' if section else 'site-header app-header--flow' }}">
   {% if section %}
-    <span class="student-header-label">Моё обучение <span>/ {{ section }}</span></span>
+    <span class="student-header-label"><span class="student-header-context">Моё обучение</span> <span class="student-header-separator" aria-hidden="true">/</span> <span aria-current="page">{{ section }}</span></span>
   {% else %}
     <span class="app-wordmark"><span>Tutor</span><em>Flow</em></span>
   {% endif %}

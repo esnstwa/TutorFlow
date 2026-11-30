@@ -1,2 +1,55 @@
-{% extends "student_layout.html" %}{% block student_title %}Мои задания{% endblock %}
-{% block student_content %}<div class="student-page-heading"><h1>Мои задания</h1><p>Здесь собраны задания от преподавателя.</p></div><div class="homework-grid">{% for item in assignments %}<a class="homework-card" href="{{ url_for('student_homework', recipient_id=item.id) }}"><div class="homework-card-top"><span class="dashboard-attention-icon dashboard-attention-icon--blue">{{ icon('assignment') }}</span><em class="homework-status homework-status--{{ item.status_value|lower }}">{{ item.status }}</em></div><h2>{{ item.homework.title }}</h2><p>Срок: {{ item.homework.due }}</p>{% if item.homework.description %}<div class="homework-card-description">{{ item.homework.description|truncate(120) }}</div>{% endif %}</a>{% else %}<div class="dashboard-card dashboard-empty"><h3>Новых заданий нет</h3><p>Когда преподаватель выдаст задание, оно появится здесь.</p></div>{% endfor %}</div>{% endblock %}
+{% extends "student_layout.html" %}
+{% block student_title %}Мои задания{% endblock %}
+{% block styles %}{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', path='/css/student-assignments.css') }}?v={{ static_version('css/student-assignments.css') }}">
+{% endblock %}
+{% block student_content %}
+{% from "components/assignment_status.html" import assignment_status %}
+<div class="student-assignments" data-assignment-workspace data-view="{{ 'detail' if explicit_selection else 'list' }}">
+  <header class="assignment-intro">
+    <div><h1>Мои <em>задания</em></h1><p>Все домашние задания и результаты проверки.</p></div>
+    <span class="assignment-today">{{ today_caption }}</span>
+  </header>
+  <div class="assignment-columns">
+    <section class="assignment-queue" aria-label="Список заданий">
+      <div class="assignment-toolbar" data-assignment-toolbar hidden>
+        <div class="assignment-filters" role="group" aria-label="Фильтр заданий">
+          {% for value, label, count in [('all', 'Все', active_assignments|length + other_assignments|length), ('active', 'Активные', active_assignments|length), ('other', 'Остальные', other_assignments|length)] %}
+            <button type="button" data-assignment-filter="{{ value }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}<span>{{ count }}</span></button>
+          {% endfor %}
+        </div>
+        <label class="assignment-search">{{ icon('search') }}<input type="search" placeholder="Поиск" aria-label="Поиск по заданиям" data-assignment-search></label>
+      </div>
+      {% for kind, label, rows in [('active', 'Требуют внимания', active_assignments), ('other', 'На проверке и завершённые', other_assignments)] %}
+        {% if rows %}
+          <section class="assignment-group" data-assignment-group="{{ kind }}">
+            <h2>{{ label }} <span data-assignment-count>{{ rows|length }}</span></h2>
+            <ul class="assignment-list">
+            {% for item in rows %}
+              <li data-assignment-row="{{ item.id }}" data-search="{{ item.title }} {{ item.subject or '' }} {{ item.teacher }}">
+                <a class="assignment-row" href="{{ url_for('student_homework', recipient_id=item.id) }}"{% if recipient and recipient.id == item.id %} aria-current="true"{% endif %}>
+                  <span><span class="assignment-task-title">{{ item.title }}</span><span class="assignment-meta">{% if item.subject %}{{ item.subject }} · {% endif %}{{ item.teacher }}</span></span>
+                  <span class="assignment-row-side">{{ assignment_status(item) }}<span class="assignment-deadline">{% if item.due %}<time datetime="{{ item.due.isoformat() }}">до {{ item.short_due }}</time>{% else %}Без срока{% endif %}</span></span>
+                </a>
+              </li>
+            {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+      {% endfor %}
+      {% if active_assignments or other_assignments %}<p class="assignment-empty" data-assignment-empty role="status" hidden>Задания не найдены.</p>
+      {% else %}<p class="assignment-empty">Заданий пока нет. Когда преподаватель выдаст задание, оно появится здесь.</p>{% endif %}
+    </section>
+    <section class="assignment-detail" aria-label="Выбранное задание" data-assignment-detail>
+      <a class="assignment-back" href="{{ url_for('student_homework_list') }}" data-assignment-back>{{ icon('back') }}К списку заданий</a>
+      <div data-assignment-panel>
+        {% if recipient %}{% include "pages/student_homework.html" %}
+        {% else %}<p class="assignment-empty">Выбери задание из списка.</p>{% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}{{ super() }}
+<script src="{{ url_for('static', path='/js/student-assignments.js') }}?v={{ static_version('js/student-assignments.js') }}" defer></script>
+{% endblock %}

@@ -1,4 +1,4 @@
-.landing-page { overflow: clip; }
+.landing-page { display: flex; flex-direction: column; min-height: 100svh; overflow: clip; }
 
 
 
@@ -75,7 +75,6 @@
 .feature-step__count { margin: 0; color: var(--color-text-muted); font-size: .75rem; letter-spacing: .055em; line-height: 1; }
 .feature-step__label { margin: .35rem 0 1.45rem; font-size: clamp(.9rem, 1.1vw, 1.05rem); font-weight: 450; letter-spacing: -.015em; line-height: 1.2; }
 
-.site-footer { display: flex; justify-content: space-between; gap: 1rem; padding: 2rem var(--container-gutter); border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: .8rem; }
 
 /* The readable document is the default when scripts are unavailable. */
 .story:not(.is-animated) .story-stage { margin-top: 6rem; }
@@ -107,7 +106,8 @@
   .hero .chapter-description { max-width: 31rem; margin-top: 1.15rem; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.55; }
   .hero .scroll-cue { margin-top: 2.2rem; font-size: .9rem; }
   .hero__aside { position: absolute; top: calc(15.5% + 1.25rem); right: -2vw; width: min(25vw, 26.25rem); }
-  .feature-step { align-items: center; padding: 0 clamp(3.5rem, 5vw, 5.25rem); }
+  .landing-page { --footer-gutter: clamp(3.5rem, 5vw, 5.25rem); }
+  .feature-step { align-items: center; padding: 0 var(--footer-gutter); }
   .story.is-animated .feature-step .chapter-copy { width: min(27vw, 24rem); margin: 0; }
   .feature-step h2 { font-size: clamp(2.85rem, 3.45vw, 3.75rem); line-height: .98; }
   .feature-step .chapter-description { max-width: 24rem; margin-top: 1.35rem; line-height: 1.5; }
@@ -153,7 +153,8 @@
   .hero__aside-title { font-size: 1rem; }
   .hero__aside-copy { font-size: .75rem; }
   .feature-elements { display: none; }
-  .feature-step { display: block; padding: 0 2.5rem; }
+  .landing-page { --footer-gutter: 2.5rem; }
+  .feature-step { display: block; padding: 0 var(--footer-gutter); }
   .story.is-animated .feature-step .chapter-copy { position: absolute; top: 16%; left: 2.5rem; width: 30%; margin: 0; }
   .feature-step__label { margin-bottom: 1.15rem; }
   .feature-step h2 { font-size: clamp(2.3rem, 5vw, 2.85rem); line-height: .98; }
@@ -197,7 +198,6 @@
   .feature-step .chapter-description { max-width: 19rem; margin-top: .8rem; font-size: .76rem; line-height: 1.4; }
   .hero-scroll-indicator { bottom: 4.5vh; gap: .4rem; font-size: .65rem; }
   .hero-scroll-indicator__mouse { width: 1.15rem; height: 1.75rem; }
-  .site-footer { flex-wrap: wrap; }
 }
 
 /* Short and reduced-motion viewports use the static document layout. */

@@ -55,6 +55,7 @@ from app.services import (
     submission_dict,
 )
 from app.storage import FileStorageError, finish_staged_deletion, restore_staged_file, stage_deletion, store_bytes, store_stream
+from app.student.assignments import workspace_context
 from app.web.navigation import TEACHER_NAVIGATION, get_auth_navigation
 from app.web.templating import templates
 
@@ -83,9 +84,14 @@ def render_teacher(request: Request, template: str, *, section: str, db: Session
     return templates.TemplateResponse(request=request, name=template, context=data)
 
 
-def render_student(request: Request, template: str, *, student: Student, **context: Any):
-    data = {"student": student_dict(student), **context}
-    return templates.TemplateResponse(request=request, name=template, context=data)
+def render_student_assignments(request: Request, db: Session, student: Student, recipient_id: int | None = None):
+    context = workspace_context(student_recipients(db, student.id), recipient_id)
+    if recipient_id is not None and context["recipient"] is None:
+        raise HTTPException(status_code=404, detail="Задание не найдено")
+    return templates.TemplateResponse(
+        request=request, name="pages/student_homeworks.html",
+        context={"student": student_dict(student), **context}, headers={"Cache-Control": "no-store"},
+    )
 
 
 @router.get("/dashboard", response_class=HTMLResponse, name="dashboard")
@@ -182,23 +188,12 @@ def homework_recipient_page(request: Request, recipient_id: int, db: Session = D
 
 @router.get("/student/homework", response_class=HTMLResponse, name="student_homework_list")
 def student_homework_list(request: Request, db: Session = Depends(get_db), student: Student = Depends(get_student_for_page)):
-    rows = []
-    for item in student_recipients(db, student.id):
-        row = recipient_dict(item)
-        row["homework"] = homework_dict(item.homework, include_recipients=False)
-        rows.append(row)
-    return render_student(request, "pages/student_homeworks.html", student=student, assignments=rows)
+    return render_student_assignments(request, db, student)
 
 
 @router.get("/student/homework/{recipient_id}", response_class=HTMLResponse, name="student_homework")
 def student_homework_page(request: Request, recipient_id: int, db: Session = Depends(get_db), student: Student = Depends(get_student_for_page)):
-    item = student_recipient(db, student.id, recipient_id)
-    if not item:
-        raise HTTPException(status_code=404, detail="Задание не найдено")
-    row = recipient_dict(item, include_history=True)
-    row["homework"] = homework_dict(item.homework, include_recipients=False)
-    row["teacher"] = {"name": f"{item.homework.teacher.first_name} {item.homework.teacher.last_name}".strip()}
-    return render_student(request, "pages/student_homework.html", student=student, recipient=row)
+    return render_student_assignments(request, db, student, recipient_id)
 
 
 @router.get("/messages/{dialog_id}", response_class=HTMLResponse, name="dialog")
@@ -681,11 +676,15 @@ def detach_material(resource: str, resource_id: int, material_id: int, db: Sessi
 
 
 @router.get("/", response_class=HTMLResponse, name="landing")
-async def landing(request: Request):
+def landing(request: Request, user: User | None = Depends(optional_current_user), db: Session = Depends(get_db)):
     return templates.TemplateResponse(
         request=request,
         name="pages/landing.html",
-        context={"navigation": get_auth_navigation(request)},
+        context={
+            "navigation": get_auth_navigation(request),
+            "footer_home": authenticated_destination(db, user) if user else str(request.app.url_path_for("landing")),
+        },
+        headers={"Cache-Control": "private, no-store"},
     )
 
 

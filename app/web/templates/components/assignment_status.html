@@ -1,0 +1,3 @@
+{% macro assignment_status(item) -%}
+  <span class="assignment-status assignment-status--{{ item.status|lower }}">{{ item.label }}</span>
+{%- endmacro %}

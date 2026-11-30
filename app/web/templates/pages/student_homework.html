@@ -1,8 +1,56 @@
-{% extends "student_layout.html" %}{% block student_title %}{{ recipient.homework.title }}{% endblock %}
-{% block student_content %}<a class="homework-back" href="{{ url_for('student_homework_list') }}">← Все задания</a><div class="student-homework" data-student-homework data-recipient-id="{{ recipient.id }}">
-  <section class="dashboard-card homework-description"><div class="homework-student-title"><div><span>Домашнее задание</span><h1>{{ recipient.homework.title }}</h1><p>{{ recipient.teacher.name }} · срок {{ recipient.homework.due }}</p></div><em class="homework-status homework-status--{{ recipient.status_value|lower }}">{{ recipient.status }}</em></div><h2>Описание</h2><p>{{ recipient.homework.description or 'Описание не добавлено' }}</p>{% if recipient.homework.attachments %}<h3>Материалы</h3><ul class="homework-files">{% for file in recipient.homework.attachments %}<li>{{ icon('book') }}<span>{{ file.name }}</span></li>{% endfor %}</ul>{% endif %}</section>
-  <section class="dashboard-card"><h2>Моя работа</h2>{% if recipient.latest_review and recipient.status_value == 'REVISION_REQUIRED' %}<div class="homework-last-review"><strong>Комментарий преподавателя</strong><p>{{ recipient.latest_review.teacher_comment or 'Работа возвращена на доработку.' }}</p></div>{% endif %}
-    {% if recipient.submissions %}<div class="homework-history">{% for attempt in recipient.submissions %}<article><header><strong>Отправка №{{ loop.index }}</strong><time>{{ attempt.created }}</time></header>{% if attempt.comment %}<p>{{ attempt.comment }}</p>{% endif %}{% for file in attempt.attachments %}<div class="homework-history-file">{{ icon('book') }}{{ file.name }}</div>{% endfor %}</article>{% endfor %}</div>{% endif %}
-    {% if recipient.status_value in ['ASSIGNED', 'OVERDUE', 'REVISION_REQUIRED'] %}<form class="homework-submit-form" data-student-submission-form><label><span>Комментарий преподавателю</span><textarea name="comment" rows="5" maxlength="20000" placeholder="Напишите ответ или пояснение"></textarea></label><label class="homework-file-field"><span>Прикрепить файлы</span><input type="file" multiple data-student-files></label><div class="homework-file-list" data-student-file-list></div><p class="dashboard-form-error" data-student-submit-error hidden></p><button class="dashboard-primary" type="submit" data-student-submit>Отправить преподавателю</button></form>{% elif recipient.status_value == 'SUBMITTED' %}<div class="homework-readonly-state"><strong>Работа отправлена</strong><p>Преподаватель получил её и скоро проверит.</p></div>{% else %}<div class="homework-readonly-state is-completed"><strong>Работа принята</strong><p>Задание выполнено.</p></div>{% endif %}
+{# Detail panel used by the workspace, including on direct links. #}
+{% macro files_list(files) %}
+  {% if files %}
+    <ul class="assignment-files">
+      {% for file in files %}<li>{{ icon('clip') }}{% if file.stored_name and file.storage_path %}
+        <a href="/api/files/{{ file.id }}/download">{{ file.original_name }}</a>
+      {% else %}<span>{{ file.original_name }}</span>{% endif %}</li>{% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}
+<article data-student-homework data-recipient-id="{{ recipient.id }}">
+  <div class="assignment-detail-top"><span>Задание</span>{{ assignment_status(recipient) }}</div>
+  <h2 class="assignment-detail-title" tabindex="-1">{{ recipient.title }}</h2>
+  <p class="assignment-byline">{% if recipient.subject %}{{ recipient.subject }} · {% endif %}{{ recipient.teacher }}</p>
+  <p class="assignment-detail-info">{{ icon('calendar') }}{% if recipient.due %}<span>Сдать до <time datetime="{{ recipient.due.isoformat() }}">{{ recipient.full_due }}</time></span>{% else %}Без срока{% endif %}</p>
+  <section class="assignment-detail-section">
+    <h3>Условие</h3><p class="assignment-statement">{{ recipient.description or 'Описание не добавлено.' }}</p>
+    {% if recipient.attachments %}<h4>Материалы</h4>{{ files_list(recipient.attachments) }}{% endif %}
   </section>
-</div>{% endblock %}
+  <section class="assignment-detail-section">
+    {% if recipient.latest_review %}
+      {% set review = recipient.latest_review %}
+      {% if review.teacher_comment or recipient.status == 'REVISION_REQUIRED' %}
+        <div class="assignment-feedback"><h3>Комментарий преподавателя</h3><p>{{ review.teacher_comment or 'Работа возвращена на доработку.' }}</p></div>
+      {% endif %}
+    {% endif %}
+    {% if recipient.active %}
+      <div class="assignment-answer-head"><h3>Твой ответ</h3>{% if recipient.status == 'REVISION_REQUIRED' %}<span>Повторная сдача</span>{% endif %}</div>
+      <form method="post" action="/api/student/homework/{{ recipient.id }}/submissions" data-student-submission-form>
+        <div class="assignment-answer-box">
+          <label class="visually-hidden" for="assignment-answer">Текст ответа</label>
+          <textarea id="assignment-answer" name="comment" rows="3" maxlength="20000" placeholder="Напиши решение или прикрепи файл…"></textarea>
+          <div class="assignment-answer-actions">
+            <label class="assignment-attach">{{ icon('clip') }}Прикрепить файл<input class="visually-hidden" aria-label="Прикрепить файл" type="file" multiple data-student-files></label>
+            <div class="assignment-file-names" data-student-file-list aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="assignment-submit-error" data-student-submit-error role="alert" hidden></p>
+        <div class="assignment-submit-row"><button class="assignment-submit" type="submit" data-student-submit><span data-student-submit-label>Отправить на проверку</span>{{ icon('arrow') }}</button></div>
+      </form>
+    {% elif recipient.status == 'SUBMITTED' %}
+      <h3>Ответ на проверке</h3><p class="assignment-note">Ответ отправлен преподавателю. Дождись результата проверки.</p>
+    {% else %}
+      <h3>Задание выполнено</h3><p class="assignment-note">Работа принята преподавателем.</p>
+    {% endif %}
+    {% if recipient.submissions %}
+      <div class="assignment-history">
+        <h3>История отправок</h3>
+        {% for attempt, files in recipient.submissions %}
+          <article><header>Отправка №{{ loop.index }} <time datetime="{{ attempt.created_at }}">{{ attempt.created }}</time></header>
+          {% if attempt.comment %}<p>{{ attempt.comment }}</p>{% endif %}{{ files_list(files) }}</article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+</article>
