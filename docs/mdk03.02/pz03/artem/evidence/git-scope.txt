@@ -1,0 +1,59 @@
+Command: git rev-parse origin/main 0302-pz01-artem-v2^{}
+b7ff4fac21af5e370cd32a32c8e102ecaadbae96
+b7ff4fac21af5e370cd32a32c8e102ecaadbae96
+
+Command: gh pr view 21 --repo esnstwa/TutorFlow --json number,state,mergeCommit,url
+{"mergeCommit":{"oid":"b7ff4fac21af5e370cd32a32c8e102ecaadbae96"},"number":21,"state":"MERGED","url":"https://github.com/esnstwa/TutorFlow/pull/21"}
+
+Command: git show -s --format=%H,%an,%s af6b916
+af6b916d32d716604e16e155c7befcfc6c1a4978,esnstwa,feat(calendar): extract and test calendar projection module
+
+Command: git blame b7ff4fac -L 75,80 -- app/schedule/calendar.py
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 75) def localize(value: datetime) -> datetime:
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 76)     """Interpret naive stored datetimes as Moscow time; convert aware values."""
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 77)     if value.tzinfo is None:
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 78)         # SQLite used by tests drops tzinfo; app datetimes are authored in Moscow.
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 79)         return value.replace(tzinfo=MOSCOW)
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 80)     return value.astimezone(MOSCOW)
+
+Command: git blame b7ff4fac -L 142,153 -- app/schedule/calendar.py
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 142)         events: list[CalendarEvent] = []
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 143)         for item in lessons:
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 144)             events.append(
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 145)                 CalendarEvent(
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 146)                     kind="lesson",
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 147)                     entity_id=item.lesson_id,
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 148)                     start_at=localize(item.start_at),
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 149)                     end_at=localize(item.end_at),
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 150)                     status=item.status,
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 151)                     details=item.lesson,
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 152)                 )
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 153)             )
+
+Command: git blame b7ff4fac -L 188,213 -- app/schedule/calendar.py
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 188)     def lessons_for_teacher(
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 189)         self,
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 190)         teacher_id: int,
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 191)         *,
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 192)         date_from: date | None = None,
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 193)         date_to: date | None = None,
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 194)     ) -> Sequence[CalendarLesson]:
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 195)         lower = (
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 196)             datetime.combine(date_from, time.min, tzinfo=MOSCOW)
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 197)             if date_from is not None
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 198)             else None
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 199)         )
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 200)         upper = (
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 201)             datetime.combine(date_to + timedelta(days=1), time.min, tzinfo=MOSCOW)
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 202)             if date_to is not None
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 203)             else None
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 204)         )
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 205)         selected = [
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 206)             item
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 207)             for item in self._lessons
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 208)             if item.teacher_id == teacher_id
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 209)             and (lower is None or localize(item.start_at) >= lower)
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 210)             and (upper is None or localize(item.start_at) < upper)
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 211)         ]
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 212)         selected.sort(key=lambda item: localize(item.start_at))
+af6b916d (esnstwa 2026-10-20 01:09:12 +0300 213)         return deepcopy(tuple(selected))

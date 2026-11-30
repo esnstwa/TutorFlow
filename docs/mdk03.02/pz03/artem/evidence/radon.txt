@@ -1,0 +1,147 @@
+Git snapshot: b7ff4fac21af5e370cd32a32c8e102ecaadbae96
+File: app/schedule/calendar.py
+Radon 6.0.1
+
+Command: uvx --python 3.12 --from radon==6.0.1 radon cc -s app/schedule/calendar.py
+app/schedule/calendar.py
+    M 188:4 InMemoryCalendarEventSource.lessons_for_teacher - B (9)
+    C 170:0 InMemoryCalendarEventSource - B (6)
+    M 215:4 InMemoryCalendarEventSource.submissions_for_teacher - A (4)
+    C 83:0 CalendarEventService - A (3)
+    M 104:4 CalendarEventService.list_events - A (3)
+    F 75:0 localize - A (2)
+    C 53:0 CalendarEventSource - A (2)
+    C 20:0 CalendarLesson - A (1)
+    C 32:0 CalendarSubmission - A (1)
+    C 42:0 CalendarEvent - A (1)
+    M 60:4 CalendarEventSource.lessons_for_teacher - A (1)
+    M 70:4 CalendarEventSource.submissions_for_teacher - A (1)
+    M 101:4 CalendarEventService.__init__ - A (1)
+    M 179:4 InMemoryCalendarEventSource.__init__ - A (1)
+Exit code: 0
+Command: uvx --python 3.12 --from radon==6.0.1 radon hal -f app/schedule/calendar.py
+app/schedule/calendar.py:
+    lessons_for_teacher:
+        h1: 0
+        h2: 0
+        N1: 0
+        N2: 0
+        vocabulary: 0
+        length: 0
+        calculated_length: 0
+        volume: 0
+        difficulty: 0
+        effort: 0
+        time: 0.0
+        bugs: 0.0
+    submissions_for_teacher:
+        h1: 0
+        h2: 0
+        N1: 0
+        N2: 0
+        vocabulary: 0
+        length: 0
+        calculated_length: 0
+        volume: 0
+        difficulty: 0
+        effort: 0
+        time: 0.0
+        bugs: 0.0
+    localize:
+        h1: 1
+        h2: 2
+        N1: 1
+        N2: 2
+        vocabulary: 3
+        length: 3
+        calculated_length: 2.0
+        volume: 4.754887502163469
+        difficulty: 0.5
+        effort: 2.3774437510817346
+        time: 0.1320802083934297
+        bugs: 0.0015849625007211565
+    __init__:
+        h1: 0
+        h2: 0
+        N1: 0
+        N2: 0
+        vocabulary: 0
+        length: 0
+        calculated_length: 0
+        volume: 0
+        difficulty: 0
+        effort: 0
+        time: 0.0
+        bugs: 0.0
+    list_events:
+        h1: 1
+        h2: 2
+        N1: 1
+        N2: 2
+        vocabulary: 3
+        length: 3
+        calculated_length: 2.0
+        volume: 4.754887502163469
+        difficulty: 0.5
+        effort: 2.3774437510817346
+        time: 0.1320802083934297
+        bugs: 0.0015849625007211565
+    __init__:
+        h1: 0
+        h2: 0
+        N1: 0
+        N2: 0
+        vocabulary: 0
+        length: 0
+        calculated_length: 0
+        volume: 0
+        difficulty: 0
+        effort: 0
+        time: 0.0
+        bugs: 0.0
+    lessons_for_teacher:
+        h1: 8
+        h2: 16
+        N1: 11
+        N2: 23
+        vocabulary: 24
+        length: 34
+        calculated_length: 88.0
+        volume: 155.88872502451935
+        difficulty: 5.75
+        effort: 896.3601688909862
+        time: 49.79778716061034
+        bugs: 0.05196290834150645
+    submissions_for_teacher:
+        h1: 2
+        h2: 5
+        N1: 3
+        N2: 6
+        vocabulary: 7
+        length: 9
+        calculated_length: 13.60964047443681
+        volume: 25.26619429851844
+        difficulty: 1.2
+        effort: 30.319433158222125
+        time: 1.6844129532345624
+        bugs: 0.008422064766172813
+Exit code: 0
+
+Git snapshot: 6a069767a91583c2b26a4b4b8b1e426be7f26633
+Command: uvx --python 3.12 --from radon==6.0.1 radon cc -s app/schedule/calendar.py
+app/schedule/calendar.py
+    M 187:4 InMemoryCalendarEventSource.lessons_for_teacher - B (9)
+    C 169:0 InMemoryCalendarEventSource - B (6)
+    M 214:4 InMemoryCalendarEventSource.submissions_for_teacher - A (4)
+    C 83:0 CalendarEventService - A (3)
+    M 104:4 CalendarEventService.list_events - A (3)
+    F 75:0 localize - A (2)
+    C 53:0 CalendarEventSource - A (2)
+    C 20:0 CalendarLesson - A (1)
+    C 32:0 CalendarSubmission - A (1)
+    C 42:0 CalendarEvent - A (1)
+    M 60:4 CalendarEventSource.lessons_for_teacher - A (1)
+    M 70:4 CalendarEventSource.submissions_for_teacher - A (1)
+    M 101:4 CalendarEventService.__init__ - A (1)
+    M 178:4 InMemoryCalendarEventSource.__init__ - A (1)
+Exit code: 0

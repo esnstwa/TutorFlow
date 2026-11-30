@@ -1,0 +1,71 @@
+PR: https://github.com/esnstwa/TutorFlow/pull/17
+Before: 3a3f23e2743b4798b9402fa3cc7c298c3a9d834c
+After: 9a25e754fd6824e39fa0f7bb0b5f6d0081e85c44
+ruff 0.15.9
+Radon 6.0.1
+
+Snapshot: 3a3f23e2743b4798b9402fa3cc7c298c3a9d834c
+Command: uvx --python 3.12 --from ruff==0.15.9 ruff check --isolated --target-version py312 --select F821,F823,B012,B015 app/auth/router.py app/core/security.py
+All checks passed!
+Exit code: 0
+Command: uvx --python 3.12 --from radon==6.0.1 radon cc -s app/auth/router.py app/core/security.py
+app/auth/router.py
+    F 27:0 validated_json - B (6)
+    F 48:0 authenticated_response - A (5)
+    F 66:0 auth_logout - A (5)
+    F 103:0 login - A (5)
+    F 87:0 logout - A (3)
+    F 124:0 register - A (3)
+    F 44:0 public_user - A (2)
+    F 119:0 me - A (1)
+app/core/security.py
+    F 11:0 verify_password - A (2)
+    F 7:0 hash_password - A (1)
+Exit code: 0
+
+Snapshot: 9a25e754fd6824e39fa0f7bb0b5f6d0081e85c44
+Command: uvx --python 3.12 --from ruff==0.15.9 ruff check --isolated --target-version py312 --select F821,F823,B012,B015 app/auth/router.py app/core/security.py app/auth/passwords.py tests/support/passwords.py
+All checks passed!
+Exit code: 0
+Command: uvx --python 3.12 --from radon==6.0.1 radon cc -s app/auth/router.py app/core/security.py app/auth/passwords.py tests/support/passwords.py
+app/auth/router.py
+    F 26:0 validated_json - B (6)
+    F 47:0 authenticated_response - A (5)
+    F 65:0 auth_logout - A (5)
+    F 102:0 login - A (4)
+    F 86:0 logout - A (3)
+    F 121:0 register - A (3)
+    F 43:0 public_user - A (2)
+    F 116:0 me - A (1)
+app/core/security.py
+    F 8:0 hash_password - A (1)
+    F 12:0 verify_password - A (1)
+app/auth/passwords.py
+    C 29:0 Argon2PasswordVerifier - A (4)
+    M 35:4 Argon2PasswordVerifier.verify - A (4)
+    C 13:0 PasswordVerifier - A (2)
+    M 32:4 Argon2PasswordVerifier.__init__ - A (2)
+    F 53:0 get_password_verifier - A (1)
+    M 24:4 PasswordVerifier.verify - A (1)
+tests/support/passwords.py
+    C 4:0 FixedPasswordVerifier - A (2)
+    M 7:4 FixedPasswordVerifier.__init__ - A (1)
+    M 10:4 FixedPasswordVerifier.verify - A (1)
+Exit code: 0
+Command: python -m pytest -q tests/test_auth_module_contract.py
+.......                                                                  [100%]
+============================== warnings summary ===============================
+<venv>\Lib\site-packages\fastapi\testclient.py:1
+  <venv>\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 1 warning in 0.47s
+Exit code: 0
+Command: python -c 'from tests.support.passwords import FixedPasswordVerifier; print(repr(FixedPasswordVerifier({("", "opaque"): True}).verify("", "opaque")))'
+True
+Exit code: 0
+
+Command: python -c 'from tests.support.passwords import FixedPasswordVerifier; verifier=FixedPasswordVerifier({("pw", "known"): True, ("pw", ""): True}); print([verifier.verify("pw", k) for k in ("known", "known", "unknown", "")])'
+[True, True, False, True]
+Exit code: 0

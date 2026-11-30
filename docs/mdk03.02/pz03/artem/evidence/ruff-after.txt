@@ -1,0 +1,7 @@
+Git HEAD: 6a069767a91583c2b26a4b4b8b1e426be7f26633
+Tool: ruff 0.15.9
+Command: uvx --python 3.12 --from ruff==0.15.9 ruff check --config docs/mdk03.02/pz03/artem/ruff.toml --extend-select PERF401 --output-format full app/schedule/calendar.py
+
+All checks passed!
+
+Exit code: 0
