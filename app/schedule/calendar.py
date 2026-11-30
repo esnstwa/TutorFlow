@@ -139,18 +139,17 @@ class CalendarEventService:
             date_from=date_from,
             date_to=date_to,
         )
-        events: list[CalendarEvent] = []
-        for item in lessons:
-            events.append(
-                CalendarEvent(
-                    kind="lesson",
-                    entity_id=item.lesson_id,
-                    start_at=localize(item.start_at),
-                    end_at=localize(item.end_at),
-                    status=item.status,
-                    details=item.lesson,
-                )
+        events = [
+            CalendarEvent(
+                kind="lesson",
+                entity_id=item.lesson_id,
+                start_at=localize(item.start_at),
+                end_at=localize(item.end_at),
+                status=item.status,
+                details=item.lesson,
             )
+            for item in lessons
+        ]
 
         submissions = self._source.submissions_for_teacher(teacher_id)
         for item in submissions:
