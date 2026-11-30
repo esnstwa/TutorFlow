@@ -27,6 +27,12 @@ def register(client, role='student'):
     return response.json()
 
 
+def test_login_feedback_appears_between_password_and_remember_option(session_client):
+    html = session_client.get('/login').text
+    assert html.index('id="login-password"') < html.index('id="login-error"') < html.index('name="remember"')
+    assert 'data-login-error role="alert" hidden' in html
+
+
 def test_main_application_registers_real_auth_routes(session_client):
     result = register(session_client)
     assert session_client.get('/api/auth/me').json()['user']['id'] == result['user']['id']
