@@ -43,12 +43,18 @@
     {% else %}
       <h3>Задание выполнено</h3><p class="assignment-note">Работа принята преподавателем.</p>
     {% endif %}
-    {% if recipient.submissions %}
+    {% if recipient.history %}
       <div class="assignment-history">
-        <h3>История отправок</h3>
-        {% for attempt, files in recipient.submissions %}
-          <article><header>Отправка №{{ loop.index }} <time datetime="{{ attempt.created_at }}">{{ attempt.created }}</time></header>
-          {% if attempt.comment %}<p>{{ attempt.comment }}</p>{% endif %}{{ files_list(files) }}</article>
+        <h3>История отправок и отзывов</h3>
+        {% for event in recipient.history %}
+          {% set entry = event.data %}
+          <article><header>{% if event.kind == 'submission' %}Отправка №{{ event.number }}{% elif entry.action == 'COMPLETED' %}Работа принята{% else %}Возврат на доработку{% endif %}
+            <time datetime="{{ entry.created_at }}">{{ entry.created }}</time></header>
+          {% if event.kind == 'submission' %}
+            {% if entry.comment %}<p>{{ entry.comment }}</p>{% endif %}{{ files_list(event.files) }}
+          {% else %}
+            <p>{{ entry.teacher_comment or ('Работа принята преподавателем.' if entry.action == 'COMPLETED' else 'Работа возвращена на доработку.') }}</p>
+          {% endif %}</article>
         {% endfor %}
       </div>
     {% endif %}

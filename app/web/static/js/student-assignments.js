@@ -17,6 +17,13 @@
   const selectedId = () => panel.querySelector("[data-recipient-id]")?.dataset.recipientId;
   let filter = "all", pending;
 
+  function saveDraft() {
+    const id = selectedId();
+    const form = panel.querySelector("[data-student-submission-form]");
+    // Сохраняем саму форму: выбранные файлы остаются в её input вместе с текстом.
+    if (id && form) drafts.set(id, form);
+  }
+
   function showList() {
     pending?.abort();
     workspace.dataset.view = "list";
@@ -27,6 +34,7 @@
   }
 
   function showMessage(message) {
+    saveDraft();
     const text = document.createElement("p");
     text.className = "assignment-empty";
     text.setAttribute("role", "status");
@@ -48,8 +56,10 @@
         const next = page.querySelector("[data-assignment-panel] > [data-student-homework]");
         if (next?.dataset.recipientId !== id) throw new Error("Unexpected assignment");
         if (controller.signal.aborted) return;
-        const answer = next.querySelector("textarea[name='comment']");
-        if (answer) answer.value = drafts.get(id) || "";
+        saveDraft();
+        const form = next.querySelector("[data-student-submission-form]");
+        const draft = drafts.get(id);
+        if (form && draft) form.replaceWith(draft);
         panel.replaceChildren(next);
       } catch (error) {
         if (controller.signal.aborted) return;
@@ -96,8 +106,9 @@
     if (!visible.length && links.length) {
       links.forEach((link) => link.removeAttribute("aria-current"));
       showMessage("Выбери задание из списка.");
+      if (location.pathname !== back.pathname) history.replaceState(null, "", back.href);
     } else if (visible.length && !visible.some((row) => row.dataset.assignmentRow === selectedId())) {
-      select(visible[0].querySelector("a"));
+      select(visible[0].querySelector("a"), {navigate: true});
     }
   }
 
@@ -116,7 +127,6 @@
   });
   workspace.addEventListener("input", (event) => {
     if (event.target === search) applyFilter();
-    if (event.target.matches("textarea[name='comment']")) drafts.set(selectedId(), event.target.value);
   });
   window.addEventListener("popstate", () => {
     if (location.pathname === back.pathname) {

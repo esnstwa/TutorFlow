@@ -214,6 +214,39 @@ def test_assignments_workspace_keeps_queue_on_direct_link_and_scopes_each_task(c
     assert client.get(f'/student/homework/{foreign.id}').status_code == 404
 
 
+@pytest.mark.parametrize("accepted", [False, True])
+def test_assignments_history_keeps_reviews_between_resubmissions(cabinet, monkeypatch, accepted):
+    from app.homework.schemas import HomeworkReviewCreate, HomeworkSubmissionCreate
+    from app.homework.service import review_homework, submit_homework
+
+    moments = iter(datetime(2026, 12, 1, hour, tzinfo=timezone.utc) for hour in (10, 11, 12, 13))
+    monkeypatch.setattr("app.homework.service.now_utc", lambda: next(moments))
+    recipient = add_homework(cabinet, "История доработки")
+    db, student, teacher = cabinet["db"], cabinet["student"], cabinet["teacher"]
+    recipient = submit_homework(db, student, recipient, HomeworkSubmissionCreate(comment="Первое решение"))
+    recipient = review_homework(db, teacher, recipient, HomeworkReviewCreate(
+        action="REVISION_REQUIRED", teacher_comment="Добавь обоснование перехода",
+    ))
+    recipient = submit_homework(db, student, recipient, HomeworkSubmissionCreate(comment="Исправленное решение"))
+    if accepted:
+        recipient = review_homework(db, teacher, recipient, HomeworkReviewCreate(
+            action="COMPLETED", teacher_comment="Теперь обоснование полное",
+        ))
+
+    page = cabinet["login"]().get(f"/student/homework/{recipient.id}")
+    assert page.status_code == 200
+    history = page.text.split('class="assignment-history"', 1)[1]
+    expected = ["Отправка №1", "Первое решение", "Возврат на доработку",
+                "Добавь обоснование перехода", "Отправка №2", "Исправленное решение"]
+    if accepted:
+        expected.extend(["Работа принята", "Теперь обоснование полное"])
+    positions = [history.index(text) for text in expected]
+    assert positions == sorted(positions)
+    assert history.count("Отправка №") == 2
+    assert len(recipient.submissions) == 2
+    assert len(recipient.reviews) == (2 if accepted else 1)
+
+
 def test_dashboard_week_and_task_groups_use_complete_scoped_data(cabinet):
     today = datetime.now(MOSCOW).replace(hour=0, minute=0, second=0, microsecond=0)
     week = [add_lesson(cabinet, f"Своё занятие {i}", today + timedelta(days=i, hours=12)) for i in (1, 2, 3, 6)]
