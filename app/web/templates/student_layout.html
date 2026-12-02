@@ -1,6 +1,27 @@
 {% extends "base.html" %}
 {% from "components/dashboard_icons.html" import icon %}
-{% block title %}{% block student_title %}Домашние задания{% endblock %} · TutorFlow{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{{ url_for('static', path='/css/dashboard.css') }}"><link rel="stylesheet" href="{{ url_for('static', path='/css/homework.css') }}?v={{ static_version('css/homework.css') }}">{% endblock %}
-{% block content %}<div class="student-shell"><header class="student-header"><a class="dashboard-wordmark" href="{{ url_for('student_homework_list') }}"><span>Tutor</span><em>Flow</em></a><nav><a href="{{ url_for('student_homework_list') }}">Мои задания</a><span class="dashboard-avatar dashboard-avatar--student">{{ student.initials }}</span><form method="post" action="{{ url_for('auth_logout') }}"><input type="hidden" name="csrf_token" value="{{ request.state.csrf_token|default('', true) }}"><button type="submit" class="dashboard-secondary">Выйти</button></form></nav></header><main class="student-main">{% block student_content %}{% endblock %}</main><div class="dashboard-toast" data-toast role="status" hidden></div></div>{% endblock %}
-{% block scripts %}<script src="{{ url_for('static', path='/js/student-lifecycle.js') }}?v={{ static_version('js/student-lifecycle.js') }}" defer></script><script src="{{ url_for('static', path='/js/homework.js') }}?v={{ static_version('js/homework.js') }}" defer></script>{% endblock %}
+{% from "components/student_header.html" import student_header %}
+{% block viewport %}{{ super() }}, viewport-fit=cover{% endblock %}
+{% block title %}{% block student_title %}Кабинет ученика{% endblock %} · TutorFlow{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', path='/css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', path='/css/homework.css') }}?v={{ static_version('css/homework.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', path='/css/student-cabinet.css') }}?v={{ static_version('css/student-cabinet.css') }}">
+{% endblock %}
+{% block content %}
+{% set on_home = request.url.path == '/student' %}
+<div class="student-shell">
+  <a class="student-skip" href="#student-main">Перейти к содержимому</a>
+  {% include "components/student_navigation.html" %}
+  <div class="student-workspace">
+    {{ student_header(request, 'Главная' if on_home else 'Задания', student.first_name, student.first_name[:1]|upper) }}
+    <main class="student-main" id="student-main" tabindex="-1">{% block student_content %}{% endblock %}</main>
+    {% with footer_home = '/student' %}{% include "components/footer.html" %}{% endwith %}
+  </div>
+  <div class="dashboard-toast" data-toast role="status" hidden></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/student-lifecycle.js') }}?v={{ static_version('js/student-lifecycle.js') }}" defer></script>
+<script src="{{ url_for('static', path='/js/homework.js') }}?v={{ static_version('js/homework.js') }}" defer></script>
+{% endblock %}

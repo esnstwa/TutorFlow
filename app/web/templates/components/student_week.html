@@ -1,0 +1,67 @@
+{% from "components/dashboard_icons.html" import icon %}
+{% macro lesson_meta(lesson, clock=false) %}
+<p class="study-meta">{{ lesson.subject }} · {{ lesson.teacher_name }}</p>
+<time class="study-time" datetime="{{ lesson.start_at.isoformat() }}">{% if clock %}{{ icon('clock') }}{% endif %}{{ lesson.time_label }}</time>
+{% endmacro %}
+<div class="study-greeting">
+  <div><p class="study-date"><time datetime="{{ today.isoformat() }}">{{ today_caption }}</time></p><h1>Привет, <em>{{ dashboard.student.first_name }}!</em></h1></div>
+  <span class="study-week-caption">{{ week_caption }}</span>
+</div>
+
+<section class="study-week" aria-label="Ближайшие семь дней, московское время">
+  {% for day, events in week.items() %}
+  <div class="study-day{% if loop.first %} is-today{% endif %}{% if events %} has-event{% endif %}" data-week-day="{{ day.isoformat() }}"{% if loop.first %} aria-current="date"{% endif %}>
+    <span class="study-day-name">{{ weekdays[day.weekday()]|capitalize }}</span>
+    <time class="study-day-date" datetime="{{ day.isoformat() }}">{{ day.day }} <small>{{ months[day.month - 1] }}</small></time>
+    {% for lesson in events %}
+    <a class="study-day-event" href="#student-lesson-{{ lesson.id }}" aria-label="{{ day.day }} {{ months[day.month - 1] }}, {{ lesson.time_label }} — {{ lesson.topic }}"><span class="study-dot" aria-hidden="true"></span><span>{{ lesson.start_at.strftime('%H:%M') }}</span></a>
+    {% else %}<span class="study-day-event study-day-empty" aria-hidden="true">—</span>{% endfor %}
+  </div>
+  {% endfor %}
+</section>
+<div class="study-columns">
+  <section class="study-lessons" id="student-next-lesson" tabindex="-1" aria-labelledby="study-lessons-title">
+    <div class="study-section-title"><h2 id="study-lessons-title">Ближайшее занятие</h2></div>
+    {% if lessons %}
+    {% set first = lessons[0] %}
+    <article class="study-next" id="student-lesson-{{ first.id }}" tabindex="-1">
+      <div class="study-big-date"><b>{{ first.start_at.day }}</b><span>{{ months[first.start_at.month - 1] }}, {{ weekdays[first.start_at.weekday()] }}</span></div>
+      <div><h3>{{ first.topic }}</h3>{{ lesson_meta(first, true) }}</div>
+    </article>
+    {% if lessons|length > 1 %}
+    <h3 class="study-sub">Дальше</h3>
+    <div class="study-timeline">
+      {% for lesson in lessons[1:] %}
+      <article class="study-lesson" id="student-lesson-{{ lesson.id }}" tabindex="-1">
+        <span class="study-marker" aria-hidden="true"></span>
+        <span class="study-lesson-day">{{ lesson.start_at.day }} {{ months[lesson.start_at.month - 1] }}, {{ weekdays[lesson.start_at.weekday()] }}</span>
+        <div><h3>{{ lesson.topic }}</h3>{{ lesson_meta(lesson) }}</div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% else %}<div class="study-empty"><h3>Пока без занятий</h3><p>Когда преподаватель запланирует занятие, здесь появятся его дата, время и тема.</p></div>{% endif %}
+  </section>
+  <section class="study-tasks" aria-labelledby="study-tasks-title">
+    <div class="study-section-title"><h2 id="study-tasks-title">Домашние задания</h2><a class="study-text-link" href="/student/homework">Все задания →</a></div>
+    {% if dashboard.total_assignments %}
+    {% for label, count, items in task_groups if count %}
+    <section class="study-task-group">
+      <h3>{{ label }} <span>{{ count }}</span></h3>
+      <div class="study-task-list">
+        {% for item in items %}
+        {% set subject, teacher = homework_meta[item.recipient_id] %}
+        <a class="study-task" href="{{ item.url }}"{% if dashboard.next_action.kind == 'assignment' and item.url == dashboard.next_action.url %} data-priority-task="{{ item.recipient_id }}" aria-label="Приоритетное задание: {{ item.title }}"{% endif %}>
+          <div><div class="study-task-title">{{ item.title }}</div><p class="study-meta">{% if subject %}{{ subject }} · {% endif %}{{ teacher }}</p></div>
+          <div class="study-task-right">
+            <span class="study-status study-status--{{ item.status|lower }}"><span class="study-dot" aria-hidden="true"></span>{{ 'Выполняется' if item.status == 'ASSIGNED' else item.status_label }}</span>
+            {% if item.due_at %}<time class="study-deadline" datetime="{{ item.due_at.isoformat() }}" title="{{ item.due_label }}">до {{ item.due_at.day }} {{ months[item.due_at.month - 1] }}</time>{% else %}<span class="study-deadline">Без срока</span>{% endif %}
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    {% else %}<div class="study-empty"><h3>Заданий пока нет</h3><p>Здесь будут твои работы и результаты проверки.</p></div>{% endif %}
+  </section>
+</div>

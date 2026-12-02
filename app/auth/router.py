@@ -13,7 +13,7 @@ from app.auth.models import AuthSession
 from app.auth.passwords import PasswordVerifier, get_password_verifier
 from app.auth.schemas import FIELD_MESSAGES, LoginRequest, RegisterRequest
 from app.auth.sessions import COOKIE_NAME, resolve_session, token_digest
-from app.core.auth import get_current_user, optional_current_user
+from app.core.auth import authenticated_destination, get_current_user, optional_current_user
 from app.core.config import settings
 from app.core.database import get_db
 from app.models import User, utc_now
@@ -61,6 +61,7 @@ def authenticated_response(request: Request, db: Session, user: User, status_cod
         else settings.session_lifetime_seconds
     )
     expires_at = _session_expiry(lifetime)
+    destination = authenticated_destination(db, user)
     old_session = resolve_session(request, db)
     if old_session is not None:
         old_session.revoked_at = utc_now()
@@ -70,7 +71,7 @@ def authenticated_response(request: Request, db: Session, user: User, status_cod
     db.add(session)
     db.commit()
     response = JSONResponse({"ok": True, "user": public_user(user),
-                             "redirect": "/dashboard" if user.role == "teacher" else "/student/homework",
+                             "redirect": destination,
                              "csrf_token": session.csrf_token}, status_code=status_code)
     response.set_cookie(COOKIE_NAME, raw, httponly=True, secure=settings.session_cookie_secure, samesite="lax", path="/", max_age=lifetime if remember else None)
     return response

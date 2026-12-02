@@ -85,6 +85,24 @@ test('login submits on form event, guards pending, uses remember and generic 401
   const retry = f.node('.login-form').emit('submit'); resolve({ok:true,json:async () => ({ok:true,redirect:'/student/homework'})}); await retry;
   assert.equal(f.location.destination,'/student/homework'); assert.equal(f.node('#login-password').value,'');
 });
+test('student login and registration use the student landing for the server redirect or safe fallback', async () => {
+  for (const redirect of ['/student/connect', '/student', 'https://other.example/student', undefined]) {
+    const fetch = async () => ({ok: true, json: async () => ({ok: true, redirect, user: {role: 'student'}})});
+    const auth = fixture({login: true, fetch});
+    auth.node('#login-email').value = 'student@example.org'; auth.node('#login-password').value = 'Example123';
+    await auth.node('.login-form').emit('submit');
+    const expected = redirect === '/student/connect' ? redirect : '/student';
+    assert.equal(auth.location.destination, expected);
+    const signup = fixture({fetch});
+    signup.cards[0].children['input[name="role"]'].checked = false;
+    signup.cards[1].children['input[name="role"]'].checked = true;
+    signup.sessionStorage.setItem('tutorflow.pendingInvitation', 'a'.repeat(43));
+    await reachPassword(signup); passwords(signup);
+    await signup.node('[data-password-form]').emit('submit');
+    assert.equal(signup.node('[data-register-goto]').attrs.href, expected);
+    assert.equal(signup.sessionStorage.getItem('tutorflow.pendingInvitation'), 'a'.repeat(43));
+  }
+});
 test('unknown hashes are replaced without adding history entries', async () => {
   const f = fixture(); f.location.hash = '#unknown'; await f.sync('hashchange');
   assert.equal(f.location.hash,''); assert.equal(active(f),1); assert.deepEqual(f.calls,['replace','replace']);

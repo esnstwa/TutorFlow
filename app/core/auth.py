@@ -15,6 +15,16 @@ def optional_current_user(request: Request, db: Session = Depends(get_db)) -> Us
     return user
 
 
+def linked_student(db: Session, user: User) -> Student | None:
+    return db.scalar(select(Student).where(Student.user_id == user.id))
+
+
+def authenticated_destination(db: Session, user: User) -> str:
+    if user.role == "teacher":
+        return "/dashboard"
+    return "/student" if linked_student(db, user) is not None else "/student/connect"
+
+
 def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
     user = optional_current_user(request, db)
     if user is None:
@@ -37,7 +47,17 @@ def get_current_student(request: Request, db: Session = Depends(get_db)) -> Stud
     user = get_current_user(request, db)
     if user.role != "student":
         raise HTTPException(status_code=403, detail="Требуется роль ученика")
-    student = db.scalar(select(Student).where(Student.user_id == user.id))
+    student = linked_student(db, user)
     if student is None:
         raise HTTPException(status_code=403, detail="Профиль ученика не найден")
+    return student
+
+
+def get_student_for_page(request: Request, db: Session = Depends(get_db)) -> Student:
+    user = get_current_user(request, db)
+    if user.role != "student":
+        raise HTTPException(403, "Требуется роль ученика")
+    student = linked_student(db, user)
+    if student is None:
+        raise HTTPException(303, headers={"Location": "/student/connect", "Cache-Control": "no-store"})
     return student

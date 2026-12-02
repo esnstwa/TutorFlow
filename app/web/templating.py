@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 
 from fastapi.templating import Jinja2Templates
@@ -19,3 +20,4 @@ def static_version(path: str) -> str:
 
 
 templates.env.globals["static_version"] = static_version
+templates.env.globals["current_year"] = lambda: date.today().year

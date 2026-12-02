@@ -278,8 +278,8 @@
           return;
         }
         password.value = "";
-        const destination = ["/dashboard", "/student/homework"].includes(data.redirect)
-          ? data.redirect : data.user?.role === "student" ? "/student/homework" : "/dashboard";
+        const destination = ["/dashboard", "/student/connect", "/student", "/student/homework"].includes(data.redirect)
+          ? data.redirect : data.user?.role === "student" ? "/student" : "/dashboard";
         location.assign(destination);
       } catch {
         message(error, "Проверьте соединение и попробуйте снова.");

@@ -26,7 +26,7 @@
 {% block content %}
   <div class="landing-page">
     <header class="site-header">
-      <a class="wordmark" href="{{ url_for('landing') }}" aria-label="TutorFlow — главная"><span>Tutor</span><em>Flow</em></a>
+      <a class="app-wordmark" href="{{ url_for('landing') }}" aria-label="TutorFlow — главная"><span>Tutor</span><em>Flow</em></a>
       <nav class="auth-actions" aria-label="Доступ к аккаунту">{{ header_account_actions() }}</nav>
     </header>
 
@@ -173,11 +173,7 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <span>TutorFlow</span>
-      <span>Преподавателям и ученикам</span>
-      <span>© 2026</span>
-    </footer>
+    {% include "components/footer.html" %}
   </div>
 {% endblock %}
 

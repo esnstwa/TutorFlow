@@ -7,6 +7,10 @@
   --color-border: rgba(17, 17, 17, 0.2);
   --color-border-strong: rgba(17, 17, 17, 0.42);
   --color-primary-muted: rgba(26, 44, 255, 0.12);
+  --color-status-warning: #b45d31;
+  --color-status-error: #bd4040;
+  --color-status-info: #687183;
+  --color-status-success: #27805c;
 
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
@@ -34,4 +38,52 @@
   --radius-sm: 0.5rem;
   --radius-md: 1rem;
   --radius-pill: 999px;
+
+  /* Landing header geometry is the reference for all page shells. */
+  --header-inline: var(--container-gutter);
+  --header-top: 1.6rem;
+  --header-bottom: 1.6rem;
+  --header-row: 3rem;
+  --header-height: calc(var(--header-top) + var(--header-row) + var(--header-bottom));
+  --header-gap: var(--space-4);
+  --header-account-gap: var(--space-3);
+  --header-brand-gap: var(--space-8);
+  --workspace-header-inline: clamp(1.25rem, 3vw, 2.5rem);
+  --wordmark-size: 1.55rem;
+  --header-name: 1rem;
+  --header-context: .875rem;
+  --header-avatar: 2.5rem;
+  --header-avatar-text: .875rem;
+  --header-icon: 1.5rem;
+  --header-hit: 2.75rem;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-inline: clamp(3.5rem, 5vw, 5.25rem);
+    --header-top: 1.5rem;
+    --header-bottom: 1.5rem;
+    --header-row: 3.4rem;
+    --wordmark-size: 1.9rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root { --header-inline: 2.5rem; }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-top: 1.1rem;
+    --header-row: 2.25rem;
+    --header-gap: var(--space-3);
+    --header-account-gap: var(--space-2);
+    --header-brand-gap: var(--space-4);
+    --wordmark-size: 1.15rem;
+    --header-name: .875rem;
+    --header-context: .75rem;
+    --header-avatar: 2rem;
+    --header-avatar-text: .75rem;
+    --header-icon: 1.25rem;
+  }
 }

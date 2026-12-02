@@ -80,12 +80,19 @@
 
   async function submitStudent(event) {
     event.preventDefault(); const submissionForm = event.target, page = submissionForm.closest("[data-student-homework]"), button = submissionForm.querySelector("[data-student-submit]"), errorNode = submissionForm.querySelector("[data-student-submit-error]");
-    errorNode.hidden = true; button.disabled = true; button.textContent = "Отправляем…";
+    if (button.disabled) return;
+    const label = button.querySelector("[data-student-submit-label]") || button;
+    const originalLabel = label.textContent;
+    const detailPath = `/student/homework/${page.dataset.recipientId}`;
+    errorNode.hidden = true; button.disabled = true; label.textContent = "Отправляем…";
     try {
       const files = [...submissionForm.querySelector("[data-student-files]").files]; const attachment_ids = files.length ? await uploadFiles(files, "/api/student/files/upload") : [];
       const response = await fetch(`/api/student/homework/${page.dataset.recipientId}/submissions`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ comment: submissionForm.elements.comment.value, attachment_ids }) }); const body = await response.json();
-      if (!response.ok) throw new Error(body.detail || "Не удалось отправить работу"); toast("Работа отправлена преподавателю"); location.reload();
-    } catch (error) { errorNode.textContent = error.message.replace(/^Value error, /, ""); errorNode.hidden = false; button.disabled = false; button.textContent = "Отправить преподавателю"; }
+      if (!response.ok) throw new Error(body.detail || "Не удалось отправить работу");
+      toast("Работа отправлена преподавателю");
+      if (location.pathname === detailPath) location.reload();
+      else location.replace(detailPath);
+    } catch (error) { errorNode.textContent = error.message.replace(/^Value error, /, ""); errorNode.hidden = false; button.disabled = false; label.textContent = originalLabel; }
   }
 
   document.addEventListener("click", (event) => {
@@ -98,7 +105,7 @@
   document.addEventListener("input", (event) => {
     if (event.target.matches("[data-homework-student-search]")) { clearTimeout(searchTimer); searchTimer = setTimeout(() => findStudents(event.target.value), 180); }
     if (event.target.matches("[data-homework-files]")) document.querySelector("[data-homework-file-list]").innerHTML = [...event.target.files].map((file) => `<span>${escapeHtml(file.name)}</span>`).join("");
-    if (event.target.matches("[data-student-files]")) document.querySelector("[data-student-file-list]").innerHTML = [...event.target.files].map((file) => `<span>${escapeHtml(file.name)}</span>`).join("");
+    if (event.target.matches("[data-student-files]")) event.target.closest("[data-student-submission-form]").querySelector("[data-student-file-list]").innerHTML = [...event.target.files].map((file) => `<span>${escapeHtml(file.name)}</span>`).join("");
     if (event.target.matches("[data-homework-list-search]")) filterCards();
   });
   document.addEventListener("submit", (event) => { if (event.target.matches("[data-homework-form]")) createHomework(event); if (event.target.matches("[data-student-submission-form]")) submitStudent(event); });

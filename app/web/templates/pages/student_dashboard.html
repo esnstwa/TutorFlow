@@ -1,0 +1,22 @@
+{% extends "student_layout.html" %}
+{% block student_title %}Главная{% endblock %}
+{% block styles %}{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', path='/css/student-study.css') }}?v={{ static_version('css/student-study.css') }}">
+{% endblock %}
+{% block student_content %}
+<div class="student-study" data-student-dashboard>
+  <div class="student-refresh-error" data-student-refresh-error role="alert" hidden><strong>Не удалось обновить данные.</strong> Следующая попытка пройдёт автоматически. Если сессия завершилась, <a href="/login">войди снова</a>.</div>
+  <div data-study-content>
+  {% if load_error %}
+  <section class="student-panel student-state student-error-page" role="alert">
+    <span class="student-state-icon">{{ icon('alert') }}</span><p class="student-eyebrow">Не всё пошло по плану</p>
+    <h1>Не удалось загрузить кабинет</h1><p>Данные не потерялись. Попробуйте открыть страницу ещё раз.</p>
+    <a class="student-button" href="/student">Попробовать снова {{ icon('sync') }}</a>
+  </section>
+  {% else %}
+  {% include "components/student_week.html" %}
+  {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}{{ super() }}<script src="{{ url_for('static', path='/js/student-dashboard.js') }}?v={{ static_version('js/student-dashboard.js') }}" defer></script>{% endblock %}

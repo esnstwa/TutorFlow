@@ -27,7 +27,7 @@ docker compose exec -T web python -m app.seed
 ## Регистрация и авторизация
 
 - `/register` создаёт реального `User` преподавателя или ученика через `create_user` и существующее хэширование пароля.
-- `/login` принимает email и пароль. Роли направляются в `/dashboard` и `/student/homework` соответственно.
+- `/login` принимает email и пароль. После входа или регистрации преподаватель переходит в `/dashboard`, непривязанный ученик — в `/student/connect`, привязанный — в `/student`. На странице подключения можно вставить полную ссылку этого TutorFlow или продолжить открытое ранее приглашение. После серверной проверки ученик явно подтверждает привязку на `/invite`. Задания доступны по `/student/homework`.
 - Cookie `tutorflow_session`: HttpOnly, SameSite=Lax, Path=/; в БД только SHA-256 токена серверной сессии. Без «Запомнить» сессия действует 12 часов, с ним — 30 дней.
 - `APP_ENV=production` включает Secure cookie и требует HTTPS. Без явного окружения настройки приложения по умолчанию production. Для reverse proxy требуется согласованное HTTPS-origin.
 - `/api/auth/me` возвращает текущего пользователя и CSRF-токен. Защищённые изменяющие API-запросы требуют `X-CSRF-Token`; форма выхода передаёт `csrf_token`. JSON login/register требуют same-origin и `X-TutorFlow-Request: auth` при отсутствии Origin.
@@ -54,7 +54,7 @@ docker compose exec -T web python -m app.seed
 uv sync --locked --extra dev
 uv run --locked --no-sync python -m pytest -q
 uv run --locked --no-sync python scripts/check_component.py
-node --test tests/auth-wizard.test.cjs tests/student-lifecycle.test.cjs
+node --test tests/auth-wizard.test.cjs tests/student-lifecycle.test.cjs tests/test_student_cabinet_dashboard.cjs
 node tests/test_session_fetch.cjs
 docker compose exec -T web alembic current
 docker compose exec -T web alembic check

@@ -3,6 +3,12 @@
   if (window.tutorflowLifecycleInstalled) return;
   window.tutorflowLifecycleInstalled = true;
   const INVITE_KEY = 'tutorflow.pendingInvitation';
+  const validToken = token => /^[A-Za-z0-9_-]{32,128}$/.test(token);
+  const invalidInvitation = status => [400, 403, 404, 410, 422].includes(status);
+  const forgetInvitation = () => {
+    try { sessionStorage.removeItem(INVITE_KEY); return true; }
+    catch (_) { return false; }
+  };
   const showError = (node, message) => {
     if (!node) return;
     node.textContent = message || '';
@@ -135,41 +141,105 @@
     finally { unlock(); }
   });
   const invitation = document.querySelector('[data-invitation-page]');
-  if (!invitation) {
-    if (window.location.pathname === '/student/homework' && new URLSearchParams(window.location.search).get('skip_invitation') !== '1') {
+  const connect = document.querySelector('[data-student-connect]');
+  if (connect) {
+    const input = connect.querySelector('#connect-link');
+    const error = connect.querySelector('#connect-error');
+    const entry = connect.querySelector('[data-connect-entry]');
+    const pending = connect.querySelector('[data-connect-pending]');
+    const button = connect.querySelector('button[type="submit"]');
+    const action = connect.querySelector('[data-connect-action]');
+    let saved = '';
+    try {
+      if (new URLSearchParams(window.location.search).get('skip_invitation') !== '1') {
+        const stored = sessionStorage.getItem(INVITE_KEY);
+        if (stored && validToken(stored)) saved = stored;
+      }
+    } catch (_) { /* A pasted link does not depend on storage. */ }
+    entry.hidden = Boolean(saved);
+    pending.hidden = !saved;
+    input.addEventListener('input', () => {
+      input.removeAttribute('aria-invalid');
+      showError(error, '');
+    });
+    connect.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      showError(error, '');
+      input.removeAttribute('aria-invalid');
+      let token = saved;
+      if (!token) {
+        const value = input.value.trim();
+        try {
+          const url = new URL(value);
+          token = url.hash.slice(1);
+          if (url.origin !== window.location.origin || url.username || url.password || url.pathname !== '/invite' || url.search || !validToken(token)) throw new Error();
+        } catch (_) {
+          showError(error, value ? 'Вставь полную ссылку-приглашение от преподавателя.' : 'Вставь ссылку-приглашение, чтобы продолжить.');
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+          return;
+        }
+      }
+      button.disabled = true;
+      connect.setAttribute('aria-busy', 'true');
+      action.textContent = 'Проверяем…';
       try {
-        const pending = sessionStorage.getItem(INVITE_KEY);
-        if (pending && /^[A-Za-z0-9_-]{32,128}$/.test(pending)) window.location.replace('/invite');
-      } catch (_) { /* Storage may be disabled; the original invitation link still works. */ }
-    }
-    return;
+        const result = await api('/api/student/invitations/preview', {token});
+        if (result.ok !== true || !result.teacher?.name) throw new Error();
+        window.location.assign(`/invite#${token}`);
+      } catch (failure) {
+        if (invalidInvitation(failure.status)) {
+          if (saved) { forgetInvitation(); saved = ''; entry.hidden = false; pending.hidden = true; }
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+        }
+        const message = failure.status === 401 ? 'Сессия завершилась. Войди снова и повтори попытку.'
+          : invalidInvitation(failure.status) ? failure.message
+          : 'Не удалось проверить приглашение. Проверь соединение и попробуй снова.';
+        showError(error, message);
+      } finally {
+        button.disabled = false;
+        connect.removeAttribute('aria-busy');
+        action.textContent = 'Продолжить';
+      }
+    });
   }
+
+  if (!invitation) return;
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash) window.location.reload();
+  });
   const error = invitation.querySelector('[data-invite-error]');
   const description = invitation.querySelector('[data-invite-description]');
   const accept = invitation.querySelector('[data-invite-accept]');
   const discard = invitation.querySelector('[data-invite-discard]');
   let token = '';
   let role = '';
+  let needsOriginalLink = false;
   const clearPending = () => {
     token = '';
-    try { sessionStorage.removeItem(INVITE_KEY); return true; }
-    catch (_) { return false; }
+    return forgetInvitation();
   };
   discard.hidden = false;
   discard.addEventListener('click', () => {
     const cleared = clearPending();
     accept.disabled = true;
-    const destination = role === 'teacher' ? '/dashboard' : role === 'student' ? '/student/homework' : '/login';
-    window.location.assign(destination + (destination === '/student/homework' && !cleared ? '?skip_invitation=1' : ''));
+    const destination = role === 'teacher' ? '/dashboard' : role === 'student' ? '/student/connect' : '/login';
+    window.location.assign(destination + (role === 'student' && !cleared ? '?skip_invitation=1' : ''));
   });
   try {
     const fragment = window.location.hash.slice(1);
     if (fragment) {
-      if (!/^[A-Za-z0-9_-]{32,128}$/.test(fragment)) throw new Error('Некорректная ссылка приглашения.');
+      if (!validToken(fragment)) throw new Error('Некорректная ссылка приглашения.');
       token = fragment;
-      sessionStorage.setItem(INVITE_KEY, token);
-      history.replaceState(null, '', '/invite');
-    } else { token = sessionStorage.getItem(INVITE_KEY) || ''; }
+      try { sessionStorage.setItem(INVITE_KEY, token); }
+      catch (_) { needsOriginalLink = true; }
+      if (!needsOriginalLink) history.replaceState(null, '', '/invite');
+    } else {
+      const stored = sessionStorage.getItem(INVITE_KEY);
+      if (stored && validToken(stored)) token = stored;
+    }
   } catch (failure) { showError(error, failure.message); }
   if (!token) { description.textContent = 'Откройте полную ссылку, полученную от преподавателя.'; return; }
   (async () => {
@@ -177,6 +247,7 @@
       const response = await fetch('/api/auth/me', {credentials: 'same-origin'});
       if (response.status === 401) {
         description.textContent = 'Для подтверждения приглашения войдите или создайте аккаунт ученика.';
+        if (needsOriginalLink) description.textContent += ' После входа снова откройте исходную ссылку приглашения.';
         invitation.querySelector('[data-invite-auth]').hidden = false;
         return;
       }
@@ -190,9 +261,9 @@
       description.textContent = `Приглашение для ${info.student_name || info.student?.name || 'ученика'} от преподавателя ${result.teacher?.name || 'TutorFlow'}. Проверьте данные и подтвердите привязку.`;
       accept.hidden = false;
     } catch (failure) {
-      if ([400, 403, 404, 410, 422].includes(failure.status)) clearPending();
+      if (invalidInvitation(failure.status)) clearPending();
       description.textContent = 'Приглашение не подтверждено.';
-      showError(error, failure.message);
+      showError(error, failure instanceof TypeError || failure.status >= 500 ? 'Не удалось проверить приглашение. Попробуй ещё раз.' : failure.message);
     }
   })();
   accept.addEventListener('click', async () => {
@@ -202,14 +273,14 @@
     try {
       await api('/api/student/invitations/accept', {token});
     } catch (failure) {
-      const fatal = [400, 403, 404, 410, 422].includes(failure.status);
+      const fatal = invalidInvitation(failure.status);
       if (fatal) { clearPending(); accept.hidden = true; }
-      showError(error, failure.message);
+      showError(error, failure instanceof TypeError || failure.status >= 500 ? 'Не удалось подтвердить приглашение. Попробуй ещё раз.' : failure.message);
       accept.disabled = fatal;
       return;
     }
     // Acceptance is already committed; storage failure must not turn it into a retry.
     const cleared = clearPending();
-    window.location.assign(cleared ? '/student/homework' : '/student/homework?skip_invitation=1');
+    window.location.assign(cleared ? '/student' : '/student?skip_invitation=1');
   });
 })();

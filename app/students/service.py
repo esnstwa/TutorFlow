@@ -1,6 +1,6 @@
 import hashlib
 import secrets
-from datetime import timedelta
+from datetime import timedelta, timezone
 
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
@@ -27,24 +27,34 @@ def issue_invitation(db: Session, student: Student) -> tuple[str, StudentInvitat
     return raw, invitation
 
 
-def invitation_for_token(db: Session, token: str) -> StudentInvitation:
-    item = db.scalar(select(StudentInvitation).where(StudentInvitation.token_hash == token_hash(token), StudentInvitation.revoked_at.is_(None), StudentInvitation.consumed_at.is_(None), StudentInvitation.expires_at > utc_now()))
-    student = db.get(Student, item.student_id) if item else None
-    if not item or not student or student.archived_at is not None or student.user_id is not None or (student.email or '').casefold() != item.target_email.casefold():
+def invitation_for_token(db: Session, token: str, user: User) -> tuple[StudentInvitation, Student]:
+    item = db.scalar(select(StudentInvitation).where(StudentInvitation.token_hash == token_hash(token)))
+    if item is None:
         raise ValueError("Приглашение недействительно")
-    return item
+    if user.email.casefold() != item.target_email.casefold():
+        raise ValueError('Приглашение предназначено другому аккаунту')
+    if item.consumed_at is not None:
+        raise ValueError('Приглашение уже использовано')
+    if item.revoked_at is not None:
+        raise ValueError('Приглашение отозвано. Попроси преподавателя прислать новое.')
+    expires_at = item.expires_at
+    if expires_at.tzinfo is None:  # SQLite stores UTC without a timezone offset.
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    if expires_at <= utc_now():
+        raise ValueError('Срок действия приглашения истёк. Попроси преподавателя прислать новое.')
+    if db.scalar(select(Student.id).where(Student.user_id == user.id)) is not None:
+        raise ValueError('Твой аккаунт уже связан с преподавателем')
+    student = db.get(Student, item.student_id)
+    if not student or student.archived_at is not None or student.user_id is not None or (student.email or '').casefold() != item.target_email.casefold():
+        raise ValueError('Приглашение недействительно. Попроси преподавателя прислать новое.')
+    return item, student
 
 
 def accept_invitation(db: Session, token: str, user: User) -> Student:
     from sqlalchemy.exc import IntegrityError
     if user.role != 'student':
         raise ValueError('Требуется аккаунт ученика')
-    invitation = invitation_for_token(db, token)
-    student = db.get(Student, invitation.student_id)
-    if user.email.casefold() != invitation.target_email.casefold():
-        raise ValueError('Приглашение предназначено другому аккаунту')
-    if db.scalar(select(Student.id).where(Student.user_id == user.id)):
-        raise ValueError('Аккаунт уже связан с учеником')
+    invitation, student = invitation_for_token(db, token, user)
     try:
         # Match issue/archive/email-change lock order: Student, then invitation.
         linked = db.execute(update(Student).where(Student.id == student.id, Student.user_id.is_(None), Student.archived_at.is_(None), Student.email == student.email).values(user_id=user.id))
