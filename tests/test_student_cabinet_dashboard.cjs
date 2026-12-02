@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function assignmentWorkspace() {
+function assignmentWorkspace(initialPath = '/student/homework/1') {
   const handlers = {}, windowHandlers = {};
   const articles = [];
   function article(id) {
@@ -26,9 +26,24 @@ function assignmentWorkspace() {
     },
     replaceChildren(node) {this.current = node;},
   };
-  const location = {pathname: '/student/homework/1'};
-  const updateUrl = (_state, _title, url) => {location.pathname = new URL(url, 'https://test.local').pathname;};
-  const history = {pushState: updateUrl, replaceState: updateUrl};
+  const location = {pathname: initialPath};
+  const entries = [initialPath];
+  const historyWrites = [];
+  let historyIndex = 0;
+  const history = {
+    pushState(_state, _title, url) {
+      historyWrites.push('push');
+      location.pathname = new URL(url, 'https://test.local').pathname;
+      entries.splice(historyIndex + 1);
+      entries.push(location.pathname);
+      historyIndex++;
+    },
+    replaceState(_state, _title, url) {
+      historyWrites.push('replace');
+      location.pathname = new URL(url, 'https://test.local').pathname;
+      entries[historyIndex] = location.pathname;
+    },
+  };
   const back = {pathname: '/student/homework', href: '/student/homework'};
   const search = {value: '', focus() {}}, empty = {hidden: true};
   const links = ['1', '2'].map(id => {
@@ -44,7 +59,7 @@ function assignmentWorkspace() {
   const nodes = {'[data-assignment-detail]': {setAttribute() {}, removeAttribute() {}}, '[data-assignment-panel]': panel,
     '[data-assignment-back]': back, '[data-assignment-search]': search, '[data-assignment-empty]': empty,
     '[data-assignment-toolbar]': {hidden: true}};
-  const workspace = {dataset: {view: 'detail'}, querySelector: selector => nodes[selector],
+  const workspace = {dataset: {view: initialPath === back.pathname ? 'list' : 'detail'}, querySelector: selector => nodes[selector],
     querySelectorAll: selector => ({'[data-assignment-group]': [group], '[data-assignment-filter]': [], '.assignment-row': links})[selector],
     addEventListener: (name, handler) => {handlers[name] = handler;}};
   const document = {querySelector: () => workspace, createElement: () => ({setAttribute() {}})};
@@ -55,7 +70,21 @@ function assignmentWorkspace() {
     {document, window, location, history, DOMParser, fetch, AbortController, matchMedia: () => ({matches: false})});
   const flush = () => new Promise(resolve => setImmediate(resolve));
   return {
-    panel, location, links, search, windowHandlers,
+    panel, location, links, search, windowHandlers, workspace, entries, historyWrites,
+    async goBack() {
+      if (historyIndex > 0) {
+        location.pathname = entries[--historyIndex];
+        windowHandlers.popstate();
+        await flush();
+      }
+    },
+    async goForward() {
+      if (historyIndex < entries.length - 1) {
+        location.pathname = entries[++historyIndex];
+        windowHandlers.popstate();
+        await flush();
+      }
+    },
     async select(id) {
       handlers.click({target: {closest: () => links.find(link => link.parentElement.dataset.assignmentRow === id)}, button: 0, preventDefault() {}});
       await flush();
@@ -110,6 +139,30 @@ test('assignment search synchronizes the URL with the selected card', async () =
   await page.searchFor('Алгебра');
   assert.equal(page.panel.current.dataset.recipientId, '1');
   assert.equal(page.location.pathname, '/student/homework/1');
+});
+
+test('assignment back and forward restore the URL without rewriting history', async () => {
+  const page = assignmentWorkspace('/student/homework');
+  await page.select('1');
+  await page.searchFor('Геометрия');
+  const expectedHistory = ['/student/homework', '/student/homework/1', '/student/homework/2'];
+  assert.deepEqual(page.entries, expectedHistory);
+  await page.goBack();
+  assert.equal(page.location.pathname, '/student/homework/1');
+  assert.equal(page.panel.current.dataset.recipientId, '1');
+  await page.goBack();
+  assert.equal(page.location.pathname, '/student/homework');
+  assert.equal(page.workspace.dataset.view, 'list');
+  assert.deepEqual(page.entries, expectedHistory);
+  await page.goForward();
+  assert.equal(page.location.pathname, '/student/homework/1');
+  assert.equal(page.panel.current.dataset.recipientId, '1');
+  assert.equal(page.links[0].parentElement.hidden, false);
+  await page.goForward();
+  assert.equal(page.location.pathname, '/student/homework/2');
+  assert.equal(page.panel.current.dataset.recipientId, '2');
+  assert.deepEqual(page.entries, expectedHistory);
+  assert.deepEqual(page.historyWrites, ['push', 'push']);
 });
 
 test('dashboard requests current data on open and rechecks only while visible', async () => {

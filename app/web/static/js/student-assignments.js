@@ -24,10 +24,10 @@
     if (id && form) drafts.set(id, form);
   }
 
-  function showList() {
+  function showList({navigate = true} = {}) {
     pending?.abort();
     workspace.dataset.view = "list";
-    if (location.pathname !== back.pathname) history.pushState(null, "", back.href);
+    if (navigate && location.pathname !== back.pathname) history.pushState(null, "", back.href);
     const focus = links.find((link) => !link.parentElement.hidden && link.getAttribute("aria-current")) || search;
     focus.focus({preventScroll: true});
     window.scrollTo(0, 0);
@@ -63,7 +63,7 @@
         panel.replaceChildren(next);
       } catch (error) {
         if (controller.signal.aborted) return;
-        if (reveal) location.assign(link.href);
+        if (reveal && location.pathname !== link.pathname) location.assign(link.href);
         else {
           links.forEach((row) => row.removeAttribute("aria-current"));
           showMessage("Не удалось загрузить задание. Открой его из списка, чтобы попробовать ещё раз.");
@@ -86,7 +86,7 @@
     }
   }
 
-  function applyFilter() {
+  function applyFilter({selectFirst = true} = {}) {
     const query = normalize(search.value.trim());
     const visible = [];
     groups.forEach((group) => {
@@ -101,6 +101,7 @@
       visible.push(...matching);
     });
     if (empty) empty.hidden = Boolean(visible.length);
+    if (!selectFirst) return;
     if (panel.querySelector("[data-student-submit]:disabled")) return;
     pending?.abort();
     if (!visible.length && links.length) {
@@ -129,9 +130,13 @@
     if (event.target === search) applyFilter();
   });
   window.addEventListener("popstate", () => {
+    // URL задаёт восстановленный экран; фильтрация не должна менять историю.
+    search.value = "";
+    filter = "all";
+    filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.assignmentFilter === "all")));
+    applyFilter({selectFirst: false});
     if (location.pathname === back.pathname) {
-      showList();
-      applyFilter();
+      showList({navigate: false});
       return;
     }
     const link = links.find((row) => row.pathname === location.pathname);
