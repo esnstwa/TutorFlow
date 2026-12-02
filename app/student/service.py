@@ -29,7 +29,7 @@ def long_date(day: date) -> str:
 
 def dashboard_data(db: Session, student: Student, *, page_context: dict | None = None) -> Dashboard:
     teacher_name = f"{student.teacher.first_name} {student.teacher.last_name}".strip()
-    counts = {key: 0 for key in (*RECIPIENT_LABELS, "OVERDUE")}
+    counts = dict.fromkeys((*RECIPIENT_LABELS, "OVERDUE"), 0)
     assignments = []
     # Reuse canonical student-scoped reads and status rules, not teacher serializers.
     recipients = student_recipients(db, student.id)

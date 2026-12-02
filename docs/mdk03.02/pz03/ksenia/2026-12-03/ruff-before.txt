@@ -1,0 +1,14 @@
+Ветка: fix/student-dashboard-counts
+Исходный commit: 9f96e2edbe8178f9dcc3c9c0272cfa587fd3c80d
+ruff 0.15.9
+Команда: D:\TutorFlow-pz03-ksenia\.venv-ruff\Scripts\ruff.exe check --no-cache --config docs/mdk03.02/pz03/ksenia/ruff.toml --config lint.flake8-bugbear.extend-immutable-calls=[] --output-format concise app/student/
+app\student\router.py:19:53: B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+app\student\router.py:19:89: B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+app\student\router.py:29:52: B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+app\student\router.py:29:82: B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+app\student\router.py:48:50: B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+app\student\router.py:48:80: B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+app\student\service.py:32:14: C420 [*] Unnecessary dict comprehension for iterable; use `dict.fromkeys` instead
+Found 7 errors.
+[*] 1 fixable with the `--fix` option.
+EXIT_CODE=1

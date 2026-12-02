@@ -1,0 +1,25 @@
+feature/student-k01-integration
+bef918944ab712b7198df95bfeebebea78d8e8b0
+ruff 0.15.9
+CONFIG: docs/mdk03.02/pz03/ksenia/ruff.toml
+required-version = "==0.15.9"
+target-version = "py312"
+
+[lint]
+# Names, dictionary keys and unused values; shared defaults; ineffective
+# expressions; loop closures; timezone handling; collection construction.
+select = ["F", "B006", "B015", "B018", "B023", "DTZ", "PERF401", "PERF403"]
+COMMAND: .\.venv-ruff\Scripts\ruff.exe check --no-cache --config docs/mdk03.02/pz03/ksenia/ruff.toml --output-format concise app/student/assignments.py
+All checks passed!
+EXIT_CODE=0
+COMMAND: .\.venv-ruff\Scripts\ruff.exe check --no-cache --config docs/mdk03.02/pz03/ksenia/ruff.toml --output-format concise app/student
+All checks passed!
+EXIT_CODE=0
+CONTROL ONLY: temporary copy; homework.title -> r1_control_homework.title (undefined name, F821).
+COMMAND: .\.venv-ruff\Scripts\ruff.exe check --no-cache --config docs/mdk03.02/pz03/ksenia/ruff.toml --output-format concise C:\Users\kseni\AppData\Local\Temp\tutorflow-r1-6db53287d64c42a4801a6a8d6e40033d.py
+C:\Users\kseni\AppData\Local\Temp\tutorflow-r1-6db53287d64c42a4801a6a8d6e40033d.py:19:18: F821 Undefined name `r1_control_homework`
+Found 1 error.
+EXIT_CODE=1
+SOURCE_SHA256_BEFORE_AND_AFTER=7348108DD69F25B6E5C871B2C1840FF6B2F1C7E256AAE4B0519D48A34799FFB6
+CONTROL_COPY_REMOVED=True
+TRACKED_FILES_UNCHANGED=True
