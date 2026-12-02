@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
+from contextlib import closing
 from datetime import date, datetime, time, timedelta
 from typing import Any
 
@@ -23,7 +24,8 @@ class SQLAlchemyCalendarEventSource:
     pending changes. This is not a general write barrier: an explicit flush or
     side effects in a serializer are outside that guarantee. The adapter
     itself never calls ``flush``, ``commit``, ``rollback``, or ``close``;
-    session ownership remains with the caller. The current production
+    session ownership remains with the caller. Each ORM result is closed
+    within the operation that obtained it. The current production
     serializer is a read-only projection, but the adapter does not enforce
     callback purity. A serializer is supplied by the composition point so the
     adapter does not depend on the legacy application service module.
@@ -68,8 +70,10 @@ class SQLAlchemyCalendarEventSource:
                 < datetime.combine(date_to + timedelta(days=1), time.min, tzinfo=MOSCOW)
             )
 
-        with self._session.no_autoflush:
-            lessons = self._session.scalars(statement.order_by(Lesson.start_at))
+        with (
+            self._session.no_autoflush,
+            closing(self._session.scalars(statement.order_by(Lesson.start_at))) as lessons,
+        ):
             return [
                 CalendarLesson(
                     teacher_id=item.teacher_id,
@@ -91,7 +95,7 @@ class SQLAlchemyCalendarEventSource:
                 HomeworkRecipient.status == "SUBMITTED",
             )
         )
-        with self._session.no_autoflush:
+        with self._session.no_autoflush, closing(self._session.scalars(statement)) as submissions:
             return [
                 CalendarSubmission(
                     teacher_id=teacher_id,
@@ -99,5 +103,5 @@ class SQLAlchemyCalendarEventSource:
                     status=item.status,
                     submitted_at=item.submitted_at,
                 )
-                for item in self._session.scalars(statement)
+                for item in submissions
             ]
