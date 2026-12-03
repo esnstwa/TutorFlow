@@ -1,0 +1,18 @@
+{
+  "PR": 16,
+  "before": "a252c5c00b92005a15b8c9fcc74d5fcbd8c7caf8",
+  "after": "31b593dc86a625bdfa6ec7320c5a40d96bad4e1c",
+  "retrospective": true,
+  "scope": [
+    "app/services.py::calendar_events",
+    "app/services.py::localize",
+    "app/schedule/calendar.py",
+    "app/schedule/sqlalchemy_source.py",
+    "tests/test_schedule_calendar.py",
+    "tests/test_schedule_calendar_sqlalchemy.py",
+    "tests/test_schedule_pz02.py"
+  ],
+  "radon": "6.0.1",
+  "ruff": "0.15.9",
+  "metric_python": "3.13.7"
+}

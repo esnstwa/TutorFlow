@@ -1,0 +1,12 @@
+Radon 6.0.1; CPython 3.13.7; правило Р4
+before app/services.py:41 localize CC=2
+before app/services.py:264 calendar_events CC=5
+after app/services.py:257 calendar_events CC=4
+after app/schedule/calendar.py:75 localize CC=2
+after app/schedule/calendar.py:60 CalendarEventSource.lessons_for_teacher CC=1
+after app/schedule/calendar.py:70 CalendarEventSource.submissions_for_teacher CC=1
+after app/schedule/calendar.py:104 CalendarEventService.list_events CC=3
+after app/schedule/calendar.py:188 InMemoryCalendarEventSource.lessons_for_teacher CC=9
+after app/schedule/calendar.py:215 InMemoryCalendarEventSource.submissions_for_teacher CC=4
+after app/schedule/sqlalchemy_source.py:36 SQLAlchemyCalendarEventSource.lessons_for_teacher CC=4
+after app/schedule/sqlalchemy_source.py:82 SQLAlchemyCalendarEventSource.submissions_for_teacher CC=2

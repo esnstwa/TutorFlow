@@ -1,0 +1,11 @@
+Исходный commit: 9e45692f8832ff0a2d9e64965cce370c187a838e
+Файл: app/student/assignments.py | Radon 6.0.1 | CPython 3.13.7 | правило 1
+SHA-256 исходника (LF): 09d5dfdc2796a1643a1deda53222e45a12591b330ef8a551001f8beb6ae04b49
+Функция              n1 n2 N1 N2  n  N       V       D        E        B  CC
+assignment_row        3  5  3  6  8  9  27.000   1.800   48.600 0.009000   6
+workspace_context     4  5  5  8  9 13  41.209   3.200  131.869 0.013736  15
+Ручная проверка assignment_row: n1=3, n2=5, N1=3, N2=6; совпадение подтверждено.
+Операторы: Eq (==) x1; In (in) x1; Sub (-) x1
+Операнды: status x2; 'ASSIGNED' x1; ACTIVE_STATUSES x1; due.month (у Radon: month) x1; 1 x1
+assignment_row строки 11 — 28 точки: {'условное выражение': 5} CC без comprehension: 6
+workspace_context строки 31 — 60 точки: {'if': 1, 'условное выражение': 3, 'генератор comprehension': 7, 'фильтр comprehension': 3} CC без comprehension: 5

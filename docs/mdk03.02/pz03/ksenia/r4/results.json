@@ -1,0 +1,74 @@
+{
+  "revision": "9e45692f8832ff0a2d9e64965cce370c187a838e",
+  "source": "app/student/assignments.py",
+  "source_sha256_lf": "09d5dfdc2796a1643a1deda53222e45a12591b330ef8a551001f8beb6ae04b49",
+  "rules_version": 1,
+  "rules_sha256_lf": "7509babb79e55dc0950f08cf9f9c06a5fa6e54b0a6c99bc15938eeefbc99067e",
+  "radon": "6.0.1",
+  "python": "3.13.7",
+  "functions": [
+    {
+      "function": "assignment_row",
+      "line": 11,
+      "end_line": 28,
+      "n1": 3,
+      "n2": 5,
+      "N1": 3,
+      "N2": 6,
+      "n": 8,
+      "N": 9,
+      "V": 27.0,
+      "D": 1.7999999999999998,
+      "E": 48.599999999999994,
+      "B": 0.009,
+      "CC": 6,
+      "decision_points": {
+        "условное выражение": 5
+      },
+      "CC_without_comprehensions": 6
+    },
+    {
+      "function": "workspace_context",
+      "line": 31,
+      "end_line": 60,
+      "n1": 4,
+      "n2": 5,
+      "N1": 5,
+      "N2": 8,
+      "n": 9,
+      "N": 13,
+      "V": 41.209025018750054,
+      "D": 3.2,
+      "E": 131.86888006000018,
+      "B": 0.013736341672916685,
+      "CC": 15,
+      "decision_points": {
+        "if": 1,
+        "условное выражение": 3,
+        "генератор comprehension": 7,
+        "фильтр comprehension": 3
+      },
+      "CC_without_comprehensions": 5
+    }
+  ],
+  "manual_assignment_row": {
+    "expressions": {
+      "status in ACTIVE_STATUSES": 1,
+      "status == 'ASSIGNED'": 1,
+      "due.month - 1": 1
+    },
+    "operators": {
+      "Eq (==)": 1,
+      "In (in)": 1,
+      "Sub (-)": 1
+    },
+    "operands": {
+      "status": 2,
+      "'ASSIGNED'": 1,
+      "ACTIVE_STATUSES": 1,
+      "due.month (у Radon: month)": 1,
+      "1": 1
+    },
+    "matched": true
+  }
+}
