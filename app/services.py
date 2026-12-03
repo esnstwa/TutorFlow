@@ -102,6 +102,11 @@ def student_directory(db: Session, teacher: User, query: str = "", subject: str 
 
 
 def file_dict(item: FileResource) -> dict[str, Any]:
+    updated_at = item.updated_at
+    if updated_at.tzinfo is None:
+        # SQLite drops the offset from material timestamps stored in UTC.
+        updated_at = updated_at.replace(tzinfo=timezone.utc)
+    updated_at = updated_at.astimezone(MOSCOW)
     lessons = [
         {"id": lesson.id, "topic": lesson.topic, "date": date_label(lesson.start_at),
          "student_name": student_dict(lesson.student)["name"], "url": f"/lessons/{lesson.id}"}
@@ -127,7 +132,7 @@ def file_dict(item: FileResource) -> dict[str, Any]:
         "path": item.storage_path,
         "mime_type": item.mime_type,
         "size": item.size,
-        "updated": "Сегодня" if item.updated_at.date() == datetime.now(timezone.utc).date() else date_label(item.updated_at),
+        "updated": "Сегодня" if updated_at.date() == datetime.now(MOSCOW).date() else date_label(updated_at),
     }
 
 
