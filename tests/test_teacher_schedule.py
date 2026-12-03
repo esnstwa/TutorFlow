@@ -1,5 +1,5 @@
 from contextlib import ExitStack
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from itertools import count
 import json
 import re
@@ -16,7 +16,7 @@ from sqlalchemy.pool import StaticPool
 from app import services
 from app.auth.router import router as auth_router
 from app.core.database import Base, get_db
-from app.models import Homework, HomeworkRecipient, Lesson, Student
+from app.models import FileResource, Homework, HomeworkRecipient, Lesson, Student
 from app.students.router import router as students_router
 from app.web.router import router as web_router
 from app.web.templating import STATIC_DIR
@@ -92,6 +92,33 @@ def create(case, **changes):
     response = case["client"].post("/api/lessons", json=payload(case, **changes))
     assert response.status_code == 200, response.text
     return response.json()["lesson"]
+
+
+@pytest.mark.parametrize(
+    ("updated_at", "expected_label"),
+    [
+        (datetime(2035, 1, 10, 21, 12, tzinfo=timezone.utc), "11 января"),
+        (datetime(2035, 1, 11, 21, 12, tzinfo=timezone.utc), "Сегодня"),
+    ],
+)
+def test_lesson_material_updated_uses_moscow_date_after_reload(schedule_case, request, updated_at, expected_label):
+    # The fixture freezes the current Moscow date at January 12.
+    def set_material_timestamp(_mapper, _connection, material):
+        material.updated_at = updated_at
+
+    event.listen(FileResource, "before_insert", set_material_timestamp)
+    request.addfinalizer(lambda: event.remove(FileResource, "before_insert", set_material_timestamp))
+    client = schedule_case["client"]
+    lesson = create(schedule_case)
+    url = f"/api/lessons/{lesson['id']}"
+
+    patched = client.patch(url, json={"materials": ["Рабочий лист"]})
+    reloaded = client.get(url)
+
+    for response in (patched, reloaded):
+        assert response.status_code == 200
+        materials = response.json()["lesson"]["material_items"]
+        assert [material["updated"] for material in materials] == [expected_label]
 
 
 def test_form_edit_persists_student_interval_and_fields_after_reload(schedule_case):
