@@ -12,6 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 from starlette.concurrency import run_in_threadpool
+from starlette.requests import ClientDisconnect
 
 from app.core.auth import authenticated_destination, get_current_student, get_current_teacher, get_current_user, get_student_for_page, optional_current_user
 from app.core.database import get_db
@@ -54,8 +55,9 @@ from app.services import (
     student_directory,
     submission_dict,
 )
-from app.storage import FileStorageError, finish_staged_deletion, restore_staged_file, stage_deletion, store_bytes, store_stream
+from app.storage import FileStorageError, restore_staged_file, store_stream
 from app.student.assignments import workspace_context
+from app.student.attachment_storage import store_student_attachment
 from app.web.navigation import TEACHER_NAVIGATION, get_auth_navigation
 from app.web.templating import templates
 
@@ -587,31 +589,20 @@ async def upload_student_file(request: Request, db: Session = Depends(get_db), s
     original_name = unquote(request.headers.get("X-Filename", "").strip())
     if not original_name:
         raise HTTPException(status_code=422, detail="Передайте имя файла в X-Filename")
-    content = await request.body()
-    if not content:
-        raise HTTPException(status_code=422, detail="Файл пуст")
-    storage_path = None
     try:
-        stored_name, storage_path = store_bytes(original_name, content)
-        item = FileResource(
-            owner_id=student.user_id,
-            original_name=original_name,
-            stored_name=stored_name,
-            storage_path=storage_path,
-            mime_type=request.headers.get("Content-Type"),
-            size=len(content),
-            title=request.headers.get("X-Title", original_name),
-            kind=request.headers.get("X-File-Kind", "Файл"),
+        upload = await store_student_attachment(
+            original_name, request.stream(), mime_type=request.headers.get("Content-Type"),
         )
-        db.add(item)
-        commit_or_422(db)
-        return {"ok": True, "file": file_dict(item)}
-    except Exception:
-        db.rollback()
-        if storage_path:
-            staged = stage_deletion(storage_path)
-            finish_staged_deletion(staged)
-        raise
+    except FileStorageError as error:
+        raise HTTPException(status_code=503 if error.status_code >= 500 else error.status_code, detail=error.detail) from None
+    except ClientDisconnect:
+        raise HTTPException(status_code=400, detail="Загрузка вложения прервана") from None
+    item = await run_in_threadpool(
+        persist_upload, db, student.user_id, upload,
+        title=request.headers.get("X-Title", original_name),
+        kind=request.headers.get("X-File-Kind", "Файл"),
+    )
+    return {"ok": True, "file": await run_in_threadpool(file_dict, item)}
 
 
 @router.patch("/api/materials/{material_id}")
