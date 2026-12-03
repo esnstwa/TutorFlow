@@ -35,7 +35,7 @@
 
 Для сравнения нужны Git и `uvx` (из пакета uv) в `PATH`. Команды PowerShell создают две отдельные копии опубликованного репозитория: до исправления и после него. Рабочий checkout не переключается и не изменяется; абсолютные пути авторского окружения не используются.
 
-Конфигурация берётся из ревизии исправления и копируется в исходную ревизию, где этого файла ещё не было. Поэтому оба запуска используют один и тот же набор правил без исключения `Depends`.
+Конфигурация берётся из ревизии исправления и копируется в исходную ревизию, где этого файла ещё не было. Поэтому оба запуска используют один и тот же набор правил без исключения `Depends`. Первоначальная копия загружает только `main`; история PR дополнительно получается через сохраняемый GitHub ref `refs/pull/30/head`. Это обеспечивает доступность закреплённого SHA после squash merge и удаления рабочей ветки. Для загрузки указан GitHub URL, поскольку `origin` второй копии указывает на первую локальную копию.
 
 ```powershell
 $beforeRevision = '9f96e2edbe8178f9dcc3c9c0272cfa587fd3c80d'
@@ -45,12 +45,14 @@ New-Item -ItemType Directory -Path $comparison | Out-Null
 $before = Join-Path $comparison 'before'
 $after = Join-Path $comparison 'after'
 
-git clone --quiet --no-checkout https://github.com/esnstwa/TutorFlow.git $before
+git clone --quiet --no-checkout --single-branch --branch main https://github.com/esnstwa/TutorFlow.git $before
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось создать исходную копию' }
 git clone --quiet --no-checkout $before $after
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось создать копию исправления' }
 git -C $before checkout --quiet --detach $beforeRevision
 if ($LASTEXITCODE -ne 0) { throw 'Исходная ревизия недоступна' }
+git -C $after fetch --no-tags https://github.com/esnstwa/TutorFlow.git refs/pull/30/head
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось загрузить историю PR № 30' }
 git -C $after checkout --quiet --detach $afterRevision
 if ($LASTEXITCODE -ne 0) { throw 'Ревизия исправления недоступна' }
 
