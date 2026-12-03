@@ -1,0 +1,156 @@
+[
+  {
+    "cell": null,
+    "code": "PERF401",
+    "end_location": {
+      "column": 14,
+      "row": 153
+    },
+    "filename": "app/schedule/calendar.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 144
+    },
+    "message": "Use a list comprehension to create a transformed list",
+    "noqa_row": 144,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/manual-list-comprehension"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 53,
+      "row": 3
+    },
+    "filename": "app/services.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import date, datetime, time, timezone",
+          "end_location": {
+            "column": 63,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Remove unused import: `datetime.timedelta`"
+    },
+    "location": {
+      "column": 44,
+      "row": 3
+    },
+    "message": "`datetime.timedelta` imported but unused",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 28,
+      "row": 8
+    },
+    "filename": "app/services.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from sqlalchemy import select",
+          "end_location": {
+            "column": 36,
+            "row": 8
+          },
+          "location": {
+            "column": 1,
+            "row": 8
+          }
+        }
+      ],
+      "message": "Remove unused import: `sqlalchemy.func`"
+    },
+    "location": {
+      "column": 24,
+      "row": 8
+    },
+    "message": "`sqlalchemy.func` imported but unused",
+    "noqa_row": 8,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 12,
+      "row": 26
+    },
+    "filename": "app/services.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from app.models import (\r\n    Conversation,\r\n    FileResource,\r\n    Homework,\r\n    HomeworkRecipient,\r\n    HomeworkReview,\r\n    Lesson,\r\n    Student,\r\n    User,\r\n)",
+          "end_location": {
+            "column": 2,
+            "row": 29
+          },
+          "location": {
+            "column": 1,
+            "row": 19
+          }
+        }
+      ],
+      "message": "Remove unused import: `app.models.Message`"
+    },
+    "location": {
+      "column": 5,
+      "row": 26
+    },
+    "message": "`app.models.Message` imported but unused",
+    "noqa_row": 26,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 31,
+      "row": 16
+    },
+    "filename": "tests/test_schedule_calendar_sqlalchemy.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 17
+          },
+          "location": {
+            "column": 1,
+            "row": 16
+          }
+        }
+      ],
+      "message": "Remove unused import: `app.students.models`"
+    },
+    "location": {
+      "column": 12,
+      "row": 16
+    },
+    "message": "`app.students.models` imported but unused",
+    "noqa_row": 16,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  }
+]

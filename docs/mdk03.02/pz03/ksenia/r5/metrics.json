@@ -1,0 +1,79 @@
+[
+  {
+    "phase": "before",
+    "file": "app/services.py",
+    "function": "localize",
+    "line": 41,
+    "CC": 2
+  },
+  {
+    "phase": "before",
+    "file": "app/services.py",
+    "function": "calendar_events",
+    "line": 264,
+    "CC": 5
+  },
+  {
+    "phase": "after",
+    "file": "app/services.py",
+    "function": "calendar_events",
+    "line": 257,
+    "CC": 4
+  },
+  {
+    "phase": "after",
+    "file": "app/schedule/calendar.py",
+    "function": "localize",
+    "line": 75,
+    "CC": 2
+  },
+  {
+    "phase": "after",
+    "file": "app/schedule/calendar.py",
+    "function": "CalendarEventSource.lessons_for_teacher",
+    "line": 60,
+    "CC": 1
+  },
+  {
+    "phase": "after",
+    "file": "app/schedule/calendar.py",
+    "function": "CalendarEventSource.submissions_for_teacher",
+    "line": 70,
+    "CC": 1
+  },
+  {
+    "phase": "after",
+    "file": "app/schedule/calendar.py",
+    "function": "CalendarEventService.list_events",
+    "line": 104,
+    "CC": 3
+  },
+  {
+    "phase": "after",
+    "file": "app/schedule/calendar.py",
+    "function": "InMemoryCalendarEventSource.lessons_for_teacher",
+    "line": 188,
+    "CC": 9
+  },
+  {
+    "phase": "after",
+    "file": "app/schedule/calendar.py",
+    "function": "InMemoryCalendarEventSource.submissions_for_teacher",
+    "line": 215,
+    "CC": 4
+  },
+  {
+    "phase": "after",
+    "file": "app/schedule/sqlalchemy_source.py",
+    "function": "SQLAlchemyCalendarEventSource.lessons_for_teacher",
+    "line": 36,
+    "CC": 4
+  },
+  {
+    "phase": "after",
+    "file": "app/schedule/sqlalchemy_source.py",
+    "function": "SQLAlchemyCalendarEventSource.submissions_for_teacher",
+    "line": 82,
+    "CC": 2
+  }
+]

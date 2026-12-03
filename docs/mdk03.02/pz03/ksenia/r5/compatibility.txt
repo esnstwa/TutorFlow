@@ -1,0 +1,2 @@
+Сравнены точные словари calendar_events на 8 одинаковых наборах: all, inclusive_day, lower, upper, reversed, other_teacher, empty_teacher, no_lessons_with_reviews.
+Результаты до и после полностью совпали. В обеих копиях подтверждён путь импорта целевого app.services.

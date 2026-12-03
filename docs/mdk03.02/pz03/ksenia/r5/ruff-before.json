@@ -1,0 +1,70 @@
+[
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 28,
+      "row": 9
+    },
+    "filename": "app/services.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from sqlalchemy import select",
+          "end_location": {
+            "column": 36,
+            "row": 9
+          },
+          "location": {
+            "column": 1,
+            "row": 9
+          }
+        }
+      ],
+      "message": "Remove unused import: `sqlalchemy.func`"
+    },
+    "location": {
+      "column": 24,
+      "row": 9
+    },
+    "message": "`sqlalchemy.func` imported but unused",
+    "noqa_row": 9,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 12,
+      "row": 27
+    },
+    "filename": "app/services.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from app.models import (\r\n    Conversation,\r\n    FileResource,\r\n    Homework,\r\n    HomeworkRecipient,\r\n    HomeworkReview,\r\n    Lesson,\r\n    Student,\r\n    User,\r\n)",
+          "end_location": {
+            "column": 2,
+            "row": 30
+          },
+          "location": {
+            "column": 1,
+            "row": 20
+          }
+        }
+      ],
+      "message": "Remove unused import: `app.models.Message`"
+    },
+    "location": {
+      "column": 5,
+      "row": 27
+    },
+    "message": "`app.models.Message` imported but unused",
+    "noqa_row": 27,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  }
+]

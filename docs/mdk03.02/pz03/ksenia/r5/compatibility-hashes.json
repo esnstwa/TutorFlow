@@ -1,0 +1,50 @@
+[
+  {
+    "case": "all",
+    "sha256_before": "3d04c040449a89abf38e9bd08bda345bb8b5a10d0b91330408787052efcd3ba7",
+    "sha256_after": "3d04c040449a89abf38e9bd08bda345bb8b5a10d0b91330408787052efcd3ba7",
+    "equal": true
+  },
+  {
+    "case": "inclusive_day",
+    "sha256_before": "fae95ac2cb54b03611297af8284005b601e6083925c36f51dbd6d1b3682e72e0",
+    "sha256_after": "fae95ac2cb54b03611297af8284005b601e6083925c36f51dbd6d1b3682e72e0",
+    "equal": true
+  },
+  {
+    "case": "lower",
+    "sha256_before": "60b9fb06a4464da44c5d24823047a3c492c8bf1b09b7a6a64253f91d114aa3e8",
+    "sha256_after": "60b9fb06a4464da44c5d24823047a3c492c8bf1b09b7a6a64253f91d114aa3e8",
+    "equal": true
+  },
+  {
+    "case": "upper",
+    "sha256_before": "fae95ac2cb54b03611297af8284005b601e6083925c36f51dbd6d1b3682e72e0",
+    "sha256_after": "fae95ac2cb54b03611297af8284005b601e6083925c36f51dbd6d1b3682e72e0",
+    "equal": true
+  },
+  {
+    "case": "reversed",
+    "sha256_before": "3e6cecb0d5ff26d4b5422705cd0b2f6cd70e253de1629755c171f0ed14a88676",
+    "sha256_after": "3e6cecb0d5ff26d4b5422705cd0b2f6cd70e253de1629755c171f0ed14a88676",
+    "equal": true
+  },
+  {
+    "case": "other_teacher",
+    "sha256_before": "b44c9695be3338b6483cadc7d789b21263e5112bf3f36b4e5396b258c3cc2ae3",
+    "sha256_after": "b44c9695be3338b6483cadc7d789b21263e5112bf3f36b4e5396b258c3cc2ae3",
+    "equal": true
+  },
+  {
+    "case": "empty_teacher",
+    "sha256_before": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "sha256_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "equal": true
+  },
+  {
+    "case": "no_lessons_with_reviews",
+    "sha256_before": "3e6cecb0d5ff26d4b5422705cd0b2f6cd70e253de1629755c171f0ed14a88676",
+    "sha256_after": "3e6cecb0d5ff26d4b5422705cd0b2f6cd70e253de1629755c171f0ed14a88676",
+    "equal": true
+  }
+]
