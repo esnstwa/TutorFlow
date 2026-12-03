@@ -235,7 +235,10 @@ async def reschedule(request: Request, lesson_id: int, db: Session = Depends(get
             raise ValueError("Занятие не найдено")
         duration = item.end_at - item.start_at
         start_at = local_datetime(str(payload["date"]), str(payload["start"]))
-        end_at = start_at + duration
+        try:
+            end_at = start_at + duration
+        except OverflowError as error:
+            raise ValueError("Окончание занятия выходит за допустимый диапазон дат") from error
         ensure_lesson_slot(db, teacher.id, start_at, end_at, exclude_id=item.id)
         item.start_at, item.end_at = start_at, end_at
         commit_or_422(db)
