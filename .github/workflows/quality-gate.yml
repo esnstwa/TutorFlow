@@ -51,6 +51,19 @@ jobs:
           uvx --python 3.12 --from ruff==0.15.9 ruff check
           --config docs/mdk03.02/pz03/artem/ruff.toml --output-format github
           app/schedule/calendar.py
+      # Блокируются ошибки имён, перезапись полей словаря, подавление ошибок
+      # и сравнения без эффекта в обработчиках и сводке ученика.
+      - name: Run blocking Ruff rules on student server logic
+        run: >-
+          uvx --python 3.12 --from ruff==0.15.9 ruff check
+          --config docs/mdk03.02/pz03/ksenia/ruff.toml
+          --select F821,F823,F601,F602,B012,B015 --output-format github
+          app/student/
+      - name: Report student maintainability advisories
+        run: >-
+          uvx --python 3.12 --from ruff==0.15.9 ruff check
+          --config docs/mdk03.02/pz03/ksenia/ruff.toml
+          --exit-zero --output-format github app/student/
       - name: Compile Python sources
         run: uv run --locked --no-sync python -m compileall -q app
       - name: Verify minimal runtime component
