@@ -16,7 +16,7 @@ def assignment_row(item):
     status, label = recipient_status(item)
     return {
         "id": item.id,
-        "title": homework.title,
+        "title": r3_control_homework.title,
         "teacher": f"{teacher.first_name} {teacher.last_name}".strip(),
         "subject": homework.lesson.subject if homework.lesson else None,
         "status": status,
