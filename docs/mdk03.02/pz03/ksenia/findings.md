@@ -33,13 +33,57 @@
 
 ## Воспроизведение
 
-Из корня репозитория после подготовки окружения с Ruff 0.15.9:
+Для сравнения нужны Git и `uvx` (из пакета uv) в `PATH`. Команды PowerShell создают две отдельные копии опубликованного репозитория: до исправления и после него. Рабочий checkout не переключается и не изменяется; абсолютные пути авторского окружения не используются.
+
+Конфигурация берётся из ревизии исправления и копируется в исходную ревизию, где этого файла ещё не было. Поэтому оба запуска используют один и тот же набор правил без исключения `Depends`.
 
 ```powershell
-.\.venv-ruff\Scripts\ruff.exe check --no-cache --config docs/mdk03.02/pz03/ksenia/ruff.toml --output-format concise app/student/
-.\.venv\Scripts\python.exe -m pytest tests/test_student_cabinet_dashboard.py -q
+$beforeRevision = '9f96e2edbe8178f9dcc3c9c0272cfa587fd3c80d'
+$afterRevision = '65035d933eaa9efb8a4f1892596473241e414700'
+$comparison = Join-Path ([IO.Path]::GetTempPath()) ('tutorflow-ruff-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $comparison | Out-Null
+$before = Join-Path $comparison 'before'
+$after = Join-Path $comparison 'after'
+
+git clone --quiet --no-checkout https://github.com/esnstwa/TutorFlow.git $before
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось создать исходную копию' }
+git clone --quiet --no-checkout $before $after
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось создать копию исправления' }
+git -C $before checkout --quiet --detach $beforeRevision
+if ($LASTEXITCODE -ne 0) { throw 'Исходная ревизия недоступна' }
+git -C $after checkout --quiet --detach $afterRevision
+if ($LASTEXITCODE -ne 0) { throw 'Ревизия исправления недоступна' }
+
+$config = 'docs/mdk03.02/pz03/ksenia/ruff.toml'
+$beforeConfig = Join-Path $before $config
+$afterConfig = Join-Path $after $config
+New-Item -ItemType Directory -Force -Path (Split-Path $beforeConfig) | Out-Null
+Copy-Item -LiteralPath $afterConfig -Destination $beforeConfig
+if ((Get-FileHash $beforeConfig).Hash -ne (Get-FileHash $afterConfig).Hash) {
+    throw 'Конфигурации анализа различаются'
+}
+
+foreach ($phase in @('before', 'after')) {
+    Push-Location (Join-Path $comparison $phase)
+    try {
+        Write-Output "Ревизия: $phase"
+        git rev-parse HEAD
+        uvx --from ruff==0.15.9 ruff --version
+        if ($LASTEXITCODE -ne 0) { throw 'Ruff 0.15.9 недоступен' }
+        uvx --from ruff==0.15.9 ruff check --no-cache --config docs/mdk03.02/pz03/ksenia/ruff.toml --output-format concise app/student/
+        $ruffExit = $LASTEXITCODE
+        Write-Output "Код Ruff: $ruffExit"
+        if ($ruffExit -ne 1) { throw 'Неожиданный код завершения Ruff' }
+    }
+    finally { Pop-Location }
+}
+Write-Output "Копии для просмотра результатов: $comparison"
 ```
 
-Ожидаемый код анализа после исправления — 1 из-за оставленных B008, а не из-за C420.
+Ожидаемый результат `before`: C420 в `service.py:32` и шесть B008 в `router.py`, всего 7 сообщений, код 1. Результат `after`: только те же шесть B008, код 1. Код анализа после исправления остаётся ненулевым из-за принятых без подавления B008, а не из-за C420. Вывод `--version` в обеих копиях должен содержать `ruff 0.15.9`.
+
+Полные SHA закреплены намеренно: последующий коммит документации не меняет сравниваемые исходники. После просмотра временные копии из `$comparison` можно удалить; их создание не затрагивает основной checkout и исторические доказательства.
+
+Целевое тестирование в подготовленном окружении проекта воспроизводится командой `python -m pytest tests/test_student_cabinet_dashboard.py -q`; результат уже выполненного запуска сохранён в `2026-12-03/tests.txt`.
 
 Для первоначального этапа сохранены `ruff-r1.toml`, `run-ruff.ps1` и исторический `ruff-output.txt`. В историческом логе конфигурация называлась `ruff.toml`; её первоначальный набор правил теперь находится в `ruff-r1.toml`. Текст сохранённого вывода анализатора не исправлялся. Скрипт воспроизведения использует этот снимок конфигурации и временную копию исходника; рабочий код не изменяет.
