@@ -39,6 +39,7 @@ def test_student_upload_consumes_stream_without_buffering_request_body(files_cas
     response = files_case['student_client'].post(URL, content=b'abc\x00def', headers=headers)
     assert response.status_code == 200, response.text
     assert set(response.json()) == {'ok', 'file'} and response.json()['ok'] is True
+    assert response.json()['file']['mime_type'] == mime_type
     file_id, owner, size, path = saved_rows(files_case)[0]
     assert (file_id, owner, size) == (response.json()['file']['id'], files_case['student_user_id'], 7)
     with files_case['sessions']() as db:

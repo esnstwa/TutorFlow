@@ -7,7 +7,6 @@ from collections.abc import AsyncIterable
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from uuid import uuid4
-from typing import cast
 
 from app.storage import FileStorageError, StoredUpload, storage_root, validate_filename
 
@@ -89,9 +88,7 @@ async def store_student_attachment(
             raise FileStorageError(422, 'Файл пуст')
         final = staging.with_name(stored_name)
         _publish(staging, final)
-        # cast не меняет значение: отсутствие MIME остаётся None, как в прежнем API.
-        # Общий DTO допускает это во время исполнения; его узкую аннотацию не меняем.
-        return StoredUpload(original_name, stored_name, str(final), cast(str, mime_type), size, False)
+        return StoredUpload(original_name, stored_name, str(final), mime_type, size, False)
     except BaseException as error:
         if staging is not None:
             _unlink_after_failure(staging)

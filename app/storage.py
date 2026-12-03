@@ -68,7 +68,7 @@ class StoredUpload:
     original_name: str
     stored_name: str
     storage_path: str
-    mime_type: str
+    mime_type: str | None
     size: int
     previewable: bool
 
