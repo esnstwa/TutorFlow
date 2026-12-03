@@ -1,0 +1,21 @@
+Исходный commit: 1c99c51dc1c8c10962165ec9b19daedb06fb162d
+Ветка: ci/student-static-analysis
+YAML корректен. Существующие шаги и настройки Quality Gate сохранены.
+ruff 0.15.9
+Полный набор
+Команда: uvx --python 3.12 --from ruff==0.15.9 ruff check --no-cache --config docs/mdk03.02/pz03/ksenia/ruff.toml --output-format concise app/student/
+All checks passed!
+Installed 1 package in 12ms
+
+EXIT_CODE=0
+Блокирующий набор
+Команда: uvx --python 3.12 --from ruff==0.15.9 ruff check --no-cache --config docs/mdk03.02/pz03/ksenia/ruff.toml --output-format concise --select F821,F823,F601,F602,B012,B015 app/student/
+All checks passed!
+
+EXIT_CODE=0
+Рекомендательный набор
+Команда: uvx --python 3.12 --from ruff==0.15.9 ruff check --no-cache --config docs/mdk03.02/pz03/ksenia/ruff.toml --output-format concise --exit-zero app/student/
+All checks passed!
+
+EXIT_CODE=0
+Контрольное нарушение и запуск GitHub Actions в этой локальной проверке не выполнялись.
