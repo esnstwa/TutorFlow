@@ -1,0 +1,5 @@
+INFO:     Started server process [33512]
+INFO:     Waiting for application startup.
+INFO application_start environment=local version=0.1.0 git_sha=bc6e691929ff
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18753 (Press CTRL+C to quit)
