@@ -17,9 +17,9 @@ logger = logging.getLogger(__name__)
 class StudentAttachmentPersistence:
     """До старта worker файл принадлежит запросу, после — операции сохранения."""
 
-    def __init__(self, db, owner_id, upload, *, title, kind, serialize):
-        self._session_type = type(db)
-        self._bind = db.get_bind().engine
+    def __init__(self, session_type, bind, owner_id, upload, *, title, kind, serialize):
+        self._session_type = session_type
+        self._bind = bind
         self._serialize = serialize
         self.owner_id = owner_id
         self.upload = upload
@@ -35,10 +35,13 @@ class StudentAttachmentPersistence:
             if self._started:
                 return
             self._cancelled = True
-            try:
-                Path(self.upload.storage_path).unlink(missing_ok=True)
-            except BaseException:
-                logger.warning('Student attachment cleanup failed before persistence')
+            self._discard_unpersisted_file()
+
+    def _discard_unpersisted_file(self):
+        try:
+            Path(self.upload.storage_path).unlink(missing_ok=True)
+        except BaseException:
+            logger.warning('Student attachment cleanup failed before persistence')
 
     def __call__(self):
         with self._lock:
@@ -47,6 +50,14 @@ class StudentAttachmentPersistence:
             self._started = True
         # Session запроса не передаётся потоку; весь цикл собственной Session — внутри worker.
         with self._session_type(bind=self._bind, autoflush=False, expire_on_commit=False) as db:
+            try:
+                db.connection()
+            except BaseException as error:
+                # INSERT ещё не выполнялся: для удаления своего файла проверка БД не нужна.
+                self._discard_unpersisted_file()
+                if isinstance(error, Exception):
+                    raise HTTPException(status_code=503, detail='Не удалось сохранить вложение') from None
+                raise
             item = self._persist(db)
             return self._serialize(item)
 

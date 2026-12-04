@@ -585,11 +585,14 @@ async def upload_file(request: Request, lesson_id: int | None = Query(None, gt=0
 
 @router.post("/api/student/files/upload")
 async def upload_student_file(request: Request, db: Session = Depends(get_db), student: Student = Depends(get_current_student)):
-    if not student.user_id:
+    owner_id = student.user_id
+    if not owner_id:
         raise HTTPException(status_code=422, detail="Профиль ученика не связан с аккаунтом")
     original_name = unquote(request.headers.get("X-Filename", "").strip())
     if not original_name:
         raise HTTPException(status_code=422, detail="Передайте имя файла в X-Filename")
+    session_type, bind = type(db), db.get_bind().engine
+    db.close()  # Чтение авторизации завершено; соединение нужно вернуть до любого ожидания.
     try:
         upload = await store_student_attachment(
             original_name, request.stream(), mime_type=request.headers.get("Content-Type"),
@@ -599,7 +602,7 @@ async def upload_student_file(request: Request, db: Session = Depends(get_db), s
     except ClientDisconnect:
         raise HTTPException(status_code=400, detail="Загрузка вложения прервана") from None
     persistence = StudentAttachmentPersistence(
-        db, student.user_id, upload,
+        session_type, bind, owner_id, upload,
         title=request.headers.get("X-Title", original_name),
         kind=request.headers.get("X-File-Kind", "Файл"),
         serialize=file_dict,

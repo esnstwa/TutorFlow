@@ -275,3 +275,107 @@ def test_asgi_task_cancel_inside_commit_closes_independent_sessions(tmp_path, mo
         if outcome == 'unknown':
             event.remove(ObservedSession, 'after_commit', lose_commit_reply)
         engine.dispose()
+
+
+
+def test_parallel_uploads_release_authenticated_connections(tmp_path, monkeypatch):
+    import asyncio
+    from datetime import datetime, timedelta, timezone
+    from threading import Barrier
+    import httpx
+    from fastapi import Depends, FastAPI
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import Session, sessionmaker
+    from app.auth.models import AuthSession
+    from app.auth.sessions import COOKIE_NAME, token_digest
+    from app.core import database
+    from app.core.auth import get_current_student
+    from app.models import Student, User
+    from app.web import router
+
+    engine = create_engine(f"sqlite+pysqlite:///{tmp_path / 'pool.sqlite'}",
+                           connect_args={'check_same_thread': False},
+                           pool_size=2, max_overflow=0, pool_timeout=0.1)
+    database.Base.metadata.create_all(engine)
+    sessions = sessionmaker(bind=engine, expire_on_commit=False)
+    raw_token, csrf = 'pool-test-token', 'pool-test-csrf'
+    with sessions() as db:
+        db.add_all([User(id=1, email='pool-student@example.com', password_hash='test-hash',
+                         first_name='Ученик', role='student'),
+                    User(id=2, email='pool-teacher@example.com', password_hash='test-hash',
+                         first_name='Преподаватель', role='teacher')])
+        db.add(Student(id=1, teacher_id=2, user_id=1, first_name='Ученик', grade='10', subject='Тест'))
+        db.add(AuthSession(user_id=1, token_hash=token_digest(raw_token), csrf_token=csrf,
+                           expires_at=datetime.now(timezone.utc) + timedelta(days=1)))
+        db.commit()
+    barrier, occupied = Barrier(2), []
+    def authenticated(request: Request, db: Session = Depends(database.get_db)):
+        student = get_current_student(request, db)
+        occupied.append(engine.pool.checkedout())
+        barrier.wait(timeout=5)
+        return student
+    monkeypatch.setattr(database, 'SessionLocal', sessions)
+    monkeypatch.setattr(settings, 'file_storage_path', str(tmp_path / 'uploads'))
+    app = FastAPI()
+    app.include_router(router.router)
+    app.dependency_overrides[get_current_student] = authenticated
+    async def scenario():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test',
+                                    cookies={COOKIE_NAME: raw_token}, headers={'X-CSRF-Token': csrf}) as client:
+            return await asyncio.gather(*[
+                client.post(URL, content=body, headers={'X-Filename': name})
+                for name, body in [('first.bin', b'first'), ('second.bin', b'second')]
+            ])
+    try:
+        responses = asyncio.run(scenario())
+        with sessions() as db:
+            rows = db.scalars(select(FileResource)).all()
+            actual = {item.original_name: Path(item.storage_path).read_bytes() for item in rows}
+        files = list((tmp_path / 'uploads').iterdir())
+        print(f'statuses={[r.status_code for r in responses]}; rows={len(rows)}; files={len(files)}; checkedout={engine.pool.checkedout()}')
+        assert max(occupied) == 2
+        assert [response.status_code for response in responses] == [200, 200]
+        assert len(rows) == 2 and actual == {'first.bin': b'first', 'second.bin': b'second'}
+        assert {response.json()['file']['id'] for response in responses} == {item.id for item in rows}
+        assert all(item.owner_id == 1 for item in rows)
+        assert len(files) == 2 and not any(path.name.endswith('.uploading') for path in files)
+        assert engine.pool.checkedout() == 0
+    finally:
+        engine.dispose()
+
+
+def test_worker_connection_acquisition_failure_removes_unpersisted_file(tmp_path):
+    import asyncio
+    from types import SimpleNamespace
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import Session, sessionmaker
+    from fastapi import HTTPException
+    from app.core import database
+    from app.web import router
+
+    engine = create_engine(f"sqlite+pysqlite:///{tmp_path / 'unavailable.sqlite'}",
+                           connect_args={'check_same_thread': False},
+                           pool_size=1, max_overflow=0, pool_timeout=0.1)
+    database.Base.metadata.create_all(engine)
+    sessions = sessionmaker(bind=engine, expire_on_commit=False)
+    async def receive():
+        return {'type': 'http.request', 'body': b'abc', 'more_body': False}
+    request = Request({'type': 'http', 'method': 'POST', 'path': URL,
+                       'headers': [(b'x-filename', b'answer.bin')]}, receive)
+    # Чужая операция заняла пул: запрос сам соединение не получал.
+    from app.core.config import settings
+    previous_root = settings.file_storage_path
+    settings.file_storage_path = str(tmp_path / 'uploads')
+    try:
+        with engine.connect(), sessions() as db:
+            with pytest.raises(HTTPException) as caught:
+                asyncio.run(router.upload_student_file(request, db, SimpleNamespace(user_id=1)))
+            assert caught.value.status_code == 503
+            assert list((tmp_path / 'uploads').iterdir()) == []
+            assert engine.pool.checkedout() == 1
+        with Session(engine) as db:
+            assert db.scalars(select(FileResource)).all() == []
+        assert engine.pool.checkedout() == 0
+    finally:
+        settings.file_storage_path = previous_root
+        engine.dispose()
