@@ -148,3 +148,29 @@ def test_secondary_errors_do_not_replace_stream_error(storage_case, monkeypatch,
     assert error.value is disconnect and opened[0].closed
     assert staging.read_bytes() == b'abc' and not final.exists()
     assert 'close' in caplog.text and 'cleanup' in caplog.text and 'PRIVATE' not in caplog.text
+
+
+@pytest.mark.parametrize('secondary_failure', [False, True])
+def test_input_oserror_identity_survives_cleanup(storage_case, monkeypatch, secondary_failure):
+    storage, staging, final = storage_case
+    opened = watch_file(monkeypatch, staging, fail_close=secondary_failure)
+    original_unlink = Path.unlink
+    if secondary_failure:
+        def fail_unlink(path, *args, **kwargs):
+            if path == staging:
+                raise PermissionError('PRIVATE cleanup')
+            return original_unlink(path, *args, **kwargs)
+        monkeypatch.setattr(Path, 'unlink', fail_unlink)
+    primary = OSError('PRIVATE source')
+    async def source():
+        yield b'abc'
+        assert staging.read_bytes() == b'abc'
+        raise primary
+    with pytest.raises(OSError) as caught:
+        asyncio.run(storage.store_student_attachment('answer.bin', source(), mime_type=None))
+    assert caught.value is primary
+    assert len(opened) == 1 and opened[0].closed and not final.exists()
+    if secondary_failure:
+        assert staging.read_bytes() == b'abc'
+    else:
+        assert list(staging.parent.iterdir()) == []

@@ -69,9 +69,18 @@ async def store_student_attachment(
     staging = None
     opened = None
     size = 0
+    source_error = None
+    iterator = aiter(chunks)
     try:
         with ExitStack() as files:
-            async for chunk in chunks:
+            while True:
+                try:
+                    chunk = await anext(iterator)
+                except StopAsyncIteration:
+                    break
+                except OSError as error:
+                    source_error = error
+                    raise
                 if not chunk:
                     continue
                 if opened is None:
@@ -92,6 +101,6 @@ async def store_student_attachment(
     except BaseException as error:
         if staging is not None:
             _unlink_after_failure(staging)
-        if isinstance(error, OSError):
+        if isinstance(error, OSError) and error is not source_error:
             raise FileStorageError(503, 'Не удалось сохранить вложение') from None
         raise

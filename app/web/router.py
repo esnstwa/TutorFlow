@@ -58,6 +58,7 @@ from app.services import (
 from app.storage import FileStorageError, restore_staged_file, store_stream
 from app.student.assignments import workspace_context
 from app.student.attachment_storage import store_student_attachment
+from app.student.attachment_upload import StudentAttachmentPersistence
 from app.web.navigation import TEACHER_NAVIGATION, get_auth_navigation
 from app.web.templating import templates
 
@@ -597,11 +598,16 @@ async def upload_student_file(request: Request, db: Session = Depends(get_db), s
         raise HTTPException(status_code=503 if error.status_code >= 500 else error.status_code, detail=error.detail) from None
     except ClientDisconnect:
         raise HTTPException(status_code=400, detail="Загрузка вложения прервана") from None
-    item = await run_in_threadpool(
-        persist_upload, db, student.user_id, upload,
+    persistence = StudentAttachmentPersistence(
+        db, student.user_id, upload,
         title=request.headers.get("X-Title", original_name),
         kind=request.headers.get("X-File-Kind", "Файл"),
     )
+    try:
+        item = await run_in_threadpool(persistence)
+    except BaseException:
+        persistence.cancel_before_start()
+        raise
     return {"ok": True, "file": await run_in_threadpool(file_dict, item)}
 
 
