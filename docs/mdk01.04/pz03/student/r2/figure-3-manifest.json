@@ -1,0 +1,11 @@
+{
+  "original_sha256": "635be21f0ae270635bec16877bdc35fef4aa5b828ea51d61e5b49c2097e45758",
+  "original_bytes": 410923,
+  "copy_sha256": "2873f67e2bd7d8406504292b31ae2590159880302d5906b7703f24f9f94ec065",
+  "copy_bytes": 375312,
+  "operation": "Удалена горизонтальная полоса y=581..595 (строка команды с локальными путями); остальные пиксели сохранены без генерации и изменения показаний.",
+  "sender_pid": 64244,
+  "receiver_pid": 15560,
+  "receiver_exit": 0,
+  "source_code_commit": "0c42451fb6880fd9d062c014453ffd4f3575baff"
+}

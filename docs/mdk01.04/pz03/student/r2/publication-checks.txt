@@ -1,0 +1,60 @@
+Проверка перед публикацией Р2, 04.12.2026.
+Код: 0c42451fb6880fd9d062c014453ffd4f3575baff; main: bc6e691929ffd7b9729fdefecdd99b9354e7570c.
+CPython 3.12.13; pytest 8.4.2; Ruff 0.15.9; Windows.
+Полный pytest выполнен из рабочей копии с временным каталогом на том же диске C: (вне репозитория), чтобы не смешивать диски в относительных путях. Файловое хранилище тестового процесса также временное. Пути окружения в копии вывода заменены на [existing-venv].
+
+COMMAND: python -m pytest -q --basetemp=<temporary-directory-on-checkout-drive>
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+...........ss........................................................... [ 39%]
+.s............ss........................................................ [ 49%]
+........................................................................ [ 58%]
+........................................................................ [ 68%]
+........................................................................ [ 78%]
+........................................................................ [ 88%]
+........................................................................ [ 98%]
+.............                                                            [100%]
+============================== warnings summary ===============================
+[existing-venv]/Lib/site-packages\fastapi\testclient.py:1
+  [existing-venv]/Lib/site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+728 passed, 5 skipped, 1 warning in 97.80s (0:01:37)
+
+EXIT_CODE=0
+
+COMMAND: python -m pytest tests/test_student_attachment_ipc.py -q --basetemp=<separate-temporary-directory>
+38 passed in 1.35s
+EXIT_CODE=0
+
+COMMAND: ruff check --no-cache --select F,E7,E9,B,C4 scripts/student_attachment_ipc.py tests/test_student_attachment_ipc.py
+All checks passed!
+EXIT_CODE=0
+
+COMMAND: ruff check --no-cache --config docs/mdk03.02/pz03/ksenia/ruff.toml --select F821,F823,F601,F602,B012,B015 app/student/
+All checks passed!
+EXIT_CODE=0
+
+COMMAND: ruff check --no-cache --config docs/mdk03.02/pz03/artem/ruff.toml app/schedule/calendar.py
+All checks passed!
+EXIT_CODE=0
+
+COMMAND: python -m compileall -q app
+EXIT_CODE=0
+
+COMMAND: python scripts/check_component.py
+component_check PASS version=0.1.0 git_sha=0c42451fb688 valid_config=0 invalid_config=2
+EXIT_CODE=0
+
+COMMAND: node --test tests/auth-wizard.test.cjs tests/student-lifecycle.test.cjs tests/test_student_cabinet_dashboard.cjs
+45 tests; 45 passed; 0 failed
+EXIT_CODE=0
+
+COMMAND: node tests/test_session_fetch.cjs
+6 session fetch checks passed
+EXIT_CODE=0
+
+Проверка ссылок, SHA-256 материалов Р1 и отсутствия приватных идентификаторов в текстах/CSV/ZIP: успешно. Копии рисунков просмотрены. Исходная PML, БД, окружения и рабочие каталоги отсутствуют. Код приложения, CI, зависимости и материалы Р4–Р5 не изменены.
+Проверки PostgreSQL, покрытия календарного контура и сборки на Linux выполняются обязательным CI после открытия PR; локальный прогон не выдаётся за их результат.
