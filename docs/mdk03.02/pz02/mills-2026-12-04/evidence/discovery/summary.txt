@@ -1,0 +1,21 @@
+Product=b565cae71c72680495849a072376f522a1f9e653
+Checks=c92028704005ebf29aefa8b972781a812dd27eeb
+Check file SHA-256=33fff11b5164161b28dd7d95a62e13755ef6685d7ecc9b0dafdf2b4807c78cc6
+app/services.py SHA-256=a383bbf29d947d9371e1cc1fed5874854ce3b25986b4f74f116665e92c1dfc7b
+app/web/router.py SHA-256=04981fa8e9dfd4e9b9e1c6a146d455f936f7ed162ff7bc4f0a5b3269b86a6d40
+00-frozen-baseline | exit=1 | collected=36 | fail=3 | test_a_sch_25_direct_create_rejects_blank_topic[empty], test_a_sch_25_direct_create_rejects_blank_topic[whitespace-only], test_a_sch_26_direct_create_enforces_teacher_note_limit[over-maximum-501]
+M1 | exit=1 | collected=36 | fail=7 | test_a_sch_01_create_own_active_student_lesson_persists, test_a_sch_07_accept_only_documented_lesson_statuses[unknown], test_a_sch_14_invalid_lesson_update_payload_rolls_back[empty-topic], test_a_sch_14_invalid_lesson_update_payload_rolls_back[materials-not-list], test_a_sch_25_direct_create_rejects_blank_topic[empty], test_a_sch_25_direct_create_rejects_blank_topic[whitespace-only], test_a_sch_26_direct_create_enforces_teacher_note_limit[over-maximum-501]
+M1 additional detections = ['test_a_sch_01_create_own_active_student_lesson_persists', 'test_a_sch_07_accept_only_documented_lesson_statuses[unknown]', 'test_a_sch_14_invalid_lesson_update_payload_rolls_back[empty-topic]', 'test_a_sch_14_invalid_lesson_update_payload_rolls_back[materials-not-list]']
+M2 | exit=1 | collected=36 | fail=4 | test_a_sch_10_reschedule_preserves_duration_and_persists, test_a_sch_25_direct_create_rejects_blank_topic[empty], test_a_sch_25_direct_create_rejects_blank_topic[whitespace-only], test_a_sch_26_direct_create_enforces_teacher_note_limit[over-maximum-501]
+M2 additional detections = ['test_a_sch_10_reschedule_preserves_duration_and_persists']
+M3 | exit=1 | collected=36 | fail=7 | test_a_sch_01_create_own_active_student_lesson_persists, test_a_sch_14_invalid_lesson_update_payload_rolls_back[empty-topic], test_a_sch_14_invalid_lesson_update_payload_rolls_back[materials-not-list], test_a_sch_18_schedule_compat_creation_route_persists_or_rejects[valid], test_a_sch_25_direct_create_rejects_blank_topic[empty], test_a_sch_25_direct_create_rejects_blank_topic[whitespace-only], test_a_sch_26_direct_create_enforces_teacher_note_limit[over-maximum-501]
+M3 additional detections = ['test_a_sch_01_create_own_active_student_lesson_persists', 'test_a_sch_14_invalid_lesson_update_payload_rolls_back[empty-topic]', 'test_a_sch_14_invalid_lesson_update_payload_rolls_back[materials-not-list]', 'test_a_sch_18_schedule_compat_creation_route_persists_or_rejects[valid]']
+M4 | exit=1 | collected=36 | fail=3 | test_a_sch_25_direct_create_rejects_blank_topic[empty], test_a_sch_25_direct_create_rejects_blank_topic[whitespace-only], test_a_sch_26_direct_create_enforces_teacher_note_limit[over-maximum-501]
+M4 additional detections = []
+M5 | exit=1 | collected=36 | fail=4 | test_a_sch_17_delete_existing_lesson_removes_persisted_record, test_a_sch_25_direct_create_rejects_blank_topic[empty], test_a_sch_25_direct_create_rejects_blank_topic[whitespace-only], test_a_sch_26_direct_create_enforces_teacher_note_limit[over-maximum-501]
+M5 additional detections = ['test_a_sch_17_delete_existing_lesson_removes_persisted_record']
+06-restored | exit=1 | collected=36 | fail=3 | test_a_sch_25_direct_create_rejects_blank_topic[empty], test_a_sch_25_direct_create_rejects_blank_topic[whitespace-only], test_a_sch_26_direct_create_enforces_teacher_note_limit[over-maximum-501]
+07-followup-control | exit=0 | collected=1 | fail=0 |
+08-followup-M4 | exit=1 | collected=1 | fail=1 | test_mills_followup_trims_surrounding_spaces
+09-historical-fix-confirmation | exit=0 | collected=36 | fail=0 |
+M=5 m=4 missed=['M4']
