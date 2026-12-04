@@ -228,3 +228,7 @@ python -m pytest tests/test_schedule_pz02.py -q --cov=app.services --cov=app.web
 ```
 
 Оба новых Python-прогона и coverage-запуск завершились с exit code 0; предупреждение — одно `StarletteDeprecationWarning` о связке `httpx`/`starlette.testclient`. Текущие показатели и ограничения — в [SCHEDULE_COVERAGE.md](SCHEDULE_COVERAGE.md). Для коммита исправлений `8c60b666848cf5cd723796de707f4ddf1d9d6bb3` GitHub Actions run [#38282040226](https://github.com/esnstwa/TutorFlow/actions/runs/38282040226) завершился успешно; job `verify` — `Success`. Артефакт `coverage-artem` содержит проверенные `coverage-artem.xml` и `coverage-artem.json`.
+
+## Применение CR-001 после ПЗ №2
+
+A-SCH-08 и A-SCH-11 повторяются без изменения утверждений и подтверждают запрет активного пересечения по CR001-03. Сценарии A-SCH-09 и A-SCH-12 проверяются в `tests/test_teacher_schedule.py` по CR001-02 и CR001-01. Прогоны хранятся отдельно от исторических результатов ПЗ №2. [Таблица приёмки](../pz04/CR001-acceptance.md)

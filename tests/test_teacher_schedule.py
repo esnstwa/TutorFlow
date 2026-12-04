@@ -174,7 +174,7 @@ def test_invalid_edits_are_atomic(schedule_case, route, fields):
 
 
 @pytest.mark.parametrize("status", ["scheduled", "completed_unpaid", "completed_paid", "cancelled"])
-def test_status_only_patch_preserves_fields_and_current_conflict_semantics(schedule_case, status):
+def test_status_only_patch_preserves_fields_and_applies_slot_policy(schedule_case, status):
     case = schedule_case
     lesson = create(case, teacher_note="Private", location="Кабинет", materials=["Лист"])
     response = case["client"].patch(f"/api/lessons/{lesson['id']}", json={"status": status})
@@ -184,8 +184,16 @@ def test_status_only_patch_preserves_fields_and_current_conflict_semantics(sched
         assert result[field] == lesson[field]
     assert result["status"] == status
     conflict = case["client"].post("/api/lessons", json=payload(case, start="10:30", end="11:30"))
-    assert conflict.status_code == 422
-    assert conflict.json()["detail"] == "Это время уже занято"
+    if status == "cancelled":
+        assert conflict.status_code == 200, conflict.text
+        assert case["client"].get(f"/api/lessons/{lesson['id']}").json()["lesson"] == result
+        before = lesson_snapshot(case["sessions"])
+        reactivation = case["client"].patch(f"/api/lessons/{lesson['id']}", json={"status": "scheduled"})
+        assert reactivation.status_code == 422, reactivation.text
+        assert lesson_snapshot(case["sessions"]) == before
+    else:
+        assert conflict.status_code == 422
+        assert conflict.json()["detail"] == "Это время уже занято"
 
 
 def test_status_only_patch_preserves_distinct_meeting_link(schedule_case):
@@ -204,8 +212,33 @@ def test_touching_boundaries_allowed_for_create_and_edit(schedule_case, start, e
     case = schedule_case
     create(case)
     other = create(case, start=start, end=end)
-    response = case["client"].patch(f"/api/lessons/{other['id']}", json={"start": start, "end": end})
-    assert response.status_code == 200
+    case["client"].post(f"/api/lessons/{other['id']}/reschedule", json={"date": "2035-01-14", "start": start}).raise_for_status()
+    response = case["client"].patch(f"/api/lessons/{other['id']}", json={"date": "2035-01-13", "start": start, "end": end})
+    assert response.status_code == 200, response.text
+
+
+@pytest.mark.parametrize("route_prefix", ["/api/lessons", "/api/mock/lessons"])
+@pytest.mark.parametrize("start", ["10:00", "11:00"])
+def test_reschedule_into_released_or_adjacent_slot(schedule_case, route_prefix, start):
+    case = schedule_case
+    cancelled = create(case, status="cancelled")
+    create(case, start="12:00", end="13:00")
+    moving = create(case, start="14:00", end="15:00")
+
+    response = case["client"].post(f"{route_prefix}/{moving['id']}/reschedule", json={"date": "2035-01-13", "start": start})
+
+    assert response.status_code == 200, response.text
+    result = case["client"].get(f"/api/lessons/{moving['id']}").json()["lesson"]
+    assert result["start"] == start and result["end"] == ("11:00" if start == "10:00" else "12:00")
+    assert case["client"].get(f"/api/lessons/{cancelled['id']}").json()["lesson"] == cancelled
+
+
+def test_cancelled_lesson_can_be_recorded_in_occupied_slot(schedule_case):
+    case = schedule_case
+    active = create(case)
+    cancelled = create(case, status="cancelled", start="10:30", end="11:30")
+    assert cancelled["status"] == "cancelled"
+    assert case["client"].get(f"/api/lessons/{active['id']}").json()["lesson"] == active
 
 
 def test_reschedule_alias_preserves_duration_across_midnight_and_returns_explicit_offsets(schedule_case):

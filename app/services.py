@@ -354,10 +354,17 @@ def calendar_events(db: Session, teacher: User, *, date_from: date | None = None
     return events
 
 
-def ensure_lesson_slot(db: Session, teacher_id: int, start_at: datetime, end_at: datetime, *, exclude_id: int | None = None) -> None:
+def ensure_lesson_slot(
+    db: Session, teacher_id: int, start_at: datetime, end_at: datetime, *, status: str, exclude_id: int | None = None
+) -> None:
     if end_at <= start_at:
         raise ValueError("Окончание занятия должно быть позже начала")
-    statement = select(Lesson.id).where(Lesson.teacher_id == teacher_id, Lesson.start_at < end_at, Lesson.end_at > start_at)
+    if status == "cancelled":
+        return
+    statement = select(Lesson.id).where(
+        Lesson.teacher_id == teacher_id, Lesson.status != "cancelled",
+        Lesson.start_at < end_at, Lesson.end_at > start_at,
+    )
     if exclude_id is not None:
         statement = statement.where(Lesson.id != exclude_id)
     if db.scalar(statement):
@@ -402,8 +409,8 @@ def lesson_values(db: Session, teacher: User, payload: dict[str, Any], *, item: 
     end_at = local_datetime(end_date, end_time)
     if end_at <= start_at:
         raise ValueError("Окончание занятия должно быть позже начала")
-    if item is None or start_at != localize(item.start_at) or end_at != localize(item.end_at):
-        ensure_lesson_slot(db, teacher.id, start_at, end_at, exclude_id=item.id if item else None)
+    if item is None or item.status == "cancelled" or start_at != localize(item.start_at) or end_at != localize(item.end_at):
+        ensure_lesson_slot(db, teacher.id, start_at, end_at, status=status, exclude_id=item.id if item else None)
     location = text("location", item.location if item else "", 300)
     meeting_url = text("meeting_url", item.meeting_url or "" if item else "", 1000) if "meeting_url" in payload else (
         location if "location" in payload and location.startswith(("http://", "https://")) else item.meeting_url if item and "location" not in payload else None
