@@ -17,8 +17,10 @@ logger = logging.getLogger(__name__)
 class StudentAttachmentPersistence:
     """До старта worker файл принадлежит запросу, после — операции сохранения."""
 
-    def __init__(self, db, owner_id, upload, *, title, kind):
-        self.db = db
+    def __init__(self, db, owner_id, upload, *, title, kind, serialize):
+        self._session_type = type(db)
+        self._bind = db.get_bind().engine
+        self._serialize = serialize
         self.owner_id = owner_id
         self.upload = upload
         self.title = title
@@ -43,6 +45,12 @@ class StudentAttachmentPersistence:
             if self._cancelled:
                 return None  # Отложенный worker не должен сохранять отменённую загрузку.
             self._started = True
+        # Session запроса не передаётся потоку; весь цикл собственной Session — внутри worker.
+        with self._session_type(bind=self._bind, autoflush=False, expire_on_commit=False) as db:
+            item = self._persist(db)
+            return self._serialize(item)
+
+    def _persist(self, db):
         try:
             item = FileResource(
                 owner_id=self.owner_id, original_name=self.upload.original_name,
@@ -50,13 +58,13 @@ class StudentAttachmentPersistence:
                 mime_type=self.upload.mime_type, size=self.upload.size,
                 title=self.title, kind=self.kind,
             )
-            self.db.add(item)
-            self.db.commit()
+            db.add(item)
+            db.commit()
             return item
         except BaseException as error:
             # Общая компенсация проверяет ссылку в БД; при неизвестном исходе не удаляет файл.
             try:
-                _discard_uncommitted_upload(self.db, self.upload)
+                _discard_uncommitted_upload(db, self.upload)
             except BaseException:
                 logger.warning('Student attachment transaction cleanup failed')
             if isinstance(error, IntegrityError):

@@ -602,13 +602,14 @@ async def upload_student_file(request: Request, db: Session = Depends(get_db), s
         db, student.user_id, upload,
         title=request.headers.get("X-Title", original_name),
         kind=request.headers.get("X-File-Kind", "Файл"),
+        serialize=file_dict,
     )
     try:
-        item = await run_in_threadpool(persistence)
+        payload = await run_in_threadpool(persistence)
     except BaseException:
         persistence.cancel_before_start()
         raise
-    return {"ok": True, "file": await run_in_threadpool(file_dict, item)}
+    return {"ok": True, "file": payload}
 
 
 @router.patch("/api/materials/{material_id}")
