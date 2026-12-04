@@ -1,0 +1,25 @@
+Р2: фактическая проверка 04.12.2026; Windows; CPython 3.12.13; pytest 8.4.2; Ruff 0.15.9.
+Исходная main: bc6e691929ffd7b9729fdefecdd99b9354e7570c.
+Контракт до кода: b99851d3447905d9ece6b7cdfe6a8d04e656a2a8.
+В pytest использован отдельный временный каталог на диске D: вне репозитория.
+
+COMMAND: python -m pytest tests/test_student_attachment_ipc.py -q
+......................................                                   [100%]
+38 passed in 1.38s
+
+EXIT_CODE=0
+
+COMMAND: ruff check --no-cache --select F,E7,E9,B,C4 scripts/student_attachment_ipc.py tests/test_student_attachment_ipc.py
+All checks passed!
+
+EXIT_CODE=0
+
+COMMAND: python scripts/student_attachment_ipc.py send --fragment-size 1 --read-size 2
+{"event": "sender-start", "pid": 66072}
+{"event": "receiver-start", "pid": 36884}
+{"event": "received", "pid": 36884, "metadata": {"attachment_id": 1, "original_name": "\u043e\u0442\u0432\u0435\u0442.txt", "size": 45056}}
+{"event": "received", "pid": 36884, "metadata": {"attachment_id": 2, "original_name": "\u0440\u0435\u0448\u0435\u043d\u0438\u0435.pdf", "size": 128}}
+{"event": "receiver-eof", "pid": 36884}
+{"event": "sender-done", "pid": 66072, "receiver_exit": 0}
+
+EXIT_CODE=0

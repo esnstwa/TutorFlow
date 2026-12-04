@@ -1,0 +1,31 @@
+{
+  "sha": "bc6e691929ffd7b9729fdefecdd99b9354e7570c",
+  "harness_sha256": "172c9ed50fea28272b08f11599b90f0c83b8b9ccf230897c68f91ae9c8f48e00",
+  "tool_versions": {
+    "Process Explorer": "17.21",
+    "Process Monitor": "4.13"
+  },
+  "app_worktree_status": "",
+  "source_sha256": {
+    "app/student/attachment_storage.py": "7d6fc6fd941d83c710009ba0f6613af936972cd88a09175397ffe76a51557a81",
+    "app/student/attachment_upload.py": "c3229c133343634c83bf5332c640fe12fecf3198ae15d6f048740a998b6217ce",
+    "app/web/router.py": "46b58ef6b31f3cbdccbc6196783f8e840206199e34bc1432da755142f15c5f15",
+    "app/storage.py": "f704c6be781905bbb167c07ecd9382573c1aa081621a06e6b4e938c094d0ef4c",
+    "app/core/database.py": "cb19e2bdcd5ff87bb6ddedc0545ee1ef21010ba4429da5db179eee21d80e0cd2"
+  },
+  "server_pid": 33512,
+  "elevated": false,
+  "port": 18753,
+  "bytes": 45056,
+  "launch": "CPython + Uvicorn, processes=1, no reload; local test SQLite and isolated uploads",
+  "runtime": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.13",
+    "uvicorn": "0.54.0",
+    "fastapi": "0.143.2",
+    "starlette": "1.8.0"
+  },
+  "observed_tool": "Windows PowerShell Get-Process + native process handle enumerator, targeted Python trace pause",
+  "started": "2026-12-04T18:23:00.440463+03:00"
+}

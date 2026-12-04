@@ -1,0 +1,12 @@
+{
+  "http_status": 200,
+  "file_id": 1,
+  "owner_id": 2,
+  "server_pid": 33512,
+  "saved_as": "9b91960c11da4fdb8905e7357e726d7e.txt",
+  "size": 45056,
+  "sha256": "950488c5312bae71aff2bb3f55551b2a39f1ca2e38e80ab5a1c2eaea3db2da2f",
+  "bytes_equal": true,
+  "staging_left": false,
+  "submission_sent": false
+}

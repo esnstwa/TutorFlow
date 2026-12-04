@@ -1,0 +1,9 @@
+{"time": "2026-12-04T18:25:15.153585+03:00", "pid": 14252, "event": "client POST beginning (not a server trace)", "server_pid": 33512}
+{"time": "2026-12-04T18:25:15.210856+03:00", "pid": 33512, "event": "Python open audit (before open)", "path": "<RUN>\\uploads\\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading", "mode": "x", "production_line": 39}
+{"time": "2026-12-04T18:25:15.212931+03:00", "pid": 33512, "event": "OS handle resolved, paused before Python write", "path": "<RUN>\\uploads\\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading", "handle": "0x294", "python_fd": 3, "source": "app/student/attachment_storage.py", "production_line": 39, "write_line": 91}
+{"time": "2026-12-04T18:32:51.778921+03:00", "pid": 33512, "event": "Python buffered write c_call", "path": "<RUN>\\uploads\\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading", "production_line": 91}
+{"time": "2026-12-04T18:32:51.780931+03:00", "pid": 33512, "event": "Python buffered write c_return", "path": "<RUN>\\uploads\\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading", "production_line": 91}
+{"time": "2026-12-04T18:32:51.781935+03:00", "pid": 33512, "event": "Python buffered close c_call", "path": "<RUN>\\uploads\\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading", "production_line": 49}
+{"time": "2026-12-04T18:32:51.783930+03:00", "pid": 33512, "event": "Python buffered close c_return", "path": "<RUN>\\uploads\\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading", "production_line": 49}
+{"time": "2026-12-04T18:32:51.783930+03:00", "pid": 33512, "event": "Student attachment closed before publication", "bytes_written": 45056, "stream_closed": true, "production_line": 99}
+{"time": "2026-12-04T18:32:51.784930+03:00", "pid": 33512, "event": "Python os.rename audit (before rename)", "source": "<RUN>\\uploads\\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading", "destination": "<RUN>\\uploads\\9b91960c11da4fdb8905e7357e726d7e.txt", "line": 26}

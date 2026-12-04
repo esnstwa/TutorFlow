@@ -1,0 +1,9 @@
+{
+  "path": "<RUN>\\uploads\\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading",
+  "handle": "0x294",
+  "python_fd": 3,
+  "source": "app/student/attachment_storage.py",
+  "production_line": 39,
+  "write_line": 91,
+  "pid": 33512
+}
