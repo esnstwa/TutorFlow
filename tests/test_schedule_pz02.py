@@ -423,6 +423,23 @@ def test_a_sch_16_reschedule_missing_start_preserves_original_interval(schedule_
         assert saved.start_at.date().isoformat() == "2026-11-10"
 
 
+def test_reschedule_rejects_end_outside_datetime_range(schedule_case):
+    case = schedule_case
+    created = create_lesson(case, student_id=case["active_student_id"])
+    assert created.status_code == 200, created.text
+    lesson = created.json()["lesson"]
+    url = f"/api/lessons/{lesson['id']}"
+
+    response = case["client"].post(
+        f"{url}/reschedule", json={"date": "9999-12-31", "start": "23:30"}
+    )
+
+    assert response.status_code == 422, response.text
+    assert response.json()["ok"] is False
+    assert case["client"].get(url).json()["lesson"] == lesson
+    assert lesson_count(case) == 1
+
+
 def test_a_sch_17_delete_existing_lesson_removes_persisted_record(schedule_case):
     """A-SCH-17: deleting a real lesson removes it from storage."""
     case = schedule_case
