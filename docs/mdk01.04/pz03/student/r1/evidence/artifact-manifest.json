@@ -1,0 +1,157 @@
+{
+  "run_id": "run-20261204-182256-942200",
+  "source_commit": "bc6e691929ffd7b9729fdefecdd99b9354e7570c",
+  "pid": 33512,
+  "uuid": "9b91960c11da4fdb8905e7357e726d7e",
+  "raw_sources": {
+    "conditions.json": {
+      "bytes": 1343,
+      "sha256": "4b78863c70f8c27b3f50760cd4cecf30c168c50f84b7290da19633dda0554052"
+    },
+    "snapshots.jsonl": {
+      "bytes": 1783,
+      "sha256": "2675084177c0aaab0ca4af0d91160d5ad5db8e904a3773faaf873ad72e325259"
+    },
+    "handle.json": {
+      "bytes": 310,
+      "sha256": "05e681c031acdfd86dc4897241e0017ed85c9a052b2cb3bf317cf27150ab2241"
+    },
+    "python-events.jsonl": {
+      "bytes": 2469,
+      "sha256": "c86a52f9393ba438c915ae9576c7f4374b72984948d80d86af6790f24f24cf3a"
+    },
+    "result.json": {
+      "bytes": 318,
+      "sha256": "9a63e8238a927ddec2c068807b0b324c4c3ca9a1c87600b2d2fec18af7ce3dfe"
+    },
+    "trace-full.PML": {
+      "bytes": 6245767,
+      "sha256": "8902ddc46d2a7d98e607a05fd602e63b2d30adcdfed63856d18c5008f4bf2e09"
+    },
+    "trace-upload.CSV": {
+      "bytes": 10282,
+      "sha256": "9c64689e8d8c072f6073e5121e48e523daecbcc08ef06a176878d06cd5a36f50"
+    },
+    "Рисунок 1 – Наблюдение процесса TutorFlow во время загрузки вложения.png": {
+      "bytes": 272096,
+      "sha256": "50096bbaa1390678a1f436e8e677c37d4a9092514e873abefd9e813b7b6a5074"
+    },
+    "Рисунок 2 – Трассировка файловых операций модуля приёма вложений.png": {
+      "bytes": 617415,
+      "sha256": "88cfafada49bf8e93e76eb552bc1894342330f8b0347024d870914f5c830db22"
+    },
+    "trace-full.csv": {
+      "bytes": 2838714,
+      "sha256": "4fd1db44a324adcbaf3d34e6db93a3219f00461987ad2daf5fa63bd591276eb4"
+    }
+  },
+  "raw_pml_in_repository": false,
+  "public_full_trace": {
+    "file": "trace-full.csv.zip",
+    "entry": "trace-full.csv",
+    "events": 9569,
+    "pids": [
+      33512
+    ],
+    "columns": [
+      "Time of Day",
+      "Process Name",
+      "PID",
+      "Operation",
+      "Path",
+      "Result",
+      "Detail"
+    ],
+    "limit": "Все записанные события; стеки и метаданные контейнера PML не перенесены в CSV."
+  },
+  "redaction": {
+    "text": "Алиасы каталогов исходников, окружения, запуска, профиля, локального узла и SID; скрыты идентификаторы томов. Время, PID, операция, результат, порядок и число событий сохранены.",
+    "figure_1": {
+      "method": "Композиция неизменённых обрезанных фрагментов; убраны заголовок с аккаунтом и чужие процессы. Генерация не применялась.",
+      "rectangles": [
+        [
+          0,
+          75,
+          823,
+          92
+        ],
+        [
+          0,
+          172,
+          823,
+          188
+        ],
+        [
+          0,
+          216,
+          823,
+          512
+        ],
+        [
+          829,
+          0,
+          1535,
+          512
+        ]
+      ]
+    },
+    "figure_2": {
+      "method": "Закрыто поле Detail строки QueryInformationVolume с метаданными тома. Остальные строки/числа сохранены.",
+      "rectangle": [
+        1092,
+        61,
+        1534,
+        74
+      ]
+    }
+  },
+  "files": {
+    "conditions.json": {
+      "bytes": 1343,
+      "sha256": "4b78863c70f8c27b3f50760cd4cecf30c168c50f84b7290da19633dda0554052"
+    },
+    "figure-1.png": {
+      "bytes": 171374,
+      "sha256": "f7d9506a314d352cdd80aecbe798e475c15f2017df9e7a47d285a35c65c61250"
+    },
+    "figure-2.png": {
+      "bytes": 588891,
+      "sha256": "7dcf05974d762d3caedbd1d23b8ac440a4b11ff817a8335154c1e21b601c1015"
+    },
+    "handle.json": {
+      "bytes": 236,
+      "sha256": "d0ed9bc541cd0123a69ea8584fa20a6c2a9d1c20aec64524f5b1469688524987"
+    },
+    "python-events.jsonl": {
+      "bytes": 1926,
+      "sha256": "c988e829c09bc9f34e0592b7e00817faebba3d72a5be835903ee61ea45dff678"
+    },
+    "result.json": {
+      "bytes": 318,
+      "sha256": "9a63e8238a927ddec2c068807b0b324c4c3ca9a1c87600b2d2fec18af7ce3dfe"
+    },
+    "server.log": {
+      "bytes": 280,
+      "sha256": "d33adf40fb47f014f4e66b08411521f809c2bb971880ebea933f7c0bdae91414"
+    },
+    "snapshots.jsonl": {
+      "bytes": 1783,
+      "sha256": "2675084177c0aaab0ca4af0d91160d5ad5db8e904a3773faaf873ad72e325259"
+    },
+    "trace-full.csv.zip": {
+      "bytes": 62814,
+      "sha256": "b78d0f76aadf421cb487fe7614e74282eca21afe0ed206c8efc9d97e6c1eb632"
+    },
+    "trace-upload.csv": {
+      "bytes": 7070,
+      "sha256": "0fc6ed7640f4ee9526799b4e96fbc495a6d0241a2dc905fa9719adeb7a1ff7ef"
+    }
+  },
+  "privacy_check": {
+    "raw_pml_known_synthetic_auth_values_hits": 0,
+    "raw_pml_local_metadata_present": true,
+    "raw_pml_copied": false,
+    "public_full_export_identity_scan": "Проверены все поля 9569 строк; исходные пути профиля/служебной среды, аккаунт, имя локального узла и идентификатор тома не сохранены.",
+    "screenshots": "Обезличенные копии просмотрены; показания и строки событий сохранены."
+  }
+}

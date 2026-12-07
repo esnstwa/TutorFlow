@@ -1,0 +1,38 @@
+﻿Time of Day,Process Name,PID,Operation,Path,Result,Detail
+"18:25:15,2116310",python.exe,33512,CreateFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,"Desired Access: Generic Write, Read Attributes, Disposition: Create, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: N, ShareMode: Read, Write, AllocationSize: 0, OpenResult: Created"
+"18:25:15,2120902",python.exe,33512,QueryInformationVolume,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,"VolumeCreationTime: <VOLUME_CREATION_TIME>, VolumeSerialNumber: <VOLUME_ID>, SupportsObjects: True, VolumeLabel: <VOLUME_LABEL>"
+"18:25:15,2121154",python.exe,33512,QueryAllInformationFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,BUFFER OVERFLOW,"CreationTime: 04.12.2026 18:25:15, LastAccessTime: 04.12.2026 18:25:15, LastWriteTime: 04.12.2026 18:25:15, ChangeTime: 04.12.2026 18:25:15, FileAttributes: A, AllocationSize: 0, EndOfFile: 0"
+"18:25:15,2121371",python.exe,33512,QueryBasicInformationFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,"CreationTime: 04.12.2026 18:25:15, LastAccessTime: 04.12.2026 18:25:15, LastWriteTime: 04.12.2026 18:25:15, ChangeTime: 04.12.2026 18:25:15, FileAttributes: A"
+"18:25:15,2121550",python.exe,33512,QueryIdInformation,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,
+"18:25:15,2124153",python.exe,33512,QueryNameInformationFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,Name: <RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading
+"18:25:15,2124434",python.exe,33512,QueryNameInformationFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,Name: <RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading
+"18:25:15,2125032",python.exe,33512,QueryNormalizedNameInformationFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,
+"18:32:51,7800441",python.exe,33512,WriteFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,"Offset: 0, Length: 45 056, Priority: Normal"
+"18:32:51,7830414",python.exe,33512,CloseFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,
+"18:32:51,7853546",python.exe,33512,CreateFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,"Desired Access: Read Attributes, Delete, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened"
+"18:32:51,7854184",python.exe,33512,QueryAttributeTagFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,"Attributes: A, ReparseTag: 0x0"
+"18:32:51,7854470",python.exe,33512,QueryBasicInformationFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,"CreationTime: 04.12.2026 18:25:15, LastAccessTime: 04.12.2026 18:32:51, LastWriteTime: 04.12.2026 18:32:51, ChangeTime: 04.12.2026 18:32:51, FileAttributes: A"
+"18:32:51,7855817",python.exe,33512,SetRenameInformationFile,<RUN>\uploads\.9b91960c11da4fdb8905e7357e726d7e.txt.uploading,SUCCESS,"ReplaceIfExists: False, FileName: <RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt"
+"18:32:51,7857626",python.exe,33512,CloseFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8083388",python.exe,33512,CreateFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,"Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened"
+"18:32:51,8091505",python.exe,33512,<Unknown>,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8091677",python.exe,33512,CloseFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8092300",python.exe,33512,CreateFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,"Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened"
+"18:32:51,8092523",python.exe,33512,<Unknown>,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8092682",python.exe,33512,CloseFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8093221",python.exe,33512,CreateFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,"Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened"
+"18:32:51,8093733",python.exe,33512,<Unknown>,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8093909",python.exe,33512,CloseFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8094598",python.exe,33512,CreateFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,"Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Attributes: n/a, ShareMode: None, AllocationSize: n/a, OpenResult: Opened"
+"18:32:51,8095213",python.exe,33512,QueryNameInformationFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,Name: <RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt
+"18:32:51,8095625",python.exe,33512,QueryNameInformationFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,Name: <RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt
+"18:32:51,8095984",python.exe,33512,QueryNormalizedNameInformationFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8096231",python.exe,33512,CloseFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8097220",python.exe,33512,CreateFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,"Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Attributes: n/a, ShareMode: None, AllocationSize: n/a, OpenResult: Opened"
+"18:32:51,8097912",python.exe,33512,QueryNameInformationFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,Name: <RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt
+"18:32:51,8098304",python.exe,33512,QueryNameInformationFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,Name: <RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt
+"18:32:51,8098602",python.exe,33512,QueryNormalizedNameInformationFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8098828",python.exe,33512,CloseFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8099892",python.exe,33512,CreateFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,"Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened"
+"18:32:51,8100144",python.exe,33512,<Unknown>,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
+"18:32:51,8100324",python.exe,33512,CloseFile,<RUN>\uploads\9b91960c11da4fdb8905e7357e726d7e.txt,SUCCESS,
