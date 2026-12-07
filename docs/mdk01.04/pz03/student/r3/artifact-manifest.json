@@ -421,6 +421,10 @@
     }
   },
   "files": {
+    ".gitattributes": {
+      "bytes": 169,
+      "sha256": "3e2e0f0cac12086ca947d69f4f5432fcbfe3ec845d6280792ddd0b3f1bc9c727"
+    },
     "EXPECTATIONS.md": {
       "bytes": 2429,
       "sha256": "1b3b1b1e7c2ecf250291dd701754db224e565b752b2615b2a64e8421156a4a27"
@@ -434,8 +438,8 @@
       "sha256": "65a44a0b89f9055f3336fe0dc85a1475da13b679d6dfb4ab978350f4bf47e0c9"
     },
     "README.md": {
-      "bytes": 8619,
-      "sha256": "35bf98ea454093e43ad9b89b953b209839900610bd8b7d6b6f0f852c2bd64140"
+      "bytes": 9126,
+      "sha256": "78c4baebda74ec9a3b98a95c0968185ed463c386789c5189794ec10b82f1e181"
     },
     "REPRODUCE.md": {
       "bytes": 9398,
@@ -619,6 +623,7 @@
       "<VOLUME_SERIAL>",
       "<VOLUME_CREATION_TIME>",
       "Volume{VOLUME_ID}"
-    ]
+    ],
+    "git_evidence_bytes": "Каталожный .gitattributes запрещает преобразование текстовых байтов; SHA-256 сверяются с Git-объектами, включая исходные CRLF предсказаний."
   }
 }
