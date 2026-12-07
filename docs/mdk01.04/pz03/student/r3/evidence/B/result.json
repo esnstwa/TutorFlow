@@ -1,0 +1,12 @@
+{
+  "scenario": "reader",
+  "receiver": {
+    "pid": 63524,
+    "code": 0,
+    "reason": "reader-closed-by-action",
+    "received": 2,
+    "reader_closed": true
+  },
+  "child_exit": 0,
+  "sender_pid": 36684
+}

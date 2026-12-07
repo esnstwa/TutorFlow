@@ -1,0 +1,7 @@
+{
+  "pid": 63524,
+  "code": 0,
+  "reason": "reader-closed-by-action",
+  "received": 2,
+  "reader_closed": true
+}

@@ -1,0 +1,11 @@
+{
+  "pid": 38916,
+  "reader": {
+    "fd": 0,
+    "handle_hex": "0x2ac",
+    "file_type": 3,
+    "is_pipe": true,
+    "object_name": null,
+    "name_query_status": -1073741767
+  }
+}

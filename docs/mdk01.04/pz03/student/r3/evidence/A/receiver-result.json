@@ -1,0 +1,7 @@
+{
+  "pid": 38916,
+  "code": 0,
+  "reason": "receive-returned",
+  "received": 2,
+  "reader_closed": true
+}

@@ -1,0 +1,12 @@
+{
+  "scenario": "duplicate",
+  "receiver": {
+    "pid": 66496,
+    "code": 0,
+    "reason": "receive-returned",
+    "received": 2,
+    "reader_closed": true
+  },
+  "child_exit": 0,
+  "sender_pid": 61220
+}

@@ -1,0 +1,13 @@
+{
+  "pid": 17716,
+  "writer": {
+    "fd": 3,
+    "handle_hex": "0x398",
+    "file_type": 3,
+    "is_pipe": true,
+    "object_name": null,
+    "name_query_status": -1073741767
+  },
+  "receiver_pid": 38916,
+  "extra_writer": null
+}
