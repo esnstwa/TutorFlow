@@ -1,0 +1,7 @@
+Time of Day,Process Name,PID,Operation,Path,Result,Detail
+"16:59:44,6114107",python.exe,61220,WriteFile,\Device\NamedPipe,SUCCESS,"Offset: 0, Length: 69"
+"16:59:44,6116063",python.exe,61220,WriteFile,\Device\NamedPipe,SUCCESS,"Offset: 0, Length: 71"
+"16:59:44,6137192",python.exe,66496,ReadFile,\Device\NamedPipe,SUCCESS,"Offset: 0, Length: 140"
+"16:59:44,6282070",python.exe,66496,ReadFile,\Device\NamedPipe,PIPE BROKEN,"Offset: 0, Length: 8 192, Priority: Normal"
+"17:05:55,9131931",python.exe,61220,CloseFile,\Device\NamedPipe,SUCCESS,
+"17:05:55,9571073",python.exe,66496,CloseFile,\Device\NamedPipe,SUCCESS,

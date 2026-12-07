@@ -1,0 +1,5 @@
+{"time": "2026-12-07T15:58:09.522312+03:00", "pid": 17716, "role": "sender", "event": "ready", "writer": {"fd": 3, "handle_hex": "0x398", "file_type": 3, "is_pipe": true, "object_name": null, "name_query_status": -1073741767}, "receiver_pid": 38916, "extra_writer": null}
+{"time": "2026-12-07T16:01:55.041192+03:00", "pid": 17716, "role": "sender", "event": "exchange-start"}
+{"time": "2026-12-07T16:01:55.107005+03:00", "pid": 17716, "role": "sender", "event": "two-frames-confirmed"}
+{"time": "2026-12-07T16:15:43.505453+03:00", "pid": 17716, "role": "sender", "event": "primary-writer-closed"}
+{"time": "2026-12-07T16:15:43.591835+03:00", "pid": 17716, "role": "sender", "event": "finished", "child_exit": 0}

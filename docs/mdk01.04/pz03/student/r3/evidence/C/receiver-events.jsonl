@@ -1,0 +1,6 @@
+{"time": "2026-12-07T16:57:38.191513+03:00", "pid": 66496, "role": "receiver", "event": "ready", "reader": {"fd": 0, "handle_hex": "0x3a8", "file_type": 3, "is_pipe": true, "object_name": null, "name_query_status": -1073741767}}
+{"time": "2026-12-07T16:59:44.612492+03:00", "pid": 66496, "role": "receiver", "event": "receiver-start"}
+{"time": "2026-12-07T16:59:44.613516+03:00", "pid": 66496, "role": "receiver", "event": "received", "metadata": {"attachment_id": 1, "original_name": "ответ.txt", "size": 45056}}
+{"time": "2026-12-07T16:59:44.616039+03:00", "pid": 66496, "role": "receiver", "event": "received", "metadata": {"attachment_id": 2, "original_name": "решение.pdf", "size": 128}}
+{"time": "2026-12-07T17:05:55.913597+03:00", "pid": 66496, "role": "receiver", "event": "receiver-eof"}
+{"time": "2026-12-07T17:05:55.926827+03:00", "pid": 66496, "role": "receiver", "event": "finished", "code": 0, "reason": "receive-returned", "received": 2, "reader_closed": true}

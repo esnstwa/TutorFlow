@@ -1,0 +1,16 @@
+{
+  "repo": "<REPOSITORY>",
+  "python": "3.12.13 (main, Jun 11 2026, 04:05:29) [MSC v.1944 64 bit (AMD64)]",
+  "commit": "6b35db3065c3f2f217896fe81483ece75e46387e",
+  "module_sha256": "8fadcc194e58c25641f5130571ebff1b6dfc1333efad9054e792c1c93fc60168",
+  "prepared_on": "2026-12-07",
+  "python_version": "3.12.13",
+  "experiments_executed": true,
+  "receiver_python": "<USERPROFILE>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+  "harness_sha256": "65a44a0b89f9055f3336fe0dc85a1475da13b679d6dfb4ab978350f4bf47e0c9",
+  "scenario": "duplicate",
+  "sender_pid": 61220,
+  "started_at": "2026-12-07T16:57:37.889845+03:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "expectations_sha256": "1b3b1b1e7c2ecf250291dd701754db224e565b752b2615b2a64e8421156a4a27"
+}

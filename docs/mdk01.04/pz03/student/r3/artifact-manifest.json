@@ -1,0 +1,629 @@
+{
+  "source_commit": "6b35db3065c3f2f217896fe81483ece75e46387e",
+  "runs": {
+    "A": {
+      "run_id": "writer-20261207-155807-687",
+      "pids": [
+        17716,
+        38916
+      ],
+      "full_csv_rows": 17360,
+      "pipe_csv_rows": 7,
+      "full_csv_counts_by_pid": {
+        "17716": 16655,
+        "38916": 705
+      },
+      "time_first": "16:01:32,3802452",
+      "time_last": "16:15:43,6229108",
+      "raw_sources": {
+        "close-writer": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conditions.json": {
+          "bytes": 886,
+          "sha256": "9a78158a1fb53574cdea1d7ccd71f372d1df4fca05d2386fd4c8700bb2766d7b"
+        },
+        "EXPECTATIONS.md": {
+          "bytes": 2429,
+          "sha256": "1b3b1b1e7c2ecf250291dd701754db224e565b752b2615b2a64e8421156a4a27"
+        },
+        "frames-received.json": {
+          "bytes": 35,
+          "sha256": "837a86520df26b41b40be8159b8a8ba0e29e2c8c4c82dca564922f9a600a1021"
+        },
+        "receiver-events.jsonl": {
+          "bytes": 994,
+          "sha256": "edbf910aa43d1943ab4ccdc0d441964744873b913b1c043bb47679b11b72f648"
+        },
+        "receiver-ready.json": {
+          "bytes": 190,
+          "sha256": "338551131d9f0953f3d00cd499da0458b3b1f7da06de7ed4682379c1de81e639"
+        },
+        "receiver-result.json": {
+          "bytes": 111,
+          "sha256": "c93ef2f723a7f15d377b48d4228ca4fca04b8f375cdfb3960c5fd81732027f91"
+        },
+        "result.json": {
+          "bytes": 212,
+          "sha256": "e59280a3a0062e156ccd245f0415c043faec63af159ff94fd35b9338d2ca93c4"
+        },
+        "sender-events.jsonl": {
+          "bytes": 717,
+          "sha256": "049ba0962afccb3cce6a5f408d1c4ac858622934f3f4ffd7112f6c1be25ef94c"
+        },
+        "sender-ready.json": {
+          "bytes": 241,
+          "sha256": "28c9d3901ef4ce9ee2e5bbaf2459375c1a902ad8c4c1a9fb9265ff7645f401b6"
+        },
+        "start": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trace-full.CSV": {
+          "bytes": 5293789,
+          "sha256": "97931db444d58751374bdf7b6fbe4d44a166327723874a873c4aa0626e6a2331"
+        },
+        "trace-full.PML": {
+          "bytes": 8306762,
+          "sha256": "c0063ef943afd36cb1cf52cb3c4b1e923fbffe8c9bf8dbfa83ca83ffe1f8fe0f"
+        },
+        "trace-pipe.CSV": {
+          "bytes": 824,
+          "sha256": "5787dbfccfebe6cd910086fc5425a0f976a7934f66dcc7e71addd2aa478ed952"
+        }
+      }
+    },
+    "B": {
+      "run_id": "reader-20261207-162806-621",
+      "pids": [
+        36684,
+        63524
+      ],
+      "full_csv_rows": 3588,
+      "pipe_csv_rows": 8,
+      "full_csv_counts_by_pid": {
+        "63524": 1794,
+        "36684": 1794
+      },
+      "time_first": "16:32:31,6836597",
+      "time_last": "16:33:55,0657120",
+      "raw_sources": {
+        "close-reader": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conditions.json": {
+          "bytes": 886,
+          "sha256": "fc84407612551a1ebdb67df830d82d3e33367018d9981bda5b2524a6b1f529b1"
+        },
+        "EXPECTATIONS.md": {
+          "bytes": 2429,
+          "sha256": "1b3b1b1e7c2ecf250291dd701754db224e565b752b2615b2a64e8421156a4a27"
+        },
+        "frames-received.json": {
+          "bytes": 35,
+          "sha256": "c9bbdca161d6d467b570b1ae113aaa5d5147d1333d17f63b996ed1040f494bcf"
+        },
+        "receiver-events.jsonl": {
+          "bytes": 1009,
+          "sha256": "2fd0b90eb3bec876f67b0b5a3517bc57e0126e08f925e28de7c7a23f5d64a3bc"
+        },
+        "receiver-ready.json": {
+          "bytes": 190,
+          "sha256": "20ef5514c54e526a593fb00308d0b16dd5e1145f28aa3a92eab246468107681d"
+        },
+        "receiver-result.json": {
+          "bytes": 118,
+          "sha256": "7d2f381ee24273feea10e70b9def6182ecb58a4a9e80881bb157a08de5ef5cfb"
+        },
+        "result.json": {
+          "bytes": 219,
+          "sha256": "dc2a997ff54a77c4087028aa4a49aa7a4df69155486c1e4de685a12bb648b036"
+        },
+        "sender-events.jsonl": {
+          "bytes": 852,
+          "sha256": "7c1afa580dee5bff22cbb7f889c7ea3f823e4c401104c93d813246b20fa83eba"
+        },
+        "sender-ready.json": {
+          "bytes": 241,
+          "sha256": "05aa77139739e73da175e64660ea5aaaee093ceebdf15133bac3bbe387b83a4a"
+        },
+        "start": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trace-full.CSV": {
+          "bytes": 1061855,
+          "sha256": "aeaa77e5e3f1e7ad8fbb83e8c3f4e2d75a95d052f3aa32d8167fe7c27b527362"
+        },
+        "trace-full.PML": {
+          "bytes": 1819676,
+          "sha256": "bfa0b07463d4d94ab9a89b2f9dafc6f8c8977febd5ace543abb52d18aa84462b"
+        },
+        "trace-pipe.CSV": {
+          "bytes": 934,
+          "sha256": "fd25e2564cfb416ca84b89775edfb1570af1f764b9d42a353fce4f80e2e22eb7"
+        }
+      }
+    },
+    "C": {
+      "run_id": "duplicate-20261207-165736-311",
+      "pids": [
+        61220,
+        66496
+      ],
+      "full_csv_rows": 7938,
+      "pipe_csv_rows": 6,
+      "full_csv_counts_by_pid": {
+        "61220": 7464,
+        "66496": 474
+      },
+      "time_first": "16:59:29,2379215",
+      "time_last": "17:05:56,0033869",
+      "raw_sources": {
+        "close-last": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "close-writer": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conditions.json": {
+          "bytes": 889,
+          "sha256": "f2bef2ea8e6cbe22dad9f936106f238f30b17ab61e9585ab890d01c1f7ec079c"
+        },
+        "EXPECTATIONS.md": {
+          "bytes": 2429,
+          "sha256": "1b3b1b1e7c2ecf250291dd701754db224e565b752b2615b2a64e8421156a4a27"
+        },
+        "frames-received.json": {
+          "bytes": 35,
+          "sha256": "71e623711a9305e0eaabe448de661a377e4ada9ea42adcbc85b0a753ba532b86"
+        },
+        "receiver-events.jsonl": {
+          "bytes": 994,
+          "sha256": "433cca5c96ce890104a080b28feba167c68835690eabd4e53a8754f7fc6c2175"
+        },
+        "receiver-ready.json": {
+          "bytes": 190,
+          "sha256": "4e7cf30d6512071f0492b6cb094633cd67d50442284516fd84a4adeb621d4cd4"
+        },
+        "receiver-result.json": {
+          "bytes": 111,
+          "sha256": "0d0adcdce1d42cff82a5acb463b0969ec1e9177f7054d4d6caaddab8b5db806a"
+        },
+        "result.json": {
+          "bytes": 215,
+          "sha256": "aa26381b510d0c1d4121b03686666d1a84be705863b903c7285598d08d3c2fa1"
+        },
+        "sender-events.jsonl": {
+          "bytes": 1245,
+          "sha256": "a512989950f6ee79611fe5504bd96676273c30e90b89894d008e6a0091a76f18"
+        },
+        "sender-ready.json": {
+          "bytes": 391,
+          "sha256": "7159939d2ddcf986a59b998925e22f9958b46760d8c7e62640f9ab3a6f45dfee"
+        },
+        "start": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trace-full.CSV": {
+          "bytes": 2410102,
+          "sha256": "eca368bbc3c7e839bbe9f3076dc5e7628cce4f81f419f49f6878b84d52d996aa"
+        },
+        "trace-full.PML": {
+          "bytes": 3980292,
+          "sha256": "ecd2e5381c0fd7be5116a06caf348130185b626bd5c4904e892dd1da862e3331"
+        },
+        "trace-pipe.CSV": {
+          "bytes": 701,
+          "sha256": "debdc3a2fcb96efd2154497a8b9ef778e3973802b623375873296cf39b1bbf84"
+        }
+      }
+    }
+  },
+  "figures": {
+    "figure-4a.png": {
+      "original_name": "Рисунок 4а – Дескриптор конца записи анонимного канала в процессе-отправителе.png",
+      "original": {
+        "bytes": 409981,
+        "sha256": "099a0fcffc1452b21b614e08194200e8df7e1140a3cbeb54cb1e2c99c9119e3a"
+      },
+      "original_dimensions": [
+        1012,
+        862
+      ],
+      "crop_boxes": [
+        [
+          0,
+          0,
+          1012,
+          65
+        ],
+        [
+          0,
+          110,
+          1012,
+          126
+        ],
+        [
+          0,
+          202,
+          1012,
+          862
+        ]
+      ],
+      "operation": "Обрезаны только строки посторонних процессов; остальные полосы — исходные пиксели."
+    },
+    "figure-4b.png": {
+      "original_name": "Рисунок 4б – Дескриптор конца чтения анонимного канала в процессе-получателе.png",
+      "original": {
+        "bytes": 410333,
+        "sha256": "5dffdbe69467350b8ce404b5091c011aab93b12c1312bddd17def8af487178a2"
+      },
+      "original_dimensions": [
+        1010,
+        867
+      ],
+      "crop_boxes": [
+        [
+          0,
+          0,
+          1010,
+          65
+        ],
+        [
+          0,
+          143,
+          1010,
+          159
+        ],
+        [
+          0,
+          203,
+          1010,
+          867
+        ]
+      ],
+      "operation": "Обрезаны только строки посторонних процессов; остальные полосы — исходные пиксели."
+    },
+    "figure-4c.png": {
+      "original_name": "Рисунок 4в – Трассировка операций чтения и записи в анонимном канале.png",
+      "original": {
+        "bytes": 82970,
+        "sha256": "0d642c8eb860b6f282679036268b9d7c27210f2680e0d26b8525e8e26b1603a0"
+      },
+      "original_dimensions": [
+        762,
+        172
+      ],
+      "crop_boxes": null,
+      "operation": "Исходные пиксели сохранены; PNG перекодирован без дополнительных метаданных."
+    },
+    "figure-5a.png": {
+      "original_name": "Рисунок 5а – Завершение работы получателя при закрытии последнего конца записи канала.png",
+      "original": {
+        "bytes": 277053,
+        "sha256": "0a30779c2e93b3e7e198e41004167fceae90b1e429f20206df484d2178bf4ea3"
+      },
+      "original_dimensions": [
+        997,
+        441
+      ],
+      "crop_boxes": null,
+      "operation": "Исходные пиксели сохранены; PNG перекодирован без дополнительных метаданных."
+    },
+    "figure-5b.png": {
+      "original_name": "Рисунок 5б – Проверка отказа записи при закрытии принимающей стороны анонимного канала.png",
+      "original": {
+        "bytes": 398318,
+        "sha256": "1f1080bf4dfe32efdf106d6bd3337b3a2a330f30b237e7a0146ca085182d703c"
+      },
+      "original_dimensions": [
+        1032,
+        671
+      ],
+      "crop_boxes": null,
+      "operation": "Исходные пиксели сохранены; PNG перекодирован без дополнительных метаданных."
+    },
+    "figure-5c.png": {
+      "original_name": "Рисунок 5в – Проверка наступления EOF при закрытии всех концов записи анонимного канала.png",
+      "original": {
+        "bytes": 300798,
+        "sha256": "3968fdfb8ac16016f613acc2a52dc748c1cebd4058b6ad3bd42ee01266648b70"
+      },
+      "original_dimensions": [
+        942,
+        705
+      ],
+      "crop_boxes": null,
+      "operation": "Исходные пиксели сохранены; PNG перекодирован без дополнительных метаданных."
+    },
+    "c-powershell-before-last-close.png": {
+      "original_name": "Два окна PowerShell до закрытия последнего writer.png",
+      "original": {
+        "bytes": 436020,
+        "sha256": "b6d81e330c3cbd63567768a9c0ce49e038d6ea8b324d3976de3eaace4a2eb26f"
+      },
+      "original_dimensions": [
+        1522,
+        682
+      ],
+      "crop_boxes": null,
+      "operation": "Исходные пиксели сохранены; PNG перекодирован без дополнительных метаданных."
+    },
+    "c-extra-writer.png": {
+      "original_name": "Process Explorer – дополнительный writer 0xC4.png",
+      "original": {
+        "bytes": 328500,
+        "sha256": "f74c206d7719fb340a42167a52734b0aad7b20b09fdb74dd0147b030ede7ec37"
+      },
+      "original_dimensions": [
+        1082,
+        857
+      ],
+      "crop_boxes": [
+        [
+          0,
+          0,
+          1082,
+          61
+        ],
+        [
+          0,
+          222,
+          1082,
+          238
+        ],
+        [
+          0,
+          367,
+          1082,
+          857
+        ]
+      ],
+      "operation": "Обрезаны только строки посторонних процессов; остальные полосы — исходные пиксели."
+    },
+    "c-reader.png": {
+      "original_name": "Process Explorer – reader 0x3A8.png",
+      "original": {
+        "bytes": 332870,
+        "sha256": "2cd941a3b8ea6b33a15fb4bec090160ea80bab7ec052fa2e7725029357296181"
+      },
+      "original_dimensions": [
+        1082,
+        857
+      ],
+      "crop_boxes": [
+        [
+          0,
+          0,
+          1082,
+          61
+        ],
+        [
+          0,
+          76,
+          1082,
+          92
+        ],
+        [
+          0,
+          367,
+          1082,
+          857
+        ]
+      ],
+      "operation": "Обрезаны только строки посторонних процессов; остальные полосы — исходные пиксели."
+    }
+  },
+  "files": {
+    ".gitattributes": {
+      "bytes": 169,
+      "sha256": "3e2e0f0cac12086ca947d69f4f5432fcbfe3ec845d6280792ddd0b3f1bc9c727"
+    },
+    "EXPECTATIONS.md": {
+      "bytes": 2429,
+      "sha256": "1b3b1b1e7c2ecf250291dd701754db224e565b752b2615b2a64e8421156a4a27"
+    },
+    "observations.md": {
+      "bytes": 14142,
+      "sha256": "534bbb0c0cc34ccdf030bf29a9227f1dec1f473f1bc93b2e776f0e63c7b191ec"
+    },
+    "observe_ipc.py": {
+      "bytes": 9777,
+      "sha256": "65a44a0b89f9055f3336fe0dc85a1475da13b679d6dfb4ab978350f4bf47e0c9"
+    },
+    "README.md": {
+      "bytes": 9126,
+      "sha256": "78c4baebda74ec9a3b98a95c0968185ed463c386789c5189794ec10b82f1e181"
+    },
+    "REPRODUCE.md": {
+      "bytes": 9398,
+      "sha256": "3772789471a4da523ee29b4f7d4411e065ea250239c998d8678753522c9469d5"
+    },
+    "figures/c-extra-writer.png": {
+      "bytes": 212161,
+      "sha256": "7dfb58b170741f31aaf0961af1eb8426781cdc40f91ca766736428896497a238"
+    },
+    "figures/c-powershell-before-last-close.png": {
+      "bytes": 310499,
+      "sha256": "a896ad4a5524ecf84748e9eb5b8ced2549a4841fd8075540fc4dec7c3b385a65"
+    },
+    "figures/c-reader.png": {
+      "bytes": 213512,
+      "sha256": "13f368505d971c98c6376d99f77c1146ed56350fb83cb7c2eb532fd07c033fc6"
+    },
+    "figures/figure-4a.png": {
+      "bytes": 288185,
+      "sha256": "7b19ef20275df48eb34b97d18b1b3a0940d25b730d7a71e0b18b7b05024a658c"
+    },
+    "figures/figure-4b.png": {
+      "bytes": 281025,
+      "sha256": "5e6e43b511066a8068cf3ea1477196b74cc1b511a1b69d8d620709a6c84b40af"
+    },
+    "figures/figure-4c.png": {
+      "bytes": 80098,
+      "sha256": "640b7bda76a7990766802e3ba359afb0d42fd1f61031657cf0b3e9cd8554015c"
+    },
+    "figures/figure-5a.png": {
+      "bytes": 184725,
+      "sha256": "3fc7130b63d25f51bc800063e17c41907ae8ad259478b77b426872f1c99415f8"
+    },
+    "figures/figure-5b.png": {
+      "bytes": 295631,
+      "sha256": "6bea8bfdaaec06f31f5949e081a23d6e98175c5d8c020a5fce07dc11f3c472b7"
+    },
+    "figures/figure-5c.png": {
+      "bytes": 231167,
+      "sha256": "222a1b914999b3aa52056e1245ae3d26572f6ee3589da59f7cd9a812fc7a820d"
+    },
+    "evidence/A/conditions.json": {
+      "bytes": 800,
+      "sha256": "a0e37cacbc354d9cc2eb6040d1e30036f87223ec052f119586ab397884253e8d"
+    },
+    "evidence/A/frames-received.json": {
+      "bytes": 37,
+      "sha256": "f6e5b62fad030f80fe04151097f4c9126c4c8ba33a5e0824bf7736287f1abf80"
+    },
+    "evidence/A/receiver-events.jsonl": {
+      "bytes": 994,
+      "sha256": "edbf910aa43d1943ab4ccdc0d441964744873b913b1c043bb47679b11b72f648"
+    },
+    "evidence/A/receiver-ready.json": {
+      "bytes": 192,
+      "sha256": "91c1acef21dd328e94e4c7ace13e3ee9b3502ded590bdea4854c4664c7028bde"
+    },
+    "evidence/A/receiver-result.json": {
+      "bytes": 113,
+      "sha256": "a371608f0edbc38b3d02522ad8ab027e74c4c7df4814d7a05a36f0bdf6e8083d"
+    },
+    "evidence/A/result.json": {
+      "bytes": 214,
+      "sha256": "f523dec485d6d25eff5221bb461c67f32c4982f7d1a1d0c85d54c3f436bbcd89"
+    },
+    "evidence/A/sender-events.jsonl": {
+      "bytes": 717,
+      "sha256": "049ba0962afccb3cce6a5f408d1c4ac858622934f3f4ffd7112f6c1be25ef94c"
+    },
+    "evidence/A/sender-ready.json": {
+      "bytes": 243,
+      "sha256": "acb3037be45d8dbd5348a1b6f0171cd2a7dfa9795f3da6891ecead0a21f37ec3"
+    },
+    "evidence/A/trace-full.csv.zip": {
+      "bytes": 121758,
+      "sha256": "6b7471f227ccedc90380cb9effc331333cc1fc243526ae6d647ceafaf3a370b5"
+    },
+    "evidence/A/trace-pipe.csv": {
+      "bytes": 733,
+      "sha256": "e6b114d4a8e5ff61198d0c0b4bc149a5bdaec5d340d7d5a45d17c7858a95e2a3"
+    },
+    "evidence/B/conditions.json": {
+      "bytes": 800,
+      "sha256": "df30a54c8dd293d11f4a73f9fa8d29de02c5d5d86d1e4d7066254a137a509f67"
+    },
+    "evidence/B/frames-received.json": {
+      "bytes": 37,
+      "sha256": "004f65818b8a2d9e030257422ffe6adaa5d061f1a3cc732e6e7267ed948ce16c"
+    },
+    "evidence/B/receiver-events.jsonl": {
+      "bytes": 1009,
+      "sha256": "2fd0b90eb3bec876f67b0b5a3517bc57e0126e08f925e28de7c7a23f5d64a3bc"
+    },
+    "evidence/B/receiver-ready.json": {
+      "bytes": 192,
+      "sha256": "68b4bc8c98147cba18421ae24c509c084ea27d2dd705d176b8e00d2c3b991a1b"
+    },
+    "evidence/B/receiver-result.json": {
+      "bytes": 120,
+      "sha256": "c846e5a5d674aa8f81a35ba907f3bffad4e15ec71e7215761328168a9955ebdf"
+    },
+    "evidence/B/result.json": {
+      "bytes": 221,
+      "sha256": "a12c8b1a153fa1c3922818ca714e2d953cfd49c3b71cdd8569013e37010f3f67"
+    },
+    "evidence/B/sender-events.jsonl": {
+      "bytes": 852,
+      "sha256": "7c1afa580dee5bff22cbb7f889c7ea3f823e4c401104c93d813246b20fa83eba"
+    },
+    "evidence/B/sender-ready.json": {
+      "bytes": 243,
+      "sha256": "c095b8533217d45f16038bb8fc60b6aa55a7d38eb4efe6bba3e9e7af7e986e80"
+    },
+    "evidence/B/trace-full.csv.zip": {
+      "bytes": 28445,
+      "sha256": "19e5bcf0777e2132a50af0cb742d63a3590c3401c5919471c89f7513f45de6dd"
+    },
+    "evidence/B/trace-pipe.csv": {
+      "bytes": 833,
+      "sha256": "b71b5c3d48c0ee8dce175a6451d892765378006d8fe08b8db2727e347605ef59"
+    },
+    "evidence/C/conditions.json": {
+      "bytes": 803,
+      "sha256": "1de47712a93ebd3fc90637eb26599db5271ccfb604af7c2b074a1a9b240434a8"
+    },
+    "evidence/C/frames-received.json": {
+      "bytes": 37,
+      "sha256": "05d377bebc7f10f2b6e7718e35e771de9c4d71d2e4d9e633b25a29b6bff2d277"
+    },
+    "evidence/C/receiver-events.jsonl": {
+      "bytes": 994,
+      "sha256": "433cca5c96ce890104a080b28feba167c68835690eabd4e53a8754f7fc6c2175"
+    },
+    "evidence/C/receiver-ready.json": {
+      "bytes": 192,
+      "sha256": "474983efecd8934a15d889aa0f794ab2f745c49caf010b0a665d57bdde33ffcc"
+    },
+    "evidence/C/receiver-result.json": {
+      "bytes": 113,
+      "sha256": "66e373db513b4b7a3e58503d573f20de5b8f38a474f00c5a912a788a57a3b01c"
+    },
+    "evidence/C/result.json": {
+      "bytes": 217,
+      "sha256": "6211d37913573758e91f83d75ad7e894b6bb7afc5fd64f11c6a052c279711575"
+    },
+    "evidence/C/sender-events.jsonl": {
+      "bytes": 1245,
+      "sha256": "a512989950f6ee79611fe5504bd96676273c30e90b89894d008e6a0091a76f18"
+    },
+    "evidence/C/sender-ready.json": {
+      "bytes": 393,
+      "sha256": "dffe3174b49013dde2e2a19c02e30549088a689451a8cc7cff13a921a3c2fd90"
+    },
+    "evidence/C/trace-full.csv.zip": {
+      "bytes": 58446,
+      "sha256": "4bdcefc746c53b31043913f0bdbc67bfa73bdef14069f735a53feaa4c914ebee"
+    },
+    "evidence/C/trace-pipe.csv": {
+      "bytes": 620,
+      "sha256": "4b0400462f9a5d80f67ebedc96d43de5a3b5d02aee54835e06d292dcd20351be"
+    }
+  },
+  "validation": {
+    "pml": "Проверены наличие, размер, сигнатура PML_ и SHA-256. Нативное повторное декодирование не выполнялось; содержательный анализ выполнен по предоставленным полным CSV и сопоставлен со снимками.",
+    "csv": "Сохранены все строки и их порядок; каждое событие отфильтрованных CSV присутствует в полном CSV с учётом кратности.",
+    "images": "Обычная обрезка полос и сохранение исходных пикселей; без генерации и изменения показаний.",
+    "source_hashes_rechecked": true,
+    "expectations_unchanged": true,
+    "screenshots_reviewed": true,
+    "privacy_scan_documents": 35,
+    "all_csv_rows_order_and_fields_verified": true,
+    "images_generated": false,
+    "originals_unchanged": true,
+    "redaction_markers": [
+      "<REPOSITORY>",
+      "<OBSERVATION_ROOT>",
+      "<USERPROFILE>",
+      "<USER_NAME>",
+      "<COMPUTER_NAME>",
+      "<USER_SID>",
+      "<VOLUME_SERIAL>",
+      "<VOLUME_CREATION_TIME>",
+      "Volume{VOLUME_ID}"
+    ],
+    "git_evidence_bytes": "Каталожный .gitattributes запрещает преобразование текстовых байтов; SHA-256 сверяются с Git-объектами, включая исходные CRLF предсказаний."
+  }
+}

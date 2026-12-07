@@ -1,0 +1,5 @@
+{"time": "2026-12-07T16:28:09.687666+03:00", "pid": 36684, "role": "sender", "event": "ready", "writer": {"fd": 3, "handle_hex": "0x2ec", "file_type": 3, "is_pipe": true, "object_name": null, "name_query_status": -1073741767}, "receiver_pid": 63524, "extra_writer": null}
+{"time": "2026-12-07T16:32:44.513583+03:00", "pid": 36684, "role": "sender", "event": "exchange-start"}
+{"time": "2026-12-07T16:32:44.566712+03:00", "pid": 36684, "role": "sender", "event": "two-frames-confirmed"}
+{"time": "2026-12-07T16:33:55.028641+03:00", "pid": 36684, "role": "sender", "event": "write-failure", "error": "WriteFailure('Ошибка записи в канал')", "cause": "OSError(22, 'Invalid argument')", "errno": 22, "winerror": null}
+{"time": "2026-12-07T16:33:55.045620+03:00", "pid": 36684, "role": "sender", "event": "finished", "child_exit": 0}
