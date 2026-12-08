@@ -3,7 +3,7 @@ import pytest
 from sqlalchemy import select
 
 from app.models import Lesson
-from test_schedule_pz02 import lesson_payload, schedule_case
+from tests.test_schedule_pz02 import lesson_payload, schedule_case
 
 
 def snapshot(case):
