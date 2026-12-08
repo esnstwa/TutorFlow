@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<INTEGRATION_CHECKOUT>\scripts\build_component.py", line 248, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<INTEGRATION_CHECKOUT>\scripts\build_component.py", line 243, in main
+    return build_wheel(arguments.out_dir, arguments.work_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<INTEGRATION_CHECKOUT>\scripts\build_component.py", line 189, in build_wheel
+    build = subprocess.run(
+            ^^^^^^^^^^^^^^^
+  File "<PYTHON_STDLIB>\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_STDLIB>\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "<PYTHON_STDLIB>\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] Не удается найти указанный файл

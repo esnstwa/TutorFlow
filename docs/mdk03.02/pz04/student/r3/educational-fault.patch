@@ -1,0 +1,13 @@
+diff --git a/app/student/attachment_storage.py b/app/student/attachment_storage.py
+index 1a26b51..02d5fe0 100644
+--- a/app/student/attachment_storage.py
++++ b/app/student/attachment_storage.py
+@@ -41,7 +41,7 @@ def _owned_file(path: Path):
+         yield opened
+     except BaseException:
+         try:
+-            opened.close()
++            pass  # Учебный дефект: пропущено закрытие файла при ошибке.
+         except BaseException:
+             logger.warning('Student attachment close failed during error handling')
+         raise

@@ -1,0 +1,30 @@
+{
+  "python": "3.12.13 (main, Jun 11 2026, 04:05:29) [MSC v.1944 64 bit (AMD64)]",
+  "os": "Windows-11-10.0.26200-SP0",
+  "versions": {
+    "pytest": "8.4.2",
+    "pydantic": "2.14.1",
+    "sqlalchemy": "2.1.4",
+    "starlette": "1.8.0",
+    "anyio": "4.15.1",
+    "httpx": "0.28.1"
+  },
+  "source_sha": "11f9742cd610e4b7565afe169afbc2399ef452fa",
+  "date": "2026-12-08",
+  "diagnostic_flags": [
+    "-u",
+    "-B",
+    "-X dev",
+    "-W always::ResourceWarning"
+  ],
+  "database": "Существующая tests.conftest: TEST_ENGINE sqlite+pysqlite:///:memory:, StaticPool; два исходных синтетических FileResource и одна добавленная контрольная запись.",
+  "test_script": "tests/test_student_attachment_faults_pz04.py",
+  "test_sha256": "ca4472d2f4c5f2bc0c9bd37fb3d634a06ff5cfb907e097601cccc861de49cfb2",
+  "injection_enabled_by": "TUTORFLOW_ATTACHMENT_FAULTS=1",
+  "source_files": {
+    "app/student/attachment_storage.py": "7d6fc6fd941d83c710009ba0f6613af936972cd88a09175397ffe76a51557a81",
+    "app/student/attachment_upload.py": "c3229c133343634c83bf5332c640fe12fecf3198ae15d6f048740a998b6217ce",
+    "tests/test_student_attachment_storage.py": "a99714ebe10242829ae17b29f6ee86aa93e4d12b03f704cfa227f683a3673515",
+    "pyproject.toml": "39530180bfaeaa987ba9e8896063cc1500427a7cc8b7bc7591e555cff5f85ad5"
+  }
+}

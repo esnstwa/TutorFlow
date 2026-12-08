@@ -1,0 +1,10 @@
+{
+  "integration_base_sha": "4e00f828a6948fe71f7f3072860140d200862790",
+  "test_sha256": "7123a96d89ca3e96bf3c8c21ff89d8be2becd9d60506e528fc2f190eedc84687",
+  "fault_mechanism_sha256": "ca4472d2f4c5f2bc0c9bd37fb3d634a06ff5cfb907e097601cccc861de49cfb2",
+  "application_unchanged": true,
+  "historical_test_blob": "647b34ebdc6a2dd18c1605ebc4139031fa6e2e5b",
+  "node_local": "22.22.2",
+  "postgres_local": "18.3",
+  "ci_environment_note": "Обязательный CI использует Linux, Node 24, PostgreSQL 16 и locked dependencies. Локальные проверки не объявляются CI."
+}

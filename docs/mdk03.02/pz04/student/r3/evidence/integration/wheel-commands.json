@@ -1,0 +1,27 @@
+[
+  {
+    "name": "wheel-build-corrected",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "scripts/build_component.py",
+      "wheel",
+      "--out-dir",
+      "<INTEGRATION_CHECKOUT>-6yogc7x6\\wheel",
+      "--work-dir",
+      "<INTEGRATION_CHECKOUT>-6yogc7x6"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "wheel-runtime",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "scripts/verify_wheel_runtime.py",
+      "--wheel",
+      "<INTEGRATION_CHECKOUT>-6yogc7x6\\wheel\\tutorflow-0.1.0-py3-none-any.whl",
+      "--expected-sha",
+      "4e00f828a694"
+    ],
+    "exit_code": 0
+  }
+]

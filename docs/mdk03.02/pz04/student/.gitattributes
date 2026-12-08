@@ -1,0 +1,4 @@
+r1/** -text whitespace=cr-at-eol
+r2/** -text whitespace=cr-at-eol
+r3-preparation/** -text whitespace=cr-at-eol
+r3/** -text whitespace=cr-at-eol

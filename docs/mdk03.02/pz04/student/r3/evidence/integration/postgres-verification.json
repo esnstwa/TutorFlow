@@ -1,0 +1,91 @@
+[
+  {
+    "name": "pg-create-isolated",
+    "command": [
+      "C:\\Program Files\\PostgreSQL\\18\\bin\\createdb.exe",
+      "-h",
+      "127.0.0.1",
+      "-p",
+      "35534",
+      "-U",
+      "tutorflow",
+      "tutorflow_test"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "pg-upgrade",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "-B",
+      "-m",
+      "alembic",
+      "upgrade",
+      "head"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "pg-heads",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "-B",
+      "-m",
+      "alembic",
+      "heads"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "pg-current",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "-B",
+      "-m",
+      "alembic",
+      "current"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "pg-check",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "-B",
+      "-m",
+      "alembic",
+      "check"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "pg-attachment-tests",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_student_attachment_api.py",
+      "tests/test_student_attachment_storage.py",
+      "--basetemp=<INTEGRATION_CHECKOUT>-6yogc7x6\\pg-test-tmp"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "pg-stop-isolated",
+    "command": [
+      "C:\\Program Files\\PostgreSQL\\18\\bin\\pg_ctl.exe",
+      "-D",
+      "<INTEGRATION_CHECKOUT>-6yogc7x6\\pgdata",
+      "-m",
+      "fast",
+      "-w",
+      "stop"
+    ],
+    "exit_code": 0
+  }
+]

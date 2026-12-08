@@ -1,0 +1,280 @@
+TAP version 13
+# Subtest: registration waits for real success, sends contract once and clears only registration state
+ok 1 - registration waits for real success, sends contract once and clears only registration state
+  ---
+  duration_ms: 12.0337
+  type: 'test'
+  ...
+# Subtest: duplicate email routes to step 3; 422 fields route to their inputs; network stays on password alert
+ok 2 - duplicate email routes to step 3; 422 fields route to their inputs; network stays on password alert
+  ---
+  duration_ms: 13.3554
+  type: 'test'
+  ...
+# Subtest: login submits on form event, guards pending, uses remember and generic 401 then role redirect
+ok 3 - login submits on form event, guards pending, uses remember and generic 401 then role redirect
+  ---
+  duration_ms: 3.5345
+  type: 'test'
+  ...
+# Subtest: student login and registration use the student landing for the server redirect or safe fallback
+ok 4 - student login and registration use the student landing for the server redirect or safe fallback
+  ---
+  duration_ms: 15.2268
+  type: 'test'
+  ...
+# Subtest: unknown hashes are replaced without adding history entries
+ok 5 - unknown hashes are replaced without adding history entries
+  ---
+  duration_ms: 1.8788
+  type: 'test'
+  ...
+# Subtest: invalid password submit explains missing requirements instead of silently failing
+ok 6 - invalid password submit explains missing requirements instead of silently failing
+  ---
+  duration_ms: 2.1573
+  type: 'test'
+  ...
+# Subtest: password input never writes secrets; valid refresh resumes only to password; malformed storage is safe
+ok 7 - password input never writes secrets; valid refresh resumes only to password; malformed storage is safe
+  ---
+  duration_ms: 17.4479
+  type: 'test'
+  ...
+# Subtest: login 422 field messages are text-only; network retry preserves email and re-enables submit
+ok 8 - login 422 field messages are text-only; network retry preserves email and re-enables submit
+  ---
+  duration_ms: 3.4579
+  type: 'test'
+  ...
+# Subtest: legacy secrets purged from both stores; typed whitelist and prerequisites prevent fake success
+ok 9 - legacy secrets purged from both stores; typed whitelist and prerequisites prevent fake success
+  ---
+  duration_ms: 2.5523
+  type: 'test'
+  ...
+# Subtest: forward steps push history; Back/Forward and hash synchronize without loops and focus role
+ok 10 - forward steps push history; Back/Forward and hash synchronize without loops and focus role
+  ---
+  duration_ms: 3.5172
+  type: 'test'
+  ...
+# Subtest: fatal preview clears pending invitation and shows a discard escape
+ok 11 - fatal preview clears pending invitation and shows a discard escape
+  ---
+  duration_ms: 16.3292
+  type: 'test'
+  ...
+# Subtest: discard escapes a fatal preview even when storage cleanup throws
+ok 12 - discard escapes a fatal preview even when storage cleanup throws
+  ---
+  duration_ms: 3.548
+  type: 'test'
+  ...
+# Subtest: discard returns a teacher to dashboard and an anonymous visitor to login
+ok 13 - discard returns a teacher to dashboard and an anonymous visitor to login
+  ---
+  duration_ms: 3.4235
+  type: 'test'
+  ...
+# Subtest: wrong-account preview offers discard without enabling accept
+ok 14 - wrong-account preview offers discard without enabling accept
+  ---
+  duration_ms: 1.9105
+  type: 'test'
+  ...
+# Subtest: accept success navigates once even when sessionStorage cleanup is unavailable
+ok 15 - accept success navigates once even when sessionStorage cleanup is unavailable
+  ---
+  duration_ms: 3.3811
+  type: 'test'
+  ...
+# Subtest: preview 400 cannot leave a fatal pending invitation
+ok 16 - preview 400 cannot leave a fatal pending invitation
+  ---
+  duration_ms: 4.0825
+  type: 'test'
+  ...
+# Subtest: accept 400 clears pending state instead of retrying an invalid invitation
+ok 17 - accept 400 clears pending state instead of retrying an invalid invitation
+  ---
+  duration_ms: 2.4251
+  type: 'test'
+  ...
+# Subtest: preview 404 cannot leave a fatal pending invitation
+ok 18 - preview 404 cannot leave a fatal pending invitation
+  ---
+  duration_ms: 2.4139
+  type: 'test'
+  ...
+# Subtest: accept 404 clears pending state instead of retrying an invalid invitation
+ok 19 - accept 404 clears pending state instead of retrying an invalid invitation
+  ---
+  duration_ms: 2.8675
+  type: 'test'
+  ...
+# Subtest: preview 410 cannot leave a fatal pending invitation
+ok 20 - preview 410 cannot leave a fatal pending invitation
+  ---
+  duration_ms: 2.4881
+  type: 'test'
+  ...
+# Subtest: accept 410 clears pending state instead of retrying an invalid invitation
+ok 21 - accept 410 clears pending state instead of retrying an invalid invitation
+  ---
+  duration_ms: 1.9747
+  type: 'test'
+  ...
+# Subtest: preview 422 cannot leave a fatal pending invitation
+ok 22 - preview 422 cannot leave a fatal pending invitation
+  ---
+  duration_ms: 1.9606
+  type: 'test'
+  ...
+# Subtest: accept 422 clears pending state instead of retrying an invalid invitation
+ok 23 - accept 422 clears pending state instead of retrying an invalid invitation
+  ---
+  duration_ms: 2.0945
+  type: 'test'
+  ...
+# Subtest: preview 403 cannot leave a fatal pending invitation
+ok 24 - preview 403 cannot leave a fatal pending invitation
+  ---
+  duration_ms: 1.6996
+  type: 'test'
+  ...
+# Subtest: accept 403 clears pending state instead of retrying an invalid invitation
+ok 25 - accept 403 clears pending state instead of retrying an invalid invitation
+  ---
+  duration_ms: 2.0701
+  type: 'test'
+  ...
+# Subtest: anonymous auth preserves pending invitation for retry
+ok 26 - anonymous auth preserves pending invitation for retry
+  ---
+  duration_ms: 1.9111
+  type: 'test'
+  ...
+# Subtest: preview unauthorized preserves pending invitation for retry
+ok 27 - preview unauthorized preserves pending invitation for retry
+  ---
+  duration_ms: 2.1495
+  type: 'test'
+  ...
+# Subtest: preview network failure preserves pending invitation for retry
+ok 28 - preview network failure preserves pending invitation for retry
+  ---
+  duration_ms: 3.5423
+  type: 'test'
+  ...
+# Subtest: preview server failure preserves pending invitation for retry
+ok 29 - preview server failure preserves pending invitation for retry
+  ---
+  duration_ms: 10.997
+  type: 'test'
+  ...
+# Subtest: accept unauthorized preserves pending invitation and permits retry
+ok 30 - accept unauthorized preserves pending invitation and permits retry
+  ---
+  duration_ms: 3.4904
+  type: 'test'
+  ...
+# Subtest: accept network failure preserves pending invitation and permits retry
+ok 31 - accept network failure preserves pending invitation and permits retry
+  ---
+  duration_ms: 1.9522
+  type: 'test'
+  ...
+# Subtest: accept success clears pending and uses the normal student destination
+ok 32 - accept success clears pending and uses the normal student destination
+  ---
+  duration_ms: 1.8192
+  type: 'test'
+  ...
+# Subtest: a student can accept the original invitation link when storage writes fail
+ok 33 - a student can accept the original invitation link when storage writes fail
+  ---
+  duration_ms: 3.0324
+  type: 'test'
+  ...
+# Subtest: a guest with blocked storage can sign in and is told to reopen the original link
+ok 34 - a guest with blocked storage can sign in and is told to reopen the original link
+  ---
+  duration_ms: 2.2389
+  type: 'test'
+  ...
+# Subtest: invite template exposes discard using the existing dashboard button style
+ok 35 - invite template exposes discard using the existing dashboard button style
+  ---
+  duration_ms: 0.9436
+  type: 'test'
+  ...
+# Subtest: student landing and homework never redirect automatically to a pending invitation
+ok 36 - student landing and homework never redirect automatically to a pending invitation
+  ---
+  duration_ms: 2.225
+  type: 'test'
+  ...
+# Subtest: connect rejects empty, malformed and foreign links without an API request
+ok 37 - connect rejects empty, malformed and foreign links without an API request
+  ---
+  duration_ms: 2.3594
+  type: 'test'
+  ...
+# Subtest: connect previews pasted or saved tokens, then opens local confirmation without accepting
+ok 38 - connect previews pasted or saved tokens, then opens local confirmation without accepting
+  ---
+  duration_ms: 2.8695
+  type: 'test'
+  ...
+# Subtest: connect clears invalid saved tokens, but permits retries on service failures
+ok 39 - connect clears invalid saved tokens, but permits retries on service failures
+  ---
+  duration_ms: 3.5593
+  type: 'test'
+  ...
+# Subtest: invalid pending state cannot redirect and teacher cabinet stays independent
+ok 40 - invalid pending state cannot redirect and teacher cabinet stays independent
+  ---
+  duration_ms: 3.1003
+  type: 'test'
+  ...
+# Subtest: assignment switching keeps the file selection and text in each draft
+ok 41 - assignment switching keeps the file selection and text in each draft
+  ---
+  duration_ms: 12.7636
+  type: 'test'
+  ...
+# Subtest: assignment search keeps attachments through another task and an empty result
+ok 42 - assignment search keeps attachments through another task and an empty result
+  ---
+  duration_ms: 6.1474
+  type: 'test'
+  ...
+# Subtest: assignment search synchronizes the URL with the selected card
+ok 43 - assignment search synchronizes the URL with the selected card
+  ---
+  duration_ms: 3.7599
+  type: 'test'
+  ...
+# Subtest: assignment back and forward restore the URL without rewriting history
+ok 44 - assignment back and forward restore the URL without rewriting history
+  ---
+  duration_ms: 8.0665
+  type: 'test'
+  ...
+# Subtest: dashboard requests current data on open and rechecks only while visible
+ok 45 - dashboard requests current data on open and rechecks only while visible
+  ---
+  duration_ms: 4.3099
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 302.2866

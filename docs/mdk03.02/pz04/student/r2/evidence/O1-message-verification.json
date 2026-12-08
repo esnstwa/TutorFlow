@@ -1,0 +1,22 @@
+{
+  "source_sha": "11f9742cd610e4b7565afe169afbc2399ef452fa",
+  "method": "Сверка исходного JSON со статически прочитанной реализацией; повторного запуска О1 не было.",
+  "original_O1_json_sha256": "6a05b73816570d21cfcdbbcb75c24a0e98e9ab867b5850bdd9ae816e7aa0a79f",
+  "recorded_exception": "FileStorageError",
+  "recorded_str": "Не удалось сохранить вложение",
+  "recorded_status_code": 503,
+  "storage_raise_line": 105,
+  "exception_class_lines": [
+    17,
+    23
+  ],
+  "str_explanation": "FileStorageError сохраняет detail и вызывает Exception.__init__(detail); собственного __str__ нет, поэтому записанный str(exception) совпадает с detail.",
+  "checks": {
+    "message_matches_pinned_code": true,
+    "status_code_is_503": true,
+    "synthetic_private_message_absent": true,
+    "no_filesystem_paths": true,
+    "http_not_executed": true
+  },
+  "conclusion": "Безопасное сообщение соответствует контракту; 503 — поле исключения, не измеренный HTTP-ответ. Полноценная безопасность HTTP и журналов приложения этим не утверждается."
+}

@@ -1,0 +1,10 @@
+SHA 11f9742cd610e4b7565afe169afbc2399ef452fa
+CONFIG 3.12.13 Windows-11-10.0.26200-SP0 dev_mode=True ResourceWarning=always 3 batches x 30 cycles; warmup=5; payload=65536 bytes
+DEPENDENCIES {"pytest": "8.4.2", "pydantic": "2.14.1", "email-validator": "2.3.0", "sqlalchemy": "2.1.4", "fastapi": "0.143.2", "starlette": "1.8.0", "anyio": "4.15.1", "httpx": "0.28.1", "uvicorn": "0.54.0", "psycopg": "3.3.6", "argon2-cffi": "25.1.0"}
+PHASE | PID | HANDLE | THREAD | WS MiB | PRIVATE MiB | CPU s | CLOSED/OPENED | POOL | DIR
+idle_after_warmup | 65384 | 235 | 10 | 80.418 | 63.660 | 2.203125 | 10/10 | 0 | 0
+idle_after_batch_1 | 65384 | 235 | 10 | 80.465 | 63.660 | 3.578125 | 70/70 | 0 | 0
+idle_after_batch_2 | 65384 | 235 | 10 | 80.465 | 63.660 | 4.750000 | 130/130 | 0 | 0
+idle_after_batch_3 | 65384 | 235 | 10 | 81.820 | 63.660 | 6.000000 | 190/190 | 0 | 0
+after_worker_shutdown_and_engine_dispose | 65384 | 227 | 9 | 81.812 | 63.605 | 6.125000 | 190/190 | 0 | 0
+RESULT PASS ResourceWarning=0 {"success": 190, "empty_422": 95, "real_files_opened": 190, "real_files_closed": 190} temporary_directory_removed=True

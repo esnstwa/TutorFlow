@@ -1,0 +1,16 @@
+{
+  "source_directory_name": "20261208-132528-234",
+  "product_sha": "02200bdea6b85bb4d6c4260888f6d024c6dad103",
+  "test_sha256": "7123a96d89ca3e96bf3c8c21ff89d8be2becd9d60506e528fc2f190eedc84687",
+  "source_files": {
+    "disconnect.json": "198871367ec7812c756aa7da614bedfae20478e165476eb83c6e1e1b12d3391d",
+    "console.txt": "9640f320ac6a9b13446d603dab40e97ca49e963871f5410318ecc5f49cf1b69b"
+  },
+  "figure_sha256": "e820870b708460297376e2139585676116864f26b6f1025897c22383bdb1e121",
+  "console_conversion": "utf-16 → UTF-8; переводы строк нормализованы; сообщения и значения сохранены.",
+  "figure_conversion": "Нет: копия PNG побайтово совпадает с оригиналом.",
+  "matching": "Команда/версия на рисунке, диагностические строки, FAIL, ResourceWarning и результат уборки соответствуют JSON и журналу.",
+  "powershell_note": "NativeCommandError на снимке — оформление PowerShell для stderr предупреждения приложения. Причина pytest FAIL — assert closed=False, не ошибка конфигурации или уборки.",
+  "exit_code_source": "Код 1 показан на утверждённом рисунке выводом $LASTEXITCODE; в JSON не записывался.",
+  "ownership": "Самостоятельный прогон и утверждённый рисунок предоставлены Ксенией Ивановой."
+}

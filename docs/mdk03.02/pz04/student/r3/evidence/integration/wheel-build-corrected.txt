@@ -1,0 +1,478 @@
+BUILD_OK artifact=<INTEGRATION_CHECKOUT>-6yogc7x6\wheel\tutorflow-0.1.0-py3-none-any.whl version=0.1.0 git_sha=4e00f828a694 packaged_files=5
+Building wheel...
+running egg_info
+creating tutorflow.egg-info
+writing tutorflow.egg-info\PKG-INFO
+writing dependency_links to tutorflow.egg-info\dependency_links.txt
+writing requirements to tutorflow.egg-info\requires.txt
+writing top-level names to tutorflow.egg-info\top_level.txt
+writing manifest file 'tutorflow.egg-info\SOURCES.txt'
+reading manifest file 'tutorflow.egg-info\SOURCES.txt'
+writing manifest file 'tutorflow.egg-info\SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+creating build\lib\app
+copying app\main.py -> build\lib\app
+copying app\materials.py -> build\lib\app
+copying app\material_storage_audit.py -> build\lib\app
+copying app\models.py -> build\lib\app
+copying app\seed.py -> build\lib\app
+copying app\services.py -> build\lib\app
+copying app\storage.py -> build\lib\app
+copying app\__init__.py -> build\lib\app
+creating build\lib\app\auth
+copying app\auth\csrf.py -> build\lib\app\auth
+copying app\auth\models.py -> build\lib\app\auth
+copying app\auth\passwords.py -> build\lib\app\auth
+copying app\auth\router.py -> build\lib\app\auth
+copying app\auth\schemas.py -> build\lib\app\auth
+copying app\auth\sessions.py -> build\lib\app\auth
+copying app\auth\__init__.py -> build\lib\app\auth
+creating build\lib\app\core
+copying app\core\auth.py -> build\lib\app\core
+copying app\core\config.py -> build\lib\app\core
+copying app\core\database.py -> build\lib\app\core
+copying app\core\runtime_diagnostics.py -> build\lib\app\core
+copying app\core\security.py -> build\lib\app\core
+copying app\core\__init__.py -> build\lib\app\core
+creating build\lib\app\homework
+copying app\homework\schemas.py -> build\lib\app\homework
+copying app\homework\service.py -> build\lib\app\homework
+copying app\homework\__init__.py -> build\lib\app\homework
+creating build\lib\app\integrations
+copying app\integrations\google_calendar.py -> build\lib\app\integrations
+copying app\integrations\__init__.py -> build\lib\app\integrations
+creating build\lib\app\schedule
+copying app\schedule\calendar.py -> build\lib\app\schedule
+copying app\schedule\calendar_ipc.py -> build\lib\app\schedule
+copying app\schedule\sqlalchemy_source.py -> build\lib\app\schedule
+copying app\schedule\__init__.py -> build\lib\app\schedule
+creating build\lib\app\student
+copying app\student\assignments.py -> build\lib\app\student
+copying app\student\attachment_storage.py -> build\lib\app\student
+copying app\student\attachment_upload.py -> build\lib\app\student
+copying app\student\router.py -> build\lib\app\student
+copying app\student\schemas.py -> build\lib\app\student
+copying app\student\service.py -> build\lib\app\student
+copying app\student\__init__.py -> build\lib\app\student
+creating build\lib\app\students
+copying app\students\models.py -> build\lib\app\students
+copying app\students\router.py -> build\lib\app\students
+copying app\students\schemas.py -> build\lib\app\students
+copying app\students\service.py -> build\lib\app\students
+copying app\students\__init__.py -> build\lib\app\students
+creating build\lib\app\users
+copying app\users\exceptions.py -> build\lib\app\users
+copying app\users\models.py -> build\lib\app\users
+copying app\users\schemas.py -> build\lib\app\users
+copying app\users\service.py -> build\lib\app\users
+copying app\users\__init__.py -> build\lib\app\users
+creating build\lib\app\web
+copying app\web\navigation.py -> build\lib\app\web
+copying app\web\router.py -> build\lib\app\web
+copying app\web\templating.py -> build\lib\app\web
+copying app\web\__init__.py -> build\lib\app\web
+running egg_info
+writing tutorflow.egg-info\PKG-INFO
+writing dependency_links to tutorflow.egg-info\dependency_links.txt
+writing requirements to tutorflow.egg-info\requires.txt
+writing top-level names to tutorflow.egg-info\top_level.txt
+reading manifest file 'tutorflow.egg-info\SOURCES.txt'
+writing manifest file 'tutorflow.egg-info\SOURCES.txt'
+copying app\build-info.json -> build\lib\app
+creating build\lib\app\web\templates
+copying app\web\templates\base.html -> build\lib\app\web\templates
+copying app\web\templates\student_layout.html -> build\lib\app\web\templates
+copying app\web\templates\teacher_layout.html -> build\lib\app\web\templates
+creating build\lib\app\web\templates\components
+copying app\web\templates\components\assignment_status.html -> build\lib\app\web\templates\components
+copying app\web\templates\components\dashboard_icons.html -> build\lib\app\web\templates\components
+copying app\web\templates\components\footer.html -> build\lib\app\web\templates\components
+copying app\web\templates\components\homework_modal.html -> build\lib\app\web\templates\components
+copying app\web\templates\components\student_header.html -> build\lib\app\web\templates\components
+copying app\web\templates\components\student_navigation.html -> build\lib\app\web\templates\components
+copying app\web\templates\components\student_week.html -> build\lib\app\web\templates\components
+creating build\lib\app\web\templates\pages
+copying app\web\templates\pages\assignment.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\assignments.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\dashboard.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\dialog.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\invite.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\landing.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\lesson.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\login.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\materials.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\notifications.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\profile.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\register.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\schedule.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\settings.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\students.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\student_connect.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\student_dashboard.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\student_homework.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\student_homeworks.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\student_profile.html -> build\lib\app\web\templates\pages
+copying app\web\templates\pages\submission.html -> build\lib\app\web\templates\pages
+creating build\lib\app\web\static\css
+copying app\web\static\css\base.css -> build\lib\app\web\static\css
+copying app\web\static\css\dashboard.css -> build\lib\app\web\static\css
+copying app\web\static\css\footer.css -> build\lib\app\web\static\css
+copying app\web\static\css\headers.css -> build\lib\app\web\static\css
+copying app\web\static\css\homework.css -> build\lib\app\web\static\css
+copying app\web\static\css\landing.css -> build\lib\app\web\static\css
+copying app\web\static\css\login.css -> build\lib\app\web\static\css
+copying app\web\static\css\materials.css -> build\lib\app\web\static\css
+copying app\web\static\css\register.css -> build\lib\app\web\static\css
+copying app\web\static\css\schedule.css -> build\lib\app\web\static\css
+copying app\web\static\css\student-assignments.css -> build\lib\app\web\static\css
+copying app\web\static\css\student-cabinet.css -> build\lib\app\web\static\css
+copying app\web\static\css\student-connect.css -> build\lib\app\web\static\css
+copying app\web\static\css\student-study.css -> build\lib\app\web\static\css
+copying app\web\static\css\tokens.css -> build\lib\app\web\static\css
+creating build\lib\app\web\static\images\augustin
+copying app\web\static\images\augustin\augustin-confused.webp -> build\lib\app\web\static\images\augustin
+copying app\web\static\images\augustin\augustin-excited.webp -> build\lib\app\web\static\images\augustin
+copying app\web\static\images\augustin\augustin-eyes-closed.webp -> build\lib\app\web\static\images\augustin
+copying app\web\static\images\augustin\augustin-focused.webp -> build\lib\app\web\static\images\augustin
+copying app\web\static\images\augustin\augustin-happy.webp -> build\lib\app\web\static\images\augustin
+copying app\web\static\images\augustin\augustin-neutral.webp -> build\lib\app\web\static\images\augustin
+copying app\web\static\images\augustin\augustin-peeking.webp -> build\lib\app\web\static\images\augustin
+copying app\web\static\images\augustin\augustin-thinking.webp -> build\lib\app\web\static\images\augustin
+creating build\lib\app\web\static\images\features
+copying app\web\static\images\features\feature-homework.webp -> build\lib\app\web\static\images\features
+copying app\web\static\images\features\feature-next-lesson.webp -> build\lib\app\web\static\images\features
+copying app\web\static\images\features\feature-review.webp -> build\lib\app\web\static\images\features
+copying app\web\static\images\features\feature-schedule.webp -> build\lib\app\web\static\images\features
+copying app\web\static\images\features\feature-submit-work.webp -> build\lib\app\web\static\images\features
+creating build\lib\app\web\static\images\registration
+copying app\web\static\images\registration\augustin-student-complete.png -> build\lib\app\web\static\images\registration
+copying app\web\static\images\registration\augustin-student-role.webp -> build\lib\app\web\static\images\registration
+copying app\web\static\images\registration\augustin-teacher-complete.webp -> build\lib\app\web\static\images\registration
+copying app\web\static\images\registration\augustin-teacher-role.webp -> build\lib\app\web\static\images\registration
+creating build\lib\app\web\static\images\registration\route
+copying app\web\static\images\registration\route\augustin-happy.webp -> build\lib\app\web\static\images\registration\route
+copying app\web\static\images\registration\route\augustin-idle.webp -> build\lib\app\web\static\images\registration\route
+creating build\lib\app\web\static\js
+copying app\web\static\js\dashboard.js -> build\lib\app\web\static\js
+copying app\web\static\js\homework.js -> build\lib\app\web\static\js
+copying app\web\static\js\landing.js -> build\lib\app\web\static\js
+copying app\web\static\js\login.js -> build\lib\app\web\static\js
+copying app\web\static\js\materials.js -> build\lib\app\web\static\js
+copying app\web\static\js\register-route.js -> build\lib\app\web\static\js
+copying app\web\static\js\register.js -> build\lib\app\web\static\js
+copying app\web\static\js\schedule.js -> build\lib\app\web\static\js
+copying app\web\static\js\session.js -> build\lib\app\web\static\js
+copying app\web\static\js\student-assignments.js -> build\lib\app\web\static\js
+copying app\web\static\js\student-dashboard.js -> build\lib\app\web\static\js
+copying app\web\static\js\student-lifecycle.js -> build\lib\app\web\static\js
+creating build\lib\app\web\static\vendor\gsap
+copying app\web\static\vendor\gsap\gsap.min.js -> build\lib\app\web\static\vendor\gsap
+copying app\web\static\vendor\gsap\LICENSE.txt -> build\lib\app\web\static\vendor\gsap
+copying app\web\static\vendor\gsap\README.md -> build\lib\app\web\static\vendor\gsap
+copying app\web\static\vendor\gsap\ScrollTrigger.min.js -> build\lib\app\web\static\vendor\gsap
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\app
+creating build\bdist.win-amd64\wheel\app\auth
+copying build\lib\app\auth\csrf.py -> build\bdist.win-amd64\wheel\.\app\auth
+copying build\lib\app\auth\models.py -> build\bdist.win-amd64\wheel\.\app\auth
+copying build\lib\app\auth\passwords.py -> build\bdist.win-amd64\wheel\.\app\auth
+copying build\lib\app\auth\router.py -> build\bdist.win-amd64\wheel\.\app\auth
+copying build\lib\app\auth\schemas.py -> build\bdist.win-amd64\wheel\.\app\auth
+copying build\lib\app\auth\sessions.py -> build\bdist.win-amd64\wheel\.\app\auth
+copying build\lib\app\auth\__init__.py -> build\bdist.win-amd64\wheel\.\app\auth
+copying build\lib\app\build-info.json -> build\bdist.win-amd64\wheel\.\app
+creating build\bdist.win-amd64\wheel\app\core
+copying build\lib\app\core\auth.py -> build\bdist.win-amd64\wheel\.\app\core
+copying build\lib\app\core\config.py -> build\bdist.win-amd64\wheel\.\app\core
+copying build\lib\app\core\database.py -> build\bdist.win-amd64\wheel\.\app\core
+copying build\lib\app\core\runtime_diagnostics.py -> build\bdist.win-amd64\wheel\.\app\core
+copying build\lib\app\core\security.py -> build\bdist.win-amd64\wheel\.\app\core
+copying build\lib\app\core\__init__.py -> build\bdist.win-amd64\wheel\.\app\core
+creating build\bdist.win-amd64\wheel\app\homework
+copying build\lib\app\homework\schemas.py -> build\bdist.win-amd64\wheel\.\app\homework
+copying build\lib\app\homework\service.py -> build\bdist.win-amd64\wheel\.\app\homework
+copying build\lib\app\homework\__init__.py -> build\bdist.win-amd64\wheel\.\app\homework
+creating build\bdist.win-amd64\wheel\app\integrations
+copying build\lib\app\integrations\google_calendar.py -> build\bdist.win-amd64\wheel\.\app\integrations
+copying build\lib\app\integrations\__init__.py -> build\bdist.win-amd64\wheel\.\app\integrations
+copying build\lib\app\main.py -> build\bdist.win-amd64\wheel\.\app
+copying build\lib\app\materials.py -> build\bdist.win-amd64\wheel\.\app
+copying build\lib\app\material_storage_audit.py -> build\bdist.win-amd64\wheel\.\app
+copying build\lib\app\models.py -> build\bdist.win-amd64\wheel\.\app
+creating build\bdist.win-amd64\wheel\app\schedule
+copying build\lib\app\schedule\calendar.py -> build\bdist.win-amd64\wheel\.\app\schedule
+copying build\lib\app\schedule\calendar_ipc.py -> build\bdist.win-amd64\wheel\.\app\schedule
+copying build\lib\app\schedule\sqlalchemy_source.py -> build\bdist.win-amd64\wheel\.\app\schedule
+copying build\lib\app\schedule\__init__.py -> build\bdist.win-amd64\wheel\.\app\schedule
+copying build\lib\app\seed.py -> build\bdist.win-amd64\wheel\.\app
+copying build\lib\app\services.py -> build\bdist.win-amd64\wheel\.\app
+copying build\lib\app\storage.py -> build\bdist.win-amd64\wheel\.\app
+creating build\bdist.win-amd64\wheel\app\student
+copying build\lib\app\student\assignments.py -> build\bdist.win-amd64\wheel\.\app\student
+copying build\lib\app\student\attachment_storage.py -> build\bdist.win-amd64\wheel\.\app\student
+copying build\lib\app\student\attachment_upload.py -> build\bdist.win-amd64\wheel\.\app\student
+copying build\lib\app\student\router.py -> build\bdist.win-amd64\wheel\.\app\student
+copying build\lib\app\student\schemas.py -> build\bdist.win-amd64\wheel\.\app\student
+copying build\lib\app\student\service.py -> build\bdist.win-amd64\wheel\.\app\student
+copying build\lib\app\student\__init__.py -> build\bdist.win-amd64\wheel\.\app\student
+creating build\bdist.win-amd64\wheel\app\students
+copying build\lib\app\students\models.py -> build\bdist.win-amd64\wheel\.\app\students
+copying build\lib\app\students\router.py -> build\bdist.win-amd64\wheel\.\app\students
+copying build\lib\app\students\schemas.py -> build\bdist.win-amd64\wheel\.\app\students
+copying build\lib\app\students\service.py -> build\bdist.win-amd64\wheel\.\app\students
+copying build\lib\app\students\__init__.py -> build\bdist.win-amd64\wheel\.\app\students
+creating build\bdist.win-amd64\wheel\app\users
+copying build\lib\app\users\exceptions.py -> build\bdist.win-amd64\wheel\.\app\users
+copying build\lib\app\users\models.py -> build\bdist.win-amd64\wheel\.\app\users
+copying build\lib\app\users\schemas.py -> build\bdist.win-amd64\wheel\.\app\users
+copying build\lib\app\users\service.py -> build\bdist.win-amd64\wheel\.\app\users
+copying build\lib\app\users\__init__.py -> build\bdist.win-amd64\wheel\.\app\users
+creating build\bdist.win-amd64\wheel\app\web
+copying build\lib\app\web\navigation.py -> build\bdist.win-amd64\wheel\.\app\web
+copying build\lib\app\web\router.py -> build\bdist.win-amd64\wheel\.\app\web
+creating build\bdist.win-amd64\wheel\app\web\static
+creating build\bdist.win-amd64\wheel\app\web\static\css
+copying build\lib\app\web\static\css\base.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\dashboard.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\footer.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\headers.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\homework.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\landing.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\login.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\materials.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\register.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\schedule.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\student-assignments.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\student-cabinet.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\student-connect.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\student-study.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+copying build\lib\app\web\static\css\tokens.css -> build\bdist.win-amd64\wheel\.\app\web\static\css
+creating build\bdist.win-amd64\wheel\app\web\static\images
+creating build\bdist.win-amd64\wheel\app\web\static\images\augustin
+copying build\lib\app\web\static\images\augustin\augustin-confused.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\augustin
+copying build\lib\app\web\static\images\augustin\augustin-excited.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\augustin
+copying build\lib\app\web\static\images\augustin\augustin-eyes-closed.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\augustin
+copying build\lib\app\web\static\images\augustin\augustin-focused.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\augustin
+copying build\lib\app\web\static\images\augustin\augustin-happy.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\augustin
+copying build\lib\app\web\static\images\augustin\augustin-neutral.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\augustin
+copying build\lib\app\web\static\images\augustin\augustin-peeking.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\augustin
+copying build\lib\app\web\static\images\augustin\augustin-thinking.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\augustin
+creating build\bdist.win-amd64\wheel\app\web\static\images\features
+copying build\lib\app\web\static\images\features\feature-homework.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\features
+copying build\lib\app\web\static\images\features\feature-next-lesson.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\features
+copying build\lib\app\web\static\images\features\feature-review.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\features
+copying build\lib\app\web\static\images\features\feature-schedule.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\features
+copying build\lib\app\web\static\images\features\feature-submit-work.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\features
+creating build\bdist.win-amd64\wheel\app\web\static\images\registration
+copying build\lib\app\web\static\images\registration\augustin-student-complete.png -> build\bdist.win-amd64\wheel\.\app\web\static\images\registration
+copying build\lib\app\web\static\images\registration\augustin-student-role.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\registration
+copying build\lib\app\web\static\images\registration\augustin-teacher-complete.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\registration
+copying build\lib\app\web\static\images\registration\augustin-teacher-role.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\registration
+creating build\bdist.win-amd64\wheel\app\web\static\images\registration\route
+copying build\lib\app\web\static\images\registration\route\augustin-happy.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\registration\route
+copying build\lib\app\web\static\images\registration\route\augustin-idle.webp -> build\bdist.win-amd64\wheel\.\app\web\static\images\registration\route
+creating build\bdist.win-amd64\wheel\app\web\static\js
+copying build\lib\app\web\static\js\dashboard.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+copying build\lib\app\web\static\js\homework.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+copying build\lib\app\web\static\js\landing.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+copying build\lib\app\web\static\js\login.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+copying build\lib\app\web\static\js\materials.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+copying build\lib\app\web\static\js\register-route.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+copying build\lib\app\web\static\js\register.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+copying build\lib\app\web\static\js\schedule.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+copying build\lib\app\web\static\js\session.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+copying build\lib\app\web\static\js\student-assignments.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+copying build\lib\app\web\static\js\student-dashboard.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+copying build\lib\app\web\static\js\student-lifecycle.js -> build\bdist.win-amd64\wheel\.\app\web\static\js
+creating build\bdist.win-amd64\wheel\app\web\static\vendor
+creating build\bdist.win-amd64\wheel\app\web\static\vendor\gsap
+copying build\lib\app\web\static\vendor\gsap\gsap.min.js -> build\bdist.win-amd64\wheel\.\app\web\static\vendor\gsap
+copying build\lib\app\web\static\vendor\gsap\LICENSE.txt -> build\bdist.win-amd64\wheel\.\app\web\static\vendor\gsap
+copying build\lib\app\web\static\vendor\gsap\README.md -> build\bdist.win-amd64\wheel\.\app\web\static\vendor\gsap
+copying build\lib\app\web\static\vendor\gsap\ScrollTrigger.min.js -> build\bdist.win-amd64\wheel\.\app\web\static\vendor\gsap
+creating build\bdist.win-amd64\wheel\app\web\templates
+copying build\lib\app\web\templates\base.html -> build\bdist.win-amd64\wheel\.\app\web\templates
+creating build\bdist.win-amd64\wheel\app\web\templates\components
+copying build\lib\app\web\templates\components\assignment_status.html -> build\bdist.win-amd64\wheel\.\app\web\templates\components
+copying build\lib\app\web\templates\components\dashboard_icons.html -> build\bdist.win-amd64\wheel\.\app\web\templates\components
+copying build\lib\app\web\templates\components\footer.html -> build\bdist.win-amd64\wheel\.\app\web\templates\components
+copying build\lib\app\web\templates\components\homework_modal.html -> build\bdist.win-amd64\wheel\.\app\web\templates\components
+copying build\lib\app\web\templates\components\student_header.html -> build\bdist.win-amd64\wheel\.\app\web\templates\components
+copying build\lib\app\web\templates\components\student_navigation.html -> build\bdist.win-amd64\wheel\.\app\web\templates\components
+copying build\lib\app\web\templates\components\student_week.html -> build\bdist.win-amd64\wheel\.\app\web\templates\components
+creating build\bdist.win-amd64\wheel\app\web\templates\pages
+copying build\lib\app\web\templates\pages\assignment.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\assignments.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\dashboard.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\dialog.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\invite.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\landing.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\lesson.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\login.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\materials.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\notifications.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\profile.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\register.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\schedule.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\settings.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\students.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\student_connect.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\student_dashboard.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\student_homework.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\student_homeworks.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\student_profile.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\pages\submission.html -> build\bdist.win-amd64\wheel\.\app\web\templates\pages
+copying build\lib\app\web\templates\student_layout.html -> build\bdist.win-amd64\wheel\.\app\web\templates
+copying build\lib\app\web\templates\teacher_layout.html -> build\bdist.win-amd64\wheel\.\app\web\templates
+copying build\lib\app\web\templating.py -> build\bdist.win-amd64\wheel\.\app\web
+copying build\lib\app\web\__init__.py -> build\bdist.win-amd64\wheel\.\app\web
+copying build\lib\app\__init__.py -> build\bdist.win-amd64\wheel\.\app
+running install_egg_info
+Copying tutorflow.egg-info to build\bdist.win-amd64\wheel\.\tutorflow-0.1.0-py3.14.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\tutorflow-0.1.0.dist-info\WHEEL
+creating '<INTEGRATION_CHECKOUT>-6yogc7x6\\wheel\\.tmp-ic37b70m\\tutorflow-0.1.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'app/__init__.py'
+adding 'app/build-info.json'
+adding 'app/main.py'
+adding 'app/material_storage_audit.py'
+adding 'app/materials.py'
+adding 'app/models.py'
+adding 'app/seed.py'
+adding 'app/services.py'
+adding 'app/storage.py'
+adding 'app/auth/__init__.py'
+adding 'app/auth/csrf.py'
+adding 'app/auth/models.py'
+adding 'app/auth/passwords.py'
+adding 'app/auth/router.py'
+adding 'app/auth/schemas.py'
+adding 'app/auth/sessions.py'
+adding 'app/core/__init__.py'
+adding 'app/core/auth.py'
+adding 'app/core/config.py'
+adding 'app/core/database.py'
+adding 'app/core/runtime_diagnostics.py'
+adding 'app/core/security.py'
+adding 'app/homework/__init__.py'
+adding 'app/homework/schemas.py'
+adding 'app/homework/service.py'
+adding 'app/integrations/__init__.py'
+adding 'app/integrations/google_calendar.py'
+adding 'app/schedule/__init__.py'
+adding 'app/schedule/calendar.py'
+adding 'app/schedule/calendar_ipc.py'
+adding 'app/schedule/sqlalchemy_source.py'
+adding 'app/student/__init__.py'
+adding 'app/student/assignments.py'
+adding 'app/student/attachment_storage.py'
+adding 'app/student/attachment_upload.py'
+adding 'app/student/router.py'
+adding 'app/student/schemas.py'
+adding 'app/student/service.py'
+adding 'app/students/__init__.py'
+adding 'app/students/models.py'
+adding 'app/students/router.py'
+adding 'app/students/schemas.py'
+adding 'app/students/service.py'
+adding 'app/users/__init__.py'
+adding 'app/users/exceptions.py'
+adding 'app/users/models.py'
+adding 'app/users/schemas.py'
+adding 'app/users/service.py'
+adding 'app/web/__init__.py'
+adding 'app/web/navigation.py'
+adding 'app/web/router.py'
+adding 'app/web/templating.py'
+adding 'app/web/static/css/base.css'
+adding 'app/web/static/css/dashboard.css'
+adding 'app/web/static/css/footer.css'
+adding 'app/web/static/css/headers.css'
+adding 'app/web/static/css/homework.css'
+adding 'app/web/static/css/landing.css'
+adding 'app/web/static/css/login.css'
+adding 'app/web/static/css/materials.css'
+adding 'app/web/static/css/register.css'
+adding 'app/web/static/css/schedule.css'
+adding 'app/web/static/css/student-assignments.css'
+adding 'app/web/static/css/student-cabinet.css'
+adding 'app/web/static/css/student-connect.css'
+adding 'app/web/static/css/student-study.css'
+adding 'app/web/static/css/tokens.css'
+adding 'app/web/static/images/augustin/augustin-confused.webp'
+adding 'app/web/static/images/augustin/augustin-excited.webp'
+adding 'app/web/static/images/augustin/augustin-eyes-closed.webp'
+adding 'app/web/static/images/augustin/augustin-focused.webp'
+adding 'app/web/static/images/augustin/augustin-happy.webp'
+adding 'app/web/static/images/augustin/augustin-neutral.webp'
+adding 'app/web/static/images/augustin/augustin-peeking.webp'
+adding 'app/web/static/images/augustin/augustin-thinking.webp'
+adding 'app/web/static/images/features/feature-homework.webp'
+adding 'app/web/static/images/features/feature-next-lesson.webp'
+adding 'app/web/static/images/features/feature-review.webp'
+adding 'app/web/static/images/features/feature-schedule.webp'
+adding 'app/web/static/images/features/feature-submit-work.webp'
+adding 'app/web/static/images/registration/augustin-student-complete.png'
+adding 'app/web/static/images/registration/augustin-student-role.webp'
+adding 'app/web/static/images/registration/augustin-teacher-complete.webp'
+adding 'app/web/static/images/registration/augustin-teacher-role.webp'
+adding 'app/web/static/images/registration/route/augustin-happy.webp'
+adding 'app/web/static/images/registration/route/augustin-idle.webp'
+adding 'app/web/static/js/dashboard.js'
+adding 'app/web/static/js/homework.js'
+adding 'app/web/static/js/landing.js'
+adding 'app/web/static/js/login.js'
+adding 'app/web/static/js/materials.js'
+adding 'app/web/static/js/register-route.js'
+adding 'app/web/static/js/register.js'
+adding 'app/web/static/js/schedule.js'
+adding 'app/web/static/js/session.js'
+adding 'app/web/static/js/student-assignments.js'
+adding 'app/web/static/js/student-dashboard.js'
+adding 'app/web/static/js/student-lifecycle.js'
+adding 'app/web/static/vendor/gsap/LICENSE.txt'
+adding 'app/web/static/vendor/gsap/README.md'
+adding 'app/web/static/vendor/gsap/ScrollTrigger.min.js'
+adding 'app/web/static/vendor/gsap/gsap.min.js'
+adding 'app/web/templates/base.html'
+adding 'app/web/templates/student_layout.html'
+adding 'app/web/templates/teacher_layout.html'
+adding 'app/web/templates/components/assignment_status.html'
+adding 'app/web/templates/components/dashboard_icons.html'
+adding 'app/web/templates/components/footer.html'
+adding 'app/web/templates/components/homework_modal.html'
+adding 'app/web/templates/components/student_header.html'
+adding 'app/web/templates/components/student_navigation.html'
+adding 'app/web/templates/components/student_week.html'
+adding 'app/web/templates/pages/assignment.html'
+adding 'app/web/templates/pages/assignments.html'
+adding 'app/web/templates/pages/dashboard.html'
+adding 'app/web/templates/pages/dialog.html'
+adding 'app/web/templates/pages/invite.html'
+adding 'app/web/templates/pages/landing.html'
+adding 'app/web/templates/pages/lesson.html'
+adding 'app/web/templates/pages/login.html'
+adding 'app/web/templates/pages/materials.html'
+adding 'app/web/templates/pages/notifications.html'
+adding 'app/web/templates/pages/profile.html'
+adding 'app/web/templates/pages/register.html'
+adding 'app/web/templates/pages/schedule.html'
+adding 'app/web/templates/pages/settings.html'
+adding 'app/web/templates/pages/student_connect.html'
+adding 'app/web/templates/pages/student_dashboard.html'
+adding 'app/web/templates/pages/student_homework.html'
+adding 'app/web/templates/pages/student_homeworks.html'
+adding 'app/web/templates/pages/student_profile.html'
+adding 'app/web/templates/pages/students.html'
+adding 'app/web/templates/pages/submission.html'
+adding 'tutorflow-0.1.0.dist-info/METADATA'
+adding 'tutorflow-0.1.0.dist-info/WHEEL'
+adding 'tutorflow-0.1.0.dist-info/top_level.txt'
+adding 'tutorflow-0.1.0.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built <INTEGRATION_CHECKOUT>-6yogc7x6\wheel\tutorflow-0.1.0-py3-none-any.whl

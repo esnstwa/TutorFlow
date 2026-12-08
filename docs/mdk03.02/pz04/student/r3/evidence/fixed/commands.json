@@ -1,0 +1,67 @@
+[
+  {
+    "name": "scenario-regression",
+    "command": [
+      "<PYTHON_ENV>\\Scripts\\python.exe",
+      "-u",
+      "-B",
+      "-X",
+      "dev",
+      "-W",
+      "always::ResourceWarning",
+      "-m",
+      "pytest",
+      "-vv",
+      "-s",
+      "--tb=short",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect]",
+      "--basetemp=<RUN_OUTPUT>\\scenario-regression\\tmp"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 2.2428935999050736
+  },
+  {
+    "name": "full-pytest",
+    "command": [
+      "<PYTHON_ENV>\\Scripts\\python.exe",
+      "-u",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp=<RUN_OUTPUT>\\full-pytest\\tmp"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 120.96132740005851
+  },
+  {
+    "name": "diagnostic-repeat",
+    "command": [
+      "<PYTHON_ENV>\\Scripts\\python.exe",
+      "-u",
+      "-B",
+      "-X",
+      "dev",
+      "-W",
+      "always::ResourceWarning",
+      "-m",
+      "pytest",
+      "-vv",
+      "-s",
+      "--tb=short",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect]",
+      "--basetemp=<RUN_OUTPUT>\\diagnostic-repeat\\tmp"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 2.3131818000692874
+  }
+]

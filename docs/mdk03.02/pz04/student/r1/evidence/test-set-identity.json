@@ -1,0 +1,15 @@
+{
+  "historical_commit": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+  "tested_commit": "11f9742cd610e4b7565afe169afbc2399ef452fa",
+  "tests": 33,
+  "test_blob": "11f5375b6f3c84ddffac4df4701f7d0e6b3e5f80",
+  "data_blob": "ff54cbacdd922c0698fb5507b0b66f7270d22d47",
+  "unchanged_files": [
+    "tests/test_registration_validation.py",
+    "tests/data/registration_test_data.py",
+    "app/auth/schemas.py",
+    "app/users/schemas.py"
+  ],
+  "comparison": "git diff historical_commit HEAD -- listed files: empty",
+  "note": "Фикстуры общего проекта и среда запуска — текущие. Это новый диагностический запуск, не повторение исторической серии засева."
+}

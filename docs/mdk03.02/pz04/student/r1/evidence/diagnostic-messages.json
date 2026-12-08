@@ -1,0 +1,8 @@
+[
+  {
+    "class_name": "asyncio slow callback",
+    "status": "подозрение",
+    "seconds": 0.109,
+    "message": "Executing <Task pending name='Task-4' coro=<main.<locals>.repeat() running at <CHECKOUT>\\docs\\mdk03.02\\pz04\\student\\r1\\diagnose_resources.py:207> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at <PYTHON_HOME>\\Lib\\asyncio\\futures.py:389, Task.task_wakeup()] created at <PYTHON_HOME>\\Lib\\asyncio\\base_events.py:448> cb=[_run_until_complete_cb() at <PYTHON_HOME>\\Lib\\asyncio\\base_events.py:181] created at <PYTHON_HOME>\\Lib\\asyncio\\runners.py:100> took 0.109 seconds"
+  }
+]

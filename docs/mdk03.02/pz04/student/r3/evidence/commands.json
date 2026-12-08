@@ -1,0 +1,72 @@
+{
+  "with_json": [
+    {
+      "run": 1,
+      "command": [
+        "<PYTHON_ENV>\\Scripts\\python.exe",
+        "-u",
+        "-B",
+        "-X",
+        "dev",
+        "-W",
+        "always::ResourceWarning",
+        "-m",
+        "pytest",
+        "-vv",
+        "-s",
+        "-ra",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect]",
+        "--basetemp=<CHECKOUT>-defect-19dbs53d\\run-1\\tmp"
+      ],
+      "exit_code": 1
+    },
+    {
+      "run": 2,
+      "command": [
+        "<PYTHON_ENV>\\Scripts\\python.exe",
+        "-u",
+        "-B",
+        "-X",
+        "dev",
+        "-W",
+        "always::ResourceWarning",
+        "-m",
+        "pytest",
+        "-vv",
+        "-s",
+        "-ra",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect]",
+        "--basetemp=<CHECKOUT>-defect-19dbs53d\\run-2\\tmp"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "without_evidence_variable": {
+    "command": [
+      "<PYTHON_ENV>\\Scripts\\python.exe",
+      "-u",
+      "-B",
+      "-X",
+      "dev",
+      "-W",
+      "always::ResourceWarning",
+      "-m",
+      "pytest",
+      "-vv",
+      "-s",
+      "--tb=short",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect]",
+      "--basetemp=<CHECKOUT>-defect-19dbs53d\\default-run\\tmp"
+    ],
+    "exit_code": 1,
+    "fault_enable_flag": false,
+    "evidence_environment_variable": false
+  }
+}

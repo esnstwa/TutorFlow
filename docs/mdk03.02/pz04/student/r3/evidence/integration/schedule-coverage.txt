@@ -1,0 +1,19 @@
+.....................................                                    [100%]
+============================== warnings summary ===============================
+..\TutorFlow-student-attachment-r45\.venv\Lib\site-packages\fastapi\testclient.py:1
+  <PYTHON_ENV>\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.13-final-0 _______________
+
+Name                Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------
+app\services.py       226     82     72     15    60%   43, 78-94, 105-119, 169, 173-175, 179, 221, 225, 229, 254-265, 292, 295, 298-299, 340, 361, 363, 378, 380, 388, 403, 408, 435-439, 448-466, 470-477
+app\web\router.py     511    278    118      1    39%   91-94, 102, 119-120, 125-132, 137-138, 143-146, 151, 156-159, 164, 169, 174-181, 186-189, 194, 199, 204-209, 214, 268->270, 291-292, 297, 302-305, 310-317, 322-350, 355-360, 391-401, 407-411, 416-419, 425-433, 439-456, 462-467, 472-477, 483-493, 498-503, 508-513, 518-528, 533, 539, 544, 549-550, 556-559, 565-571, 578-586, 591-618, 623-631, 636-640, 644-650, 655-663, 668-676, 684, 697, 702-704, 713-715
+---------------------------------------------------------------
+TOTAL                 737    360    190     16    46%
+Coverage XML written to file <INTEGRATION_CHECKOUT>-6yogc7x6\coverage-schedule.xml
+Coverage JSON written to file <INTEGRATION_CHECKOUT>-6yogc7x6\coverage-schedule.json
+37 passed, 1 warning in 4.64s

@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- <PYTHON_ENV>\Scripts\python.exe
+rootdir: <INTEGRATION_CHECKOUT>
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0
+collecting ... collected 1 item
+
+tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect] 
+DISCONNECT: written=3; bytes_hex=616263; primary_preserved=True
+AFTER_APPLICATION: real_file_closed=True; staging=False; final=False; success_returned=False; HTTP_EXECUTED=False
+DATA: previous_preserved=True; directory=['preserved.bin']
+GC_DIAGNOSTIC: ResourceWarning=0; automatic_close_is_not_application_release=True
+CLEANUP: open_files_remaining=0; staging=False; final=False; previous_preserved=True; errors=[]
+PASSED
+
+============================== 1 passed in 0.14s ==============================

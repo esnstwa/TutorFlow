@@ -1,0 +1,40 @@
+[
+  {
+    "name": "ruff-advisories",
+    "command": [
+      "<UV>/uv.exe",
+      "tool",
+      "run",
+      "--from",
+      "ruff==0.15.9",
+      "ruff",
+      "check",
+      "--config",
+      "docs/mdk03.02/pz03/ksenia/ruff.toml",
+      "--exit-zero",
+      "app/student/"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "schedule-coverage",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/test_schedule_pz02.py",
+      "-q",
+      "--cov=app.services",
+      "--cov=app.web.router",
+      "--cov-branch",
+      "--cov-report=term-missing",
+      "--cov-report=xml:<INTEGRATION_CHECKOUT>-6yogc7x6\\coverage-schedule.xml",
+      "--cov-report=json:<INTEGRATION_CHECKOUT>-6yogc7x6\\coverage-schedule.json",
+      "--basetemp=<INTEGRATION_CHECKOUT>-6yogc7x6\\coverage-tmp",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 0
+  }
+]

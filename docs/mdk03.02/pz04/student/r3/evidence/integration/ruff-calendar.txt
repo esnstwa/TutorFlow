@@ -1,0 +1,2 @@
+All checks passed!
+Installed 1 package in 341ms

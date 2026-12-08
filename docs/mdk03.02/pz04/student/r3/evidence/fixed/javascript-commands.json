@@ -1,0 +1,22 @@
+{
+  "node": "v22.22.2",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/auth-wizard.test.cjs",
+        "tests/student-lifecycle.test.cjs",
+        "tests/test_student_cabinet_dashboard.cjs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "tests/test_session_fetch.cjs"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

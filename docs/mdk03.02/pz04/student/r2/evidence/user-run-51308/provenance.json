@@ -1,0 +1,18 @@
+{
+  "run_directory_name": "20261208-115640-988",
+  "pid": 51308,
+  "source_sha": "11f9742cd610e4b7565afe169afbc2399ef452fa",
+  "statement": "Самостоятельный прогон и утверждённый рисунок 2 предоставлены Ксенией Ивановой. Новых экспериментов при оформлении не проводилось.",
+  "original_files": {
+    "O2.json": "904e12923a2b6737354ae7cedeaebb2ff852e124c91590579e0eaaf5175c3a82",
+    "console.txt": "495bf9e0ddbb6f97956b8b506d4fad0096c148e068ea1dbe431eaa5fbbdbd3fc"
+  },
+  "original_figure_sha256": "c5b35e9ff6ab87dc1e61852e8262a36e5f04a31d8a1ad288e6d80c72bfa2a509",
+  "console_conversion": "utf-16 → UTF-8; нормализованы окончания строк. Сообщения, пути и численные результаты сохранены.",
+  "figure_conversion": "Нет: копия PNG побайтово совпадает с исходным изображением.",
+  "matching": "CASE, REACTION, DATA, FILES, DB, RESOURCES, RESULT и 1 passed in 0.41s совпадают со снимком и JSON.",
+  "exit_code": null,
+  "exit_code_note": "Отдельный код выхода самостоятельного процесса не сохранён; результат установлен по pytest и JSON.",
+  "test_script_sha256_at_review": "ca4472d2f4c5f2bc0c9bd37fb3d634a06ff5cfb907e097601cccc861de49cfb2",
+  "expectations_sha256": "2b43d5df3eac168c03ac204181a4ea8c2f77efa1ebca6cd758fdeca9d826f970"
+}

@@ -1,0 +1,57 @@
+{
+  "fixed_sha": "695691c524fa83d070e5434eb2014df52fc73e2b",
+  "defective_sha": "02200bdea6b85bb4d6c4260888f6d024c6dad103",
+  "baseline_sha": "11f9742cd610e4b7565afe169afbc2399ef452fa",
+  "test_sha256": "7123a96d89ca3e96bf3c8c21ff89d8be2becd9d60506e528fc2f190eedc84687",
+  "application_sha256": "7d6fc6fd941d83c710009ba0f6613af936972cd88a09175397ffe76a51557a81",
+  "application_equals_baseline": true,
+  "local_bundle": "D:\\TutorFlow-pz04-r3-fixed-t4zrjm_t\\local-revisions.bundle",
+  "bundle_sha256": "7cd585fdd6fa4592db62a57079897f6019a09917f4667036fe49653bbb9dcfd6",
+  "source_files": {
+    "evidence/fixed/scenario-regression/console.txt": {
+      "original": "D:\\TutorFlow-pz04-r3-fixed-t4zrjm_t\\scenario-regression\\console.raw.txt",
+      "original_sha256": "29b2c56fb39c8b673294f200847adf7bb2776380d4743aef904bcc87176b7fb4",
+      "copy_sha256": "c1bf5754442ce4603aade9b305e717a3a05a97041b31afeef663590d254334fa"
+    },
+    "evidence/fixed/scenario-regression/disconnect.json": {
+      "original": "D:\\TutorFlow-pz04-r3-fixed-t4zrjm_t\\scenario-regression\\disconnect.json",
+      "original_sha256": "537f955cc876fb4b691b6d8bdc62863580fafb9c0b4ff6b9f9cd95794f78b19a",
+      "copy_sha256": "537f955cc876fb4b691b6d8bdc62863580fafb9c0b4ff6b9f9cd95794f78b19a"
+    },
+    "evidence/fixed/full-pytest/console.txt": {
+      "original": "D:\\TutorFlow-pz04-r3-fixed-t4zrjm_t\\full-pytest\\console.raw.txt",
+      "original_sha256": "553edf69b58839337c812fc775270b2fe2b8a8e9c9b57e4b497fe66d298d7ff7",
+      "copy_sha256": "0f7e28e8c54f2fb0f435821d5c9c632666af03f12dc549e244cd889efccb4cd2"
+    },
+    "evidence/fixed/diagnostic-repeat/console.txt": {
+      "original": "D:\\TutorFlow-pz04-r3-fixed-t4zrjm_t\\diagnostic-repeat\\console.raw.txt",
+      "original_sha256": "28f55c099945f46880f8c7695517e06594742833b31b085cf969d1b7e2184a1d",
+      "copy_sha256": "01c0b14c9656f655c6601b3da04b6120b722b142dae940ceda3d5984e155b452"
+    },
+    "evidence/fixed/diagnostic-repeat/disconnect.json": {
+      "original": "D:\\TutorFlow-pz04-r3-fixed-t4zrjm_t\\diagnostic-repeat\\disconnect.json",
+      "original_sha256": "537f955cc876fb4b691b6d8bdc62863580fafb9c0b4ff6b9f9cd95794f78b19a",
+      "copy_sha256": "537f955cc876fb4b691b6d8bdc62863580fafb9c0b4ff6b9f9cd95794f78b19a"
+    },
+    "evidence/fixed/environment-check/console.txt": {
+      "original": "D:\\TutorFlow-pz04-r3-fixed-t4zrjm_t\\environment-check\\console.raw.txt",
+      "original_sha256": "fac3b1308e1449dc91cb807f46d997ea4f0d4456ed5e69488d1ffe6c4fb493ad",
+      "copy_sha256": "1b64170448c1335f41b598468cc9a8c5034ca6f07f0a24c4513e3881cd0dd753"
+    },
+    "evidence/fixed/full-pytest-corrected/console.txt": {
+      "original": "D:\\TutorFlow-pz04-r3-fixed-t4zrjm_t\\full-pytest-corrected\\console.raw.txt",
+      "original_sha256": "7c1937718703803a0c636e4421321a00ace66f6d8ad8de933ddfc4a432404b0c",
+      "copy_sha256": "c5c0e5d98acf7e9389df790dfc694bcc9ac22c502ab01f2f5822ac3c647528cd"
+    },
+    "evidence/fixed/diagnostic-after-full/console.txt": {
+      "original": "D:\\TutorFlow-pz04-r3-fixed-t4zrjm_t\\diagnostic-after-full\\console.raw.txt",
+      "original_sha256": "c9e9cf705da3cc6d628ecf69649ad3d731b71335cd4d7580cb1a2b20dcb0c358",
+      "copy_sha256": "5c673facc31de9e3dfcadf7c36c052b119d9d7596697b91946761313e2d364d4"
+    },
+    "evidence/fixed/diagnostic-after-full/disconnect.json": {
+      "original": "D:\\TutorFlow-pz04-r3-fixed-t4zrjm_t\\diagnostic-after-full\\disconnect.json",
+      "original_sha256": "537f955cc876fb4b691b6d8bdc62863580fafb9c0b4ff6b9f9cd95794f78b19a",
+      "copy_sha256": "537f955cc876fb4b691b6d8bdc62863580fafb9c0b4ff6b9f9cd95794f78b19a"
+    }
+  }
+}
