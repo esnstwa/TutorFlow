@@ -1,0 +1,11 @@
+--- a/app/services.py
++++ b/app/services.py
+@@ -404,7 +404,7 @@
+         raise ValueError("Окончание занятия должно быть позже начала")
+     if item is None or start_at != localize(item.start_at) or end_at != localize(item.end_at):
+         ensure_lesson_slot(db, teacher.id, start_at, end_at, exclude_id=item.id if item else None)
+-    location = text("location", item.location if item else "", 300)
++    location = text("location", item.location if item else "Онлайн", 300)
+     meeting_url = text("meeting_url", item.meeting_url or "" if item else "", 1000) if "meeting_url" in payload else (
+         location if "location" in payload and location.startswith(("http://", "https://")) else item.meeting_url if item and "location" not in payload else None
+     )

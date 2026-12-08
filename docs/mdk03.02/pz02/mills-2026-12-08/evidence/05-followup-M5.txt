@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- <venv>\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <experiment>
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0
+collecting ... collected 1 item
+
+tests/test_schedule_mills_followup.py::test_create_preserves_explicit_cancelled_status FAILED [100%]
+
+================================== FAILURES ===================================
+_______________ test_create_preserves_explicit_cancelled_status _______________
+tests\test_schedule_mills_followup.py:8: in test_create_preserves_explicit_cancelled_status
+    assert_created(schedule_case, response, status="cancelled")
+tests\test_schedule_mills_pz02.py:26: in assert_created
+    assert lesson[field] == expected, field
+E   AssertionError: status
+E   assert 'scheduled' == 'cancelled'
+E     
+E     - cancelled
+E     + scheduled
+---------------------------- Captured stderr call -----------------------------
+INFO HTTP Request: POST http://testserver/api/lessons "HTTP/1.1 200 OK"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/lessons "HTTP/1.1 200 OK"
+============================== warnings summary ===============================
+..\<venv-dir>\Lib\site-packages\fastapi\testclient.py:1
+  <venv>\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <out>\evidence\05-followup-M5.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_schedule_mills_followup.py::test_create_preserves_explicit_cancelled_status - AssertionError: status
+assert 'scheduled' == 'cancelled'
+  
+  - cancelled
+  + scheduled
+======================== 1 failed, 1 warning in 0.47s =========================

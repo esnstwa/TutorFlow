@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- <venv>\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0
+collecting ... collected 9 items
+
+tests/test_schedule_mills_pz02.py::test_t1_explicit_subject_overrides_profile_after_trimming PASSED [ 11%]
+tests/test_schedule_mills_pz02.py::test_t2_missing_subject_uses_selected_student_profile PASSED [ 22%]
+tests/test_schedule_mills_pz02.py::test_t3_invalid_subject_leaves_existing_lessons_unchanged[empty] PASSED [ 33%]
+tests/test_schedule_mills_pz02.py::test_t3_invalid_subject_leaves_existing_lessons_unchanged[spaces] PASSED [ 44%]
+tests/test_schedule_mills_pz02.py::test_t3_invalid_subject_leaves_existing_lessons_unchanged[null] PASSED [ 55%]
+tests/test_schedule_mills_pz02.py::test_t4_missing_status_defaults_to_scheduled PASSED [ 66%]
+tests/test_schedule_mills_pz02.py::test_t5_missing_location_and_link_have_documented_defaults PASSED [ 77%]
+tests/test_schedule_mills_pz02.py::test_t6_reversed_interval_returns_detail_without_changes PASSED [ 88%]
+tests/test_schedule_mills_pz02.py::test_t7_explicit_fields_survive_detail_read_and_new_session PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\AppData\Local\Temp\<venv-dir>\Lib\site-packages\fastapi\testclient.py:1
+  <venv>\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <repo>\docs\mdk03.02\pz02\mills-2026-12-08\evidence\01-development.xml -
+======================== 9 passed, 1 warning in 0.70s =========================

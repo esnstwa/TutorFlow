@@ -1,0 +1,58 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- <venv>\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <experiment>
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0
+collecting ... collected 9 items
+
+tests/test_schedule_mills_pz02.py::test_t1_explicit_subject_overrides_profile_after_trimming PASSED [ 11%]
+tests/test_schedule_mills_pz02.py::test_t2_missing_subject_uses_selected_student_profile PASSED [ 22%]
+tests/test_schedule_mills_pz02.py::test_t3_invalid_subject_leaves_existing_lessons_unchanged[empty] FAILED [ 33%]
+tests/test_schedule_mills_pz02.py::test_t3_invalid_subject_leaves_existing_lessons_unchanged[spaces] FAILED [ 44%]
+tests/test_schedule_mills_pz02.py::test_t3_invalid_subject_leaves_existing_lessons_unchanged[null] PASSED [ 55%]
+tests/test_schedule_mills_pz02.py::test_t4_missing_status_defaults_to_scheduled PASSED [ 66%]
+tests/test_schedule_mills_pz02.py::test_t5_missing_location_and_link_have_documented_defaults PASSED [ 77%]
+tests/test_schedule_mills_pz02.py::test_t6_reversed_interval_returns_detail_without_changes PASSED [ 88%]
+tests/test_schedule_mills_pz02.py::test_t7_explicit_fields_survive_detail_read_and_new_session PASSED [100%]
+
+================================== FAILURES ===================================
+______ test_t3_invalid_subject_leaves_existing_lessons_unchanged[empty] _______
+tests\test_schedule_mills_pz02.py:44: in test_t3_invalid_subject_leaves_existing_lessons_unchanged
+    assert response.status_code == 422, response.text
+E   AssertionError: {"ok":true,"lesson":{"id":2,"student_id":1,"student":{"archived":false,"lifecycle":"unlinked","lifecycle_label":"Не связан","id":1,"name":"Тест Активный","first_name":"Тест","last_name":"Активный","initials":"ТА","subject":"Математика","grade":"8","email":"","avatar":null},"subject":"","topic":"Алгебра","date":"10 ноября","date_iso":"2026-11-10","end_date_iso":"2026-11-10","start_at":"2026-11-10T13:00:00+03:00","end_at":"2026-11-10T14:00:00+03:00","start":"13:00","end":"14:00","is_next":false,"status":"scheduled","location":"","meeting_url":null,"teacher_note":"","materials":[],"material_items":[],"homeworks":[]}}
+E   assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+---------------------------- Captured stderr call -----------------------------
+INFO HTTP Request: POST http://testserver/api/lessons "HTTP/1.1 200 OK"
+INFO HTTP Request: POST http://testserver/api/lessons "HTTP/1.1 200 OK"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/lessons "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/lessons "HTTP/1.1 200 OK"
+______ test_t3_invalid_subject_leaves_existing_lessons_unchanged[spaces] ______
+tests\test_schedule_mills_pz02.py:44: in test_t3_invalid_subject_leaves_existing_lessons_unchanged
+    assert response.status_code == 422, response.text
+E   AssertionError: {"ok":true,"lesson":{"id":2,"student_id":1,"student":{"archived":false,"lifecycle":"unlinked","lifecycle_label":"Не связан","id":1,"name":"Тест Активный","first_name":"Тест","last_name":"Активный","initials":"ТА","subject":"Математика","grade":"8","email":"","avatar":null},"subject":"","topic":"Алгебра","date":"10 ноября","date_iso":"2026-11-10","end_date_iso":"2026-11-10","start_at":"2026-11-10T13:00:00+03:00","end_at":"2026-11-10T14:00:00+03:00","start":"13:00","end":"14:00","is_next":false,"status":"scheduled","location":"","meeting_url":null,"teacher_note":"","materials":[],"material_items":[],"homeworks":[]}}
+E   assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+---------------------------- Captured stderr call -----------------------------
+INFO HTTP Request: POST http://testserver/api/lessons "HTTP/1.1 200 OK"
+INFO HTTP Request: POST http://testserver/api/lessons "HTTP/1.1 200 OK"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/lessons "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/lessons "HTTP/1.1 200 OK"
+============================== warnings summary ===============================
+..\<venv-dir>\Lib\site-packages\fastapi\testclient.py:1
+  <venv>\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <out>\evidence\M2.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_schedule_mills_pz02.py::test_t3_invalid_subject_leaves_existing_lessons_unchanged[empty] - AssertionError: {"ok":true,"lesson":{"id":2,"student_id":1,"student":{"archived":false,"lifecycle":"unlinked","lifecycle_label":"Не связан","id":1,"name":"Тест Активный","first_name":"Тест","last_name":"Активный","initials":"ТА","subject":"Математика","grade":"8","email":"","avatar":null},"subject":"","topic":"Алгебра","date":"10 ноября","date_iso":"2026-11-10","end_date_iso":"2026-11-10","start_at":"2026-11-10T13:00:00+03:00","end_at":"2026-11-10T14:00:00+03:00","start":"13:00","end":"14:00","is_next":false,"status":"scheduled","location":"","meeting_url":null,"teacher_note":"","materials":[],"material_items":[],"homeworks":[]}}
+assert 200 == 422
+ +  where 200 = <Response [200 OK]>.status_code
+FAILED tests/test_schedule_mills_pz02.py::test_t3_invalid_subject_leaves_existing_lessons_unchanged[spaces] - AssertionError: {"ok":true,"lesson":{"id":2,"student_id":1,"student":{"archived":false,"lifecycle":"unlinked","lifecycle_label":"Не связан","id":1,"name":"Тест Активный","first_name":"Тест","last_name":"Активный","initials":"ТА","subject":"Математика","grade":"8","email":"","avatar":null},"subject":"","topic":"Алгебра","date":"10 ноября","date_iso":"2026-11-10","end_date_iso":"2026-11-10","start_at":"2026-11-10T13:00:00+03:00","end_at":"2026-11-10T14:00:00+03:00","start":"13:00","end":"14:00","is_next":false,"status":"scheduled","location":"","meeting_url":null,"teacher_note":"","materials":[],"material_items":[],"homeworks":[]}}
+assert 200 == 422
+ +  where 200 = <Response [200 OK]>.status_code
+=================== 2 failed, 7 passed, 1 warning in 0.75s ====================

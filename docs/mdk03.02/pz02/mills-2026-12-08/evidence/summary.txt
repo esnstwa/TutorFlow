@@ -1,0 +1,21 @@
+Platform=Windows-11-10.0.26200-SP0 | Python=3.12.13
+Product=431e2d031080e54eb69b7edcf4b26392e87d763f
+Frozen=abbebe954e28e546b42d99068b8b18379c177309
+tests/test_schedule_mills_pz02.py SHA-256=fae0a258ee5298bc27eddbf604f3ebb81e70d85ba1417dbbea2c3f51036fdda6
+tests/test_schedule_pz02.py SHA-256=70707cc6acd7d011f7a8a70b0a7eb0d14a3a6127eb47944962b52f4528b66bee
+app/services.py SHA-256=4ebeb78f36ed607132403a6a2605abf520a5d720b5d9a6e68db8d85d5e4503cb
+02-frozen-baseline | 9 PASS | 0 FAIL
+M1 | 7 PASS | 2 FAIL | test_t1_explicit_subject_overrides_profile_after_trimming, test_t3_invalid_subject_leaves_existing_lessons_unchanged[spaces]
+M1 patch SHA-256=e9e7b63d1750f66cd0d5ea310035add1852a0e0fca80de5035ffe0f7efc95b47 | restored=4ebeb78f36ed607132403a6a2605abf520a5d720b5d9a6e68db8d85d5e4503cb
+M2 | 7 PASS | 2 FAIL | test_t3_invalid_subject_leaves_existing_lessons_unchanged[empty], test_t3_invalid_subject_leaves_existing_lessons_unchanged[spaces]
+M2 patch SHA-256=42729d6b94f02bdfc3fb965e16765e999b3afc4f8f78be4245ab782a9acfd95d | restored=4ebeb78f36ed607132403a6a2605abf520a5d720b5d9a6e68db8d85d5e4503cb
+M3 | 8 PASS | 1 FAIL | test_t4_missing_status_defaults_to_scheduled
+M3 patch SHA-256=62ebf0ac46642ccb63796f22232541fcb595dd8d0a3c3233c80520670e4ac3c7 | restored=4ebeb78f36ed607132403a6a2605abf520a5d720b5d9a6e68db8d85d5e4503cb
+M4 | 8 PASS | 1 FAIL | test_t5_missing_location_and_link_have_documented_defaults
+M4 patch SHA-256=0d923b89fd6d10112c4388052bfc77873fa903a04b9528798f74073972cb7cef | restored=4ebeb78f36ed607132403a6a2605abf520a5d720b5d9a6e68db8d85d5e4503cb
+M5 | 9 PASS | 0 FAIL
+M5 patch SHA-256=280658467e4099abdc427dadc8697e1fa60e282936f24223adae8288d59f1933 | restored=4ebeb78f36ed607132403a6a2605abf520a5d720b5d9a6e68db8d85d5e4503cb
+03-restored | 9 PASS | 0 FAIL
+04-followup-control | 1 PASS | 0 FAIL
+05-followup-M5 | 0 PASS | 1 FAIL | test_create_preserves_explicit_cancelled_status
+M=5 m=4 missed=M5

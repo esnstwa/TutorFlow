@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.473" timestamp="2026-12-08T09:53:36.696966+03:00" hostname="artem"><testcase classname="tests.test_schedule_mills_followup" name="test_create_preserves_explicit_cancelled_status" time="0.120"><failure message="AssertionError: status&#10;assert 'scheduled' == 'cancelled'&#10;  &#10;  - cancelled&#10;  + scheduled">tests\test_schedule_mills_followup.py:8: in test_create_preserves_explicit_cancelled_status
+    assert_created(schedule_case, response, status="cancelled")
+tests\test_schedule_mills_pz02.py:26: in assert_created
+    assert lesson[field] == expected, field
+E   AssertionError: status
+E   assert 'scheduled' == 'cancelled'
+E     
+E     - cancelled
+E     + scheduled</failure></testcase></testsuite></testsuites>

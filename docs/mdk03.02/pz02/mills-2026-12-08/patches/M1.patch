@@ -1,0 +1,11 @@
+--- a/app/services.py
++++ b/app/services.py
+@@ -379,7 +379,7 @@
+         value = payload.get(field, default)
+         if not isinstance(value, str):
+             raise ValueError("Поля занятия должны быть строками")
+-        value = value.strip() if field != "teacher_note" else value
++        value = value.strip() if field not in ("teacher_note", "subject") else value
+         if required and not value:
+             raise ValueError("Укажите тему занятия" if field == "topic" else "Укажите предмет")
+         if len(value) > maximum:
