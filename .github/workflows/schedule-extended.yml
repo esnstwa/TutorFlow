@@ -31,7 +31,7 @@ jobs:
           app/schedule/calendar.py
       - name: Measure schedule coverage
         run: >-
-          uv run --locked --no-sync python -m pytest tests/test_schedule_pz02.py -q
+          uv run --locked --no-sync python -m pytest tests/test_schedule_pz02.py tests/test_teacher_schedule.py -q
           --cov=app.services
           --cov=app.web.router
           --cov-branch
