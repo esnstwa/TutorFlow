@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape
 import zipfile
 
 BASE = "431e2d031080e54eb69b7edcf4b26392e87d763f"
@@ -63,7 +64,10 @@ def run(root, out, label, expected_count, locations, test=TEST):
         raise RuntimeError(f"{label}: no JUnit report (exit {process.returncode})")
     raw = xml.read_text(encoding="utf-8")
     report = ET.fromstring(raw)
-    write_log(xml, redact(raw, locations))
+    xml_locations = [(path, escape(label)) for path, label in locations]
+    public_xml = redact(raw, xml_locations).replace("<venv-dir>", "&lt;venv-dir&gt;")
+    ET.fromstring(public_xml)
+    write_log(xml, public_xml)
     cases = report.findall(".//testcase")
     if len(cases) != expected_count or report.findall(".//error") or report.findall(".//skipped"):
         raise RuntimeError(f"{label}: wrong test count, infrastructure error or skip")
