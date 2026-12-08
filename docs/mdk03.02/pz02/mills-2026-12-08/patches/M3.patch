@@ -1,0 +1,11 @@
+--- a/app/services.py
++++ b/app/services.py
+@@ -386,7 +386,7 @@
+             raise ValueError("Заметка не должна превышать 500 символов" if field == "teacher_note" else "Поле занятия слишком длинное")
+         return value
+ 
+-    status = payload.get("status", item.status if item else "scheduled")
++    status = payload.get("status", item.status if item else "completed_paid")
+     if not isinstance(status, str) or status not in LESSON_STATUSES:
+         raise ValueError("Неизвестный статус занятия")
+     start_date = payload.get("date", localize(item.start_at).date().isoformat() if item else "")

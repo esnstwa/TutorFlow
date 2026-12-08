@@ -1,0 +1,4 @@
+# Preserve unified-diff context and the literal pytest assertion output.
+*.patch whitespace=-blank-at-eol
+evidence/**/*.txt whitespace=-blank-at-eol
+evidence/**/*.xml whitespace=-blank-at-eol

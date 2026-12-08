@@ -1,0 +1,11 @@
+--- a/app/services.py
++++ b/app/services.py
+@@ -400,7 +400,7 @@
+     if not isinstance(end_date, str):
+         raise ValueError("Некорректная дата или время")
+     end_at = local_datetime(end_date, end_time)
+-    if end_at <= start_at:
++    if end_at < start_at:
+         raise ValueError("Окончание занятия должно быть позже начала")
+     if item is None or start_at != localize(item.start_at) or end_at != localize(item.end_at):
+         ensure_lesson_slot(db, teacher.id, start_at, end_at, exclude_id=item.id if item else None)

@@ -1,0 +1,11 @@
+--- a/app/services.py
++++ b/app/services.py
+@@ -380,7 +380,7 @@
+         if not isinstance(value, str):
+             raise ValueError("Поля занятия должны быть строками")
+         value = value.strip() if field != "teacher_note" else value
+-        if required and not value:
++        if required and not value and field != "subject":
+             raise ValueError("Укажите тему занятия" if field == "topic" else "Укажите предмет")
+         if len(value) > maximum:
+             raise ValueError("Заметка не должна превышать 500 символов" if field == "teacher_note" else "Поле занятия слишком длинное")
