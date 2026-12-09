@@ -1,0 +1,39 @@
+{
+  "base_sha": "6ecaa8939578eb8142d64eecbae50ec1e6c9fdd1",
+  "method": "Статическое чтение и проверки целостности; повторные эксперименты не назначались и не выполнялись. Обязательный CI проверяется отдельно на точном HEAD PR.",
+  "pinned_code_document_links_checked": 105,
+  "unique_git_sources_checked": 33,
+  "tracked_changes_before_commit": 0,
+  "unrelated_new_files": 0,
+  "criteria": {
+    "groups": 25,
+    "affected": 0,
+    "unaffected": 25
+  },
+  "required_categories": [
+    "требования и приёмка",
+    "проверки ПР №2",
+    "личный реестр рисков",
+    "Quality Gate v1, включая Student Extended",
+    "ожидания О1 и О2"
+  ],
+  "risk_register": {
+    "report_sha256": "b4adb69276541ed01a09c9d002e5c56d03f22a559b4123c5c0c0a7501e8d2221",
+    "table_caption": "Таблица 4 — Реестр рисков регистрации пользователей",
+    "verified_exact_rows": 7,
+    "result": "Все ID, события/последствия и решения совпадают с исходным личным отчётом."
+  },
+  "student_extended": {
+    "workflow": ".github/workflows/student-extended.yml",
+    "last_commit": "19112ee3d200e6d5157249bf116adf8e6da719f0",
+    "policy_lines": [
+      51,
+      76
+    ],
+    "required_check": false,
+    "target_tests": "tests/test_student_cabinet_dashboard.py",
+    "criterion_id": "QG-05",
+    "scope_distinction": "Диагностический охват app.student не означает исполнения файловых ветвей целевым набором кабинета. Неприменимость кабинетных проверок к файловому сценарию отделена от отсутствия влияния CR."
+  },
+  "historical_manifests": "Р1, Р2, подготовка Р3 и Р3 совпадают с контрольными суммами."
+}
