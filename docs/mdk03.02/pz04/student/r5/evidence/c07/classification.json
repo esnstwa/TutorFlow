@@ -1,0 +1,29 @@
+{
+  "candidate": "C-07",
+  "experiment": "Отдельный одинарный учебный опыт шага 7",
+  "base_sha": "d3ffc6fe026c6a7b069cf3ee0165d55d3474456c",
+  "instruction_message": 1796,
+  "injection_message": 1807,
+  "change": "RegisterRequest.validate_password: or -> and",
+  "baseline": {
+    "message": 1804,
+    "exit": 0,
+    "result": "33 passed in 0.10s"
+  },
+  "mutated": {
+    "message": 1810,
+    "exit": 1,
+    "result": "2 failed, 31 passed in 0.21s"
+  },
+  "restored": {
+    "message": 1812,
+    "exit": 0,
+    "result": "33 passed in 0.10s",
+    "app_diff": "RESTORED_PRODUCTION_DIFF=0"
+  },
+  "historical_six_mutation_series_base": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+  "not_added_to_M": true,
+  "not_added_to_m": true,
+  "not_added_to_n": true,
+  "reason": "Это намеренное искусственное изменение в отдельном эксперименте на другой базе. Совпадение оператора с mutation_03 не создаёт седьмой мутации или дополнительного обнаружения принятой серии; протоколы не суммируются."
+}

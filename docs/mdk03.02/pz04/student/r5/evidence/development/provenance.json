@@ -1,0 +1,28 @@
+{
+  "private_exports": [
+    {
+      "file": "primary-messages-private.json",
+      "sha256": "0a3de943aade1b4912193c70bbd4ab8d0b1377b268c4f03cefc69a78f79b58a3"
+    },
+    {
+      "file": "later-messages-private.json",
+      "sha256": "6e49d278803b09a3003005cfb58c24e5221aa079d5201fbfdbc0ca02ff9f7158"
+    },
+    {
+      "file": "final-messages-private.json",
+      "sha256": "9a03492a25ac4d513d98874fb9bac618b34b1cab7fa3abe0140a49052b653d86"
+    },
+    {
+      "file": "reconstruction-private.json",
+      "sha256": "ea32275d62e906265a7305933c2898879723e9f9b9904b778a31a7d4f03550ba"
+    },
+    {
+      "file": "r5-before-chronology.zip",
+      "sha256": "08360d12658d64e5a597e67d8611330c428dd80a8751e87f5d81dbdb21cff35e"
+    }
+  ],
+  "private_directory": "D:\\TutorFlow-pz04-r5-timeline-xo5plgm_",
+  "archive_note": "Предыдущая подготовка Р5 с n неизвестным сохранена отдельно. Полная DB, API headers, ключи и посторонние сообщения не копируются в материалы.",
+  "coverage": "Записанные действия разработки от планирования (1412), создания данных/тестов, первого запуска и исправления данных до 33 тестов и уточнения characterization (2046). Сжатые пересказы не заменяют первичные ответы.",
+  "limitations": "Глобальная запись любых действий на компьютере не заявляется. Вывод n=0 ограничен этим восстановленным процессом разработки схемного набора; отсутствие существующих или невыявленных дефектов не утверждается."
+}

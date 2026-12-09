@@ -1,0 +1,114 @@
+{
+  "documentation_base_sha": "473e83a7bf2494debfe2e4a6d46c8b6f86ba2245",
+  "historical_tag_target": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+  "method": "Целевое чтение первичной истории и статическая текстовая реконструкция; приложения, тесты, команды из журналов и мутационные скрипты не исполнялись. Новых экспериментов нет.",
+  "M": 6,
+  "m": 5,
+  "n": 0,
+  "missed": [
+    "mutation_06"
+  ],
+  "arithmetics": "6-5=1; 5/6=83.33%; n=0 -> Nhat=0.00, Rhat=0.00 (formal model only)",
+  "sensitivity_m": [
+    4,
+    5,
+    6
+  ],
+  "backup_manifest_entries_verified": 14,
+  "mutations_static_old_fragment_counts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "extra_check_counterexamples_verified": "2049 raw characters in UserCreate/RegisterRequest in both saved environments",
+  "copied_extra_check_files": "byte-identical to backup",
+  "pinned_git_links_verified": 11,
+  "unique_pinned_sources": 5,
+  "historical_R1_R4_manifests": "unchanged",
+  "tracked_changes": 0,
+  "unrelated_new_files": 0,
+  "completion_status": "n=0 восстановлено по первичной разработке; численный расчёт и чувствительность подготовлены, публикация и независимая проверка не выполнялись.",
+  "chronology": {
+    "source_session": "20261010_134848_ae0bec",
+    "first_run_message": 1491,
+    "first_run_result": "8 failed, 23 passed in 0.80s",
+    "first_run_failed_tests": 8,
+    "unique_app_defects_in_first_failure": 0,
+    "unique_test_data_cause": 1,
+    "after_data_fix_message": 1500,
+    "after_data_fix_result": "31 passed in 0.26s",
+    "new_tests_message": 1696,
+    "new_tests_result": "2 passed in 0.07s",
+    "full_33_message": 1699,
+    "full_33_result": "33 passed in 0.19s",
+    "final_33_message": 1998,
+    "final_33_result": "33 passed in 0.10s",
+    "schema_read_matches_initial_git": true,
+    "test_data_text_reconstruction_matches_first_commit": true,
+    "app_writes_before_first_commit": 0,
+    "later_app_write_message": 1807,
+    "later_app_write_class": "отдельный явно учебный эксперимент, восстановлен, не входит в n"
+  },
+  "historical_immutable_r5_evidence_verified": 7,
+  "prior_r5_snapshot_sha256": "08360d12658d64e5a597e67d8611330c428dd80a8751e87f5d81dbdb21cff35e",
+  "final_preliminary_check": {
+    "method_sections": [
+      "2.6",
+      "4.6"
+    ],
+    "rubric": "Р5, таблица 8",
+    "numbers": {
+      "M": 6,
+      "m": 5,
+      "n": 0,
+      "M_minus_m": 1,
+      "detected_percent": "83.33",
+      "N_hat": "0.00",
+      "R_hat": "0.00"
+    },
+    "sensitivity_m": [
+      4,
+      5,
+      6
+    ],
+    "all_sensitivity_estimates": "0.00/0.00; вырождение при n=0 разъяснено",
+    "primary_n0_records_available_in_package": true,
+    "c07_separate_experiment_proven": true,
+    "c07_changes_M_m_n": false,
+    "assumptions": {
+      "rows": 9,
+      "fulfilled": 5,
+      "violated": 1,
+      "not_verifiable": 3,
+      "special_n0_bias_qualification": true
+    },
+    "relative_links_checked": 84,
+    "pinned_links_checked": 11,
+    "unique_pinned_sources": 5,
+    "historical_immutable_evidence_unchanged": 7,
+    "report_tag_tests_R1_R4": "unchanged",
+    "new_experiments": false,
+    "published": false,
+    "review_status": "Подготовлено к предварительной проверке; независимая проверка и публикация ещё не заявляются."
+  },
+  "publication_preflight": {
+    "base_sha": "473e83a7bf2494debfe2e4a6d46c8b6f86ba2245",
+    "branch": "codex/student-pz04-r5-analysis",
+    "original_png_checked": 8,
+    "original_png_unchanged": true,
+    "deidentified_png_included": 8,
+    "pixel_operations_checked": "Копии побайтово соответствуют сохранённым lossless пикселям исходной обрезки/маскирования; вне закрытой области пути показания не изменены.",
+    "original_mutation_evidence": "Неизменно относительно принятого предварительного архива. Каталог PNG дополнен метаданными копий.",
+    "pinned_links_checked": 11,
+    "local_links_checked": 100,
+    "manifest_git_policy": "r5/.gitattributes: -text whitespace=cr-at-eol; индекс проверяется перед commit.",
+    "numeric_results_unchanged": true,
+    "private_conversation": "Только целевые технические tool-записи и обозначенные выдержки C-07; полная переписка, DB и API headers не включены.",
+    "historical_tag_report_tests_app_R1_R4": "Не изменялись.",
+    "new_experiments": false,
+    "publication_status": "Разрешён отдельный PR; обязательный CI и review устанавливаются на его точном HEAD."
+  }
+}

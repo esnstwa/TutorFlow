@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0
+rootdir: <PR8_CHECKOUT>
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0
+collected 33 items
+
+tests\test_registration_pz02_kseni.py .................................  [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.7-final-0 _______________
+
+Name                   Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------
+app\auth\schemas.py       33      1      6      0    97%   42
+app\users\schemas.py      25      1      4      1    93%   30
+------------------------------------------------------------------
+TOTAL                     58      2     10      1    96%
+Coverage XML written to file <COVERAGE_OUTPUT>/after-tc32-tc33/individual/coverage.xml
+Coverage JSON written to file <COVERAGE_OUTPUT>/after-tc32-tc33/individual/coverage.json
+============================= 33 passed in 0.19s ==============================

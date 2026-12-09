@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- <DEVELOPMENT_CHECKOUT>\.venv\Scripts\python.exe
+rootdir: <PR8_CHECKOUT>
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 31 items
+
+tests/test_registration_pz02_kseni.py::test_reg_valid_roles_are_preserved[TC-REG-01-teacher] PASSED [  3%]
+tests/test_registration_pz02_kseni.py::test_reg_valid_roles_are_preserved[TC-REG-02-student] PASSED [  6%]
+tests/test_registration_pz02_kseni.py::test_reg_invalid_or_missing_role_is_rejected[TC-REG-03-unknown-role] PASSED [  9%]
+tests/test_registration_pz02_kseni.py::test_reg_invalid_or_missing_role_is_rejected[TC-REG-04-missing-role] PASSED [ 12%]
+tests/test_registration_pz02_kseni.py::test_reg_name_length_boundary_matches_schema_contract[TC-REG-05-name-length-1] PASSED [ 16%]
+tests/test_registration_pz02_kseni.py::test_reg_name_length_boundary_matches_schema_contract[TC-REG-06-name-length-2] PASSED [ 19%]
+tests/test_registration_pz02_kseni.py::test_reg_name_length_boundary_matches_schema_contract[TC-REG-07-name-length-30] PASSED [ 22%]
+tests/test_registration_pz02_kseni.py::test_reg_name_length_boundary_matches_schema_contract[TC-REG-08-name-length-31] PASSED [ 25%]
+tests/test_registration_pz02_kseni.py::test_reg_name_accepts_one_hyphen_between_nonempty_parts[TC-REG-09-valid-hyphen] PASSED [ 29%]
+tests/test_registration_pz02_kseni.py::test_reg_invalid_name_alphabet_or_hyphen_shape_is_rejected[TC-REG-10-short-left-part] PASSED [ 32%]
+tests/test_registration_pz02_kseni.py::test_reg_invalid_name_alphabet_or_hyphen_shape_is_rejected[TC-REG-11-empty-right-part] PASSED [ 35%]
+tests/test_registration_pz02_kseni.py::test_reg_invalid_name_alphabet_or_hyphen_shape_is_rejected[TC-REG-12-leading-hyphen] PASSED [ 38%]
+tests/test_registration_pz02_kseni.py::test_reg_invalid_name_alphabet_or_hyphen_shape_is_rejected[TC-REG-13-two-hyphens] PASSED [ 41%]
+tests/test_registration_pz02_kseni.py::test_reg_invalid_name_alphabet_or_hyphen_shape_is_rejected[TC-REG-14-latin-name] PASSED [ 45%]
+tests/test_registration_pz02_kseni.py::test_reg_password_length_boundary[TC-REG-15-password-length-7] PASSED [ 48%]
+tests/test_registration_pz02_kseni.py::test_reg_password_length_boundary[TC-REG-16-password-length-8] PASSED [ 51%]
+tests/test_registration_pz02_kseni.py::test_reg_password_length_boundary[TC-REG-17-password-length-128] PASSED [ 54%]
+tests/test_registration_pz02_kseni.py::test_reg_password_length_boundary[TC-REG-18-password-length-129] PASSED [ 58%]
+tests/test_registration_pz02_kseni.py::test_reg_password_requires_letter_and_digit[TC-REG-19-no-letter] PASSED [ 61%]
+tests/test_registration_pz02_kseni.py::test_reg_password_requires_letter_and_digit[TC-REG-20-no-digit] PASSED [ 64%]
+tests/test_registration_pz02_kseni.py::test_reg_password_confirmation_contract[TC-REG-21-confirmation-match] PASSED [ 67%]
+tests/test_registration_pz02_kseni.py::test_reg_password_confirmation_contract[TC-REG-22-confirmation-differs] PASSED [ 70%]
+tests/test_registration_pz02_kseni.py::test_reg_password_confirmation_contract[TC-REG-23-confirmation-empty] PASSED [ 74%]
+tests/test_registration_pz02_kseni.py::test_reg_email_length_technical_schema_boundary[TC-REG-24-email-length-253] PASSED [ 77%]
+tests/test_registration_pz02_kseni.py::test_reg_email_length_technical_schema_boundary[TC-REG-25-email-length-254] PASSED [ 80%]
+tests/test_registration_pz02_kseni.py::test_reg_email_length_technical_schema_boundary[TC-REG-26-email-length-255] PASSED [ 83%]
+tests/test_registration_pz02_kseni.py::test_reg_non_object_or_incomplete_input_is_rejected[TC-REG-27-null-payload] PASSED [ 87%]
+tests/test_registration_pz02_kseni.py::test_reg_non_object_or_incomplete_input_is_rejected[TC-REG-28-array-payload] PASSED [ 90%]
+tests/test_registration_pz02_kseni.py::test_reg_non_object_or_incomplete_input_is_rejected[TC-REG-29-scalar-payload] PASSED [ 93%]
+tests/test_registration_pz02_kseni.py::test_reg_non_object_or_incomplete_input_is_rejected[TC-REG-30-empty-object] PASSED [ 96%]
+tests/test_registration_pz02_kseni.py::test_reg_non_object_or_incomplete_input_is_rejected[TC-REG-31-incomplete-object] PASSED [100%]
+
+============================= 31 passed in 0.10s ==============================

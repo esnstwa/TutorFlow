@@ -1,0 +1,110 @@
+{
+  "backup_directory": "D:\\TutorFlow-pz04-preserved-20261208",
+  "backup_manifest_sha256": "83c8a0f2df458c16aa894cdc123c545ef1c5298620c4cc0ff7c2d2de7cefa364",
+  "verified_backup_entries": 14,
+  "original_sources": [
+    {
+      "file": "historical-mutations.py",
+      "bytes": 8562,
+      "sha256": "ec72a982cba03994c4b297b1c7847b49bd60fdd4700b4eb5147ecc32e3963916"
+    },
+    {
+      "file": "historical-results.recovered.json",
+      "bytes": 10349,
+      "sha256": "e92164e396f0bcc1be06ae3f6966aee4f8efbc011a3a23f452a904000f39053d"
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 1934,
+      "sha256": "83c8a0f2df458c16aa894cdc123c545ef1c5298620c4cc0ff7c2d2de7cefa364"
+    },
+    {
+      "file": "mutation06-check-results.json",
+      "bytes": 12467,
+      "sha256": "0499a23c20f9c222a8fbff2750b585a4cbb58f5eabdc00d31c393a395b7e48ce"
+    },
+    {
+      "file": "mutation06-check.py",
+      "bytes": 1186,
+      "sha256": "89eed89803e14a9103ff902c9b890a2986e89e9b8d4eb41b4337e07540060d86"
+    },
+    {
+      "file": "README.txt",
+      "bytes": 547,
+      "sha256": "094d2545602c9002fb7a86c891e730a0ff7a44e18384e55fa194f44c43add9b5"
+    },
+    {
+      "file": "restored-protocol-original.md",
+      "bytes": 12508,
+      "sha256": "91246115027cc45ce0cfc109c9aca7346b4ba618774170372f72915878f5187d"
+    },
+    {
+      "file": "screenshots/06_mutation_01.png",
+      "bytes": 458736,
+      "sha256": "3422e792f0123edf36e3b53ce9c46024547e82de8221ce44b8d87331ce947fd0"
+    },
+    {
+      "file": "screenshots/07_mutation_02.png",
+      "bytes": 437694,
+      "sha256": "2742c288388d05223e6f829354070a51004cb84758849606d2504cc949db7137"
+    },
+    {
+      "file": "screenshots/08_mutation_03.png",
+      "bytes": 526279,
+      "sha256": "2ad5c4a3bb153e89d8d01629b22281b8f9b2bfe98c68af6ce93f5c0f38a1bf7e"
+    },
+    {
+      "file": "screenshots/09_mutation_04.png",
+      "bytes": 364994,
+      "sha256": "8c0def5ab9c1fe22e2644e07bde16dc0813cbeb115faa8eb0f8f6507cac0b709"
+    },
+    {
+      "file": "screenshots/10_mutation_05.png",
+      "bytes": 514965,
+      "sha256": "eec461971e96d37386140048eb22df5223ecc32d6c47ef964e88bc98a92cbb34"
+    },
+    {
+      "file": "screenshots/11_mutation_06.png",
+      "bytes": 322407,
+      "sha256": "2b52b2ac79fd206835d55865dfaf790b054df6eb1e039fc69dd095a1aa8cc80f"
+    },
+    {
+      "file": "screenshots/12_final_restored.png",
+      "bytes": 340015,
+      "sha256": "add2220a22f02fef2bcc1bd9b4939d6a4b73d72d961ea78f6c7eb97186b50694"
+    },
+    {
+      "file": "screenshots/13_overview.png",
+      "bytes": 426305,
+      "sha256": "febbb47df9497e5e08f5a7d22c374318459a6d306b881d788261461e4035f6f1"
+    },
+    {
+      "file": "source-hashes.json",
+      "bytes": 492,
+      "sha256": "ab8f74e976b8afbcaf2e467d636aa359bde96115a6cad53f596c82aad8fb4426"
+    }
+  ],
+  "published_copies": [
+    {
+      "file": "historical-results.recovered.json",
+      "source_file": "historical-results.recovered.json",
+      "changes": "Только персональные абсолютные пути заменены заполнителями, JSON сериализован заново. Исходные результаты и восстановленный характер сохранены."
+    },
+    {
+      "file": "historical-mutations.py.txt",
+      "source_file": "historical-mutations.py",
+      "changes": "Только абсолютные пути заменены заполнителями; расширение .txt подчёркивает архивный характер, скрипт не запускался."
+    },
+    {
+      "file": "mutation06-check.py",
+      "source_file": "mutation06-check.py",
+      "changes": "Побайтовая копия; не запускалась."
+    },
+    {
+      "file": "mutation06-check-results.json",
+      "source_file": "mutation06-check-results.json",
+      "changes": "Побайтовая копия уже проведённой дополнительной проверки."
+    }
+  ],
+  "status": "Полные сырые логи исторической серии отсутствуют; восстановленный JSON содержит сводки и строки падений, а не полный stdout."
+}

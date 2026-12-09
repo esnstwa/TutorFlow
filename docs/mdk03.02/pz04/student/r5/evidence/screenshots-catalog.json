@@ -1,0 +1,221 @@
+{
+  "original_directory": "D:\\TutorFlow-pz04-preserved-20261208\\screenshots",
+  "screenshots": [
+    {
+      "file": "06_mutation_01.png",
+      "bytes": 458736,
+      "sha256": "3422e792f0123edf36e3b53ce9c46024547e82de8221ce44b8d87331ce947fd0",
+      "location": "Оригинал сохранён неизменным локально; для публикации включена обезличенная копия.",
+      "published_file": "screenshots/06_mutation_01.png",
+      "published_bytes": 271111,
+      "published_sha256": "1a31953f9beca2905f496436a0ffd6beb6bd3fe8d7ed454f12009f1a7ebdfc9c",
+      "original_dimensions": [
+        1456,
+        747
+      ],
+      "published_dimensions": [
+        1456,
+        565
+      ],
+      "crop_box_original_pixels": [
+        0,
+        50,
+        1456,
+        615
+      ],
+      "masked_rectangles_original_pixels": [],
+      "transformation": "Обрезаны заголовок терминала и нижний prompt с Windows-аккаунтом; в final_restored дополнительно закрыто значение полного локального пути. Без масштабирования, генерации и изменения показаний.",
+      "inspection": "Просмотрен оригинал; SHA, команды, результаты и статус восстановления сохранены."
+    },
+    {
+      "file": "07_mutation_02.png",
+      "bytes": 437694,
+      "sha256": "2742c288388d05223e6f829354070a51004cb84758849606d2504cc949db7137",
+      "location": "Оригинал сохранён неизменным локально; для публикации включена обезличенная копия.",
+      "published_file": "screenshots/07_mutation_02.png",
+      "published_bytes": 270197,
+      "published_sha256": "d015dd8ef46aa0e52f00e277c458d0d67e56d6c1fe7fc3395d03b3dc66e32bf8",
+      "original_dimensions": [
+        1456,
+        747
+      ],
+      "published_dimensions": [
+        1456,
+        565
+      ],
+      "crop_box_original_pixels": [
+        0,
+        50,
+        1456,
+        615
+      ],
+      "masked_rectangles_original_pixels": [],
+      "transformation": "Обрезаны заголовок терминала и нижний prompt с Windows-аккаунтом; в final_restored дополнительно закрыто значение полного локального пути. Без масштабирования, генерации и изменения показаний.",
+      "inspection": "Просмотрен оригинал; SHA, команды, результаты и статус восстановления сохранены."
+    },
+    {
+      "file": "08_mutation_03.png",
+      "bytes": 526279,
+      "sha256": "2ad5c4a3bb153e89d8d01629b22281b8f9b2bfe98c68af6ce93f5c0f38a1bf7e",
+      "location": "Оригинал сохранён неизменным локально; для публикации включена обезличенная копия.",
+      "published_file": "screenshots/08_mutation_03.png",
+      "published_bytes": 325664,
+      "published_sha256": "f4994801d71373e3c47d254ea4426ddbcb4ec9d15fb4b5ede7aadf543876cdd0",
+      "original_dimensions": [
+        1456,
+        747
+      ],
+      "published_dimensions": [
+        1456,
+        610
+      ],
+      "crop_box_original_pixels": [
+        0,
+        50,
+        1456,
+        660
+      ],
+      "masked_rectangles_original_pixels": [],
+      "transformation": "Обрезаны заголовок терминала и нижний prompt с Windows-аккаунтом; в final_restored дополнительно закрыто значение полного локального пути. Без масштабирования, генерации и изменения показаний.",
+      "inspection": "Просмотрен оригинал; SHA, команды, результаты и статус восстановления сохранены."
+    },
+    {
+      "file": "09_mutation_04.png",
+      "bytes": 364994,
+      "sha256": "8c0def5ab9c1fe22e2644e07bde16dc0813cbeb115faa8eb0f8f6507cac0b709",
+      "location": "Оригинал сохранён неизменным локально; для публикации включена обезличенная копия.",
+      "published_file": "screenshots/09_mutation_04.png",
+      "published_bytes": 228968,
+      "published_sha256": "e1866429d3de5c0453d739c5f3a95d3c4aecebd32916b38abd0e5e9475fb51fc",
+      "original_dimensions": [
+        1456,
+        747
+      ],
+      "published_dimensions": [
+        1456,
+        565
+      ],
+      "crop_box_original_pixels": [
+        0,
+        50,
+        1456,
+        615
+      ],
+      "masked_rectangles_original_pixels": [],
+      "transformation": "Обрезаны заголовок терминала и нижний prompt с Windows-аккаунтом; в final_restored дополнительно закрыто значение полного локального пути. Без масштабирования, генерации и изменения показаний.",
+      "inspection": "Просмотрен оригинал; SHA, команды, результаты и статус восстановления сохранены."
+    },
+    {
+      "file": "10_mutation_05.png",
+      "bytes": 514965,
+      "sha256": "eec461971e96d37386140048eb22df5223ecc32d6c47ef964e88bc98a92cbb34",
+      "location": "Оригинал сохранён неизменным локально; для публикации включена обезличенная копия.",
+      "published_file": "screenshots/10_mutation_05.png",
+      "published_bytes": 319003,
+      "published_sha256": "68e51e9f4e510c2da8d114c2b917143213488e7a63ea1a5c24b6e93fd6a2bf70",
+      "original_dimensions": [
+        1456,
+        747
+      ],
+      "published_dimensions": [
+        1456,
+        656
+      ],
+      "crop_box_original_pixels": [
+        0,
+        50,
+        1456,
+        706
+      ],
+      "masked_rectangles_original_pixels": [],
+      "transformation": "Обрезаны заголовок терминала и нижний prompt с Windows-аккаунтом; в final_restored дополнительно закрыто значение полного локального пути. Без масштабирования, генерации и изменения показаний.",
+      "inspection": "Просмотрен оригинал; SHA, команды, результаты и статус восстановления сохранены."
+    },
+    {
+      "file": "11_mutation_06.png",
+      "bytes": 322407,
+      "sha256": "2b52b2ac79fd206835d55865dfaf790b054df6eb1e039fc69dd095a1aa8cc80f",
+      "location": "Оригинал сохранён неизменным локально; для публикации включена обезличенная копия.",
+      "published_file": "screenshots/11_mutation_06.png",
+      "published_bytes": 197636,
+      "published_sha256": "c01e1a024d80932e1e55b70d14fa619fb92201071de7a682f2bcc06bb8aea9ef",
+      "original_dimensions": [
+        1456,
+        747
+      ],
+      "published_dimensions": [
+        1456,
+        540
+      ],
+      "crop_box_original_pixels": [
+        0,
+        50,
+        1456,
+        590
+      ],
+      "masked_rectangles_original_pixels": [],
+      "transformation": "Обрезаны заголовок терминала и нижний prompt с Windows-аккаунтом; в final_restored дополнительно закрыто значение полного локального пути. Без масштабирования, генерации и изменения показаний.",
+      "inspection": "Просмотрен оригинал; SHA, команды, результаты и статус восстановления сохранены."
+    },
+    {
+      "file": "12_final_restored.png",
+      "bytes": 340015,
+      "sha256": "add2220a22f02fef2bcc1bd9b4939d6a4b73d72d961ea78f6c7eb97186b50694",
+      "location": "Оригинал сохранён неизменным локально; для публикации включена обезличенная копия.",
+      "published_file": "screenshots/12_final_restored.png",
+      "published_bytes": 180608,
+      "published_sha256": "114852c3795f06d94773541cb6d9f57bf2f318ececaa85c0e47fa7e53aa32d5f",
+      "original_dimensions": [
+        1456,
+        747
+      ],
+      "published_dimensions": [
+        1456,
+        450
+      ],
+      "crop_box_original_pixels": [
+        0,
+        50,
+        1456,
+        500
+      ],
+      "masked_rectangles_original_pixels": [
+        [
+          207,
+          149,
+          1230,
+          173
+        ]
+      ],
+      "transformation": "Обрезаны заголовок терминала и нижний prompt с Windows-аккаунтом; в final_restored дополнительно закрыто значение полного локального пути. Без масштабирования, генерации и изменения показаний.",
+      "inspection": "Просмотрен оригинал; SHA, команды, результаты и статус восстановления сохранены."
+    },
+    {
+      "file": "13_overview.png",
+      "bytes": 426305,
+      "sha256": "febbb47df9497e5e08f5a7d22c374318459a6d306b881d788261461e4035f6f1",
+      "location": "Оригинал сохранён неизменным локально; для публикации включена обезличенная копия.",
+      "published_file": "screenshots/13_overview.png",
+      "published_bytes": 255948,
+      "published_sha256": "18a7662282fa4addc03426cb915393c502c3697ffb4e5d2b2bf9f842d9f4858c",
+      "original_dimensions": [
+        1456,
+        747
+      ],
+      "published_dimensions": [
+        1456,
+        520
+      ],
+      "crop_box_original_pixels": [
+        0,
+        50,
+        1456,
+        570
+      ],
+      "masked_rectangles_original_pixels": [],
+      "transformation": "Обрезаны заголовок терминала и нижний prompt с Windows-аккаунтом; в final_restored дополнительно закрыто значение полного локального пути. Без масштабирования, генерации и изменения показаний.",
+      "inspection": "Просмотрен оригинал; SHA, команды, результаты и статус восстановления сохранены."
+    }
+  ],
+  "note": "Восемь прежних оригиналов сверены с принятым каталогом SHA-256 и сохранены без изменения. В публикацию включены обычные обезличенные копии; пиксельные преобразования и новые хэши указаны отдельно. Новые эксперименты и снимки не создавались."
+}

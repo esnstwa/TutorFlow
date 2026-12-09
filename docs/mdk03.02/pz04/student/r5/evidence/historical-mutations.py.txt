@@ -1,0 +1,195 @@
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+WORK = Path(r"<HISTORICAL_CHECKOUT>")
+PYTHON = Path(r"<HISTORICAL_PYTHON>")
+LOG_DIR = Path(r"<HISTORICAL_LOG_DIR>")
+SCREEN_DIR = Path(r"<HISTORICAL_SCREENSHOTS>")
+BASE_SHA = "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c"
+TEST = "tests/test_registration_validation.py"
+
+MUTATIONS = [
+    {
+        "id": "mutation_01",
+        "file": "app/auth/schemas.py",
+        "line": 22,
+        "description": "Разрешить имя из одной кириллической буквы",
+        "old": r'        if re.fullmatch(r"[А-Яа-яЁё]{2,30}(?:-[А-Яа-яЁё]{2,30})?", value) is None:',
+        "new": r'        if re.fullmatch(r"[А-Яа-яЁё]{1,30}(?:-[А-Яа-яЁё]{2,30})?", value) is None:',
+        "expected": "TC-REG-05-name-length-1",
+    },
+    {
+        "id": "mutation_02",
+        "file": "app/auth/schemas.py",
+        "line": 22,
+        "description": "Разрешить латинские символы в имени",
+        "old": r'        if re.fullmatch(r"[А-Яа-яЁё]{2,30}(?:-[А-Яа-яЁё]{2,30})?", value) is None:',
+        "new": r'        if re.fullmatch(r"[A-Za-zА-Яа-яЁё]{2,30}(?:-[A-Za-zА-Яа-яЁё]{2,30})?", value) is None:',
+        "expected": "TC-REG-14-latin-name",
+    },
+    {
+        "id": "mutation_03",
+        "file": "app/auth/schemas.py",
+        "line": 15,
+        "description": "Заменить обязательное условие «буква И цифра» на «буква ИЛИ цифра»",
+        "old": "        if not any(c.isalpha() for c in value) or not any(c.isdigit() for c in value):",
+        "new": "        if not any(c.isalpha() for c in value) and not any(c.isdigit() for c in value):",
+        "expected": "TC-REG-19-no-letter, TC-REG-20-no-digit",
+    },
+    {
+        "id": "mutation_04",
+        "file": "app/auth/schemas.py",
+        "line": 29,
+        "description": "Инвертировать условие сравнения подтверждения пароля",
+        "old": '        if value != info.data.get("password"):',
+        "new": '        if value == info.data.get("password"): ',
+        "expected": "TC-REG-21-confirmation-match, TC-REG-22-confirmation-differs, TC-REG-23-confirmation-empty",
+    },
+    {
+        "id": "mutation_05",
+        "file": "app/users/schemas.py",
+        "line": 11,
+        "description": "Заменить enum роли на произвольную строку",
+        "old": "    role: UserRole",
+        "new": "    role: str",
+        "expected": "TC-REG-01-teacher, TC-REG-02-student, TC-REG-03-unknown-role",
+    },
+    {
+        "id": "mutation_06",
+        "file": "app/users/schemas.py",
+        "line": 22,
+        "description": "Убрать trim email перед валидацией",
+        "old": "    def strip_email(cls, value: object) -> object:\n        if isinstance(value, str):\n            return value.strip()\n        return value",
+        "new": "    def strip_email(cls, value: object) -> object:\n        if isinstance(value, str):\n            return value\n        return value",
+        "expected": "не ожидается: тесты не используют email с пробелами",
+    },
+]
+
+
+def run(command: list[str], *, cwd: Path = WORK, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+    merged = os.environ.copy()
+    merged.update(env or {})
+    merged["PYTHONDONTWRITEBYTECODE"] = "1"
+    return subprocess.run(command, cwd=cwd, env=merged, text=True, capture_output=True, encoding="utf-8", errors="replace")
+
+
+def git(*args: str) -> subprocess.CompletedProcess[str]:
+    return run(["git", *args])
+
+
+def status_lines() -> list[str]:
+    return git("status", "--porcelain=v1").stdout.splitlines()
+
+
+def original_text(path: str) -> str:
+    result = git("show", f"{BASE_SHA}:{path}")
+    if result.returncode != 0:
+        raise RuntimeError(f"git show failed for {path}: {result.stderr}")
+    return result.stdout
+
+
+def test_command() -> list[str]:
+    return [str(PYTHON), "-m", "pytest", "-vv", "--tb=short", "--disable-warnings", "-p", "no:cacheprovider", TEST]
+
+
+def extract_failed(output: str) -> list[str]:
+    return [line.removeprefix("FAILED ").strip() for line in output.splitlines() if line.startswith("FAILED ")]
+
+
+def summary_line(output: str) -> str:
+    lines = [line.strip() for line in output.splitlines() if " passed" in line or " failed" in line or " error" in line]
+    return lines[-1] if lines else "summary not found"
+
+
+def assert_clean(label: str) -> None:
+    current = status_lines()
+    if current:
+        raise RuntimeError(f"{label}: worktree is not clean: {current}")
+
+
+def main() -> None:
+    if git("rev-parse", "HEAD").stdout.strip() != BASE_SHA:
+        raise RuntimeError("Unexpected baseline SHA")
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    SCREEN_DIR.mkdir(parents=True, exist_ok=True)
+    for path in WORK.glob("baseline_33.txt"):
+        path.unlink()
+    assert_clean("initial")
+
+    results: list[dict[str, object]] = []
+
+    baseline = run(test_command())
+    baseline_output = baseline.stdout + baseline.stderr
+    (LOG_DIR / "00_baseline_33.txt").write_text(baseline_output, encoding="utf-8")
+    if baseline.returncode != 0 or "33 passed" not in baseline_output:
+        raise RuntimeError(f"Baseline failed: {summary_line(baseline_output)}")
+    assert_clean("after baseline")
+
+    for mutation in MUTATIONS:
+        path = WORK / str(mutation["file"])
+        original = original_text(str(mutation["file"]))
+        old = str(mutation["old"])
+        new = str(mutation["new"])
+        if old not in original:
+            raise RuntimeError(f"Mutation text not found for {mutation['id']}")
+        if original.count(old) != 1:
+            raise RuntimeError(f"Mutation text is not unique for {mutation['id']}")
+        path.write_text(original.replace(old, new, 1), encoding="utf-8", newline="\n")
+        dirty_after_mutation = status_lines()
+        if dirty_after_mutation != [f" M {mutation['file']}"]:
+            raise RuntimeError(f"Unexpected dirty state for {mutation['id']}: {dirty_after_mutation}")
+
+        result = run(test_command())
+        output = result.stdout + result.stderr
+        log_path = LOG_DIR / f"{mutation['id']}.txt"
+        log_path.write_text(output, encoding="utf-8")
+        failed = extract_failed(output)
+        mutation_result = {
+            "id": mutation["id"],
+            "file": mutation["file"],
+            "line": mutation["line"],
+            "description": mutation["description"],
+            "expected": mutation["expected"],
+            "returncode": result.returncode,
+            "summary": summary_line(output),
+            "failed_tests": failed,
+            "detected": bool(failed),
+            "log": str(log_path),
+            "command": " ".join(test_command()),
+            "dirty_before_restore": dirty_after_mutation,
+        }
+        results.append(mutation_result)
+
+        restored = git("restore", "--source", BASE_SHA, "--worktree", "--staged", "--", str(mutation["file"]))
+        if restored.returncode != 0:
+            raise RuntimeError(f"Restore failed for {mutation['id']}: {restored.stderr}")
+        assert_clean(f"after restore {mutation['id']}")
+        mutation_result["clean_after_restore"] = True
+
+    final = run(test_command())
+    final_output = final.stdout + final.stderr
+    (LOG_DIR / "07_final_restored_33.txt").write_text(final_output, encoding="utf-8")
+    if final.returncode != 0 or "33 passed" not in final_output:
+        raise RuntimeError(f"Final run failed: {summary_line(final_output)}")
+    assert_clean("final")
+
+    summary = {
+        "base_sha": BASE_SHA,
+        "worktree": str(WORK),
+        "test": TEST,
+        "baseline": {"returncode": baseline.returncode, "summary": summary_line(baseline_output), "log": str(LOG_DIR / "00_baseline_33.txt")},
+        "mutations": results,
+        "final": {"returncode": final.returncode, "summary": summary_line(final_output), "log": str(LOG_DIR / "07_final_restored_33.txt"), "clean": True},
+    }
+    (LOG_DIR / "results.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

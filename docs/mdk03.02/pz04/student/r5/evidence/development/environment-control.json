@@ -1,0 +1,12 @@
+{
+  "source_message_id": 1545,
+  "original_content_sha256": "ea2e654ac02dd52f9501d3b2bceabc6c93931cbdb40e6fe738243bb4fd2f74f3",
+  "values": {
+    "source_message_id": 1545,
+    "python": "3.13.7",
+    "pytest": "8.4.2",
+    "pydantic": "2.13.5",
+    "email_validator": "2.3.0",
+    "qualification": "Контрольный вызов этапа до первого PR, не автоматическое установление среды последующей серии шести мутаций."
+  }
+}
