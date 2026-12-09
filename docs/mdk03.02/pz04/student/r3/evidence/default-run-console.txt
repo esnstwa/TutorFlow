@@ -1,0 +1,35 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- <PYTHON_ENV>\Scripts\python.exe
+rootdir: <CHECKOUT>
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0
+collecting ... collected 1 item
+
+tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect] WARNING Student attachment cleanup failed; storage reconciliation may be needed
+
+DISCONNECT: written=3; bytes_hex=616263; primary_preserved=True
+AFTER_APPLICATION: real_file_closed=False; staging=True; final=False; success_returned=False; HTTP_EXECUTED=False
+DATA: previous_preserved=True; directory=['.00000000000000000000000000000001.bin.uploading', 'preserved.bin']
+GC_DIAGNOSTIC: ResourceWarning=1; automatic_close_is_not_application_release=True
+RESOURCE_WARNING: unclosed file <_io.BufferedWriter name='<CHECKOUT>-defect-19dbs53d\\default-run\\tmp\\test_failure_after_open_closes0\\.00000000000000000000000000000001.bin.uploading'>
+CLEANUP: open_files_remaining=0; staging=False; final=False; previous_preserved=True; errors=[]
+FAILED
+
+================================== FAILURES ===================================
+__________ test_failure_after_open_closes_the_real_file[disconnect] ___________
+tests\test_student_attachment_storage.py:181: in test_failure_after_open_closes_the_real_file
+    assert diagnostic['real_file_closed_after_application'], (
+E   AssertionError: Нарушен контракт: собственный реальный файловый объект не закрыт после ClientDisconnect (closed=False до GC и уборки стенда)
+E   assert False
+------------------------------ Captured log call ------------------------------
+WARNING  app.student.attachment_storage:attachment_storage.py:20 Student attachment cleanup failed; storage reconciliation may be needed
+============================== warnings summary ===============================
+tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect]
+  <CHECKOUT>\tests\test_student_attachment_storage.py:163: ResourceWarning: unclosed file <_io.BufferedWriter name='<CHECKOUT>-defect-19dbs53d\\default-run\\tmp\\test_failure_after_open_closes0\\.00000000000000000000000000000001.bin.uploading'>
+    opened.clear()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect] - AssertionError: Нарушен контракт: собственный реальный файловый объект не закрыт после ClientDisconnect (closed=False до GC и уборки стенда)
+assert False
+======================== 1 failed, 1 warning in 0.59s =========================

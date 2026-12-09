@@ -1,0 +1,1 @@
+component_check PASS version=0.1.0 git_sha=4e00f828a694 valid_config=0 invalid_config=2

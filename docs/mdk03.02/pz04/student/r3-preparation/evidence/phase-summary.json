@@ -1,0 +1,67 @@
+{
+  "sqlalchemy_commit_main": {
+    "n": 573,
+    "max_ms": 15.8524,
+    "mean_ms": 5.77853630017452
+  },
+  "file_module_success": {
+    "n": 570,
+    "max_ms": 5.4675,
+    "mean_ms": 2.864910350877193
+  },
+  "stand_closed_validation": {
+    "n": 570,
+    "max_ms": 0.2599,
+    "mean_ms": 0.016248245614035088
+  },
+  "stand_read_validation": {
+    "n": 570,
+    "max_ms": 0.7242,
+    "mean_ms": 0.29848912280701756
+  },
+  "stand_directory_validation": {
+    "n": 1425,
+    "max_ms": 0.8201,
+    "mean_ms": 0.1395824561403509
+  },
+  "sqlalchemy_commit_worker": {
+    "n": 570,
+    "max_ms": 12.0539,
+    "mean_ms": 4.01517701754386
+  },
+  "db_worker_total": {
+    "n": 570,
+    "max_ms": 12.6448,
+    "mean_ms": 4.535374912280702
+  },
+  "await_worker_wall_time": {
+    "n": 570,
+    "max_ms": 17.2014,
+    "mean_ms": 8.266967368421053
+  },
+  "stand_db_commit": {
+    "n": 570,
+    "max_ms": 16.0558,
+    "mean_ms": 5.91347350877193
+  },
+  "stand_db_cleanup_total": {
+    "n": 570,
+    "max_ms": 24.1488,
+    "mean_ms": 7.835670175438597
+  },
+  "stand_delete_file": {
+    "n": 570,
+    "max_ms": 1.231,
+    "mean_ms": 0.3239931578947368
+  },
+  "file_module_empty": {
+    "n": 285,
+    "max_ms": 0.7603,
+    "mean_ms": 0.22248842105263159
+  },
+  "stand_measurement_outside_task": {
+    "n": 15,
+    "max_ms": 205.8293,
+    "mean_ms": 142.75199333333333
+  }
+}

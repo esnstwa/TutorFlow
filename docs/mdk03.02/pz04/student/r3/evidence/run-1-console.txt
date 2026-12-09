@@ -1,0 +1,120 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- <PYTHON_ENV>\Scripts\python.exe
+rootdir: <CHECKOUT>
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0
+collecting ... collected 1 item
+
+tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect] WARNING Student attachment cleanup failed; storage reconciliation may be needed
+
+DISCONNECT: written=3; bytes_hex=616263; primary_preserved=True
+AFTER_APPLICATION: real_file_closed=False; staging=True; final=False; success_returned=False; HTTP_EXECUTED=False
+DATA: previous_preserved=True; directory=['.00000000000000000000000000000001.bin.uploading', 'preserved.bin']
+GC_DIAGNOSTIC: ResourceWarning=1; automatic_close_is_not_application_release=True
+RESOURCE_WARNING: unclosed file <_io.BufferedWriter name='<CHECKOUT>-defect-19dbs53d\\run-1\\tmp\\test_failure_after_open_closes0\\.00000000000000000000000000000001.bin.uploading'>
+CLEANUP: open_files_remaining=0; staging=False; final=False; previous_preserved=True; errors=[]
+FAILED
+
+================================== FAILURES ===================================
+__________ test_failure_after_open_closes_the_real_file[disconnect] ___________
+
+storage_case = (<module 'app.student.attachment_storage' from '<CHECKOUT>\\app\\student\\attachment_storage.py'>, WindowsP...'<CHECKOUT>-defect-19dbs53d/run-1/tmp/test_failure_after_open_closes0/00000000000000000000000000000001.bin'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000207F90C6A40>
+failure = 'disconnect'
+
+    @pytest.mark.parametrize('failure', ['write', 'close', 'publish', 'disconnect', 'cancel'])
+    def test_failure_after_open_closes_the_real_file(storage_case, monkeypatch, failure):
+        storage, staging, final = storage_case
+        previous = staging.parent / 'preserved.bin'
+        primary = ClientDisconnect()
+        diagnostic = {}
+        references = []
+        evidence = os.environ.get('TUTORFLOW_RELEASE_EVIDENCE') if failure == 'disconnect' else None
+        if evidence:
+            evidence = Path(evidence)
+            evidence.mkdir(parents=True, exist_ok=True)
+            assert not (evidence / 'disconnect.json').exists(), 'Выберите новый каталог доказательств'
+        if failure == 'disconnect':
+            previous.write_bytes(b'previous-student-attachment')
+        opened = watch_file(monkeypatch, staging, fail_write=failure == 'write', fail_close=failure == 'close')
+        if failure == 'publish':
+            def fail_publish(*_):
+                assert opened[0].closed and staging.read_bytes() == b'abcdef'
+                raise OSError('PRIVATE publish')
+            monkeypatch.setattr(os, 'rename' if os.name == 'nt' else 'link', fail_publish)
+        async def source():
+            yield b'abc'
+            assert staging.exists() and not opened[0].closed and opened[0].tell() == 3
+            assert staging.read_bytes() == b'abc'
+            if failure == 'disconnect':
+                raise primary
+            if failure == 'cancel':
+                asyncio.current_task().cancel()
+                await asyncio.sleep(0)
+            yield b'def'
+        expected = {'disconnect': ClientDisconnect, 'cancel': asyncio.CancelledError}.get(failure, FileStorageError)
+        try:
+            with pytest.raises(expected) as error:
+                asyncio.run(storage.store_student_attachment('answer.bin', source(), mime_type=None))
+            if failure != 'disconnect':
+                assert 'PRIVATE' not in str(error.value)
+                assert len(opened) == 1 and opened[0].closed
+                assert list(staging.parent.iterdir()) == []
+                print(f'case={failure}; real_file_closed={opened[0].closed}; directory_empty=True; success_not_returned=True')
+                return
+            # Состояние приложения фиксируется до удаления ссылок и любых действий уборки.
+            diagnostic.update(
+                written_before_disconnect=3, observed_bytes_hex='616263',
+                primary_exception=type(error.value).__name__, primary_preserved=error.value is primary,
+                success_returned=False, http_executed=False,
+                real_files_opened=len(opened),
+                real_file_closed_after_application=len(opened) == 1 and opened[0].closed,
+                staging_after_application=staging.exists(), final_after_application=final.exists(),
+                previous_preserved=previous.read_bytes() == b'previous-student-attachment',
+                previous_sha256=hashlib.sha256(previous.read_bytes()).hexdigest(),
+                directory_after_application=sorted(p.name for p in staging.parent.iterdir()),
+            )
+            references = [weakref.ref(f) for f in opened]
+            with warnings.catch_warnings(record=True) as emitted:
+                warnings.simplefilter('always', ResourceWarning)
+                # ExceptionInfo и traceback тоже удерживают файловый объект.
+                error.value.__traceback__ = None
+                del error
+                primary.__traceback__ = None
+                opened.clear()
+                gc.collect()
+            diagnostic['resource_warnings'] = [str(w.message) for w in emitted
+                                               if issubclass(w.category, ResourceWarning)]
+            diagnostic['resources_alive_after_gc'] = sum(r() is not None for r in references)
+            # Записанные предупреждения выводятся после выхода из контекста регистрации.
+            for w in emitted:
+                warnings.showwarning(w.message, w.category, w.filename, w.lineno)
+            print('\nDISCONNECT: written=3; bytes_hex=616263; primary_preserved=' + str(diagnostic['primary_preserved']))
+            print('AFTER_APPLICATION: real_file_closed=' + str(diagnostic['real_file_closed_after_application']) +
+                  '; staging=' + str(diagnostic['staging_after_application']) +
+                  '; final=' + str(diagnostic['final_after_application']) + '; success_returned=False; HTTP_EXECUTED=False')
+            print('DATA: previous_preserved=' + str(diagnostic['previous_preserved']) +
+                  '; directory=' + str(diagnostic['directory_after_application']))
+            print('GC_DIAGNOSTIC: ResourceWarning=' + str(len(diagnostic['resource_warnings'])) +
+                  '; automatic_close_is_not_application_release=True')
+            for message in diagnostic['resource_warnings']:
+                print('RESOURCE_WARNING: ' + message)
+>           assert diagnostic['real_file_closed_after_application'], (
+                'Нарушен контракт: собственный реальный файловый объект не закрыт после ClientDisconnect '
+                '(closed=False до GC и уборки стенда)')
+E               AssertionError: Нарушен контракт: собственный реальный файловый объект не закрыт после ClientDisconnect (closed=False до GC и уборки стенда)
+E               assert False
+
+tests\test_student_attachment_storage.py:181: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  app.student.attachment_storage:attachment_storage.py:20 Student attachment cleanup failed; storage reconciliation may be needed
+============================== warnings summary ===============================
+tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect]
+  <CHECKOUT>\tests\test_student_attachment_storage.py:163: ResourceWarning: unclosed file <_io.BufferedWriter name='<CHECKOUT>-defect-19dbs53d\\run-1\\tmp\\test_failure_after_open_closes0\\.00000000000000000000000000000001.bin.uploading'>
+    opened.clear()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect] - AssertionError: Нарушен контракт: собственный реальный файловый объект не закрыт после ClientDisconnect (closed=False до GC и уборки стенда)
+assert False
+======================== 1 failed, 1 warning in 0.74s =========================

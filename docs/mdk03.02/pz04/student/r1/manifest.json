@@ -1,0 +1,92 @@
+[
+  {
+    "file": "COMMANDS.md",
+    "bytes": 2266,
+    "sha256": "b08d57a54e67f0275d3e04ee20478cb42241bcd8734b154ae08a24326eec36be"
+  },
+  {
+    "file": "COMPLETENESS.md",
+    "bytes": 4075,
+    "sha256": "b83037b6ef563f90312d9dff1ec166d2f2b86fd01023af50321ee8358462b346"
+  },
+  {
+    "file": "diagnose_resources.py",
+    "bytes": 12392,
+    "sha256": "f6fbc90f91a6a53e4f1528936df46b8c3ed0fddf4537881bfbda249e79e99ec6"
+  },
+  {
+    "file": "evidence/diagnostic-messages.json",
+    "bytes": 647,
+    "sha256": "0496b1093780725b399284b487828082058938746b2f6693658381d53053033b"
+  },
+  {
+    "file": "evidence/environment.json",
+    "bytes": 1841,
+    "sha256": "9c9b79fda384c84e74681fda286a56243bceb068465ff723e946add6b5372dfa"
+  },
+  {
+    "file": "evidence/registration-console.txt",
+    "bytes": 101,
+    "sha256": "00431d91ffc82b23d691d628db6d8672eae6bc082fe030547ee9b7166ff6710e"
+  },
+  {
+    "file": "evidence/resources-console.txt",
+    "bytes": 1612,
+    "sha256": "ef6219c7e16cb7e06677c9cb9f66dcae9aa8ddc8d4eab72a6c612220d980463d"
+  },
+  {
+    "file": "evidence/resources-preliminary-console.txt",
+    "bytes": 2707,
+    "sha256": "bbeeaca4ac4a09ac58f4ed29213d145ac0126c2b11db1b8a6258ea3cacb20ddb"
+  },
+  {
+    "file": "evidence/resources.json",
+    "bytes": 3432,
+    "sha256": "6573c1b858a94aa535d70611cc78692ba6d4a2f2bbe9f0cf11ae68b61d272257"
+  },
+  {
+    "file": "evidence/test-set-identity.json",
+    "bytes": 770,
+    "sha256": "aece068082511890298ca452e8d035128da4ff4d034e5afd0787d41dd6c2cfd7"
+  },
+  {
+    "file": "evidence/user-run-21584/console.txt",
+    "bytes": 1120,
+    "sha256": "27ef150f9aca28b725ca857d81486623f96f19d12322b95935b09516c3b96976"
+  },
+  {
+    "file": "evidence/user-run-21584/figure-1.png",
+    "bytes": 152712,
+    "sha256": "e0be00ea2cbbf776a194bfa24881ec658466aa34773586096dc3721b4381dd0c"
+  },
+  {
+    "file": "evidence/user-run-21584/provenance.json",
+    "bytes": 1765,
+    "sha256": "2dd2287727cac975478f6fc226f3e4a8387efd2f65691f736fb81ca5c3d4a264"
+  },
+  {
+    "file": "evidence/user-run-21584/resources.json",
+    "bytes": 3430,
+    "sha256": "8ce48a71ced52cb91c4abde543a05da430cfdca12e28aa4e6aa0c555b81d60ff"
+  },
+  {
+    "file": "findings.md",
+    "bytes": 7864,
+    "sha256": "00211707f472633d2c012c1da2483fc2f9fdada59f6b59f8bd6e49b14d18ea84"
+  },
+  {
+    "file": "OBSERVATIONS.md",
+    "bytes": 10463,
+    "sha256": "38617aa3e298585ea8eea92ec4ebcaa7c98ef20181196de18c1374f8a5bf5ccd"
+  },
+  {
+    "file": "README.md",
+    "bytes": 10514,
+    "sha256": "a6db8d5fe6ada3a4c46c678de7096a3d6c6ae507c4003bced88ffba7c578d1f9"
+  },
+  {
+    "file": "TOOLCHAIN-SUPPLEMENT.md",
+    "bytes": 4174,
+    "sha256": "4c6a2f5b8316cee2a2eca977c854f2b5aa59909b863b7fc0967c254201b14705"
+  }
+]

@@ -1,0 +1,70 @@
+........................................................................ [  9%]
+.....F.................................................................. [ 19%]
+........................................................................ [ 29%]
+...........ss........................................................... [ 39%]
+.s............ss........................................................ [ 49%]
+.....F.................................................................. [ 58%]
+........................................................................ [ 68%]
+........................................................................ [ 78%]
+........................................................................ [ 88%]
+........................................................................ [ 98%]
+.............                                                            [100%]
+================================== FAILURES ===================================
+____________ test_local_http_cookie_requires_explicit_environment _____________
+
+client = <starlette.testclient.TestClient object at 0x00000227D0F020F0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000227D0E5EDB0>
+
+    def test_local_http_cookie_requires_explicit_environment(client, monkeypatch):
+        from app.core.config import Settings, settings
+        assert getattr(Settings(_env_file=None, app_env="development"), "session_cookie_secure", None) is False
+        monkeypatch.setattr(settings, "app_env", "development")
+        response = client.post("http://testserver/api/auth/register", json=payload(), headers={"X-TutorFlow-Request": "auth"})
+        assert response.status_code == 201
+        assert "Secure" not in response.headers["set-cookie"]
+        assert client.get("http://testserver/api/auth/me").status_code == 200
+        from app.core.config import Settings
+>       assert Settings(_env_file=None).session_cookie_secure is True
+E       AssertionError: assert False is True
+E        +  where False = Settings(app_name='TutorFlow', app_env='test', database_url='sqlite+pysqlite:///:memory:', dev_teacher_email='anna@tut...ar/uploads', file_upload_max_bytes=20971520, session_lifetime_seconds=43200, remember_session_lifetime_seconds=2592000).session_cookie_secure
+E        +    where Settings(app_name='TutorFlow', app_env='test', database_url='sqlite+pysqlite:///:memory:', dev_teacher_email='anna@tut...ar/uploads', file_upload_max_bytes=20971520, session_lifetime_seconds=43200, remember_session_lifetime_seconds=2592000) = <class 'app.core.config.Settings'>(_env_file=None)
+
+tests\test_auth_sessions.py:243: AssertionError
+---------------------------- Captured stderr call -----------------------------
+INFO HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 201 Created"
+INFO HTTP Request: GET http://testserver/api/auth/me "HTTP/1.1 200 OK"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/auth/me "HTTP/1.1 200 OK"
+_______ test_component_check_rejects_matching_but_false_environment_sha _______
+
+    def test_component_check_rejects_matching_but_false_environment_sha() -> None:
+        false_sha = "0" * 40
+        result = _run_component_check(
+            {
+                "TUTORFLOW_EXPECTED_SHA": false_sha,
+                "TUTORFLOW_GIT_SHA": false_sha,
+                "GITHUB_SHA": false_sha,
+            }
+        )
+    
+        assert result.returncode == 1
+>       assert "SHA не совпал" in result.stderr
+E       AssertionError: assert 'SHA не совпал' in 'component_check ERROR: SHA РЅРµ СЃРѕРІРїР°Р»; РѕР¶РёРґР°Р»СЃСЏ 000000000000, РїРѕР»СѓС‡РµРЅ 695691c524fa\n'
+E        +  where 'component_check ERROR: SHA РЅРµ СЃРѕРІРїР°Р»; РѕР¶РёРґР°Р»СЃСЏ 000000000000, РїРѕР»СѓС‡РµРЅ 695691c524fa\n' = CompletedProcess(args=['<PYTHON_ENV>\\Scripts\\python.exe', '<CHECKOUT>\\scr...', stderr='component_check ERROR: SHA РЅРµ СЃРѕРІРїР°Р»; РѕР¶РёРґР°Р»СЃСЏ 000000000000, РїРѕР»СѓС‡РµРЅ 695691c524fa\n').stderr
+
+tests\test_runtime_diagnostics.py:308: AssertionError
+============================== warnings summary ===============================
+..\TutorFlow-student-attachment-r45\.venv\Lib\site-packages\fastapi\testclient.py:1
+  <PYTHON_ENV>\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [2] tests\test_material_storage.py:317: symlinks unavailable: 1314
+SKIPPED [1] tests\test_material_storage_audit.py:494: OS disallows symlink creation: OSError
+SKIPPED [1] tests\test_observe_calendar_process.py:12: requires Linux procfs
+SKIPPED [1] tests\test_observe_calendar_process.py:19: requires Linux procfs
+FAILED tests/test_auth_sessions.py::test_local_http_cookie_requires_explicit_environment
+FAILED tests/test_runtime_diagnostics.py::test_component_check_rejects_matching_but_false_environment_sha
+2 failed, 726 passed, 5 skipped, 1 warning in 114.86s (0:01:54)

@@ -1,0 +1,31 @@
+{
+  "written_before_disconnect": 3,
+  "observed_bytes_hex": "616263",
+  "primary_exception": "ClientDisconnect",
+  "primary_preserved": true,
+  "success_returned": false,
+  "http_executed": false,
+  "real_files_opened": 1,
+  "real_file_closed_after_application": false,
+  "staging_after_application": true,
+  "final_after_application": false,
+  "previous_preserved": true,
+  "previous_sha256": "2c5d9640aba413d56c965100210fad4ebfed99985a5cd678a67643dbfab31dee",
+  "directory_after_application": [
+    ".00000000000000000000000000000001.bin.uploading",
+    "preserved.bin"
+  ],
+  "resource_warnings": [
+    "unclosed file <_io.BufferedWriter name='D:\\\\TutorFlow-pz04-r3-user-runs\\\\20261208-132528-234\\\\tmp\\\\test_failure_after_open_closes0\\\\.00000000000000000000000000000001.bin.uploading'>"
+  ],
+  "resources_alive_after_gc": 1,
+  "open_files_after_observer_cleanup": 0,
+  "staging_after_observer_cleanup": false,
+  "final_after_observer_cleanup": false,
+  "previous_after_observer_cleanup": true,
+  "cleanup_errors": [],
+  "contract_status": "FAIL",
+  "product_sha": "02200bdea6b85bb4d6c4260888f6d024c6dad103",
+  "test_sha256": "7123a96d89ca3e96bf3c8c21ff89d8be2becd9d60506e528fc2f190eedc84687",
+  "python": "3.12.13 (main, Jun 11 2026, 04:05:29) [MSC v.1944 64 bit (AMD64)]"
+}

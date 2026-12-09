@@ -1,0 +1,176 @@
+[
+  {
+    "file": "regression-default.txt",
+    "original_sha256": "da11b49a5d8051c38f533ad07d39e5666a320540ebd2ae463c4f390bcc66a2aa",
+    "published_sha256": "933c9ff8ac0cbbd26f3e05b9b86420c7741c767cac3275a4f1581e72d6693a60",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "faults-default.txt",
+    "original_sha256": "67c07610941a33838ea3c759e568214eda152e886c7c4a871422f4b77ecc8d8c",
+    "published_sha256": "67c07610941a33838ea3c759e568214eda152e886c7c4a871422f4b77ecc8d8c",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "faults-enabled.txt",
+    "original_sha256": "b722fe804dab8881740980728f0a9daca4c19e6240a179653d3580025fd9e4ab",
+    "published_sha256": "106cc83d204f9169db5a2f4823ab2cf4bc92a7d428c3da425c3e5dfb0c0ae86e",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "full-pytest.txt",
+    "original_sha256": "fcb7f79972c5171777b9013322656afb3f557f429bb1071426dcb0056f39355b",
+    "published_sha256": "f518657a858445da41f898df8fd21bd9f0ecf26cfb55b31caa42f0f92a35c20f",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "O1.json",
+    "original_sha256": "73ed32742e195a138ad6f252493659ef89b563333285a5b58cc068f37eda9555",
+    "published_sha256": "73ed32742e195a138ad6f252493659ef89b563333285a5b58cc068f37eda9555",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "O2.json",
+    "original_sha256": "3d24df0ef648e4d051529c86ba38795c5cae4f9132e61d202e53928ed06c4c37",
+    "published_sha256": "3d24df0ef648e4d051529c86ba38795c5cae4f9132e61d202e53928ed06c4c37",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "combined-commands.json",
+    "original_sha256": "c18d79ee7c6ca1f058f8774b1b4931f79a90b2ba7e32709365adac1ab021b46f",
+    "published_sha256": "5ab2811d3525bdcb0630ffd959204c8b69a2eaf98b59798970576af8434be377",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "quality-commands.json",
+    "original_sha256": "d3561d58b53123b95325fa04e8022a6e260f352a85ecb31f94e5acacacf8650f",
+    "published_sha256": "0a9d5169a1e9ecc6c7d3c36998b0dd11ff9cd60027459a95b60c7c24a0ebe223",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "wheel-commands.json",
+    "original_sha256": "60fa738520b63164997dc3497b12a00bc80183e5b866b2ee45570b12eacff4cc",
+    "published_sha256": "6446f3b658bf375b91aeaf1e020b3adcb91b7707e72b1ec273719784fa9e6fb6",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "postgres-verification.json",
+    "original_sha256": "c6d0267d46481a01958ac8a69917f1d1e27679997d3e8cbbb5fa0b8565250054",
+    "published_sha256": "72fef30fe11c98d82242d10185b9657269cba049535e34493cc1b29a42ec4769",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "reproduction-results.json",
+    "original_sha256": "699d845047cc220f86b230d74e34ed046648d0f2e846a5c0f450911baecfe889",
+    "published_sha256": "492be61fb36f2843b6b262c258e2219ab51eb30a77287dffb706c33c44d88db8",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "extra-quality-commands.json",
+    "original_sha256": "44bdac01253807f5d6d7010753895f348bb22e4b9582ab868523b3b1d2372356",
+    "published_sha256": "409304c567fc4b72eed91e72f18af4ebdb1d76f8c0142c370fdfde53259e0724",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "repro-fail.txt",
+    "original_sha256": "cba25aeafb73c4c74217f96bbd301cc28819c5ecddedc519ee2b64522307fa84",
+    "published_sha256": "e6f26ea69188aebf16fd0b06f22546902b2b72578fe34d9d0d81c244e2333f0a",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "repro-pass.txt",
+    "original_sha256": "e4294007221897eb54bc398fcce44fcf259ac4077fe70c9458a8a33c93712f1f",
+    "published_sha256": "7922faf7caf1b2d7dac1a759c85ec81a80f3c4112f3b98d1d1ffad63e5c8b52f",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "ruff-calendar.txt",
+    "original_sha256": "ff2981f78d1a24807576796ce00eb7887d2bf096f1276c342470893beb946ddd",
+    "published_sha256": "ff2981f78d1a24807576796ce00eb7887d2bf096f1276c342470893beb946ddd",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "ruff-student.txt",
+    "original_sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+    "published_sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "component.txt",
+    "original_sha256": "53339ed107e8dd95c753f59dcd582bf3171df7d9321e7547caad68c8383b1929",
+    "published_sha256": "53339ed107e8dd95c753f59dcd582bf3171df7d9321e7547caad68c8383b1929",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "component-negative.txt",
+    "original_sha256": "0db61d11dac30a9735a1ba799db2562f5e0cc5cfad713562fe074b7b761dd530",
+    "published_sha256": "0db61d11dac30a9735a1ba799db2562f5e0cc5cfad713562fe074b7b761dd530",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "javascript.txt",
+    "original_sha256": "134e97e5f4722984e9187923ffcd9293066c683b3503c8e36822c7d06fc6e257",
+    "published_sha256": "134e97e5f4722984e9187923ffcd9293066c683b3503c8e36822c7d06fc6e257",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "session-fetch.txt",
+    "original_sha256": "db9a5f18bb20387d80d679de6fc3afd3a77de82032721b5492e92395a14375f6",
+    "published_sha256": "db9a5f18bb20387d80d679de6fc3afd3a77de82032721b5492e92395a14375f6",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "wheel-build-corrected.txt",
+    "original_sha256": "b42c75e8d5bc339f090d667fcc26ebae31d1165987ffae715035399ca1b55afe",
+    "published_sha256": "8ac88d57771c7cd489e82fbfc39d84d4a89b3e717ca9f19d711a2d8ed124acb9",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "wheel-runtime.txt",
+    "original_sha256": "c2eb99daf9b142cf1fa9d489b32bc82907f0e06fa93af1416a6c3f39ee4899af",
+    "published_sha256": "c2eb99daf9b142cf1fa9d489b32bc82907f0e06fa93af1416a6c3f39ee4899af",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "pg-upgrade.txt",
+    "original_sha256": "0febf402cdd35992d4a83d80e12df13c9faeeac29be6311e67e3dcfa37d16186",
+    "published_sha256": "0febf402cdd35992d4a83d80e12df13c9faeeac29be6311e67e3dcfa37d16186",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "pg-heads.txt",
+    "original_sha256": "60f0f391fc6ed824b3dee0204a99f7ee2fed2427f776e77c47d90fd3c106ca6e",
+    "published_sha256": "60f0f391fc6ed824b3dee0204a99f7ee2fed2427f776e77c47d90fd3c106ca6e",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "pg-current.txt",
+    "original_sha256": "b3174980f215cd712bdc331f363e3318deeb0e980da7e43161cf26a9be66580a",
+    "published_sha256": "b3174980f215cd712bdc331f363e3318deeb0e980da7e43161cf26a9be66580a",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "pg-check.txt",
+    "original_sha256": "b739792a903c3c8f92cb2d4f10eaa1c3ff1bddfc42d81d5b380e460c2fcac4a5",
+    "published_sha256": "b739792a903c3c8f92cb2d4f10eaa1c3ff1bddfc42d81d5b380e460c2fcac4a5",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "pg-attachment-tests.txt",
+    "original_sha256": "22f7170ed623a67ba7b2e996ac020fe5fb71f6d9ebac9b19f841afdb6780bf5a",
+    "published_sha256": "7a4c365a8b50f299e5bf6c0345c5303fedb6b0fbf9fccc4cc3c502db62ddcb23",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "schedule-coverage.txt",
+    "original_sha256": "b5b649797275af11a10f0c2f76eca135fcbf921d0abe3c9c16cdd1b0b09694de",
+    "published_sha256": "3548600e3502ffa67288aaaf6f6dc8ab51fb286cb72d3296a132f23ce0bc9ac5",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  },
+  {
+    "file": "ruff-advisories.txt",
+    "original_sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+    "published_sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+    "changes": "Нормализация локальных путей и переводов строк; результаты сохранены."
+  }
+]

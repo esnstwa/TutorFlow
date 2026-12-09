@@ -1,0 +1,41 @@
+{
+  "run_directory": "D:\\TutorFlow-pz04-r3-fixed-user-runs\\20261208-135119-110",
+  "product_sha": "695691c524fa83d070e5434eb2014df52fc73e2b",
+  "test_sha256": "7123a96d89ca3e96bf3c8c21ff89d8be2becd9d60506e528fc2f190eedc84687",
+  "files": [
+    {
+      "file": "target-console.txt",
+      "original_sha256": "b04b954c413b3a4b48f015904cad6d2ffb117fd8c27ad2c71c16df3d74e146b7",
+      "copy_sha256": "b2f751fe285bf3261ac990704b0e62bc436de9fd2473f82b327f42b7136d700e",
+      "original_encoding": "utf-16",
+      "changes": "Только UTF-8 и нормализация переводов строк."
+    },
+    {
+      "file": "full-console.txt",
+      "original_sha256": "630c39d8fd1cbc4ff82e099d97d284269fd698a6292b5674ac3177198cccec19",
+      "copy_sha256": "6a1d395eebd924c4beac12c625b837865943c23a484776ad2bbf444f65e261de",
+      "original_encoding": "utf-16",
+      "changes": "Только UTF-8 и нормализация переводов строк."
+    },
+    {
+      "file": "disconnect.json",
+      "original": "D:\\TutorFlow-pz04-r3-fixed-user-runs\\20261208-135119-110\\disconnect.json",
+      "original_sha256": "537f955cc876fb4b691b6d8bdc62863580fafb9c0b4ff6b9f9cd95794f78b19a",
+      "copy_sha256": "537f955cc876fb4b691b6d8bdc62863580fafb9c0b4ff6b9f9cd95794f78b19a",
+      "changes": "Побайтовая копия без изменений."
+    },
+    {
+      "file": "figure-4.png",
+      "original": "<LOCAL_SCREENSHOT>/figure-4.png",
+      "original_sha256": "18240615970bce6a151e3080961cbd1d4c9675a9976b3f27549e6c4f08b1106d",
+      "copy_sha256": "18240615970bce6a151e3080961cbd1d4c9675a9976b3f27549e6c4f08b1106d",
+      "changes": "Побайтовая копия без изменений."
+    }
+  ],
+  "exit_codes": {
+    "target": 0,
+    "full": 0,
+    "source": "Оба значения видны на утверждённом рисунке 4; журналы не содержат отдельных полей exit_code."
+  },
+  "publication_note": "В публикуемой копии скрыт персональный путь исходного PNG; оригинал и контрольные суммы сохранены локально."
+}

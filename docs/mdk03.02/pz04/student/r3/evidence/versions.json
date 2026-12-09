@@ -1,0 +1,22 @@
+{
+  "base_sha": "11f9742cd610e4b7565afe169afbc2399ef452fa",
+  "defective_sha": "02200bdea6b85bb4d6c4260888f6d024c6dad103",
+  "branch": "test/student-attachment-release-regression",
+  "test_file": "tests/test_student_attachment_storage.py",
+  "node": "test_failure_after_open_closes_the_real_file[disconnect]",
+  "test_sha256": "7123a96d89ca3e96bf3c8c21ff89d8be2becd9d60506e528fc2f190eedc84687",
+  "test_git_blob": "647b34ebdc6a2dd18c1605ebc4139031fa6e2e5b",
+  "issue": "https://github.com/esnstwa/TutorFlow/issues/47",
+  "date": "2026-12-08",
+  "python": "3.12.13",
+  "pytest": "8.4.2",
+  "os": "Windows 11 build 26200, x64",
+  "flags": [
+    "-u",
+    "-B",
+    "-X dev",
+    "-W always::ResourceWarning"
+  ],
+  "database": "Изолированная SQLite :memory: существующей tests.conftest; файловый модуль БД не использует",
+  "http_executed": false
+}

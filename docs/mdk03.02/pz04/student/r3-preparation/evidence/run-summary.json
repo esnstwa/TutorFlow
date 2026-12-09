@@ -1,0 +1,204 @@
+{
+  "source_sha": "11f9742cd610e4b7565afe169afbc2399ef452fa",
+  "date": "2026-12-08",
+  "successful_runs": [
+    {
+      "mode": "control",
+      "run": 1,
+      "pid": 68344,
+      "status": "PASS",
+      "closed": 190,
+      "opened": 190,
+      "resourcewarnings": 0,
+      "slow_callbacks": 0
+    },
+    {
+      "mode": "profile-valid",
+      "run": 1,
+      "pid": 30420,
+      "status": "PASS",
+      "closed": 190,
+      "opened": 190,
+      "resourcewarnings": 0,
+      "slow_callbacks": 0
+    },
+    {
+      "mode": "control",
+      "run": 2,
+      "pid": 21876,
+      "status": "PASS",
+      "closed": 190,
+      "opened": 190,
+      "resourcewarnings": 0,
+      "slow_callbacks": 0
+    },
+    {
+      "mode": "profile-valid",
+      "run": 2,
+      "pid": 54480,
+      "status": "PASS",
+      "closed": 190,
+      "opened": 190,
+      "resourcewarnings": 0,
+      "slow_callbacks": 0
+    },
+    {
+      "mode": "control",
+      "run": 3,
+      "pid": 65384,
+      "status": "PASS",
+      "closed": 190,
+      "opened": 190,
+      "resourcewarnings": 0,
+      "slow_callbacks": 0
+    },
+    {
+      "mode": "profile-valid",
+      "run": 3,
+      "pid": 53672,
+      "status": "PASS",
+      "closed": 190,
+      "opened": 190,
+      "resourcewarnings": 0,
+      "slow_callbacks": 0
+    }
+  ],
+  "control_commands": [
+    {
+      "mode": "control",
+      "run": 1,
+      "command": [
+        "<PYTHON_ENV>\\Scripts\\python.exe",
+        "-u",
+        "-B",
+        "-X",
+        "dev",
+        "-W",
+        "always::ResourceWarning",
+        "<CHECKOUT>\\docs\\mdk03.02\\pz04\\student\\r1\\diagnose_resources.py",
+        "--out",
+        "<TRIAGE_OUTPUT>\\control-1\\resources"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.94977970002219,
+      "slow_seconds": []
+    },
+    {
+      "mode": "control",
+      "run": 2,
+      "command": [
+        "<PYTHON_ENV>\\Scripts\\python.exe",
+        "-u",
+        "-B",
+        "-X",
+        "dev",
+        "-W",
+        "always::ResourceWarning",
+        "<CHECKOUT>\\docs\\mdk03.02\\pz04\\student\\r1\\diagnose_resources.py",
+        "--out",
+        "<TRIAGE_OUTPUT>\\control-2\\resources"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.934808399993926,
+      "slow_seconds": []
+    },
+    {
+      "mode": "control",
+      "run": 3,
+      "command": [
+        "<PYTHON_ENV>\\Scripts\\python.exe",
+        "-u",
+        "-B",
+        "-X",
+        "dev",
+        "-W",
+        "always::ResourceWarning",
+        "<CHECKOUT>\\docs\\mdk03.02\\pz04\\student\\r1\\diagnose_resources.py",
+        "--out",
+        "<TRIAGE_OUTPUT>\\control-3\\resources"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.47665680013597,
+      "slow_seconds": []
+    }
+  ],
+  "profile_commands": [
+    {
+      "run": 1,
+      "command": [
+        "<PYTHON_ENV>\\Scripts\\python.exe",
+        "-u",
+        "-B",
+        "-X",
+        "dev",
+        "-W",
+        "always::ResourceWarning",
+        "<TRIAGE_OUTPUT>\\profile_r104.py",
+        "<CHECKOUT>",
+        "<TRIAGE_OUTPUT>\\profile-valid-1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.717560300137848,
+      "slow_seconds": []
+    },
+    {
+      "run": 2,
+      "command": [
+        "<PYTHON_ENV>\\Scripts\\python.exe",
+        "-u",
+        "-B",
+        "-X",
+        "dev",
+        "-W",
+        "always::ResourceWarning",
+        "<TRIAGE_OUTPUT>\\profile_r104.py",
+        "<CHECKOUT>",
+        "<TRIAGE_OUTPUT>\\profile-valid-2"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.0566971998196095,
+      "slow_seconds": []
+    },
+    {
+      "run": 3,
+      "command": [
+        "<PYTHON_ENV>\\Scripts\\python.exe",
+        "-u",
+        "-B",
+        "-X",
+        "dev",
+        "-W",
+        "always::ResourceWarning",
+        "<TRIAGE_OUTPUT>\\profile_r104.py",
+        "<CHECKOUT>",
+        "<TRIAGE_OUTPUT>\\profile-valid-3"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.55819800007157,
+      "slow_seconds": []
+    }
+  ],
+  "excluded_attempts": [
+    {
+      "run": 1,
+      "exit_code": 1,
+      "reason": "TypeError в добавленном наблюдателе: имя функции phase совпало с параметром snapshot. Не дефект приложения; лог и начальный исходник сохранены локально."
+    },
+    {
+      "run": 2,
+      "exit_code": 1,
+      "reason": "TypeError в добавленном наблюдателе: имя функции phase совпало с параметром snapshot. Не дефект приложения; лог и начальный исходник сохранены локально."
+    },
+    {
+      "run": 3,
+      "exit_code": 1,
+      "reason": "TypeError в добавленном наблюдателе: имя функции phase совпало с параметром snapshot. Не дефект приложения; лог и начальный исходник сохранены локально."
+    }
+  ],
+  "source_hashes": {
+    "app/student/attachment_storage.py": "7d6fc6fd941d83c710009ba0f6613af936972cd88a09175397ffe76a51557a81",
+    "app/student/attachment_upload.py": "c3229c133343634c83bf5332c640fe12fecf3198ae15d6f048740a998b6217ce",
+    "docs/mdk03.02/pz04/student/r1/diagnose_resources.py": "f6fbc90f91a6a53e4f1528936df46b8c3ed0fddf4537881bfbda249e79e99ec6"
+  },
+  "profiler_sha256": "c0af6d93f01801861bc9ed0b0393fe1856dae0f34d87088ab7bfccff4f0bb733"
+}

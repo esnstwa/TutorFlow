@@ -1,0 +1,33 @@
+{
+  "structured_runs": [
+    {
+      "run": 1,
+      "pytest": "1 failed, 1 warning in 0.74s",
+      "exit_code": 1,
+      "reason": "closed=False до GC и уборки",
+      "resourcewarnings": 1,
+      "cleanup_open_files": 0
+    },
+    {
+      "run": 2,
+      "pytest": "1 failed, 1 warning in 0.63s",
+      "exit_code": 1,
+      "reason": "closed=False до GC и уборки",
+      "resourcewarnings": 1,
+      "cleanup_open_files": 0
+    }
+  ],
+  "default_without_flags": {
+    "pytest": "1 failed, 1 warning in 0.59s",
+    "exit_code": 1
+  },
+  "reproducibility": "3 из 3: одно и то же нарушение closed=False; ResourceWarning по одному во всех трёх; уборка без открытых собственных файлов.",
+  "warning_lifetime_note": "В структурированных прогонах resources_alive_after_gc=1. Число живых Python-объектов не равно числу открытых файлов; записи warning могут удерживать источник. Отдельное состояние closed сразу после GC не измерялось, поэтому автоматическое закрытие именно GC не утверждается. finally наблюдателя при необходимости закрывает живой объект, проверенное конечное open_files_remaining=0.",
+  "original_log_sha256": {
+    "run-1/disconnect.json": "3b3f16ac640f1a8512b8f71b60670bc502e12745351ce0d8278eca7e887c5528",
+    "run-1/console.raw.txt": "cd390ed0b6d0232416953ae48638511538a0dd8afed5bee5ec124d256569c6d2",
+    "run-2/disconnect.json": "01ba092c06174650f771720408d210ead517825e9758bc25ac5045c3e7b1a7ad",
+    "run-2/console.raw.txt": "5911b12b31b92ad175c9773b9fecfaf3be6c4b9fef0f751809b4a8602d93d52d",
+    "default-run/console.raw.txt": "f7480b6c05c61a130ecff710815279fc1de277c54e42bc11b9bf8a09e2899d07"
+  }
+}

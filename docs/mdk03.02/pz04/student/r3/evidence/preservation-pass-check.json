@@ -1,0 +1,31 @@
+{
+  "test": {
+    "working_file_sha256_CRLF": "7123a96d89ca3e96bf3c8c21ff89d8be2becd9d60506e528fc2f190eedc84687",
+    "git_blob_sha256_LF": "65003c34ddf577fdb2f7c17a13090578f7b20f2d452b6426d68e02537ea9cc72",
+    "git_blob_oid": "647b34ebdc6a2dd18c1605ebc4139031fa6e2e5b",
+    "same_blob_before_and_after": true,
+    "note": "В Git LF, в обоих Windows-прогонах CRLF; контрольная сумма 7123... относится к исполненному Windows-файлу."
+  },
+  "defect_commit_is_ancestor": true,
+  "application_equals_baseline": true,
+  "patch_sha256": "7a6f6380c10950c5fe7f1d5b2effe44f75ea1b3e36435045fb15f81c26d8f20b",
+  "bundle": "D:\\TutorFlow-pz04-r3-fixed-t4zrjm_t\\local-revisions.bundle",
+  "bundle_sha256": "7cd585fdd6fa4592db62a57079897f6019a09917f4667036fe49653bbb9dcfd6",
+  "bundle_verify_exit": 0,
+  "bundle_heads": "695691c524fa83d070e5434eb2014df52fc73e2b refs/heads/test/student-attachment-release-regression\n",
+  "source_manifests": {
+    "r1": {
+      "manifest_sha256": "4269181ccc7e67e60f7eb50f9aa415aff39817fb2994f176ab126e1ddcdcf7e9",
+      "verified_files": 18
+    },
+    "r2": {
+      "manifest_sha256": "423f4f70475dd0f347b0c59dffeedd3253155532becc9d6b4523b05631631a51",
+      "verified_files": 19
+    },
+    "r3-preparation": {
+      "manifest_sha256": "610624eb06538a16a078f73d1a7d4a0b912b36c7bc227a022aaec23c2c21f2a7",
+      "verified_files": 18
+    }
+  },
+  "unchanged_source_files": 491
+}

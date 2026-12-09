@@ -1,0 +1,87 @@
+[
+  {
+    "name": "regression-default",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "-u",
+      "-B",
+      "-m",
+      "pytest",
+      "-vv",
+      "-s",
+      "--tb=short",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect]",
+      "--basetemp=<INTEGRATION_CHECKOUT>-6yogc7x6\\regression-default\\tmp"
+    ],
+    "exit_code": 0,
+    "seconds": 2.328999999910593,
+    "extra_env": {}
+  },
+  {
+    "name": "faults-default",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "-u",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_student_attachment_faults_pz04.py",
+      "--basetemp=<INTEGRATION_CHECKOUT>-6yogc7x6\\faults-default\\tmp"
+    ],
+    "exit_code": 0,
+    "seconds": 1.218000000109896,
+    "extra_env": {}
+  },
+  {
+    "name": "faults-enabled",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "-u",
+      "-B",
+      "-X",
+      "dev",
+      "-W",
+      "always::ResourceWarning",
+      "-m",
+      "pytest",
+      "-vv",
+      "-s",
+      "--tb=short",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_student_attachment_faults_pz04.py",
+      "--basetemp=<INTEGRATION_CHECKOUT>-6yogc7x6\\faults-enabled\\tmp"
+    ],
+    "exit_code": 0,
+    "seconds": 1.952999999979511,
+    "extra_env": {
+      "TUTORFLOW_ATTACHMENT_FAULTS": "1",
+      "TUTORFLOW_ATTACHMENT_FAULT_OUTPUT": "<INTEGRATION_CHECKOUT>-6yogc7x6\\faults-enabled"
+    }
+  },
+  {
+    "name": "full-pytest",
+    "command": [
+      "<PYTHON_ENV>/Scripts/python.exe",
+      "-u",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp=<INTEGRATION_CHECKOUT>-6yogc7x6\\full-pytest\\tmp"
+    ],
+    "exit_code": 0,
+    "seconds": 83.46899999980815,
+    "extra_env": {}
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "disabled": {
+    "command": [
+      "<PYTHON_ENV>\\Scripts\\python.exe",
+      "-u",
+      "-B",
+      "-X",
+      "dev",
+      "-W",
+      "always::ResourceWarning",
+      "-m",
+      "pytest",
+      "-q",
+      "-rs",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_student_attachment_faults_pz04.py",
+      "--basetemp=<RUN_OUTPUT>\\disabled-utf8\\pytest-temp"
+    ],
+    "exit_code": 0,
+    "faults_enabled": false,
+    "note": "Повтор только проверки отключения; UTF-8 вывода, без выполнения О1/О2."
+  },
+  "O1": {
+    "command": [
+      "<PYTHON_ENV>\\Scripts\\python.exe",
+      "-u",
+      "-B",
+      "-X",
+      "dev",
+      "-W",
+      "always::ResourceWarning",
+      "-m",
+      "pytest",
+      "-vv",
+      "-s",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_student_attachment_faults_pz04.py::test_attachment_fault[O1]",
+      "--basetemp=<RUN_OUTPUT>\\O1\\pytest-temp"
+    ],
+    "started_at_utc": "2026-12-08T08:39:53.363832+00:00",
+    "exit_code": 0,
+    "faults_enabled": true
+  },
+  "O2": {
+    "command": [
+      "<PYTHON_ENV>\\Scripts\\python.exe",
+      "-u",
+      "-B",
+      "-X",
+      "dev",
+      "-W",
+      "always::ResourceWarning",
+      "-m",
+      "pytest",
+      "-vv",
+      "-s",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_student_attachment_faults_pz04.py::test_attachment_fault[O2]",
+      "--basetemp=<RUN_OUTPUT>\\O2\\pytest-temp"
+    ],
+    "started_at_utc": "2026-12-08T08:39:57.303245+00:00",
+    "exit_code": 0,
+    "faults_enabled": true
+  }
+}

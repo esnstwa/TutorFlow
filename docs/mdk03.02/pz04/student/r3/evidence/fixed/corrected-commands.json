@@ -1,0 +1,83 @@
+[
+  {
+    "name": "environment-check",
+    "command": [
+      "<PYTHON_ENV>\\Scripts\\python.exe",
+      "-u",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_auth_sessions.py::test_local_http_cookie_requires_explicit_environment",
+      "tests/test_runtime_diagnostics.py::test_component_check_rejects_matching_but_false_environment_sha",
+      "--basetemp=<RUN_OUTPUT>\\environment-check\\tmp"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 4.290706500178203,
+    "environment": {
+      "APP_ENV": "unset",
+      "PYTHONUTF8": "1",
+      "PYTHONIOENCODING": "utf-8",
+      "DATABASE_URL": "sqlite+pysqlite:///:memory:",
+      "release_evidence": false
+    }
+  },
+  {
+    "name": "full-pytest-corrected",
+    "command": [
+      "<PYTHON_ENV>\\Scripts\\python.exe",
+      "-u",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp=<RUN_OUTPUT>\\full-pytest-corrected\\tmp"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 205.26695599989034,
+    "environment": {
+      "APP_ENV": "unset",
+      "PYTHONUTF8": "1",
+      "PYTHONIOENCODING": "utf-8",
+      "DATABASE_URL": "sqlite+pysqlite:///:memory:",
+      "release_evidence": false
+    }
+  },
+  {
+    "name": "diagnostic-after-full",
+    "command": [
+      "<PYTHON_ENV>\\Scripts\\python.exe",
+      "-u",
+      "-B",
+      "-X",
+      "dev",
+      "-W",
+      "always::ResourceWarning",
+      "-m",
+      "pytest",
+      "-vv",
+      "-s",
+      "--tb=short",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_student_attachment_storage.py::test_failure_after_open_closes_the_real_file[disconnect]",
+      "--basetemp=<RUN_OUTPUT>\\diagnostic-after-full\\tmp"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 4.1013090999331325,
+    "environment": {
+      "APP_ENV": "unset",
+      "PYTHONUTF8": "1",
+      "PYTHONIOENCODING": "utf-8",
+      "DATABASE_URL": "sqlite+pysqlite:///:memory:",
+      "release_evidence": true
+    }
+  }
+]

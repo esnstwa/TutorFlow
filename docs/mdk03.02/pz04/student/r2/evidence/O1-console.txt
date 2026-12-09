@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- <PYTHON_ENV>\Scripts\python.exe
+rootdir: <CHECKOUT>
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0
+collecting ... collected 1 item
+
+tests/test_student_attachment_faults_pz04.py::test_attachment_fault[O1] 
+CASE O1: fault=PermissionError; triggered=True; written_before_fault=0; bytes_hex=None
+REACTION FileStorageError; exception_status_code=503; same_primary=False; HTTP_EXECUTED=False
+DATA previous_file_unchanged=True; sha256=2c5d9640aba413d56c965100210fad4ebfed99985a5cd678a67643dbfab31dee
+FILES opened=0; closed=0; staging=False; final=False; dir=['preserved.bin']
+DB rows=3->3; unchanged=True; module_statements=0; module_checkouts=0; checked_out=0
+RESOURCES PID=11084; HANDLE=240->243; THREAD=9->10
+RESULT PASS; success_returned=False; expectations_sha256=2b43d5df3eac168c03ac204181a4ea8c2f77efa1ebca6cd758fdeca9d826f970
+PASSED
+
+============================== 1 passed in 0.86s ==============================

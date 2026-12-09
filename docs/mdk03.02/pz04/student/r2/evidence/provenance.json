@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "original_log_sha256": {
+    "O1/O1.json": "6a05b73816570d21cfcdbbcb75c24a0e98e9ab867b5850bdd9ae816e7aa0a79f",
+    "O1/console.raw.txt": "27642d996b945bf507eebeb71b5a4daa314d6e4b59b1337304f4d6007741e430",
+    "O2/O2.json": "5b7cbafa8b54ab68292b73bc30937ec06a6350a3308dd90b5dfbfe771c09cde2",
+    "O2/console.raw.txt": "3573917897192254f3a8bb71ee6af375d837cca3121c24a899e829ec622c3bde",
+    "disabled-utf8/console.raw.txt": "122d651349d7dbf0695871bc82cd6bc11ca618f353142a4a2d37cdc7580a6b2b",
+    "commands.json": "61ebf0f37a9dbffb3be5969a0a1b6ad0bd403b70758b63923e11e5feb2766363"
+  },
+  "log_transform": "В публикуемых копиях только абсолютные пути заменены обозначениями CHECKOUT, PYTHON_ENV и RUN_OUTPUT. Значения и сообщения сохранены.",
+  "originals": "Оригиналы находятся во внешнем локальном каталоге запуска, не перезаписывались.",
+  "technical_note": "Первый вывод проверки отключения имел повреждение кодировки в русской причине skip при чтении консоли. Проверка отключения повторена с PYTHONIOENCODING=utf-8; отказы О1/О2 повторно не запускались. Оба исходных технических журнала сохранены локально.",
+  "expectations_seal": {
+    "recorded_at_utc": "2026-12-08T08:37:24.496943+00:00",
+    "source_sha": "11f9742cd610e4b7565afe169afbc2399ef452fa",
+    "file": "EXPECTATIONS.md",
+    "sha256": "2b43d5df3eac168c03ac204181a4ea8c2f77efa1ebca6cd758fdeca9d826f970",
+    "stage": "before new R2 experiment execution"
+  }
+}
