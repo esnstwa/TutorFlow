@@ -1,0 +1,157 @@
+{
+  "scope": "Р4 МДК.03.02 ПР №4: критерии качества модуля вложений и его непосредственных связей",
+  "base_sha": "6ecaa8939578eb8142d64eecbae50ec1e6c9fdd1",
+  "cr_revision": "15987f456d191a7b15d5b20fd83dbdb6a3d15e22",
+  "historical_pz02_commit": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+  "historical_pz02_tag": "0302-pz02-ivanova-v1",
+  "oral_teacher_approval": "Подтверждено пользователем; дата и письменный документ не установлены",
+  "method": "Статическое чтение и сравнение закреплённых материалов; без экспериментов",
+  "criteria_groups": 25,
+  "affected": 0,
+  "unaffected": 25,
+  "sources": [
+    {
+      "path": "app/student/attachment_storage.py",
+      "git_blob": "1a26b51ceab3a1cd579744102da050b6a153d24f",
+      "last_commit": "bc6e691929ffd7b9729fdefecdd99b9354e7570c",
+      "working_file_sha256": "7d6fc6fd941d83c710009ba0f6613af936972cd88a09175397ffe76a51557a81"
+    },
+    {
+      "path": "app/student/attachment_upload.py",
+      "git_blob": "a7ae73f7943546567577599abef3af0f66cdb6e8",
+      "last_commit": "bc6e691929ffd7b9729fdefecdd99b9354e7570c",
+      "working_file_sha256": "c3229c133343634c83bf5332c640fe12fecf3198ae15d6f048740a998b6217ce"
+    },
+    {
+      "path": "app/web/router.py",
+      "git_blob": "97df4e9aa0e6c321b45f25e8d504d53efff3c27e",
+      "last_commit": "4f13d53a7471b84687f21a63503f0c217e7f897f",
+      "working_file_sha256": "a537e5e666d837cf8704be97b00e6495fd6d6f2d46553b7e735f5aad5fd79f3e"
+    },
+    {
+      "path": "app/core/auth.py",
+      "git_blob": "9a9108d1393c1fe894fba46ed57d7c72b5cf4f8a",
+      "last_commit": "9f96e2edbe8178f9dcc3c9c0272cfa587fd3c80d",
+      "working_file_sha256": "c1bf66aa465ba8d2c637faf6602897c6feee4141c85f64584622a2379bc1f5fc"
+    },
+    {
+      "path": "app/homework/service.py",
+      "git_blob": "b22172c337e607dcac5421dec5af338cc1f0eba4",
+      "last_commit": "f85ff66b4fe1a4fbfcc711fb0c339b9a5de881a5",
+      "working_file_sha256": "915c1330b3f76c4c1783996d8c889b3a620d1aecc294f8fb61d067899623057c"
+    },
+    {
+      "path": "app/materials.py",
+      "git_blob": "3e5b127a292ac0a509aca1fed95fbfff96e02875",
+      "last_commit": "20062cad3e685bd0ef196f44121d45456d8ad535",
+      "working_file_sha256": "f175560a77349163cdd3edc7afb8ed59ff14136e29ca9f6111b00e4ea1a73931"
+    },
+    {
+      "path": "app/models.py",
+      "git_blob": "f331056d9e8f948a839281eb8a36f1742bc997a1",
+      "last_commit": "f85ff66b4fe1a4fbfcc711fb0c339b9a5de881a5",
+      "working_file_sha256": "1aa6de2d629b4f3329016084f8fa2616d77a91f16513692d22a6b9864c66eabb"
+    },
+    {
+      "path": "app/services.py",
+      "git_blob": "64b02473c0b748d4acf709b42500bc7c358df867",
+      "last_commit": "4f13d53a7471b84687f21a63503f0c217e7f897f",
+      "working_file_sha256": "aed37ced40a09bf8d3b08f2bcb4dbfd5bd34e62520a0035b1c12b6621b688735"
+    },
+    {
+      "path": "docs/mdk03.02/pz01/CR001_SCHEDULE_CONFLICTS.md",
+      "git_blob": "0c358e8773169bbd41edbe6095259a17edb33d6e",
+      "last_commit": "15987f456d191a7b15d5b20fd83dbdb6a3d15e22",
+      "working_file_sha256": "8b7011e49bca7b8cf8fa8afa1a621b317fb8a689cb2a9e828cc1841019be87d3"
+    },
+    {
+      "path": "docs/mdk03.02/pz01/REQUIREMENTS.md",
+      "git_blob": "27fbae48cd2f946c512e10d0b6cfedd8d296be03",
+      "last_commit": "9f96e2edbe8178f9dcc3c9c0272cfa587fd3c80d",
+      "working_file_sha256": "5dd880e92349058cb430e91c9fd89a5b52f6935d40290b3ed53c750516204b74"
+    },
+    {
+      "path": "docs/mdk01.04/pz03/student/ATTACHMENT-CONTRACT.md",
+      "git_blob": "47f95f0d183e1173360cca926f03e513b9ffa39d",
+      "last_commit": "bc6e691929ffd7b9729fdefecdd99b9354e7570c",
+      "working_file_sha256": "bc004b3a5679b8b39ba008b5894ced4b8f8d6fbdc46a3b4c2cce84a130efae5e"
+    },
+    {
+      "path": "docs/mdk03.02/pz03/ksenia/quality-gate.md",
+      "git_blob": "90991089acad4d8bb9a0f8de6de8faa5875b0a19",
+      "last_commit": "19112ee3d200e6d5157249bf116adf8e6da719f0",
+      "working_file_sha256": "63eac55dc0fd108df59b0b4dfb5b8207e103be89446d594dbf885d3d086c45ca"
+    },
+    {
+      "path": ".github/workflows/quality-gate.yml",
+      "git_blob": "2f5f58bc641b15e92a53cb097b144a8a5fd34d3c",
+      "last_commit": "9e45692f8832ff0a2d9e64965cce370c187a838e",
+      "working_file_sha256": "9afde1a6e9a8ac9390747ad73499db46ed42f5e3e477832040e18684e3b0e101"
+    },
+    {
+      "path": ".github/workflows/schedule-extended.yml",
+      "git_blob": "5dcce7aff11e0e46c15250189f711896792f34e5",
+      "last_commit": "4f13d53a7471b84687f21a63503f0c217e7f897f",
+      "working_file_sha256": "5622f18938ab281915e8754666e41b97a957bd25e3559016b3f3c9ef5dda2b7f"
+    },
+    {
+      "path": "tests/test_registration_validation.py",
+      "git_blob": "11f5375b6f3c84ddffac4df4701f7d0e6b3e5f80",
+      "last_commit": "d072bcd4096562dc76efbdcb2dd7a6a5fcdc8355",
+      "working_file_sha256": "6cc963de22551a515347fc30b18fc49b2934f053243038a79378f0ef72cbc5a7"
+    },
+    {
+      "path": "tests/data/registration_test_data.py",
+      "git_blob": "ff54cbacdd922c0698fb5507b0b66f7270d22d47",
+      "last_commit": "d072bcd4096562dc76efbdcb2dd7a6a5fcdc8355",
+      "working_file_sha256": "f519ced1b9879e7023205f74b55f2c3ea4b2dedf46692c83c5586a213d168db5"
+    },
+    {
+      "path": "tests/test_student_attachment_storage.py",
+      "git_blob": "647b34ebdc6a2dd18c1605ebc4139031fa6e2e5b",
+      "last_commit": "6ecaa8939578eb8142d64eecbae50ec1e6c9fdd1",
+      "working_file_sha256": "7123a96d89ca3e96bf3c8c21ff89d8be2becd9d60506e528fc2f190eedc84687"
+    },
+    {
+      "path": "tests/test_student_attachment_api.py",
+      "git_blob": "46a26d0e8a49122a54b1805fbeb42a58dc7e4039",
+      "last_commit": "bc6e691929ffd7b9729fdefecdd99b9354e7570c",
+      "working_file_sha256": "0018af790c67214834bd884318f312475dd08362a605e03f8817b143f23722f9"
+    },
+    {
+      "path": "tests/test_student_attachment_faults_pz04.py",
+      "git_blob": "b53c5d62eecc3dff81b26b90e45308c56caa0678",
+      "last_commit": "6ecaa8939578eb8142d64eecbae50ec1e6c9fdd1",
+      "working_file_sha256": "9d6cbacad7cd6cff15f973477541ac97ae3342f79760c96d3666133dbed5fb4c"
+    },
+    {
+      "path": "docs/mdk03.02/pz04/student/r2/EXPECTATIONS.md",
+      "git_blob": "d7ded6e26b839b3e1e54a237c25d1485ed1e69d8",
+      "last_commit": "6ecaa8939578eb8142d64eecbae50ec1e6c9fdd1",
+      "working_file_sha256": "2b43d5df3eac168c03ac204181a4ea8c2f77efa1ebca6cd758fdeca9d826f970"
+    },
+    {
+      "path": ".github/workflows/student-extended.yml",
+      "git_blob": "fe052c71a85a64970268cf4e08f67ad7fc4e99f3",
+      "last_commit": "19112ee3d200e6d5157249bf116adf8e6da719f0",
+      "working_file_sha256": "8d6fa66c96ebf0845695d703e7088c363c3c1af241f1cfd0e78f8e76df70bbd0"
+    },
+    {
+      "path": "tests/test_student_cabinet_dashboard.py",
+      "git_blob": "dc31694834f5c763039d473f5e0970948aba2c3f",
+      "last_commit": "9f96e2edbe8178f9dcc3c9c0272cfa587fd3c80d",
+      "working_file_sha256": "148a89ffe99904c7b79cda3b7284af7fec9d1d33199ab72b716d2112640e1576"
+    }
+  ],
+  "student_extended": {
+    "source_pr": 37,
+    "workflow_revision": "19112ee3d200e6d5157249bf116adf8e6da719f0",
+    "trigger": "workflow_dispatch",
+    "required_check": false,
+    "target_tests": "tests/test_student_cabinet_dashboard.py",
+    "coverage": "app.student branch coverage; XML/JSON coverage-student",
+    "numeric_coverage_threshold": null,
+    "impact_on_attachment_criteria": "не затронут",
+    "direct_file_fault_paths_in_target_tests": false
+  }
+}
