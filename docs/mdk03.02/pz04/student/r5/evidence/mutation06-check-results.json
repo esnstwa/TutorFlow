@@ -1,0 +1,493 @@
+{
+  "base_sha": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+  "results": {
+    "locked_baseline": {
+      "python": "3.12.13",
+      "pydantic": "2.14.1",
+      "email_validator": "2.3.0",
+      "max_email_length": 2048,
+      "rows": [
+        {
+          "model": "UserCreate",
+          "case": "plain",
+          "raw_length": 13,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "outer_spaces",
+          "raw_length": 15,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "raw_at_limit",
+          "raw_length": 2048,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "raw_over_limit",
+          "raw_length": 2049,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "invalid_type",
+          "raw_length": null,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "string_type",
+                "message": "Input should be a valid string"
+              }
+            ]
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "plain",
+          "raw_length": 13,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "outer_spaces",
+          "raw_length": 15,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "raw_at_limit",
+          "raw_length": 2048,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "raw_over_limit",
+          "raw_length": 2049,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "invalid_type",
+          "raw_length": null,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "string_type",
+                "message": "Input should be a valid string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "locked_mutation_06": {
+      "python": "3.12.13",
+      "pydantic": "2.14.1",
+      "email_validator": "2.3.0",
+      "max_email_length": 2048,
+      "rows": [
+        {
+          "model": "UserCreate",
+          "case": "plain",
+          "raw_length": 13,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "outer_spaces",
+          "raw_length": 15,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "raw_at_limit",
+          "raw_length": 2048,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "raw_over_limit",
+          "raw_length": 2049,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "value_error",
+                "message": "value is not a valid email address: Length must not exceed 2048 characters"
+              }
+            ]
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "invalid_type",
+          "raw_length": null,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "string_type",
+                "message": "Input should be a valid string"
+              }
+            ]
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "plain",
+          "raw_length": 13,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "outer_spaces",
+          "raw_length": 15,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "raw_at_limit",
+          "raw_length": 2048,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "raw_over_limit",
+          "raw_length": 2049,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "value_error",
+                "message": "value is not a valid email address: Length must not exceed 2048 characters"
+              }
+            ]
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "invalid_type",
+          "raw_length": null,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "string_type",
+                "message": "Input should be a valid string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "original_env_current_baseline": {
+      "python": "3.13.7",
+      "pydantic": "2.13.5",
+      "email_validator": "2.3.0",
+      "max_email_length": 2048,
+      "rows": [
+        {
+          "model": "UserCreate",
+          "case": "plain",
+          "raw_length": 13,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "outer_spaces",
+          "raw_length": 15,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "raw_at_limit",
+          "raw_length": 2048,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "raw_over_limit",
+          "raw_length": 2049,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "invalid_type",
+          "raw_length": null,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "string_type",
+                "message": "Input should be a valid string"
+              }
+            ]
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "plain",
+          "raw_length": 13,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "outer_spaces",
+          "raw_length": 15,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "raw_at_limit",
+          "raw_length": 2048,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "raw_over_limit",
+          "raw_length": 2049,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "invalid_type",
+          "raw_length": null,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "string_type",
+                "message": "Input should be a valid string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "original_env_current_mutation_06": {
+      "python": "3.13.7",
+      "pydantic": "2.13.5",
+      "email_validator": "2.3.0",
+      "max_email_length": 2048,
+      "rows": [
+        {
+          "model": "UserCreate",
+          "case": "plain",
+          "raw_length": 13,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "outer_spaces",
+          "raw_length": 15,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "raw_at_limit",
+          "raw_length": 2048,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "raw_over_limit",
+          "raw_length": 2049,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "value_error",
+                "message": "value is not a valid email address: Length must not exceed 2048 characters"
+              }
+            ]
+          }
+        },
+        {
+          "model": "UserCreate",
+          "case": "invalid_type",
+          "raw_length": null,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "string_type",
+                "message": "Input should be a valid string"
+              }
+            ]
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "plain",
+          "raw_length": 13,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "outer_spaces",
+          "raw_length": 15,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "raw_at_limit",
+          "raw_length": 2048,
+          "result": {
+            "ok": true,
+            "email": "a@example.com"
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "raw_over_limit",
+          "raw_length": 2049,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "value_error",
+                "message": "value is not a valid email address: Length must not exceed 2048 characters"
+              }
+            ]
+          }
+        },
+        {
+          "model": "RegisterRequest",
+          "case": "invalid_type",
+          "raw_length": null,
+          "result": {
+            "ok": false,
+            "errors": [
+              {
+                "loc": [
+                  "email"
+                ],
+                "type": "string_type",
+                "message": "Input should be a valid string"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

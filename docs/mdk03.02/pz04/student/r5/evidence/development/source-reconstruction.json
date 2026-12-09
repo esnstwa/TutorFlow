@@ -1,0 +1,444 @@
+{
+  "source_read_verification": [
+    {
+      "message_id": 1418,
+      "path": "app/auth/schemas.py",
+      "matches_predevelopment_git_blob": true,
+      "git_blob": "7fde691c3aaf1a11ac4acb39ac59f6b1ef53a0f4"
+    },
+    {
+      "message_id": 1426,
+      "path": "app/users/schemas.py",
+      "matches_predevelopment_git_blob": true,
+      "git_blob": "2195c214725c4bebedd9f0fc2ec4b0a0f200f0db"
+    },
+    {
+      "message_id": 1452,
+      "path": "app/auth/schemas.py",
+      "matches_predevelopment_git_blob": true,
+      "git_blob": "7fde691c3aaf1a11ac4acb39ac59f6b1ef53a0f4"
+    },
+    {
+      "message_id": 1453,
+      "path": "app/users/schemas.py",
+      "matches_predevelopment_git_blob": true,
+      "git_blob": "2195c214725c4bebedd9f0fc2ec4b0a0f200f0db"
+    }
+  ],
+  "initial_test_replay_matches_ad932b3": true,
+  "initial_data_replay_matches_ad932b3": true,
+  "recorded_write_inventory": [
+    {
+      "message_id": 1463,
+      "operation": "write_file",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/tests/data/registration_kseniya.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1463,
+      "operation": "write_file",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1482,
+      "operation": "write_file",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/tests/test_registration_pz02_kseni.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1484,
+      "operation": "patch",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/tests/test_registration_pz02_kseni.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1486,
+      "operation": "patch",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/tests/test_registration_pz02_kseni.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1488,
+      "operation": "patch",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/tests/test_registration_pz02_kseni.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1492,
+      "operation": "patch",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/tests/data/registration_kseniya.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1494,
+      "operation": "patch",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/tests/data/registration_kseniya.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1494,
+      "operation": "patch",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1497,
+      "operation": "patch",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1503,
+      "operation": "patch",
+      "paths": [],
+      "app_target": false
+    },
+    {
+      "message_id": 1505,
+      "operation": "patch",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1507,
+      "operation": "patch",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/tests/test_registration_pz02_kseni.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1509,
+      "operation": "patch",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/tests/test_registration_pz02_kseni.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1556,
+      "operation": "patch",
+      "paths": [
+        "<DEVELOPMENT_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1667,
+      "operation": "write_file",
+      "paths": [
+        "<COVERAGE_OUTPUT>/ad932b3/README.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1687,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/tests/test_registration_pz02_kseni.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1689,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1693,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1706,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1718,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1734,
+      "operation": "write_file",
+      "paths": [
+        "<COVERAGE_OUTPUT>/after-tc32-tc33/README.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1770,
+      "operation": "write_file",
+      "paths": [
+        "<COVERAGE_OUTPUT>/after-tc32-tc33/ci-4766c28.txt"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1785,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1807,
+      "operation": "patch",
+      "paths": [
+        "<EDUCATIONAL_COPY>/app/auth/schemas.py"
+      ],
+      "app_target": true
+    },
+    {
+      "message_id": 1818,
+      "operation": "write_file",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_MUTATION_BASELINE.txt"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1818,
+      "operation": "write_file",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_MUTATION_MUTATED.txt"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1818,
+      "operation": "write_file",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_MUTATION_RESTORED.txt"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1818,
+      "operation": "write_file",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_MUTATION_PASSWORD_OPERATOR.patch"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1818,
+      "operation": "write_file",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_MUTATION_EXPERIMENT.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1862,
+      "operation": "write_file",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_RISK_REGISTER.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1864,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_RISK_REGISTER.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1885,
+      "operation": "write_file",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_RISK_REGISTER.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1887,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_RISK_REGISTER.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1898,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_RISK_REGISTER.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1902,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_RISK_REGISTER.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1904,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_RISK_REGISTER.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1906,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_RISK_REGISTER.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1908,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_RISK_REGISTER.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1910,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_RISK_REGISTER.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1987,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/tests/test_registration_pz02_kseni.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1989,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/tests/test_registration_pz02_kseni.py"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1991,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1993,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 1995,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 2003,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 2010,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 2012,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 2014,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    },
+    {
+      "message_id": 2022,
+      "operation": "patch",
+      "paths": [
+        "<PR8_CHECKOUT>/docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md"
+      ],
+      "app_target": false
+    }
+  ],
+  "app_writes_before_first_commit": [],
+  "app_writes_entire_examined_period": [
+    {
+      "message_id": 1807,
+      "operation": "patch",
+      "paths": [
+        "<EDUCATIONAL_COPY>/app/auth/schemas.py"
+      ],
+      "app_target": true
+    }
+  ],
+  "only_app_write_classification": "1807: отдельный явно учебный эксперимент после добавления 33 тестов; восстановлен, не естественный дефект",
+  "all_first_failures_same_reserved_domain_error": 8,
+  "original_initial_base": "2a99a6c45ec967a0774b0e72c40c9655148071fe"
+}

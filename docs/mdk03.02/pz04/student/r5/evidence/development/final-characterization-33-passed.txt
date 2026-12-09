@@ -1,0 +1,23 @@
+=== TARGETED ===
+.................................                                        [100%]
+33 passed in 0.10s
+=== COMPILE ===
+=== DIFF CHECK ===
+warning: in the working copy of 'docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_registration_pz02_kseni.py', LF will be replaced by CRLF the next time Git touches it
+=== STATUS ===
+## feature/pz02-kseni-registration-tests...origin/feature/pz02-kseni-registration-tests
+ M docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md
+ M tests/test_registration_pz02_kseni.py
+?? docs/mdk03.02/pz02/Ksenia_MUTATION_BASELINE.txt
+?? docs/mdk03.02/pz02/Ksenia_MUTATION_EXPERIMENT.md
+?? docs/mdk03.02/pz02/Ksenia_MUTATION_MUTATED.txt
+?? docs/mdk03.02/pz02/Ksenia_MUTATION_PASSWORD_OPERATOR.patch
+?? docs/mdk03.02/pz02/Ksenia_MUTATION_RESTORED.txt
+?? docs/mdk03.02/pz02/Ksenia_RISK_REGISTER.md
+=== DIFF STAT ===
+warning: in the working copy of 'docs/mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_registration_pz02_kseni.py', LF will be replaced by CRLF the next time Git touches it
+ .../mdk03.02/pz02/Ksenia_REGISTRATION_TEST_DATA.md | 86 +++++++++++++---------
+ tests/test_registration_pz02_kseni.py              | 70 +++++++++++-------
+ 2 files changed, 96 insertions(+), 60 deletions(-)

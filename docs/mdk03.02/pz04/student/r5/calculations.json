@@ -1,0 +1,61 @@
+{
+  "M": 6,
+  "m": 5,
+  "n": 0,
+  "n_status": "Восстановлено по первичным журналам разработки: ошибки данных/стенда отделены, обнаруженных естественных дефектов приложения 0.",
+  "missed_mutations": [
+    "mutation_06"
+  ],
+  "M_minus_m": 1,
+  "detection_fraction": "5/6",
+  "detection_percent_2dp": "83.33",
+  "N_hat_expression": "6*n/5",
+  "R_hat_expression": "n/5",
+  "numeric_estimate_available": true,
+  "sensitivity": [
+    {
+      "m": 4,
+      "historical_observation": false,
+      "M_minus_m": 2,
+      "detection_fraction": "2/3",
+      "detection_percent": "66.67",
+      "N_coefficient_exact": "3/2",
+      "R_coefficient_exact": "1/2",
+      "N_coefficient_2dp": "1.50",
+      "R_coefficient_2dp": "0.50",
+      "N_hat_at_n_0_2dp": "0.00",
+      "R_hat_at_n_0_2dp": "0.00"
+    },
+    {
+      "m": 5,
+      "historical_observation": true,
+      "M_minus_m": 1,
+      "detection_fraction": "5/6",
+      "detection_percent": "83.33",
+      "N_coefficient_exact": "6/5",
+      "R_coefficient_exact": "1/5",
+      "N_coefficient_2dp": "1.20",
+      "R_coefficient_2dp": "0.20",
+      "N_hat_at_n_0_2dp": "0.00",
+      "R_hat_at_n_0_2dp": "0.00"
+    },
+    {
+      "m": 6,
+      "historical_observation": false,
+      "M_minus_m": 0,
+      "detection_fraction": "1",
+      "detection_percent": "100.00",
+      "N_coefficient_exact": "1",
+      "R_coefficient_exact": "0",
+      "N_coefficient_2dp": "1.00",
+      "R_coefficient_2dp": "0.00",
+      "N_hat_at_n_0_2dp": "0.00",
+      "R_hat_at_n_0_2dp": "0.00"
+    }
+  ],
+  "note": "m=4 и m=6 — анализ чувствительности при том же восстановленном n=0, не исторические результаты. Общие коэффициенты сохранены. Нулевой остаток формулы не доказывает отсутствия дефектов.",
+  "N_hat_2dp": "0.00",
+  "R_hat_2dp": "0.00",
+  "estimate_kind": "Формальный результат модели при подтверждённом счёте обнаруженных n=0; не доказательство отсутствия существующих дефектов.",
+  "n_evidence": "CHRONOLOGY.md; NATURAL-REGISTER.md; evidence/development"
+}

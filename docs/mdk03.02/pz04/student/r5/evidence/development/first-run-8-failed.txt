@@ -1,0 +1,202 @@
+FF...FF.F......FF...F..........                                          [100%]
+================================== FAILURES ===================================
+____________ test_reg_valid_roles_are_preserved[TC-REG-01-teacher] ____________
+
+role = 'teacher', expected_role = <UserRole.TUTOR: 'teacher'>
+
+    @pytest.mark.parametrize(
+        ("role", "expected_role"),
+        [
+            pytest.param(ROLE_TEACHER, UserRole.TUTOR, id="TC-REG-01-teacher"),
+            pytest.param(ROLE_STUDENT, UserRole.STUDENT, id="TC-REG-02-student"),
+        ],
+    )
+    def test_reg_valid_roles_are_preserved(role: str, expected_role: UserRole) -> None:
+        """FR-01 / TC-REG-01..02: both public roles form a valid request."""
+>       request = RegisterRequest.model_validate(_payload(role=role))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for RegisterRequest
+E       email
+E         value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email. [type=value_error, input_value='kseniya.teacher@example.test', input_type=str]
+
+tests\test_registration_pz02_kseni.py:55: ValidationError
+____________ test_reg_valid_roles_are_preserved[TC-REG-02-student] ____________
+
+role = 'student', expected_role = <UserRole.STUDENT: 'student'>
+
+    @pytest.mark.parametrize(
+        ("role", "expected_role"),
+        [
+            pytest.param(ROLE_TEACHER, UserRole.TUTOR, id="TC-REG-01-teacher"),
+            pytest.param(ROLE_STUDENT, UserRole.STUDENT, id="TC-REG-02-student"),
+        ],
+    )
+    def test_reg_valid_roles_are_preserved(role: str, expected_role: UserRole) -> None:
+        """FR-01 / TC-REG-01..02: both public roles form a valid request."""
+>       request = RegisterRequest.model_validate(_payload(role=role))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for RegisterRequest
+E       email
+E         value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email. [type=value_error, input_value='kseniya.teacher@example.test', input_type=str]
+
+tests\test_registration_pz02_kseni.py:55: ValidationError
+_ test_reg_name_length_boundary_matches_schema_contract[TC-REG-06-name-length-2] _
+
+name = 'Ан', case_id = 'TC-REG-06'
+
+    @pytest.mark.parametrize(
+        ("name", "case_id"),
+        [
+            pytest.param(INVALID_NAMES["length_1"], "TC-REG-05", id="TC-REG-05-name-length-1"),
+            pytest.param(VALID_NAMES["length_2"], "TC-REG-06", id="TC-REG-06-name-length-2"),
+            pytest.param(VALID_NAMES["length_30"], "TC-REG-07", id="TC-REG-07-name-length-30"),
+            pytest.param(INVALID_NAMES["length_31"], "TC-REG-08", id="TC-REG-08-name-length-31"),
+        ],
+    )
+    def test_reg_name_length_boundary_matches_schema_contract(name: str, case_id: str) -> None:
+        """TC-REG-05..08: check the backend 2..30 schema boundary.
+    
+        The 31-character case checks only RegisterRequest. It deliberately does not
+        assert what the browser should do, because register.js currently truncates
+        user input and the product UX contract is unresolved.
+        """
+        if len(name) in {2, 30}:
+>           request = RegisterRequest.model_validate(_payload(first_name=name))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pydantic_core._pydantic_core.ValidationError: 1 validation error for RegisterRequest
+E           email
+E             value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email. [type=value_error, input_value='kseniya.teacher@example.test', input_type=str]
+
+tests\test_registration_pz02_kseni.py:95: ValidationError
+_ test_reg_name_length_boundary_matches_schema_contract[TC-REG-07-name-length-30] _
+
+name = 'АААААААААААААААААААААААААААААА', case_id = 'TC-REG-07'
+
+    @pytest.mark.parametrize(
+        ("name", "case_id"),
+        [
+            pytest.param(INVALID_NAMES["length_1"], "TC-REG-05", id="TC-REG-05-name-length-1"),
+            pytest.param(VALID_NAMES["length_2"], "TC-REG-06", id="TC-REG-06-name-length-2"),
+            pytest.param(VALID_NAMES["length_30"], "TC-REG-07", id="TC-REG-07-name-length-30"),
+            pytest.param(INVALID_NAMES["length_31"], "TC-REG-08", id="TC-REG-08-name-length-31"),
+        ],
+    )
+    def test_reg_name_length_boundary_matches_schema_contract(name: str, case_id: str) -> None:
+        """TC-REG-05..08: check the backend 2..30 schema boundary.
+    
+        The 31-character case checks only RegisterRequest. It deliberately does not
+        assert what the browser should do, because register.js currently truncates
+        user input and the product UX contract is unresolved.
+        """
+        if len(name) in {2, 30}:
+>           request = RegisterRequest.model_validate(_payload(first_name=name))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pydantic_core._pydantic_core.ValidationError: 1 validation error for RegisterRequest
+E           email
+E             value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email. [type=value_error, input_value='kseniya.teacher@example.test', input_type=str]
+
+tests\test_registration_pz02_kseni.py:95: ValidationError
+_ test_reg_name_accepts_one_hyphen_between_nonempty_parts[TC-REG-09-valid-hyphen] _
+
+name = 'Анна-Мария'
+
+    @pytest.mark.parametrize(
+        "name",
+        [
+            pytest.param(VALID_NAMES["hyphen"], id="TC-REG-09-valid-hyphen"),
+        ],
+    )
+    def test_reg_name_accepts_one_hyphen_between_nonempty_parts(name: str) -> None:
+        """TC-REG-09: a single valid hyphenated Cyrillic name is accepted."""
+>       request = RegisterRequest.model_validate(_payload(first_name=name))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for RegisterRequest
+E       email
+E         value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email. [type=value_error, input_value='kseniya.teacher@example.test', input_type=str]
+
+tests\test_registration_pz02_kseni.py:110: ValidationError
+_______ test_reg_password_length_boundary[TC-REG-16-password-length-8] ________
+
+password = 'A1bbbbbb', is_valid = True
+
+    @pytest.mark.parametrize(
+        ("password", "is_valid"),
+        [
+            pytest.param(PASSWORDS["length_7"], False, id="TC-REG-15-password-length-7"),
+            pytest.param(PASSWORDS["length_8"], True, id="TC-REG-16-password-length-8"),
+            pytest.param(PASSWORDS["length_128"], True, id="TC-REG-17-password-length-128"),
+            pytest.param(PASSWORDS["length_129"], False, id="TC-REG-18-password-length-129"),
+        ],
+    )
+    def test_reg_password_length_boundary(password: str, is_valid: bool) -> None:
+        """TC-REG-15..18: password length is 8..128 characters."""
+        payload = _payload(password=password, password_confirmation=password)
+    
+        if is_valid:
+>           request = RegisterRequest.model_validate(payload)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pydantic_core._pydantic_core.ValidationError: 1 validation error for RegisterRequest
+E           email
+E             value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email. [type=value_error, input_value='kseniya.teacher@example.test', input_type=str]
+
+tests\test_registration_pz02_kseni.py:144: ValidationError
+______ test_reg_password_length_boundary[TC-REG-17-password-length-128] _______
+
+password = 'A1bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+is_valid = True
+
+    @pytest.mark.parametrize(
+        ("password", "is_valid"),
+        [
+            pytest.param(PASSWORDS["length_7"], False, id="TC-REG-15-password-length-7"),
+            pytest.param(PASSWORDS["length_8"], True, id="TC-REG-16-password-length-8"),
+            pytest.param(PASSWORDS["length_128"], True, id="TC-REG-17-password-length-128"),
+            pytest.param(PASSWORDS["length_129"], False, id="TC-REG-18-password-length-129"),
+        ],
+    )
+    def test_reg_password_length_boundary(password: str, is_valid: bool) -> None:
+        """TC-REG-15..18: password length is 8..128 characters."""
+        payload = _payload(password=password, password_confirmation=password)
+    
+        if is_valid:
+>           request = RegisterRequest.model_validate(payload)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pydantic_core._pydantic_core.ValidationError: 1 validation error for RegisterRequest
+E           email
+E             value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email. [type=value_error, input_value='kseniya.teacher@example.test', input_type=str]
+
+tests\test_registration_pz02_kseni.py:144: ValidationError
+____ test_reg_password_confirmation_contract[TC-REG-21-confirmation-match] ____
+
+confirmation = 'Example123', is_valid = True
+
+    @pytest.mark.parametrize(
+        ("confirmation", "is_valid"),
+        [
+            pytest.param(CONFIRMATIONS["matching"], True, id="TC-REG-21-confirmation-match"),
+            pytest.param(CONFIRMATIONS["different"], False, id="TC-REG-22-confirmation-differs"),
+            pytest.param(CONFIRMATIONS["empty"], False, id="TC-REG-23-confirmation-empty"),
+        ],
+    )
+    def test_reg_password_confirmation_contract(confirmation: str, is_valid: bool) -> None:
+        """TC-REG-21..23: confirmation must equal the password."""
+        payload = _payload(password=PASSWORDS["valid"], password_confirmation=confirmation)
+    
+        if is_valid:
+>           request = RegisterRequest.model_validate(payload)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pydantic_core._pydantic_core.ValidationError: 1 validation error for RegisterRequest
+E           email
+E             value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email. [type=value_error, input_value='kseniya.teacher@example.test', input_type=str]
+
+tests\test_registration_pz02_kseni.py:178: ValidationError
+=========================== short test summary info ===========================
+FAILED tests/test_registration_pz02_kseni.py::test_reg_valid_roles_are_preserved[TC-REG-01-teacher]
+FAILED tests/test_registration_pz02_kseni.py::test_reg_valid_roles_are_preserved[TC-REG-02-student]
+FAILED tests/test_registration_pz02_kseni.py::test_reg_name_length_boundary_matches_schema_contract[TC-REG-06-name-length-2]
+FAILED tests/test_registration_pz02_kseni.py::test_reg_name_length_boundary_matches_schema_contract[TC-REG-07-name-length-30]
+FAILED tests/test_registration_pz02_kseni.py::test_reg_name_accepts_one_hyphen_between_nonempty_parts[TC-REG-09-valid-hyphen]
+FAILED tests/test_registration_pz02_kseni.py::test_reg_password_length_boundary[TC-REG-16-password-length-8]
+FAILED tests/test_registration_pz02_kseni.py::test_reg_password_length_boundary[TC-REG-17-password-length-128]
+FAILED tests/test_registration_pz02_kseni.py::test_reg_password_confirmation_contract[TC-REG-21-confirmation-match]
+8 failed, 23 passed in 0.80s

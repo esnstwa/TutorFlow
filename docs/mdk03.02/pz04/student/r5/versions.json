@@ -1,0 +1,109 @@
+{
+  "documentation_base_sha": "473e83a7bf2494debfe2e4a6d46c8b6f86ba2245",
+  "historical_object_sha": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+  "historical_tag": "0302-pz02-ivanova-v1",
+  "historical_tag_object": "5cf244e5a39d5282632fa7fef674f2c00101bdec",
+  "historical_tag_target": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+  "object": "RegisterRequest/UserCreate",
+  "tests": 33,
+  "M": 6,
+  "m": 5,
+  "n": 0,
+  "n_status": "Восстановлено по первичным сообщениям разработки и текстовой реконструкции до первого коммита; подтверждённых естественных дефектов приложения в этом процессе 0.",
+  "historical_environment_versions": "не установлены; не подменены поздними средами",
+  "new_experiments": false,
+  "sources": [
+    {
+      "path": "app/auth/schemas.py",
+      "commit": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+      "git_blob": "7fde691c3aaf1a11ac4acb39ac59f6b1ef53a0f4",
+      "git_content_sha256": "4831137ba192cc3482a9c58fcbedf3f3fc2cc63b2fdfe5155b959b361c7b1807"
+    },
+    {
+      "path": "app/users/schemas.py",
+      "commit": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+      "git_blob": "2195c214725c4bebedd9f0fc2ec4b0a0f200f0db",
+      "git_content_sha256": "2219ca9560d7b2d8df5de5da3e952e2f6c7a66e7d2e96a5c5d62d3589f717ad6"
+    },
+    {
+      "path": "tests/test_registration_validation.py",
+      "commit": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+      "git_blob": "11f5375b6f3c84ddffac4df4701f7d0e6b3e5f80",
+      "git_content_sha256": "e80e5906f76dbeb8fd38d711d37b098966aea54fb0dbc61e72a91bf81bf3a1a6"
+    },
+    {
+      "path": "tests/data/registration_test_data.py",
+      "commit": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+      "git_blob": "ff54cbacdd922c0698fb5507b0b66f7270d22d47",
+      "git_content_sha256": "2bd67c57bbbf4cd122e6d8a52c9b62293d8a836ba64cc6f6aba261091c982d82"
+    },
+    {
+      "path": "docs/mdk03.02/pz02/REGISTRATION_TEST_DATA.md",
+      "commit": "3a3f23e2743b4798b9402fa3cc7c298c3a9d834c",
+      "git_blob": "dc702946026474e46179e37650179ea862312092",
+      "git_content_sha256": "e1869631568d241c48111528d7be6f01182dfe4aba61c96c6e84f32cb3399c11"
+    }
+  ],
+  "development_original_base": "2a99a6c45ec967a0774b0e72c40c9655148071fe",
+  "development_session": "20261010_134848_ae0bec",
+  "development_messages": [
+    1418,
+    1426,
+    1491,
+    1493,
+    1495,
+    1500,
+    1512,
+    1549,
+    1559,
+    1576,
+    1578,
+    1586,
+    1696,
+    1699,
+    1998,
+    2046
+  ],
+  "prior_unknown_n_snapshot": "D:\\TutorFlow-pz04-r5-timeline-xo5plgm_\\r5-before-chronology.zip",
+  "development_environment_control": {
+    "source_message_id": 1545,
+    "python": "3.13.7",
+    "pytest": "8.4.2",
+    "pydantic": "2.13.5",
+    "email_validator": "2.3.0",
+    "qualification": "Контрольный вызов этапа до первого PR, не автоматическое установление среды последующей серии шести мутаций."
+  },
+  "c07": {
+    "source": "evidence/c07/classification.json",
+    "base_sha": "d3ffc6fe026c6a7b069cf3ee0165d55d3474456c",
+    "kind": "отдельный одинарный учебный эксперимент",
+    "included_in_M_m_n": false
+  },
+  "finalization": {
+    "method_sections": [
+      "2.6",
+      "4.6"
+    ],
+    "rubric": "Р5, таблица 8",
+    "status": "Содержательная часть и предварительный архив приняты; публикационный комплект подготовлен для отдельного PR. CI и review проверяются по точному HEAD PR.",
+    "numeric_result": {
+      "M": 6,
+      "m": 5,
+      "n": 0,
+      "M_minus_m": 1,
+      "detection_percent": "83.33",
+      "N_hat": "0.00",
+      "R_hat": "0.00"
+    }
+  },
+  "publication_preflight": {
+    "base_sha": "473e83a7bf2494debfe2e4a6d46c8b6f86ba2245",
+    "branch": "codex/student-pz04-r5-analysis",
+    "original_png_verified": 8,
+    "deidentified_png_included": 8,
+    "pixel_operations": "crop; final_restored local-path value masked; no generation or scaling",
+    "application_tests_workflows_R1_R4_changed": false,
+    "new_experiments": false,
+    "c07_task_publication": "Только явно обозначенные технические выдержки, без полной частной переписки; исходный хэш сохранён."
+  }
+}
