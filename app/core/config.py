@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+psycopg://tutorflow:tutorflow@localhost:5432/tutorflow"
     )
+    programming_enabled: bool = False
+    programming_redis_url: str = "redis://redis:6379/0"
+    programming_runner_url: str = "http://runner:8090"
     dev_teacher_email: str = "anna@tutorflow.local"
     dev_student_email: str = "student@tutorflow.local"
     enable_dev_teacher_fallback: bool = False
@@ -42,6 +45,10 @@ class Settings(BaseSettings):
         ),
     )
 
+
+    @property
+    def programming_available(self) -> bool:
+        return self.programming_enabled and self.app_env in {"development", "local", "test"}
 
     @property
     def session_cookie_secure(self) -> bool:

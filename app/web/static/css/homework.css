@@ -50,3 +50,84 @@
 .schedule-homework-empty { padding: 15px; border: 1px dashed #dfe2eb; border-radius: 10px; text-align: center; }.schedule-homework-empty p { margin: 0 0 10px; color: #7b8190; font-size: 12px; }.schedule-homework-empty button, .schedule-homework-more { border: 0; background: transparent; color: var(--color-primary); font-size: 12px; cursor: pointer; }.schedule-homework-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px; border-radius: 10px; background: #f7f8fc; }.schedule-homework-card strong, .schedule-homework-card p, .schedule-homework-card small { display: block; }.schedule-homework-card p { margin: 4px 0; color: #666d7c; font-size: 11px; }.schedule-homework-card small { color: #8a90a0; font-size: 10px; }.schedule-homework-card a { color: var(--color-primary); font-size: 11px; white-space: nowrap; }.schedule-homework-more { margin-top: 10px; }
 .student-shell { min-height: 100svh; background: #fafbfe; }.student-main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 70px; }.student-page-heading { margin-bottom: 30px; }.student-page-heading h1, .homework-student-title h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: -.04em; }.student-page-heading p { margin: 0; color: #707787; }.homework-back { display: inline-block; margin-bottom: 22px; color: var(--color-primary); font-size: 13px; text-decoration: none; }
 @media (max-width: 850px) { .homework-grid, .homework-detail, .homework-review, .student-homework { grid-template-columns: 1fr; }.homework-list-toolbar { align-items: stretch; flex-direction: column; }.homework-search input { width: 100%; }.homework-stats { grid-template-columns: repeat(2, 1fr); } }
+
+.programming-fields, .programming-test {
+  display: grid;
+  gap: 12px;
+  min-inline-size: 0;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  padding: 14px;
+}
+.programming-fields > legend, .programming-test > legend { padding-inline: 5px; font-weight: 600; }
+.programming-fields label, .programming-test label, .programming-upload { display: grid; gap: 4px; min-width: 0; }
+.programming-test .programming-check { display: flex; align-items: center; gap: 8px; }
+.programming-test .programming-check input { width: auto; }
+.programming-fields input[type=file], .programming-upload input { max-width: 100%; }
+.programming-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 10px; }
+.programming-actions [aria-pressed=true] { outline: 2px solid currentColor; outline-offset: -2px; }
+.programming-editor {
+  display: flex;
+  border: 1px solid #c9c6d4;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #242135;
+  background: #f9f8fc;
+  margin-block: 6px 12px;
+}
+.programming-source { position: relative; flex: 1; min-width: 0; }
+.programming-editor textarea, .programming-editor pre {
+  font: 14px/1.5 ui-monospace, Consolas, monospace;
+  margin: 0;
+  padding: 10px;
+  border: 0;
+  tab-size: 4;
+  white-space: pre;
+}
+.programming-editor .programming-lines { text-align: right; overflow: hidden; flex: 0 0 4.5ch; color: #5e596a; }
+.programming-editor .programming-highlight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.programming-editor textarea {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-height: 10em;
+  color: transparent;
+  background: transparent;
+  caret-color: #242135;
+  resize: vertical;
+}
+.programming-editor textarea::selection { background: #b7acf280; }
+.programming-editor .keyword, .programming-code .keyword { color: #653cad; font-weight: 600; }
+.programming-editor .string, .programming-code .string { color: #0c694f; }
+.programming-editor .number, .programming-code .number { color: #914219; }
+.programming-editor .comment, .programming-code .comment { color: #625e6b; }
+.programming-history { min-width: 0; margin-top: 16px; }
+[data-programming-panel] pre:not(.programming-highlight, .programming-lines) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 8px 10px;
+  background: #f5f3fa;
+  color: #242135;
+  border-radius: 8px;
+  max-height: 18em;
+  overflow: auto;
+}
+[data-programming-panel] details { margin-block: 8px; }
+[data-programming-statement] p { white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-programming-attempt-form][hidden], [data-programming-fields][hidden],
+[data-programming-edit-form][hidden], [data-review-form][hidden] { display: none; }
+@media (forced-colors: active) {
+  .programming-editor .programming-highlight { display: none; }
+  .programming-editor textarea { color: CanvasText; caret-color: CanvasText; }
+}
+
+.homework-review-student > .homework-review-decision { flex: 0 1 auto; display: grid; justify-items: end; gap: 4px; }
+.homework-review-decision > span { font-size: .75rem; }
+.programming-statement { overflow-wrap: anywhere; }
+dl.programming-statement { margin: 12px 0; }
+dl.programming-statement > div { margin-block: 8px; }
+dl.programming-statement dt { font-weight: 600; }
+dl.programming-statement dd { margin: 4px 0 0; white-space: pre-wrap; }
+dl.programming-statement [hidden] { display: none; }
+[data-programming-panel] pre.programming-code { tab-size: 4; }
+[data-older-attempts][hidden] { display: none; }

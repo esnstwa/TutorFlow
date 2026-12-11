@@ -164,6 +164,7 @@ body:has(> .teacher-dashboard) { min-width: 0; background: #fff; }
 .dashboard-person-card small, .dashboard-material-card small { margin-top: 5px; color: var(--dashboard-muted); font-size: 11px; }
 .dashboard-person-card > .dashboard-icon { width: 16px; color: var(--dashboard-muted); }
 .dashboard-empty { display: grid; place-items: center; min-height: 220px; padding: 30px; text-align: center; }
+.dashboard-empty[hidden] { display: none; }
 .dashboard-empty h3 { margin: 0 0 6px; font-size: 16px; }
 .dashboard-empty p { margin: 0; color: var(--dashboard-muted); font-size: 13px; }
 .dashboard-detail-grid { display: grid; grid-template-columns: minmax(260px, .75fr) minmax(0, 1.4fr); gap: 24px; }

@@ -24,7 +24,9 @@
         <div class="assignment-feedback"><h3>Комментарий преподавателя</h3><p>{{ review.teacher_comment or 'Работа возвращена на доработку.' }}</p></div>
       {% endif %}
     {% endif %}
-    {% if recipient.active %}
+    {% if recipient.kind == 'programming' %}
+      {% include "components/programming_student.html" %}
+    {% elif recipient.active %}
       <div class="assignment-answer-head"><h3>Твой ответ</h3>{% if recipient.status == 'REVISION_REQUIRED' %}<span>Повторная сдача</span>{% endif %}</div>
       <form method="post" action="/api/student/homework/{{ recipient.id }}/submissions" data-student-submission-form>
         <div class="assignment-answer-box">

@@ -1,0 +1,134 @@
+<div class="programming-review page" data-review-page data-programming-teacher
+     data-recipient-id="{{ submission.id }}" data-history-url="/api/homework-recipients/{{ submission.id }}/programming/attempts">
+  <header class="headline">
+    <div>
+      <div class="eyebrow">Домашнее задание / Программирование</div>
+      <h1 tabindex="-1">{{ submission.assignment.title }}</h1>
+      <p class="muted">Проверка решения ученика</p>
+    </div>
+    <button type="button" data-open-history aria-haspopup="dialog">
+      {{ icon('history') }}История проверок <span class="chip gray count-chip" data-history-count hidden></span>
+    </button>
+  </header>
+
+  <section class="student card">
+    <span class="avatar big">{{ submission.student.initials }}</span>
+    <div class="student-info">
+      <strong>{{ submission.student.name }}</strong>
+      <div class="muted">{{ submission.student.grade }} · {{ submission.student.subject }}</div>
+    </div>
+    <div class="status">
+      <div class="muted">Решение преподавателя</div>
+      <span class="chip gray" data-review-status><span class="dot"></span>{{ submission.status }}</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <aside class="left card">
+      <div class="sectionline"><h2>Условие задачи</h2><span class="chip gray" data-statement-version>v{{ submission.statement.version }}</span></div>
+      <p class="taskdesc" data-review-description>{{ submission.assignment.description }}</p>
+      <p class="muted" data-statement-fallback hidden>Текст этой версии не сохранён. Показано текущее условие.</p>
+      {% for key, label in [('input_format', 'Входные данные'), ('output_format', 'Выходные данные'), ('constraints', 'Ограничения')] %}
+      <div class="spec" data-review-statement-field="{{ key }}"{% if not submission.statement[key] %} hidden{% endif %}>
+        <h3>{{ label }}</h3><p>{{ submission.statement[key] }}</p>
+      </div>
+      {% endfor %}
+      <div class="spec" data-review-example hidden>
+        <h3>Открытый пример</h3>
+        <div class="example">
+          <div><small>Вход</small><code data-example-input></code></div>
+          <div><small>Вывод</small><code data-example-output></code></div>
+        </div>
+      </div>
+      {% if submission.assignment.attachments %}
+      <div class="spec"><h3>Материалы</h3><ul class="homework-files">
+        {% for file in submission.assignment.attachments %}<li>{{ icon('book') }}{{ file.name }}</li>{% endfor %}
+      </ul></div>
+      {% endif %}
+    </aside>
+
+    <div class="right" data-attempt-result>
+      <section class="summary card">
+        <div class="summaryhead"><h2>Автоматическая проверка</h2><span class="chip gray" data-auto-status><span class="dot"></span>Загрузка…</span></div>
+        <div class="scorearea">
+          <div><div class="metriclabel">Итоговый балл</div><strong data-score>—</strong></div>
+          <div><div class="metriclabel">Пройдено тестов</div><strong data-passed>—</strong></div>
+        </div>
+        <div class="track" data-progress role="progressbar" aria-label="Итоговый балл" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+        <div class="meta" data-attempt-meta></div>
+        <p class="muted" data-review-error role="status" hidden></p>
+      </section>
+
+      <section class="codecard card" data-code-card hidden>
+        <div class="codehead">
+          <h2>Отправленный код</h2>
+          <div class="actions">
+            <button type="button" data-copy-source>{{ icon('copy') }}Копировать</button>
+            <a class="review-button" data-source-download download="solution.py">{{ icon('download') }}Скачать .py</a>
+          </div>
+        </div>
+        <div class="editor">
+          <div class="editorbar"><span>solution.py</span><span>Python 3.12</span></div>
+          <div class="code-scroll" tabindex="0" aria-label="Исходный код">
+            <pre class="ln" aria-hidden="true" data-code-lines></pre><pre class="programming-code" data-code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="tests card">
+        <div class="testshead">
+          <h2>Результаты тестов <span class="chip gray count-chip" data-test-count hidden></span></h2>
+          <button type="button" class="ghost" data-toggle-tests hidden>Развернуть все</button>
+        </div>
+        <p class="muted" data-test-empty>Загружаем результаты…</p>
+        <div class="testlist" data-test-list></div>
+      </section>
+    </div>
+  </div>
+
+  {% if submission.latest_review %}
+  <div class="homework-last-review">
+    <strong>Последний комментарий преподавателя</strong><p>{{ submission.latest_review.teacher_comment or 'Без комментария' }}</p>
+  </div>
+  {% endif %}
+  <form class="decision card" data-programming-decision>
+    <div class="field">
+      <label for="review-comment">Комментарий преподавателя</label>
+      <textarea id="review-comment" name="teacher_comment" rows="1" maxlength="20000" placeholder="Оставьте обратную связь ученику" disabled></textarea>
+    </div>
+    <div class="actions">
+      <button type="submit" name="action" value="REVISION_REQUIRED" disabled>На доработку</button>
+      <button class="primary" type="submit" name="action" value="COMPLETED" disabled>{{ icon('check') }}Принять работу</button>
+    </div>
+    <p class="note" role="status" data-decision-note></p>
+  </form>
+
+  <dialog data-review-history aria-labelledby="review-history-title">
+    <div class="modalhead">
+      <div><h2 id="review-history-title">История проверок</h2><p>Выберите запуск, чтобы посмотреть его код и результаты.</p></div>
+      <button type="button" class="close" data-close-history aria-label="Закрыть">{{ icon('close') }}</button>
+    </div>
+    <div class="modalbody">
+      <div class="filters" role="group" aria-label="Тип проверки">
+        {% for mode, name in [('all', 'Все'), ('full', 'Решения'), ('examples', 'Примеры')] %}
+        <button type="button" data-history-filter="{{ mode }}" aria-pressed="{{ 'true' if mode == 'all' else 'false' }}">{{ name }}<span hidden></span></button>
+        {% endfor %}
+      </div>
+      <p class="muted" data-history-message role="status" hidden></p>
+      <div class="history" data-history-rows></div>
+      <button type="button" data-history-more hidden>Показать ещё</button>
+    </div>
+  </dialog>
+  <div class="toast" data-review-toast role="status" hidden></div>
+
+  <template data-test-template>
+    <details>
+      <summary>{{ icon('chevron', 'chevron') }}<span class="testname"></span><span class="chip gray"></span><span class="testtime"></span><span class="teststatus"></span></summary>
+      <div class="testbody">
+        <div><small>Вход</small><pre data-test-value="stdin"></pre></div>
+        <div><small>Ожидаемый вывод</small><pre data-test-value="expected"></pre></div>
+        <div><small>Фактический вывод</small><pre data-test-value="stdout"></pre></div>
+      </div>
+    </details>
+  </template>
+</div>

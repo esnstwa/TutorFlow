@@ -1,0 +1,5 @@
+[
+  {"number": 1, "public": true, "stdin": "2 3\n", "expected": "5\n"},
+  {"number": 2, "public": false, "stdin": "-7 5\n", "expected": "-2\n"},
+  {"number": 3, "public": false, "stdin": "12 30\n", "expected": "42\n"}
+]

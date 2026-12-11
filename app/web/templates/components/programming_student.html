@@ -1,0 +1,22 @@
+<div data-programming-panel data-programming-url="/api/student/homework/{{ recipient.id }}/programming">
+  <h3>Python 3.12</h3>
+  <div data-programming-statement></div>
+  <p data-programming-notice role="status">Загружаем задачу…</p>
+  <form data-programming-attempt-form hidden>
+    <label for="python-source">Код программы</label>
+    <small id="python-editor-help">Tab добавляет отступ. Нажми Esc, затем Tab, чтобы выйти из редактора.</small>
+    <div class="programming-editor">
+      <pre class="programming-lines" aria-hidden="true">1</pre>
+      <div class="programming-source">
+        <pre class="programming-highlight" aria-hidden="true"></pre>
+        <textarea id="python-source" name="source" aria-describedby="python-editor-help" rows="10" wrap="off" spellcheck="false" maxlength="65536" autocapitalize="off" autocomplete="off"></textarea>
+      </div>
+    </div>
+    <label class="programming-upload">Загрузить файл .py<input type="file" accept=".py,text/x-python" data-programming-source-file></label>
+    <div class="programming-actions">
+      <button class="assignment-submit" type="submit" value="examples" data-run-examples>Запустить на примерах</button>
+      <button class="assignment-submit" type="submit" value="full">Отправить решение</button>
+    </div>
+  </form>
+  {% include "components/programming_history.html" %}
+</div>
