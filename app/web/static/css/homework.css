@@ -114,7 +114,7 @@
 }
 [data-programming-panel] details { margin-block: 8px; }
 [data-programming-statement] p { white-space: pre-wrap; overflow-wrap: anywhere; }
-[data-programming-attempt-form][hidden], [data-programming-fields][hidden],
+[data-programming-attempt-form][hidden], [data-programming-reload][hidden], [data-programming-fields][hidden],
 [data-programming-edit-form][hidden], [data-review-form][hidden] { display: none; }
 @media (forced-colors: active) {
   .programming-editor .programming-highlight { display: none; }

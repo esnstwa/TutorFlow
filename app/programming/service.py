@@ -8,6 +8,7 @@ from app.programming.models import Attempt, TestCase, TestSuite
 from app.programming.schemas import RUNTIME_VERSION, AttemptInput, TestSuiteInput
 
 IN_PROGRESS = ("queued", "running")
+STALE_VERSION_MESSAGE = "Преподаватель обновил задание. Обновите условие перед повторной отправкой"
 
 
 def now():
@@ -95,17 +96,26 @@ def can_review_programming(db: Session, recipient: HomeworkRecipient, target: At
 
 
 def new_attempt(db: Session, recipient: HomeworkRecipient, data: AttemptInput) -> Attempt:
+    # The teacher's update holds FOR UPDATE on the same row.
+    homework_id = db.scalar(select(Homework.id).where(Homework.id == recipient.homework_id)
+                            .with_for_update(read=True))
+    if homework_id is None:
+        raise ValueError("Задание недоступно")
     recipient = db.scalars(
         select(HomeworkRecipient).where(HomeworkRecipient.id == recipient.id)
         .with_for_update().execution_options(populate_existing=True)
-    ).one()
+    ).one_or_none()
+    if recipient is None:
+        raise ValueError("Задание недоступно")
+    suite = latest_suite(db, homework_id)
+    if data.version != suite.version:
+        raise ValueError(STALE_VERSION_MESSAGE)
     if recipient.status == "COMPLETED":
         raise ValueError("Работа уже принята преподавателем")
     if db.scalar(select(func.count()).select_from(Attempt).where(
         Attempt.recipient_id == recipient.id, Attempt.status.in_(IN_PROGRESS),
     )) >= 2:
         raise ValueError("Дождитесь завершения одной из текущих проверок")
-    suite = latest_suite(db, recipient.homework_id)
     if data.mode == "examples" and not any(test.public for test in suite.tests):
         raise ValueError("В задании нет открытых тестов")
     timestamp = now()

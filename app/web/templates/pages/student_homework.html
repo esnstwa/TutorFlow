@@ -14,7 +14,7 @@
   <p class="assignment-byline">{% if recipient.subject %}{{ recipient.subject }} · {% endif %}{{ recipient.teacher }}</p>
   <p class="assignment-detail-info">{{ icon('calendar') }}{% if recipient.due %}<span>Сдать до <time datetime="{{ recipient.due.isoformat() }}">{{ recipient.full_due }}</time></span>{% else %}Без срока{% endif %}</p>
   <section class="assignment-detail-section">
-    <h3>Условие</h3><p class="assignment-statement">{{ recipient.description or 'Описание не добавлено.' }}</p>
+    <h3>Условие</h3><p class="assignment-statement"{% if recipient.kind == 'programming' %} data-programming-description{% endif %}>{% if recipient.kind != 'programming' %}{{ recipient.description or 'Описание не добавлено.' }}{% endif %}</p>
     {% if recipient.attachments %}<h4>Материалы</h4>{{ files_list(recipient.attachments) }}{% endif %}
   </section>
   <section class="assignment-detail-section">

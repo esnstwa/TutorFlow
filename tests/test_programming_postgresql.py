@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 import pytest
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine, event, select
 from sqlalchemy.orm import sessionmaker
 
 from app.core.config import settings
@@ -102,9 +102,9 @@ def create_task(client, student_id):
     return homework["id"], homework["recipients"][0]["id"]
 
 
-def submit(client, recipient_id):
+def submit(client, recipient_id, version=1):
     return client.post(f"/api/student/homework/{recipient_id}/programming/attempts", json={
-        "mode": "full", "source": "print('original')",
+        "mode": "full", "source": "print('original')", "version": version,
     })
 
 
@@ -293,3 +293,67 @@ def test_concurrent_test_revisions_keep_history_and_roles(postgres, accounts, mo
     assert submit(student, recipient).status_code == 503
     with sessions() as db:
         assert list(db.scalars(select(Attempt.id).where(Attempt.recipient_id == recipient))) == [attempt_id]
+
+
+@pytest.mark.parametrize("first", ["teacher", "student"])
+def test_submission_and_suite_edit_serialize_on_the_homework(postgres, accounts, first):
+    sessions, student_id = postgres
+    teacher, student = accounts("teacher"), accounts("student")
+    homework, recipient = create_task(teacher, student_id)
+    suite_path = f"/api/student/homework/{recipient}/programming"
+    observed = student.get(suite_path).json()["version"]
+    engine = sessions.kw["bind"]
+    locked, other_entered, release = Event(), Event(), Event()
+    first_lock = "FOR UPDATE" if first == "teacher" else "FOR SHARE"
+    other_lock = "FOR SHARE" if first == "teacher" else "FOR UPDATE"
+
+    def homework_lock(statement, mode):
+        return "FROM homeworks" in statement and statement.rstrip().endswith(mode)
+
+    def hold_first_lock(conn, cursor, statement, params, context, many):
+        if homework_lock(statement, first_lock):
+            locked.set()
+            assert release.wait(15)
+
+    def see_other_lock(conn, cursor, statement, params, context, many):
+        if homework_lock(statement, other_lock):
+            other_entered.set()
+
+    operations = {
+        "teacher": lambda: teacher.patch(f"/api/homework/{homework}", json={"programming": suite("updated")}),
+        "student": lambda: submit(student, recipient, observed),
+    }
+    event.listen(engine, "after_cursor_execute", hold_first_lock)
+    event.listen(engine, "before_cursor_execute", see_other_lock)
+    second = "student" if first == "teacher" else "teacher"
+    try:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            one = pool.submit(operations[first])
+            try:
+                assert locked.wait(10), "the first operation did not acquire the homework lock"
+                two = pool.submit(operations[second])
+                assert other_entered.wait(10), "the second operation did not reach the same lock"
+                assert not two.done()
+            finally:
+                release.set()
+            replies = {first: one.result(10), second: two.result(10)}
+    finally:
+        event.remove(engine, "after_cursor_execute", hold_first_lock)
+        event.remove(engine, "before_cursor_execute", see_other_lock)
+
+    assert replies["teacher"].status_code == 200
+    assert student.get(suite_path).json()["version"] == 2
+    if first == "teacher":
+        assert replies["student"].status_code == 409
+        assert student.get(suite_path + "/attempts").json() == {
+            "attempts": [], "next": None, "recipient_status": "ASSIGNED", "recipient_label": "Выполняет",
+        }
+        with sessions() as db:
+            assert db.scalar(select(HomeworkSubmission.id).where(
+                HomeworkSubmission.homework_recipient_id == recipient,
+            )) is None
+            assert not queue.dispatch_one(db, lambda _: pytest.fail("A rejected attempt became dispatchable"))
+    else:
+        assert replies["student"].status_code == 202
+        attempt = student.get(f"{suite_path}/attempts/{replies['student'].json()['id']}").json()
+        assert attempt["version"] == observed

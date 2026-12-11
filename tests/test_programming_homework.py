@@ -64,8 +64,9 @@ def programming(legacy_cabinet_auth, monkeypatch):
 
 
 def submit(recipient, mode):
-    response = client.post(f"/api/student/homework/{recipient}/programming/attempts",
-                           json={"mode": mode, "source": "print(5)"})
+    base = f"/api/student/homework/{recipient}/programming"
+    response = client.post(base + "/attempts",
+                           json={"mode": mode, "source": "print(5)", "version": client.get(base).json()["version"]})
     assert response.status_code == 202, response.text
     return response.json()["id"]
 
@@ -80,7 +81,7 @@ def test_lifecycle_snapshot_permissions_and_duplicate_delivery(programming):
     assert client.post(f"/api/student/homework/{recipient}/submissions", json={"comment": "x"}).status_code == 422
     example_id = submit(recipient, "examples")
     full_id = submit(recipient, "full")
-    assert client.post(base + "/attempts", json={"mode": "full", "source": "print(5)"}).status_code == 409
+    assert client.post(base + "/attempts", json={"mode": "full", "source": "print(5)", "version": client.get(base).json()["version"]}).status_code == 409
     suite["tests"] = [{"stdin": "", "expected": "new output", "public": True, "number": 1}]
     assert client.patch(f"/api/homework/{homework}", json={"programming": suite}).status_code == 200
     assert client.get(base).json()["version"] == 2
@@ -123,7 +124,7 @@ def test_lifecycle_snapshot_permissions_and_duplicate_delivery(programming):
     process_attempt(TestingSessionLocal, Answers([RunResult(status="accepted", stdout="new output")]), retry)
     assert client.get(base + "/attempts/" + retry).json()["score"] == 100
     assert client.post(teacher_url + "/reviews", json={"action": "COMPLETED", "programming_attempt_id": retry}).status_code == 200
-    assert client.post(base + "/attempts", json={"mode": "full", "source": "print(5)"}).status_code == 409
+    assert client.post(base + "/attempts", json={"mode": "full", "source": "print(5)", "version": client.get(base).json()["version"]}).status_code == 409
     assert client.get(base + "/attempts/" + full_id).json()["score"] == 50
 
 
@@ -139,7 +140,7 @@ def test_input_limits_and_required_statement(programming):
     assert client.patch(base, json={"programming": suite}).status_code == 422
     assert client.get(base + "/programming").json()["version"] == 1
     student = f"/api/student/homework/{recipient}/programming/attempts"
-    assert client.post(student, json={"mode": "full", "source": "я" * 33_000}).status_code == 422
+    assert client.post(student, json={"mode": "full", "source": "я" * 33_000, "version": 1}).status_code == 422
 
 
 def test_dispatch_broker_failure_and_expired_worker(programming):
@@ -257,3 +258,28 @@ def test_assignment_card_uses_latest_full_attempt_and_active_version(programming
     waiting = client.get(f"/assignments/{homework}").text
     assert "В очереди" in waiting and "версия 2" in waiting
     assert "100 / 100" not in waiting
+
+
+@pytest.mark.parametrize("mode", ["examples", "full"])
+def test_stale_student_version_cannot_create_work(programming, mode):
+    homework, recipient, suite = programming
+    base = f"/api/student/homework/{recipient}/programming"
+    observed = client.get(base).json()["version"]
+    assert client.patch(f"/api/homework/{homework}", json={
+        "description": "Новое условие", "programming": suite,
+    }).status_code == 200
+    reply = client.post(base + "/attempts", json={"mode": mode, "source": "print(5)", "version": observed})
+    assert reply.status_code == 409
+    assert reply.json()["detail"] == "Преподаватель обновил задание. Обновите условие перед повторной отправкой"
+    history = client.get(base + "/attempts").json()
+    assert history["attempts"] == [] and history["recipient_status"] == "ASSIGNED"
+    with TestingSessionLocal() as db:
+        assert not db.get(HomeworkRecipient, recipient).submissions
+        assert not dispatch_one(db, lambda _: pytest.fail("A rejected attempt became dispatchable"))
+
+
+def test_student_attempt_requires_observed_version(programming):
+    _, recipient, _ = programming
+    base = f"/api/student/homework/{recipient}/programming"
+    assert client.post(base + "/attempts", json={"mode": "full", "source": "print(5)"}).status_code == 422
+    assert client.get(base + "/attempts").json()["attempts"] == []

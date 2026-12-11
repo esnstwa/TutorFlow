@@ -56,6 +56,7 @@ class TestSuiteInput(BaseModel):
 class AttemptInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    version: int = Field(strict=True, ge=1)
     mode: Literal["examples", "full"]
     source: str = Field(min_length=1, max_length=MAX_SOURCE_BYTES)
 

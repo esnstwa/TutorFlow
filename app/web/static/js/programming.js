@@ -3,6 +3,7 @@
   const find = (root, selector) => root.querySelector(selector);
   const fields = (form) => find(form, "[data-programming-fields]");
   const drafts = new Map();
+  const staleVersionMessage = "Преподаватель обновил задание. Обновите условие перед повторной отправкой";
   const originalTestTexts = new WeakMap();
 
   function setTestText(input, value) {
@@ -33,7 +34,11 @@
     const response = await fetch(url, {cache: "no-store", ...options});
     if (response.redirected) throw new Error("Сессия истекла. Войди снова.");
     const body = await response.json();
-    if (!response.ok) throw new Error(body.detail || "Не удалось выполнить запрос");
+    if (!response.ok) {
+      const error = new Error(body.detail || "Не удалось выполнить запрос");
+      error.status = response.status;
+      throw error;
+    }
     return body;
   }
 
@@ -238,9 +243,10 @@
     const source = form.elements.source;
     const buttons = [...form.querySelectorAll("button[type=submit]")];
     const notice = find(panel, "[data-programming-notice]");
-    let examples = false;
+    const reload = find(panel, "[data-programming-reload]");
+    let suite, stale = false;
     const restoreButtons = () => buttons.forEach((button) => {
-      button.disabled = button.value === "examples" && !examples;
+      button.disabled = !suite?.can_submit || stale || (button.value === "examples" && !suite.tests.length);
     });
     source.value = drafts.get(url) || "";
     const render = activateEditor(source);
@@ -253,32 +259,61 @@
         source.value = await readText(file, 65_536);
         drafts.set(url, source.value);
         render();
-        notice.textContent = file.name + " загружен.";
+        if (!stale) notice.textContent = file.name + " загружен.";
       } catch (error) {
         notice.textContent = error.message;
       } finally {
         event.target.value = "";
       }
     });
-    const suite = await json(url);
-    const statement = find(panel, "[data-programming-statement]");
-    for (const [field, label] of [["input_format", "Входные данные"],
-                                  ["output_format", "Выходные данные"], ["constraints", "Ограничения"]]) {
-      if (suite[field]) statement.append(node("h4", label), node("p", suite[field]));
+    async function loadSuite() {
+      const current = await json(url);
+      const statement = find(panel, "[data-programming-statement]");
+      const description = find(panel.closest("[data-student-homework]"), "[data-programming-description]");
+      const contents = document.createDocumentFragment();
+      contents.append(node("small", "Версия тестов " + current.version));
+      for (const [field, label] of [["input_format", "Входные данные"],
+                                    ["output_format", "Выходные данные"], ["constraints", "Ограничения"]]) {
+        if (current[field]) contents.append(node("h4", label), node("p", current[field]));
+      }
+      for (const test of current.tests) {
+        const entry = node("details");
+        entry.append(node("summary", "Пример " + test.number));
+        testOutput(entry, "Вход", test.stdin);
+        testOutput(entry, "Вывод", test.expected);
+        contents.append(entry);
+      }
+      description.textContent = current.description || "Описание не добавлено.";
+      statement.replaceChildren(contents);
+      suite = current;
+      stale = false;
+      reload.hidden = true;
+      restoreButtons();
+      form.hidden = !suite.can_submit;
+      notice.textContent = suite.can_submit ? "" : suite.completed ?
+        "Работа принята преподавателем." : "Автоматическая проверка отключена.";
     }
-    for (const test of suite.tests) {
-      const entry = node("details");
-      entry.append(node("summary", "Пример " + test.number));
-      testOutput(entry, "Вход", test.stdin);
-      testOutput(entry, "Вывод", test.expected);
-      statement.append(entry);
-    }
-    examples = Boolean(suite.tests.length);
-    restoreButtons();
-    form.hidden = !suite.can_submit;
-    notice.textContent = suite.can_submit ? "" : suite.completed ?
-      "Работа принята преподавателем." : "Автоматическая проверка отключена.";
-    return restoreButtons;
+
+    await loadSuite();
+    reload.addEventListener("click", async () => {
+      reload.disabled = true;
+      try {
+        await loadSuite();
+      } catch (error) {
+        notice.textContent = error.message;
+      } finally {
+        reload.disabled = false;
+      }
+    });
+    return {
+      restoreButtons,
+      version: () => stale ? null : suite.version,
+      invalidate() {
+        stale = true;
+        reload.hidden = false;
+        restoreButtons();
+      },
+    };
   }
 
   async function activatePanel(panel) {
@@ -292,7 +327,7 @@
     let selected, detailsKey, displayedId, rendered = "", next, olderRows = [], refreshBusy = false;
     let olderLoaded = false, detailsRequest = 0;
     let attempts = [];
-    let restoreButtons;
+    let assignment;
 
     async function showAttempt() {
       const row = attempts.find((item) => item.id === selected);
@@ -335,7 +370,7 @@
           }));
           rendered = key;
         }
-        if (history.recipient_status === "COMPLETED" && restoreButtons) {
+        if (history.recipient_status === "COMPLETED" && assignment) {
           find(panel, "form").hidden = true;
           find(panel, "[data-programming-notice]").textContent = "Работа принята преподавателем.";
         }
@@ -371,7 +406,7 @@
       }
     });
     try {
-      restoreButtons = await studentSetup(panel, url);
+      assignment = await studentSetup(panel, url);
     } catch (error) {
       find(panel, "[data-programming-notice]").textContent = error.message;
     }
@@ -379,20 +414,23 @@
     const notice = find(panel, "[data-programming-notice]");
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      const version = assignment?.version();
+      if (version == null) return;
       const code = form.elements.source.value;
       const mode = event.submitter?.value || "full";
       form.querySelectorAll("button").forEach((button) => { button.disabled = true; });
       try {
         notice.textContent = "Отправляем код…";
-        const attempt = await json(url + "/attempts", write("POST", {mode, source: code}));
+        const attempt = await json(url + "/attempts", write("POST", {mode, source: code, version}));
         selected = attempt.id;
         notice.textContent = "";
         result.replaceChildren(node("p", labels.queued));
         await refresh();
       } catch (error) {
         notice.textContent = error.message;
+        if (error.status === 409 && error.message === staleVersionMessage) assignment.invalidate();
       } finally {
-        restoreButtons?.();
+        assignment.restoreButtons();
       }
     });
     async function poll() {

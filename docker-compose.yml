@@ -1,3 +1,11 @@
+# Require an explicit credential for the bundled PostgreSQL service at configuration time.
+x-postgres-password-check: ${POSTGRES_PASSWORD:?Set the local PostgreSQL password}
+x-database-environment: &database_env
+  POSTGRES_HOST: db
+  POSTGRES_USER: ${POSTGRES_USER:-tutorflow}
+  POSTGRES_PASSWORD: null
+  POSTGRES_DB: ${POSTGRES_DB:-tutorflow}
+
 services:
   web:
     image: ${COMPOSE_PROJECT_NAME:-tutorflow}-app:local
@@ -8,7 +16,7 @@ services:
     environment:
       APP_NAME: TutorFlow
       APP_ENV: ${APP_ENV:-development}
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-tutorflow}:${POSTGRES_PASSWORD:?Set the local PostgreSQL password}@db:5432/${POSTGRES_DB:-tutorflow}
+      <<: *database_env
       PROGRAMMING_ENABLED: ${PROGRAMMING_ENABLED:-false}
       FILE_STORAGE_PATH: /app/var/uploads
       FILE_UPLOAD_MAX_BYTES: ${FILE_UPLOAD_MAX_BYTES:-20971520}
@@ -32,7 +40,7 @@ services:
     profiles: [programming]
     command: ["python", "-m", "app.programming.queue"]
     environment: &grading_env
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-tutorflow}:${POSTGRES_PASSWORD:?Set the local PostgreSQL password}@db:5432/${POSTGRES_DB:-tutorflow}
+      <<: *database_env
       PROGRAMMING_REDIS_URL: redis://redis:6379/0
     depends_on:
       db:

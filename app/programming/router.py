@@ -43,8 +43,10 @@ def teacher_suite(homework_id: int, db: Session = Depends(get_db),
 def student_suite(recipient_id: int, db: Session = Depends(get_db),
                   student: Student = Depends(get_current_student)):
     item = programming_only(student_recipient(db, student.id, recipient_id))
+    suite = latest_suite(db, item.homework_id)
     return {
-        **suite_view(latest_suite(db, item.homework_id)),
+        **suite_view(suite),
+        "description": suite.description if suite.description is not None else item.homework.description,
         "can_submit": settings.programming_available and item.status != "COMPLETED",
         "completed": item.status == "COMPLETED",
     }
@@ -60,7 +62,7 @@ async def submit_program(request: Request, recipient_id: int, db: Session = Depe
         data = AttemptInput.model_validate(await bounded_json(request, 6 * MAX_SOURCE_BYTES + 512))
         attempt = await run_in_threadpool(new_attempt, db, item, data)
     except ValidationError:
-        raise HTTPException(422, "Укажите режим проверки и код UTF-8 объёмом до 64 КиБ") from None
+        raise HTTPException(422, "Укажите версию задания, режим проверки и код UTF-8 объёмом до 64 КиБ") from None
     except ValueError as error:
         raise HTTPException(409, str(error)) from error
     return attempt_view(attempt)
