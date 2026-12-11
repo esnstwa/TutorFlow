@@ -3,8 +3,10 @@
     <header><div><span>Домашнее задание</span><h2 id="homework-modal-title">Выдать задание</h2></div><button type="button" data-homework-close aria-label="Закрыть">{{ icon('close') }}</button></header>
     <div class="homework-modal-body">
       <input type="hidden" name="lesson_id">
+      <label><span>Тип задания</span><select name="kind"><option value="regular">Обычное</option><option value="programming">Программирование</option></select></label>
       <label><span>Название *</span><input name="title" maxlength="200" required placeholder="Например, упражнения 5–8"></label>
       <label><span>Описание</span><textarea name="description" rows="5" maxlength="20000" placeholder="Что нужно сделать"></textarea></label>
+      {% include "components/programming_fields.html" %}
       <label><span>Получатели *</span><div class="homework-recipient-box"><div data-homework-chips></div><input type="search" data-homework-student-search autocomplete="off" placeholder="Начните вводить имя или фамилию"></div></label>
       <div class="homework-search-results" data-homework-search-results hidden></div>
       <label><span>Дедлайн</span><input type="datetime-local" name="due_at"></label>

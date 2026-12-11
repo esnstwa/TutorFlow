@@ -106,6 +106,7 @@ class Lesson(TimestampMixin, Base):
 class Homework(TimestampMixin, Base):
     __tablename__ = "homeworks"
     __table_args__ = (
+        CheckConstraint("kind IN ('regular', 'programming')", name="ck_homeworks_kind"),
         Index("ix_homeworks_teacher_id", "teacher_id"),
         Index("ix_homeworks_lesson_id", "lesson_id"),
         Index("ix_homeworks_due_at", "due_at"),
@@ -116,6 +117,7 @@ class Homework(TimestampMixin, Base):
     lesson_id: Mapped[int | None] = mapped_column(ForeignKey("lessons.id", ondelete="SET NULL"))
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    kind: Mapped[str] = mapped_column(String(16), default="regular", server_default="regular")
     due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     teacher: Mapped[User] = relationship()

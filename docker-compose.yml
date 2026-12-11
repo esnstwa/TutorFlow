@@ -1,5 +1,15 @@
+# Require an explicit credential for the bundled PostgreSQL service at configuration time.
+x-postgres-password-check: ${POSTGRES_PASSWORD:?Set the local PostgreSQL password}
+x-database-environment: &database_env
+  DATABASE_URL: null
+  POSTGRES_HOST: db
+  POSTGRES_USER: ${POSTGRES_USER:-tutorflow}
+  POSTGRES_PASSWORD: null
+  POSTGRES_DB: ${POSTGRES_DB:-tutorflow}
+
 services:
   web:
+    image: ${COMPOSE_PROJECT_NAME:-tutorflow}-app:local
     build:
       context: .
       args:
@@ -7,7 +17,8 @@ services:
     environment:
       APP_NAME: TutorFlow
       APP_ENV: ${APP_ENV:-development}
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-tutorflow}:${POSTGRES_PASSWORD:-tutorflow}@db:5432/${POSTGRES_DB:-tutorflow}
+      <<: *database_env
+      PROGRAMMING_ENABLED: ${PROGRAMMING_ENABLED:-false}
       FILE_STORAGE_PATH: /app/var/uploads
       FILE_UPLOAD_MAX_BYTES: ${FILE_UPLOAD_MAX_BYTES:-20971520}
     volumes:
@@ -18,12 +29,63 @@ services:
       db:
         condition: service_healthy
 
+  redis:
+    image: redis:7-alpine
+    profiles: [programming]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+
+  programming-dispatcher:
+    image: ${COMPOSE_PROJECT_NAME:-tutorflow}-app:local
+    profiles: [programming]
+    command: ["python", "-m", "app.programming.queue"]
+    environment: &grading_env
+      <<: *database_env
+      PROGRAMMING_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  programming-worker:
+    image: ${COMPOSE_PROJECT_NAME:-tutorflow}-app:local
+    profiles: [programming]
+    user: "65534:65534"
+    command: ["celery", "-A", "app.programming.queue", "worker", "--concurrency=${PROGRAMMING_WORKER_CONCURRENCY:-2}", "--loglevel=WARNING"]
+    environment: *grading_env
+    networks: [default, judge]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  runner:
+    build: ./runner
+    stop_grace_period: 20s
+    profiles: [programming]
+    environment:
+      SANDBOX_IMAGE: ${PROGRAMMING_SANDBOX_IMAGE:-tutorflow-python-sandbox:3.12-v1}
+      RUNNER_SLOTS: ${PROGRAMMING_RUNNER_SLOTS:-4}
+    volumes:
+      - type: bind
+        source: ${PROGRAMMING_DOCKER_SOCKET:-/run/tutorflow-judge/docker.sock}
+        target: /var/run/docker.sock
+        bind:
+          create_host_path: false
+    networks: [judge]
+    restart: unless-stopped
+
   db:
     image: postgres:16
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-tutorflow}
-      POSTGRES_USER: ${POSTGRES_USER:-tutorflow}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tutorflow}
+      - POSTGRES_DB=${POSTGRES_DB:-tutorflow}
+      - POSTGRES_USER=${POSTGRES_USER:-tutorflow}
+      - POSTGRES_PASSWORD
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -32,6 +94,11 @@ services:
       timeout: 5s
       retries: 5
 
+networks:
+  judge:
+    internal: true
+
 volumes:
+  redis_data:
   postgres_data:
   material_data:

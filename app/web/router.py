@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 from typing import Any, Literal
 from urllib.parse import unquote
 from zoneinfo import ZoneInfo
@@ -16,6 +16,9 @@ from starlette.requests import ClientDisconnect
 
 from app.core.auth import authenticated_destination, get_current_student, get_current_teacher, get_current_user, get_student_for_page, optional_current_user
 from app.core.database import get_db
+from app.programming.http import bounded_json
+from app.programming.schemas import TestSuiteInput
+from app.programming.service import add_suite, assignment_attempt_summaries, latest_suite, statement_view, suite_view
 from app.homework.schemas import HomeworkCreate, HomeworkReviewCreate, HomeworkSubmissionCreate
 from app.homework.service import (
     create_homework,
@@ -143,7 +146,23 @@ def assignment(request: Request, assignment_id: int, db: Session = Depends(get_d
     item = scoped_assignment(db, teacher.id, assignment_id)
     if not item:
         raise HTTPException(status_code=404, detail="Задание не найдено")
-    return render_teacher(request, "pages/assignment.html", section="assignments", db=db, teacher=teacher, assignment=homework_dict(item))
+    assignment = homework_dict(item)
+    for recipient in assignment["recipients"]:
+        submitted = recipient["submitted_at"]
+        if submitted:
+            recipient["submitted_local"] = datetime.fromisoformat(submitted).astimezone(MOSCOW).strftime(
+                "%d.%m.%Y %H:%M",
+            ).split()
+    suite = None
+    summaries = {}
+    if item.kind == "programming":
+        active = latest_suite(db, item.id)
+        suite = {**statement_view(active), "count": len(active.tests), "public": suite_view(active)["tests"]}
+        summaries = assignment_attempt_summaries(db, item.id)
+    response = render_teacher(request, "pages/assignment.html", section="assignments", db=db, teacher=teacher,
+                              assignment=assignment, suite=suite, attempt_summaries=summaries)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
 
 
 @router.get("/materials", response_class=HTMLResponse, name="materials")
@@ -169,6 +188,16 @@ def notifications(request: Request, db: Session = Depends(get_db), teacher: User
     return render_teacher(request, "pages/notifications.html", section="notifications", db=db, teacher=teacher)
 
 
+def render_homework_review(request: Request, db: Session, teacher: User, item: HomeworkRecipient):
+    row = submission_dict(item)
+    if item.homework.kind == "programming":
+        row["statement"] = statement_view(latest_suite(db, item.homework_id))
+    response = render_teacher(request, "pages/submission.html", section="assignments",
+                              db=db, teacher=teacher, submission=row)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
 @router.get("/submissions/{submission_id}", response_class=HTMLResponse, name="submission")
 def submission(request: Request, submission_id: int, db: Session = Depends(get_db), teacher: User = Depends(get_current_teacher)):
     item = scoped_submission(db, teacher.id, submission_id)
@@ -178,7 +207,7 @@ def submission(request: Request, submission_id: int, db: Session = Depends(get_d
             item = teacher_recipient(db, teacher.id, legacy_submission.homework_recipient_id)
     if not item:
         raise HTTPException(status_code=404, detail="Работа не найдена")
-    return render_teacher(request, "pages/submission.html", section="assignments", db=db, teacher=teacher, submission=submission_dict(item))
+    return render_homework_review(request, db, teacher, item)
 
 
 @router.get("/homework-recipients/{recipient_id}", response_class=HTMLResponse, name="homework_recipient")
@@ -186,7 +215,7 @@ def homework_recipient_page(request: Request, recipient_id: int, db: Session = D
     item = teacher_recipient(db, teacher.id, recipient_id)
     if not item:
         raise HTTPException(status_code=404, detail="Работа не найдена")
-    return render_teacher(request, "pages/submission.html", section="assignments", db=db, teacher=teacher, submission=submission_dict(item))
+    return render_homework_review(request, db, teacher, item)
 
 
 @router.get("/student/homework", response_class=HTMLResponse, name="student_homework_list")
@@ -423,7 +452,7 @@ def list_homework_recipients(homework_id: int, db: Session = Depends(get_db), te
 @router.post("/api/assignments")
 async def create_homework_api(request: Request, db: Session = Depends(get_db), teacher: User = Depends(get_current_teacher)):
     try:
-        data = HomeworkCreate.model_validate(payload_dict(await request.json()))
+        data = HomeworkCreate.model_validate(payload_dict(await bounded_json(request, 4_300_000)))
         item = create_homework(db, teacher, data)
     except (ValidationError, ValueError) as error:
         db.rollback()
@@ -439,19 +468,43 @@ async def update_homework_api(request: Request, homework_id: int, db: Session = 
     item = teacher_homework(db, teacher.id, homework_id)
     if not item:
         raise HTTPException(status_code=404, detail="Задание не найдено")
-    payload = payload_dict(await request.json())
-    if "title" in payload:
-        title = str(payload["title"]).strip()
-        if not title:
-            raise HTTPException(status_code=422, detail="Укажите название")
-        item.title = title
-    if "description" in payload:
-        item.description = str(payload["description"]).strip()
-    if "due_at" in payload:
-        parsed = HomeworkCreate.model_validate({"title": item.title, "description": item.description or "content", "recipient_ids": [item.recipients[0].student_id], "due_at": payload["due_at"]}).due_at
-        item.due_at = local_aware(parsed)
-    if not item.description and not item.attachments:
-        raise HTTPException(status_code=422, detail="Добавьте описание или хотя бы один файл")
+    payload = payload_dict(await bounded_json(request, 4_300_000))
+    if payload.get("kind", item.kind) != item.kind:
+        raise HTTPException(422, "Тип опубликованного задания изменить нельзя")
+    if item.kind == "programming":
+        item = db.scalars(
+            select(Homework).where(Homework.id == item.id, Homework.teacher_id == teacher.id)
+            .with_for_update().execution_options(populate_existing=True)
+        ).one_or_none()
+        if item is None:
+            raise HTTPException(404, "Задание не найдено")
+    try:
+        data = HomeworkCreate.model_validate({
+            "title": payload.get("title", item.title),
+            "description": payload.get("description", item.description),
+            "due_at": payload.get("due_at", local_aware(item.due_at)),
+            "recipient_ids": [recipient.student_id for recipient in item.recipients],
+            "attachment_ids": [attachment.id for attachment in item.attachments],
+        })
+        if item.kind == "programming" and not data.description:
+            raise ValueError("Укажите условие задачи")
+        updated_suite = None
+        if "programming" in payload:
+            if item.kind != "programming":
+                raise ValueError("Тесты доступны для задач по программированию")
+            updated_suite = TestSuiteInput.model_validate(payload["programming"])
+        elif item.kind == "programming" and data.description != item.description:
+            previous = suite_view(latest_suite(db, item.id), teacher=True)
+            previous.pop("version")
+            updated_suite = TestSuiteInput.model_validate(previous)
+    except (ValidationError, ValueError) as error:
+        detail = error.errors()[0]["msg"] if isinstance(error, ValidationError) else str(error)
+        raise HTTPException(422, detail) from error
+    item.title = data.title
+    item.description = data.description
+    item.due_at = local_aware(data.due_at)
+    if updated_suite is not None:
+        add_suite(db, item, updated_suite)
     commit_or_422(db)
     return {"ok": True, "homework": homework_dict(teacher_homework(db, teacher.id, item.id))}
 

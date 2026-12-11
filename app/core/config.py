@@ -1,7 +1,8 @@
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import URL, make_url
 
 
 # This fixed ten-year bound is a technical configuration limit, not a product
@@ -15,9 +16,15 @@ class Settings(BaseSettings):
     app_name: str = "TutorFlow"
     app_env: Literal["production", "development", "local", "test"] = "production"
 
-    database_url: str = (
-        "postgresql+psycopg://tutorflow:tutorflow@localhost:5432/tutorflow"
-    )
+    database_url: str | None = Field(default=None, repr=False)
+    postgres_user: str = "tutorflow"
+    postgres_secret: SecretStr | None = Field(default=None, validation_alias="POSTGRES_PASSWORD")
+    postgres_host: str = "localhost"
+    postgres_port: int = 5432
+    postgres_db: str = "tutorflow"
+    programming_enabled: bool = False
+    programming_redis_url: str = "redis://redis:6379/0"
+    programming_runner_url: str = "http://runner:8090"
     dev_teacher_email: str = "anna@tutorflow.local"
     dev_student_email: str = "student@tutorflow.local"
     enable_dev_teacher_fallback: bool = False
@@ -42,6 +49,23 @@ class Settings(BaseSettings):
         ),
     )
 
+    @property
+    def database_connection_url(self) -> URL:
+        if self.database_url:
+            return make_url(self.database_url)
+        password = self.postgres_secret
+        return URL.create(
+            "postgresql+psycopg",
+            username=self.postgres_user,
+            password=password.get_secret_value() if password is not None else None,
+            host=self.postgres_host,
+            port=self.postgres_port,
+            database=self.postgres_db,
+        )
+
+    @property
+    def programming_available(self) -> bool:
+        return self.programming_enabled and self.app_env in {"development", "local", "test"}
 
     @property
     def session_cookie_secure(self) -> bool:

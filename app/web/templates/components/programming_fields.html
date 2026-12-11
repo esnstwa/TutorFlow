@@ -1,0 +1,26 @@
+<fieldset class="programming-fields" data-programming-fields hidden disabled>
+  <legend>Python 3.12</legend>
+  <label><span>Формат входных данных</span><textarea name="input_format" rows="2" maxlength="4000"></textarea></label>
+  <label><span>Формат выходных данных</span><textarea name="output_format" rows="2" maxlength="4000"></textarea></label>
+  <label><span>Ограничения</span><textarea name="constraints" rows="2" maxlength="4000"></textarea></label>
+  <h3>Тесты</h3>
+  <p class="homework-muted">Открытые тесты видны ученику как примеры. Для каждого поля можно загрузить текст UTF-8 до 16 КиБ.</p>
+  <div data-programming-tests></div>
+  <div class="programming-actions">
+    <button class="dashboard-secondary" type="button" data-add-test>Добавить тест</button>
+    <label>Импорт JSON<input type="file" accept=".json,application/json" data-import-tests></label>
+  </div>
+  <p role="status" data-test-message></p>
+  <template data-test-template>
+    <fieldset class="programming-test" data-test>
+      <legend>Тест</legend>
+      <label>Порядковый номер<input name="test_number" type="number" min="1" max="20"></label>
+      <label class="programming-check"><input name="test_public" type="checkbox"> Открытый тест</label>
+      <label>Вход<textarea name="test_stdin" rows="2" maxlength="16384"></textarea></label>
+      <label>Загрузить вход<input type="file" accept=".txt,text/plain" data-test-file="test_stdin"></label>
+      <label>Ожидаемый вывод<textarea name="test_expected" rows="2" maxlength="16384"></textarea></label>
+      <label>Загрузить вывод<input type="file" accept=".txt,text/plain" data-test-file="test_expected"></label>
+      <button class="dashboard-secondary" type="button" data-remove-test>Удалить тест</button>
+    </fieldset>
+  </template>
+</fieldset>
