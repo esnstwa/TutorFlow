@@ -1,6 +1,7 @@
 # Require an explicit credential for the bundled PostgreSQL service at configuration time.
 x-postgres-password-check: ${POSTGRES_PASSWORD:?Set the local PostgreSQL password}
 x-database-environment: &database_env
+  DATABASE_URL: null
   POSTGRES_HOST: db
   POSTGRES_USER: ${POSTGRES_USER:-tutorflow}
   POSTGRES_PASSWORD: null
