@@ -28,7 +28,7 @@
   function openHomework(prefill = {}) {
     const dialog = modal(), homeworkForm = form();
     if (!dialog || !homeworkForm) return;
-    homeworkForm.reset(); selectedStudents = [];
+    homeworkForm.reset(); window.TutorFlowProgramming?.reset(homeworkForm); selectedStudents = [];
     homeworkForm.elements.lesson_id.value = prefill.lesson_id || "";
     const ids = (prefill.recipient_ids || []).map(Number);
     selectedStudents = students().filter((student) => ids.includes(Number(student.id)));
@@ -70,6 +70,8 @@
       const files = [...homeworkForm.querySelector("[data-homework-files]").files];
       const attachment_ids = files.length ? await uploadFiles(files, "/api/files/upload") : [];
       const payload = { title: homeworkForm.elements.title.value, description: homeworkForm.elements.description.value, recipient_ids: selectedStudents.map((item) => Number(item.id)), attachment_ids, due_at: homeworkForm.elements.due_at.value || null, lesson_id: Number(homeworkForm.elements.lesson_id.value) || null };
+      payload.kind = homeworkForm.elements.kind.value;
+      if (payload.kind === "programming") payload.programming = window.TutorFlowProgramming.readSuite(homeworkForm);
       const response = await fetch("/api/homework", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); const body = await response.json();
       if (!response.ok) throw new Error(body.detail || "Не удалось выдать задание");
       modal().close(); document.dispatchEvent(new CustomEvent("tutorflow:homework-created", { detail: body.homework })); toast("Задание выдано");
@@ -114,5 +116,4 @@
   let activeFilter = "";
   function filterCards() { const q = (document.querySelector("[data-homework-list-search]")?.value || "").toLowerCase(); let visible = 0; document.querySelectorAll("[data-homework-card]").forEach((card) => { const c = JSON.parse(card.dataset.counts); const statusMatch = !activeFilter || (activeFilter === "waiting" && (c.ASSIGNED || c.REVISION_REQUIRED || c.OVERDUE)) || (activeFilter === "review" && c.SUBMITTED) || (activeFilter === "completed" && c.COMPLETED && !c.ASSIGNED && !c.SUBMITTED && !c.REVISION_REQUIRED && !c.OVERDUE); const show = card.dataset.title.includes(q) && statusMatch; card.hidden = !show; if (show) visible++; }); const empty = document.querySelector("[data-homework-empty]"); if (empty) empty.hidden = visible > 0; }
   document.addEventListener("click", (event) => { const filter = event.target.closest("[data-homework-filter]"); if (filter) { activeFilter = filter.dataset.homeworkFilter; document.querySelectorAll("[data-homework-filter]").forEach((button) => button.classList.toggle("is-active", button === filter)); filterCards(); } const review = event.target.closest("[data-review-form] button[name=action]"); if (review) { event.preventDefault(); const page = review.closest("[data-review-page]"), error = page.querySelector("[data-review-error]"); review.disabled = true; fetch(`/api/homework-recipients/${page.dataset.recipientId}/reviews`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: review.value, teacher_comment: review.form.elements.teacher_comment.value }) }).then(async (response) => { const body = await response.json(); if (!response.ok) throw new Error(body.detail); toast(review.value === "COMPLETED" ? "Работа принята" : "Работа возвращена на доработку"); location.reload(); }).catch((err) => { error.textContent = err.message; error.hidden = false; review.disabled = false; }); } });
-  document.addEventListener("change", (event) => { if (event.target.matches("[data-recipient-filter]")) { let visible = 0; document.querySelectorAll("[data-recipient-row]").forEach((row) => { row.hidden = Boolean(event.target.value && row.dataset.recipientRow !== event.target.value); if (!row.hidden) visible++; }); document.querySelector("[data-recipient-empty]").hidden = visible > 0; } });
 })();

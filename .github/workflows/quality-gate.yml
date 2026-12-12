@@ -33,6 +33,7 @@ jobs:
           --health-retries 10
     env:
       DATABASE_URL: postgresql+psycopg://tutorflow:${{ github.run_id }}-${{ github.run_attempt }}@localhost:5432/tutorflow_test
+      TUTORFLOW_TEST_POSTGRES_URL: postgresql+psycopg://tutorflow:${{ github.run_id }}-${{ github.run_attempt }}@localhost:5432/tutorflow_test
       FILE_STORAGE_PATH: /tmp/tutorflow-uploads
       TMPDIR: /tmp
     steps:

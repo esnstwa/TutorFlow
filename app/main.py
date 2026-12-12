@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from app.auth.router import router as auth_router
 from app.core.config import settings
 from app.core.runtime_diagnostics import runtime_info
+from app.programming.router import router as programming_router
 from app.students.router import router as students_router
 from app.student.router import router as student_router
 from app.web.router import router as web_router
@@ -48,6 +49,7 @@ app.include_router(auth_router)
 app.include_router(students_router)
 app.include_router(student_router)
 app.include_router(web_router)
+app.include_router(programming_router)
 
 
 @app.get("/health", status_code=status.HTTP_200_OK)

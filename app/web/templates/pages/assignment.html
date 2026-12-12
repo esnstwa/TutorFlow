@@ -1,6 +1,88 @@
 {% extends "teacher_layout.html" %}
-{% block teacher_title %}{{ assignment.title }}{% endblock %}{% block page_heading %}{{ assignment.title }}{% endblock %}{% block page_description %}{{ assignment.lesson.subject if assignment.lesson else 'Домашнее задание' }} · {{ assignment.due }}{% endblock %}
-{% block teacher_content %}<div class="homework-detail">
-  <section class="dashboard-card homework-description"><h2>Задание</h2>{% if assignment.description %}<p>{{ assignment.description }}</p>{% endif %}{% if assignment.attachments %}<h3>Материалы</h3><ul class="homework-files">{% for file in assignment.attachments %}<li>{{ icon('book') }}<span>{{ file.name }}</span><small>{{ file.kind }}</small></li>{% endfor %}</ul>{% endif %}{% if not assignment.description and not assignment.attachments %}<p class="homework-muted">Содержание не указано.</p>{% endif %}</section>
-  <section class="dashboard-card"><div class="homework-recipient-heading"><div><h2>Ученики</h2><p>{{ assignment.recipient_count }} получателей</p></div><select data-recipient-filter><option value="">Все статусы</option><option value="ASSIGNED">Выполняет</option><option value="SUBMITTED">На проверке</option><option value="REVISION_REQUIRED">На доработке</option><option value="COMPLETED">Выполнено</option><option value="OVERDUE">Просрочено</option></select></div><div class="homework-recipient-list">{% for recipient in assignment.recipients %}<a href="{{ url_for('homework_recipient', recipient_id=recipient.id) }}" data-recipient-row="{{ recipient.status_value }}"><span class="dashboard-avatar dashboard-avatar--student">{{ recipient.student.initials }}</span><span><strong>{{ recipient.student.name }}</strong><small>{{ recipient.student.grade }} · {{ recipient.student.subject }}</small></span><em class="homework-status homework-status--{{ recipient.status_value|lower }}">{{ recipient.status }}</em>{{ icon('chevron') }}</a>{% endfor %}</div><div class="dashboard-empty" data-recipient-empty hidden><p>В этом статусе учеников нет.</p></div></section>
-</div>{% endblock %}
+{% block teacher_title %}{{ assignment.title }}{% endblock %}
+{% block teacher_shell_class %} review-shell assignment-shell{% endblock %}
+{% block teacher_header %}
+<nav class="review-crumb" aria-label="Путь к заданию">
+  <a href="{{ url_for('assignments') }}" data-spa>Задания</a>{{ icon('chevron') }}<strong>Карточка задания</strong>
+</nav>
+{% endblock %}
+{% block teacher_content %}
+{% set programming = assignment.kind == 'programming' %}
+{% set status_colors = {'COMPLETED': 'green', 'SUBMITTED': 'amber', 'REVISION_REQUIRED': 'amber', 'OVERDUE': 'red'} %}
+{% set verdicts = {'queued': 'В очереди', 'running': 'Выполняется', 'syntax_error': 'Синтаксическая ошибка', 'runtime_error': 'Ошибка выполнения', 'time_limit_exceeded': 'Превышено время', 'memory_limit_exceeded': 'Превышена память', 'output_limit_exceeded': 'Превышен вывод', 'system_error': 'Системная ошибка'} %}
+<div class="assignment-detail page" data-assignment-detail data-homework-url="/api/homework/{{ assignment.id }}">
+  <header class="headline">
+    <div><h1 tabindex="-1">{{ assignment.title }}</h1><p>Домашнее задание · {% if assignment.due_at %}срок до {% endif %}{{ assignment.due }}</p></div>
+    <div class="actions">
+      <button type="button" data-open-statement aria-haspopup="dialog">{{ icon('eye') }}{{ 'Условие задачи' if programming else 'Показать задание' }}</button>
+      <button type="button" class="primary" data-open-edit aria-haspopup="dialog">{{ icon('edit') }}Редактировать</button>
+    </div>
+  </header>
+  <section class="card overview">
+    <div class="overmain">
+      {% if programming %}<div class="tagline"><span class="tag blue">{{ icon('code') }}Программирование</span><span class="tag">Python 3.12</span></div>{% endif %}
+      <h2>{{ 'Краткое условие' if programming else 'Содержание' }}</h2>
+      <p>{{ assignment.description or 'Содержание не указано.' }}</p>
+    </div>
+    <div class="facts{% if not programming %} single{% endif %}">
+      <div class="fact"><small>Получателей</small><strong>{{ assignment.recipient_count }}</strong></div>
+      {% if programming %}
+      <div class="fact"><small>Тестовые случаи</small><strong>{{ suite.count }}</strong><div class="minor">Открытых: {{ suite.public|length }} · скрытых: {{ suite.count - suite.public|length }}</div></div>
+      <div class="fact"><small>Версия тестов</small><strong>v{{ suite.version }}</strong><div class="minor">Текущая версия</div></div>
+      {% endif %}
+    </div>
+  </section>
+  <section class="card students">
+    <header class="studenthead"><div><h2>Ученики</h2><p>Отслеживайте выполнение и проверяйте решения</p></div><span class="tag">Получателей: {{ assignment.recipient_count }}</span></header>
+    <div class="stats" role="group" aria-label="Статусы учеников">
+      {% for status, name in [('', 'Все ученики'), ('SUBMITTED', 'На проверке'), ('ASSIGNED', 'В работе'), ('COMPLETED', 'Выполнено')] %}
+      <button type="button" class="stat" data-assignment-filter="{{ status }}" aria-pressed="{{ 'false' if status else 'true' }}"><span>{{ name }}</span><strong>{{ assignment.counts[status] if status else assignment.recipient_count }}</strong></button>
+      {% endfor %}
+    </div>
+    <div class="toolbar">
+      <label class="search">{{ icon('search') }}<input data-assignment-search type="search" placeholder="Поиск ученика" aria-label="Поиск ученика"></label>
+      <select data-assignment-status aria-label="Статус ученика">
+        {% for status, name in [('', 'Все статусы'), ('ASSIGNED', 'В работе'), ('SUBMITTED', 'На проверке'), ('REVISION_REQUIRED', 'На доработке'), ('COMPLETED', 'Выполнено'), ('OVERDUE', 'Просрочено')] %}
+        <option value="{{ status }}">{{ name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="tablewrap" data-assignment-table{% if not assignment.recipients %} hidden{% endif %}>
+      <table>
+        <thead><tr><th scope="col">Ученик</th><th scope="col">Статус работы</th>{% if programming %}<th scope="col">Автопроверка</th>{% endif %}<th scope="col">Последняя сдача</th><th scope="col"><span class="visually-hidden">Просмотр работы</span></th></tr></thead>
+        <tbody>
+          {% for recipient in assignment.recipients %}
+          {% set auto = attempt_summaries.get(recipient.id) %}
+          <tr data-recipient-row="{{ recipient.status_value }}">
+            <td><div class="studentcell"><span class="avatar">{{ recipient.student.initials }}</span><div><strong data-student-name>{{ recipient.student.name }}</strong><small>{{ recipient.student.grade }} · {{ recipient.student.subject }}</small></div></div></td>
+            <td data-column="Статус работы"><span class="tag {{ status_colors.get(recipient.status_value, '') }}">{{ recipient.status }}</span></td>
+            {% if programming %}
+            <td data-column="Автопроверка">
+              {% if auto %}
+              <div class="score {{ 'green' if auto.status == 'accepted' else 'amber' if auto.status in ('queued', 'running', 'wrong_answer') else 'red' }}">
+                {% if auto.score is not none %}{{ auto.score }} / 100{% else %}{{ verdicts.get(auto.status, '—') }}{% endif %}
+                <small>{% if auto.total %}{{ auto.passed }} из {{ auto.total }} · {% endif %}версия {{ auto.version }}</small>
+                {% if auto.score is not none and auto.status in verdicts %}<small>{{ verdicts[auto.status] }}</small>{% endif %}
+              </div>
+              {% else %}<span class="muted">—</span>{% endif %}
+            </td>
+            {% endif %}
+            <td data-column="Последняя сдача">
+              {% if recipient.submitted_local %}<time datetime="{{ recipient.submitted_at }}">{{ recipient.submitted_local[0] }} <small class="muted">{{ recipient.submitted_local[1] }}</small></time>{% else %}<span class="muted">—</span>{% endif %}
+            </td>
+            <td><a class="small review-link" href="{{ url_for('homework_recipient', recipient_id=recipient.id) }}" data-spa>{{ 'Посмотреть решение' if programming else 'Посмотреть работу' }}{{ icon('chevron') }}</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="dashboard-empty empty" data-assignment-empty{% if assignment.recipients %} hidden{% endif %}>
+      {{ icon('users') }}<h3 data-assignment-empty-title>{{ 'Ученики не найдены' if assignment.recipients else 'Нет получателей' }}</h3>
+      <p data-assignment-empty-text>{{ 'Измените запрос или сбросьте фильтры.' if assignment.recipients else 'Задание пока никому не выдано.' }}</p>
+      <button type="button" class="small" data-assignment-reset hidden>Сбросить фильтры</button>
+    </div>
+    <div class="tablefoot" data-assignment-count aria-live="polite">Показано {{ assignment.recipient_count }} из {{ assignment.recipient_count }}</div>
+  </section>
+  {% include "components/assignment_dialogs.html" %}
+</div>
+{% endblock %}

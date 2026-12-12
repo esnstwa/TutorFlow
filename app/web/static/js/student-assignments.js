@@ -20,6 +20,7 @@
   function saveDraft() {
     const id = selectedId();
     const form = panel.querySelector("[data-student-submission-form]");
+    window.TutorFlowProgramming?.saveDraft(panel);
     // Сохраняем саму форму: выбранные файлы остаются в её input вместе с текстом.
     if (id && form) drafts.set(id, form);
   }

@@ -18,6 +18,8 @@ from app.models import (
     Student,
     User,
 )
+from app.programming.service import add_suite, can_review_programming, latest_full_attempt
+
 
 MOSCOW = ZoneInfo("Europe/Moscow")
 RECIPIENT_LABELS = {
@@ -139,8 +141,10 @@ def homework_dict(item: Homework, *, include_recipients: bool = True) -> dict[st
     result = {
         "id": item.id,
         "title": item.title,
+        "kind": item.kind,
         "description": item.description,
         "due_at": due.isoformat() if due else None,
+        "due_local": due.astimezone(MOSCOW).strftime("%Y-%m-%dT%H:%M") if due else "",
         "due": due.astimezone(MOSCOW).strftime("%d.%m.%Y, %H:%M") if due else "Без срока",
         "lesson": lesson,
         "attachments": [attachment_dict(file) for file in item.attachments],
@@ -288,12 +292,16 @@ def create_homework(db: Session, teacher: User, data: HomeworkCreate) -> Homewor
         teacher_id=teacher.id,
         lesson_id=lesson.id if lesson else None,
         title=data.title,
+        kind=data.kind,
         description=data.description,
         due_at=due_at,
     )
     item.attachments.extend(attachments)
     item.recipients.extend(HomeworkRecipient(student=student, status="ASSIGNED") for student in students)
     db.add(item)
+    if data.programming is not None:
+        db.flush()
+        add_suite(db, item, data.programming, initial=True)
     db.commit()
     return teacher_homework(db, teacher.id, item.id)
 
@@ -306,6 +314,8 @@ def submit_homework(
 ) -> HomeworkRecipient:
     if recipient.student_id != student.id:
         raise PermissionError("Задание принадлежит другому ученику")
+    if recipient.homework.kind == "programming":
+        raise ValueError("Отправьте программу через автоматическую проверку")
     if recipient.status not in {"ASSIGNED", "REVISION_REQUIRED"}:
         raise ValueError("Сейчас это задание нельзя отправить")
     if not student.user_id:
@@ -343,8 +353,19 @@ def review_homework(
 ) -> HomeworkRecipient:
     if recipient.homework.teacher_id != teacher.id:
         raise PermissionError("Задание принадлежит другому преподавателю")
+    if recipient.homework.kind == "programming":
+        recipient = db.scalars(
+            select(HomeworkRecipient).where(HomeworkRecipient.id == recipient.id)
+            .with_for_update().execution_options(populate_existing=True)
+        ).one()
     if recipient.status != "SUBMITTED":
         raise ValueError("Проверить можно только отправленную работу")
+    if recipient.homework.kind == "programming":
+        target = latest_full_attempt(db, recipient.id)
+        if target is None or data.programming_attempt_id != target.id:
+            raise ValueError("Откройте последнюю отправку решения перед проверкой")
+        if not can_review_programming(db, recipient, target):
+            raise ValueError("Для последнего решения пока нет результата, доступного для приёмки")
     timestamp = now_utc()
     recipient.reviews.append(
         HomeworkReview(action=data.action, teacher_comment=data.teacher_comment, created_at=timestamp)

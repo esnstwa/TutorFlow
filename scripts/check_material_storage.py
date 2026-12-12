@@ -43,12 +43,11 @@ def main(argv: list[str] | None = None) -> int:
     report = {"mode": "apply" if args.apply else "audit", "actions": [], "errors": []}
     try:
         from sqlalchemy import create_engine
-        from sqlalchemy.engine import make_url
         from sqlalchemy.orm import Session
 
         from app.core.config import settings
 
-        url = make_url(settings.database_url)
+        url = settings.database_connection_url
         # SQLite must not create a missing DB even for a read-only audit. Force
         # read-only URI connections; reconciliation never needs writable SQL.
         if url.get_backend_name() == "sqlite" and url.database not in (None, "", ":memory:"):

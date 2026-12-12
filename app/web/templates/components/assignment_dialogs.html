@@ -1,0 +1,96 @@
+<dialog data-assignment-statement aria-labelledby="assignment-statement-title">
+  <header class="modalhead">
+    <div>
+      {% if programming %}<span class="tag blue">Python 3.12</span>{% endif %}
+      <h2 id="assignment-statement-title">{{ assignment.title }}</h2>
+      {% if programming %}<p>Условие задачи · версия {{ suite.version }}</p>{% endif %}
+    </div>
+    <button class="close" type="button" data-close-dialog aria-label="Закрыть">{{ icon('close') }}</button>
+  </header>
+  <div class="modalbody statement">
+    <h3>Условие</h3><p>{{ assignment.description or 'Содержание не указано.' }}</p>
+    {% if programming %}
+      {% for key, title in [('input_format', 'Формат входных данных'), ('output_format', 'Формат выходных данных'), ('constraints', 'Ограничения')] %}
+      <div class="spec"><h3>{{ title }}</h3><p>{{ suite[key] or 'Не указано.' }}</p></div>
+      {% endfor %}
+      <div class="spec">
+        <h3>Открытые примеры</h3>
+        {% for example in suite.public %}
+        <div class="io"><div><small>Вход · тест {{ example.number }}</small><pre>{{ example.stdin or '∅' }}</pre></div><div><small>Вывод · тест {{ example.number }}</small><pre>{{ example.expected or '∅' }}</pre></div></div>
+        {% else %}<p>В этом наборе нет открытых примеров.</p>{% endfor %}
+      </div>
+    {% endif %}
+    {% if assignment.attachments %}
+    <div class="spec"><h3>Материалы</h3><ul class="homework-files">
+      {% for file in assignment.attachments %}<li>{{ icon('book') }}<span>{{ file.name }}</span><small>{{ file.kind }}</small></li>{% endfor %}
+    </ul></div>
+    {% endif %}
+  </div>
+  <footer class="modalfoot">
+    <button type="button" data-edit-from-statement>{{ icon('edit') }}Редактировать задачу</button>
+    <button type="button" class="primary" data-close-dialog>Закрыть</button>
+  </footer>
+</dialog>
+
+<dialog class="edit" data-assignment-edit{% if programming %} data-programming-edit{% endif %} aria-labelledby="assignment-edit-title">
+  <header class="modalhead">
+    <div><h2 id="assignment-edit-title">Редактирование задания</h2><p>{{ assignment.title }} · изменения сохраняются только после подтверждения</p></div>
+    <button class="close" type="button" data-close-dialog aria-label="Закрыть">{{ icon('close') }}</button>
+  </header>
+  {% if programming %}
+  <div class="tabs" role="tablist" aria-label="Настройки задания">
+    <button type="button" role="tab" id="assignment-general-tab" aria-selected="true" aria-controls="assignment-general">Условие и параметры</button>
+    <button type="button" role="tab" id="assignment-tests-tab" aria-selected="false" aria-controls="assignment-tests" tabindex="-1">Тесты <span class="tag" data-edit-test-count>{{ suite.count }}</span></button>
+  </div>
+  {% endif %}
+  <form class="modalbody" id="assignment-edit-form">
+    <fieldset data-edit-fields disabled>
+      <section id="assignment-general"{% if programming %} role="tabpanel" aria-labelledby="assignment-general-tab"{% endif %}>
+        <div class="formgrid">
+          <div class="field full"><label for="assignment-name">Название задания</label><input id="assignment-name" name="title" maxlength="200" value="{{ assignment.title }}" required></div>
+          <div class="field full"><label for="assignment-description">Условие</label><textarea id="assignment-description" name="description" rows="3" maxlength="20000"{% if programming %} required{% endif %}>{{ assignment.description }}</textarea></div>
+          {% if programming %}
+          <div class="field"><label for="assignment-input">Формат входных данных</label><textarea id="assignment-input" name="input_format" rows="3" maxlength="4000"></textarea></div>
+          <div class="field"><label for="assignment-output">Формат выходных данных</label><textarea id="assignment-output" name="output_format" rows="3" maxlength="4000"></textarea></div>
+          <div class="field"><label for="assignment-limits">Ограничения</label><textarea id="assignment-limits" name="constraints" rows="2" maxlength="4000"></textarea></div>
+          {% endif %}
+          <div class="field"><label for="assignment-due">Срок выполнения</label><input id="assignment-due" name="due_at" type="datetime-local" value="{{ assignment.due_local }}">{% if programming %}<small class="muted">Язык исполнения: Python 3.12</small>{% endif %}</div>
+        </div>
+      </section>
+      {% if programming %}
+      <section id="assignment-tests" role="tabpanel" aria-labelledby="assignment-tests-tab" hidden>
+        <header class="testtoolbar">
+          <div><h3>Набор тестов</h3><p>Выберите тест для редактирования</p></div>
+          <div class="actions">
+            <button type="button" class="small" data-choose-file="assignment-import">{{ icon('upload') }}Импорт JSON</button>
+            <button type="button" class="primary small" data-insert-test>{{ icon('plus') }}Добавить тест</button>
+          </div>
+          <input type="file" id="assignment-import" accept=".json,application/json" hidden>
+        </header>
+        <div class="testgrid">
+          <div class="testnav" data-test-nav role="group" aria-label="Тестовые случаи"></div>
+          <div class="testeditor" data-test-editor hidden>
+            <header class="testhead"><h3 data-test-heading></h3><label class="check"><input type="checkbox" name="test_visibility">Открытый тест</label></header>
+            {% for key, label in [('stdin', 'Входные данные'), ('expected', 'Ожидаемый вывод')] %}
+            <div class="field">
+              <div class="uploadline"><label for="assignment-test-{{ key }}">{{ label }}</label><button type="button" class="link" data-choose-file="assignment-file-{{ key }}" aria-label="Из файла · {{ label }}">{{ icon('upload') }}Из файла</button></div>
+              <textarea name="{{ key }}" id="assignment-test-{{ key }}" rows="4" maxlength="16384" spellcheck="false"></textarea>
+              <input type="file" id="assignment-file-{{ key }}" accept=".txt,text/plain" data-assignment-test-file="{{ key }}" hidden>
+            </div>
+            {% endfor %}
+            <button type="button" class="small danger" data-delete-test>Удалить тест</button>
+          </div>
+          <div class="empty" data-no-tests hidden><h3>Тестов пока нет</h3><p>Добавьте хотя бы один тест.</p></div>
+        </div>
+        <p class="hint">Открытые тесты видны ученику как примеры. При изменении тестов создаётся новая версия, а предыдущие результаты сохраняются.</p>
+      </section>
+      {% endif %}
+    </fieldset>
+    <p class="err" data-edit-error role="alert" hidden></p>
+  </form>
+  <footer class="modalfoot">
+    {% if programming %}<span class="muted">Версия набора: <b data-edit-version>{{ suite.version }}</b></span>{% endif %}
+    <button type="button" data-close-dialog>Отмена</button>
+    <button type="submit" form="assignment-edit-form" class="primary" data-save-assignment disabled>Сохранить изменения</button>
+  </footer>
+</dialog>

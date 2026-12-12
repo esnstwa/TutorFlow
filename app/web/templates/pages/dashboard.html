@@ -41,7 +41,7 @@
     <div class="dashboard-card-heading"><h2 id="attention-title">Требует внимания</h2><a class="dashboard-text-link" href="{{ url_for('notifications') }}" data-spa>Все события</a></div>
     {% if notifications %}<ul class="dashboard-attention-list">
       {% for event in notifications %}
-      {% if event.kind == 'submission' %}{% set target_url = url_for('submission', submission_id=event.target_id) %}{% elif event.kind == 'assignment' %}{% set target_url = url_for('assignment', assignment_id=event.target_id) %}{% else %}{% set target_url = url_for('dialog', dialog_id=event.target_id) %}{% endif %}
+      {% if event.kind == 'submission' %}{% set target_url = url_for('homework_recipient', recipient_id=event.target_id) %}{% elif event.kind == 'assignment' %}{% set target_url = url_for('assignment', assignment_id=event.target_id) %}{% else %}{% set target_url = url_for('dialog', dialog_id=event.target_id) %}{% endif %}
       <li><a class="dashboard-attention-row" href="{{ target_url }}" data-spa><span class="dashboard-attention-icon dashboard-attention-icon--{{ event.tone }}">{{ icon(event.icon) }}</span><span class="dashboard-attention-copy"><strong>{{ event.title }}</strong><span>{{ event.description }}</span></span><span class="dashboard-attention-time">{{ event.when }}</span>{{ icon('chevron', 'dashboard-row-arrow') }}</a></li>
       {% endfor %}
     </ul>{% else %}<div class="dashboard-empty"><h3>Всё спокойно</h3><p>Новых событий нет.</p></div>{% endif %}

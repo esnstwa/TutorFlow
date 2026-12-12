@@ -22,6 +22,7 @@ def assignment_row(item):
         "status": status,
         "label": "Выполняется" if status == "ASSIGNED" else label,
         "active": status in ACTIVE_STATUSES,
+        "kind": homework.kind,
         "due": due,
         "short_due": f"{due.day} {MONTHS_SHORT[due.month - 1]}" if due else None,
         "full_due": f"{long_date(due)}, {due:%H:%M}" if due else None,
