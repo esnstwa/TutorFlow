@@ -1,0 +1,109 @@
+{
+  "solutions": [
+    "a, b = map(int, input().split())\nprint(a + b)\n",
+    "a, b = map(int, input().split())\nprint(abs(a + b))\n"
+  ],
+  "cases": [
+    {
+      "number": 1,
+      "public": true,
+      "stdin": "2 3\n",
+      "expected": "5\n"
+    },
+    {
+      "number": 2,
+      "public": false,
+      "stdin": "-7 5\n",
+      "expected": "-2\n"
+    },
+    {
+      "number": 3,
+      "public": false,
+      "stdin": "12 30\n",
+      "expected": "42\n"
+    }
+  ],
+  "recipients": [
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281
+  ],
+  "order": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "arrival_interval_ms": 100,
+  "replicas": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}

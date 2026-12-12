@@ -1,0 +1,78 @@
+{
+  "runner": {
+    "events": 3005,
+    "actions": {
+      "create": 601,
+      "attach": 601,
+      "start": 601,
+      "die": 601,
+      "destroy": 601
+    },
+    "containers": 601,
+    "segments": {
+      "create_to_start": {
+        "n": 601,
+        "median_ms": 178.337504
+      },
+      "start_to_die": {
+        "n": 601,
+        "median_ms": 480.76707
+      },
+      "die_to_destroy": {
+        "n": 601,
+        "median_ms": 243.785293
+      },
+      "create_to_destroy": {
+        "n": 601,
+        "median_ms": 933.196063
+      }
+    }
+  },
+  "celery": {
+    "events": 5084,
+    "actions": {
+      "create": 1024,
+      "attach": 1012,
+      "start": 1012,
+      "die": 1012,
+      "destroy": 1024
+    },
+    "containers": 1024,
+    "segments": {
+      "create_to_start": {
+        "n": 1012,
+        "median_ms": 214.89770049999998
+      },
+      "start_to_die": {
+        "n": 1012,
+        "median_ms": 655.709859
+      },
+      "die_to_destroy": {
+        "n": 1012,
+        "median_ms": 310.480705
+      },
+      "create_to_destroy": {
+        "n": 1024,
+        "median_ms": 1215.998871
+      }
+    }
+  },
+  "celery_by_replica": {
+    "1": {
+      "n": 120,
+      "publications": 120,
+      "started": 120,
+      "dispatch_ms": 1042.5379276275635,
+      "broker_ms": 30267.18032360077,
+      "worker_to_finish_ms": 5648.551225662231
+    },
+    "2": {
+      "n": 120,
+      "publications": 132,
+      "started": 120,
+      "dispatch_ms": 982.6323986053467,
+      "broker_ms": 18443.397641181946,
+      "worker_to_finish_ms": 8863.835453987122
+    }
+  }
+}

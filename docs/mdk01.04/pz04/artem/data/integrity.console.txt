@@ -1,0 +1,10 @@
+calendar-cpu: 42 rows, input verified
+grading-cpu: 42 rows, input verified
+calendar-io: 28 rows, input verified
+calendar-ab-pz02: 14 rows, input verified
+calendar-ab-postgres: 14 rows, input verified
+runner-io: 28 rows, input verified
+celery: 14 rows, input verified
+calendar-race: three modes × 100 checks, both corrected modes preserve invariant
+grading-race: three modes × 100 checks, both corrected modes preserve invariant
+7 screenshots verified

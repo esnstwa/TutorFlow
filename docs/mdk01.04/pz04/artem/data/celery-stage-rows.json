@@ -1,0 +1,6386 @@
+[
+  {
+    "id": "7e5ff67ff8404d01bb673aaab15a0f45",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107735.253433,
+    "postgres_finished": 1797107783.351528,
+    "published_ns": 1797107736761677360,
+    "worker_started": 1797107776.8538008,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1508.244276046753,
+    "broker_ms": 40092.12350845337,
+    "worker_to_finish_ms": 6497.727155685425
+  },
+  {
+    "id": "d1a01c846edd4684b969ebac30aef40d",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107735.757791,
+    "postgres_finished": 1797107803.258273,
+    "published_ns": 1797107736796962478,
+    "worker_started": 1797107796.1854193,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1039.1714572906494,
+    "broker_ms": 59388.45682144165,
+    "worker_to_finish_ms": 7072.853565216064
+  },
+  {
+    "id": "c018c0da10484c90936224561deb29d1",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107736.052628,
+    "postgres_finished": 1797107809.430472,
+    "published_ns": 1797107736821925332,
+    "worker_started": 1797107803.3238206,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 769.2973613739014,
+    "broker_ms": 66501.89518928528,
+    "worker_to_finish_ms": 6106.651306152344
+  },
+  {
+    "id": "92274ed017af495f9d94d91945a57b3b",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107733.963157,
+    "postgres_finished": 1797107744.008013,
+    "published_ns": 1797107736652871736,
+    "worker_started": 1797107736.6201913,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 2689.7146701812744,
+    "broker_ms": -32.68027305603027,
+    "worker_to_finish_ms": 7387.821674346924
+  },
+  {
+    "id": "dc923e867705477a8e922642a4905194",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107734.05289,
+    "postgres_finished": 1797107744.007367,
+    "published_ns": 1797107736663616908,
+    "worker_started": 1797107736.6674206,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 2610.727071762085,
+    "broker_ms": 3.8034915924072266,
+    "worker_to_finish_ms": 7339.946269989014
+  },
+  {
+    "id": "8ff2f7345b5f40a695c35019828db8b8",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107734.161352,
+    "postgres_finished": 1797107751.5121,
+    "published_ns": 1797107736677762647,
+    "worker_started": 1797107744.0422401,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 2516.4105892181396,
+    "broker_ms": 7364.477634429932,
+    "worker_to_finish_ms": 7469.859838485718
+  },
+  {
+    "id": "b630a35315cf4a548e84bda4fbde00a0",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107734.35643,
+    "postgres_finished": 1797107757.696943,
+    "published_ns": 1797107736693599229,
+    "worker_started": 1797107751.535837,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 2337.1691703796387,
+    "broker_ms": 14842.237710952759,
+    "worker_to_finish_ms": 6161.106109619141
+  },
+  {
+    "id": "d182025c75b041829466c10e9c110fb7",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107734.752049,
+    "postgres_finished": 1797107770.689953,
+    "published_ns": 1797107736725982444,
+    "worker_started": 1797107764.3616133,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1973.933458328247,
+    "broker_ms": 27635.63084602356,
+    "worker_to_finish_ms": 6328.3398151397705
+  },
+  {
+    "id": "c444888a5f38415898a3119ae2424eb6",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107735.154038,
+    "postgres_finished": 1797107783.274903,
+    "published_ns": 1797107736754542352,
+    "worker_started": 1797107776.834063,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1600.5043983459473,
+    "broker_ms": 40079.52070236206,
+    "worker_to_finish_ms": 6440.840005874634
+  },
+  {
+    "id": "6e7f08ff771641da8c8b565f8fb4e891",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107734.258935,
+    "postgres_finished": 1797107751.517635,
+    "published_ns": 1797107736687263337,
+    "worker_started": 1797107744.0422971,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 2428.328275680542,
+    "broker_ms": 7355.033874511719,
+    "worker_to_finish_ms": 7475.337982177734
+  },
+  {
+    "id": "10b0be43c4d540d0be12f16e7e5f0e60",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107734.464573,
+    "postgres_finished": 1797107757.732813,
+    "published_ns": 1797107736702058708,
+    "worker_started": 1797107751.5400484,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 2237.485885620117,
+    "broker_ms": 14837.989568710327,
+    "worker_to_finish_ms": 6192.764520645142
+  },
+  {
+    "id": "542a3ae911f34b439610953e1dcbb89c",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107734.655223,
+    "postgres_finished": 1797107764.343765,
+    "published_ns": 1797107736720136810,
+    "worker_started": 1797107757.74756,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 2064.913749694824,
+    "broker_ms": 21027.42338180542,
+    "worker_to_finish_ms": 6596.204996109009
+  },
+  {
+    "id": "925d725a9bb2480b821ebe5ff023ef4f",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107734.55832,
+    "postgres_finished": 1797107764.354517,
+    "published_ns": 1797107736711227068,
+    "worker_started": 1797107757.713911,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 2152.907133102417,
+    "broker_ms": 21002.683877944946,
+    "worker_to_finish_ms": 6640.605926513672
+  },
+  {
+    "id": "348af948b78244f997d9d06992d5892e",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107734.85587,
+    "postgres_finished": 1797107770.686571,
+    "published_ns": 1797107736733225220,
+    "worker_started": 1797107764.367381,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1877.3550987243652,
+    "broker_ms": 27634.155988693237,
+    "worker_to_finish_ms": 6319.189786911011
+  },
+  {
+    "id": "617cebca4c1a4d74aaffbd7440085dc7",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107734.952818,
+    "postgres_finished": 1797107776.81392,
+    "published_ns": 1797107736740205747,
+    "worker_started": 1797107770.7047114,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1787.3878479003906,
+    "broker_ms": 33964.505672454834,
+    "worker_to_finish_ms": 6109.208583831787
+  },
+  {
+    "id": "a08b893ed816492da3ec6f49866ab2d0",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107735.05118,
+    "postgres_finished": 1797107776.835752,
+    "published_ns": 1797107736746969688,
+    "worker_started": 1797107770.7079344,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1695.7898139953613,
+    "broker_ms": 33960.96467971802,
+    "worker_to_finish_ms": 6127.817630767822
+  },
+  {
+    "id": "92d90d4de01245fb92c31fd66d8a86c6",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107735.353125,
+    "postgres_finished": 1797107789.861489,
+    "published_ns": 1797107736771494289,
+    "worker_started": 1797107783.296628,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1418.3692932128906,
+    "broker_ms": 46525.13360977173,
+    "worker_to_finish_ms": 6564.861059188843
+  },
+  {
+    "id": "b3a1480ab8c943baa937fa179a26d92f",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107735.456368,
+    "postgres_finished": 1797107789.865817,
+    "published_ns": 1797107736776797980,
+    "worker_started": 1797107783.3699815,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1320.430040359497,
+    "broker_ms": 46593.183517456055,
+    "worker_to_finish_ms": 6495.835542678833
+  },
+  {
+    "id": "b98dff3ba3a04ff8a926c7de10d8e87c",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107735.656446,
+    "postgres_finished": 1797107796.166852,
+    "published_ns": 1797107736790689283,
+    "worker_started": 1797107789.880265,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1134.2432498931885,
+    "broker_ms": 53089.57576751709,
+    "worker_to_finish_ms": 6286.5869998931885
+  },
+  {
+    "id": "1cab698c33c847db9a491db03b46e4e6",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107735.855807,
+    "postgres_finished": 1797107803.30073,
+    "published_ns": 1797107736806739246,
+    "worker_started": 1797107796.1864517,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 950.9320259094238,
+    "broker_ms": 59379.71258163452,
+    "worker_to_finish_ms": 7114.278316497803
+  },
+  {
+    "id": "b89bda508fd0476eaf28d767df89eded",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107736.25325,
+    "postgres_finished": 1797107815.707184,
+    "published_ns": 1797107736837426165,
+    "worker_started": 1797107809.4615908,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 584.1763019561768,
+    "broker_ms": 72624.16458129883,
+    "worker_to_finish_ms": 6245.593309402466
+  },
+  {
+    "id": "1b606504bd3847e589b8d424e111eb7e",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107735.55457,
+    "postgres_finished": 1797107796.16695,
+    "published_ns": 1797107736784977705,
+    "worker_started": 1797107789.8780863,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1230.40771484375,
+    "broker_ms": 53093.10865402222,
+    "worker_to_finish_ms": 6288.863658905029
+  },
+  {
+    "id": "78bb9cdd03934c59b4fb75c582427623",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107735.954495,
+    "postgres_finished": 1797107809.416854,
+    "published_ns": 1797107736813679503,
+    "worker_started": 1797107803.2758858,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 859.184741973877,
+    "broker_ms": 66462.2061252594,
+    "worker_to_finish_ms": 6140.968084335327
+  },
+  {
+    "id": "f8da8d1ac67142b69614336e1e724165",
+    "block": 0,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107736.150743,
+    "postgres_finished": 1797107815.700442,
+    "published_ns": 1797107736828343633,
+    "worker_started": 1797107809.442139,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 677.600622177124,
+    "broker_ms": 72613.79528045654,
+    "worker_to_finish_ms": 6258.303165435791
+  },
+  {
+    "id": "356cf38a6a1442e4afbf71b60a927d77",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107835.55581,
+    "postgres_finished": 1797107846.721199,
+    "published_ns": 1797107837178948028,
+    "worker_started": 1797107837.1839979,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1623.138189315796,
+    "broker_ms": 5.049705505371094,
+    "worker_to_finish_ms": 9537.201166152954
+  },
+  {
+    "id": "5b1004a8fbf04bda81653e37c054bb61",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107835.754757,
+    "postgres_finished": 1797107856.512481,
+    "published_ns": 1797107837204260251,
+    "worker_started": 1797107846.7583218,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1449.5034217834473,
+    "broker_ms": 9554.06141281128,
+    "worker_to_finish_ms": 9754.159212112427
+  },
+  {
+    "id": "6e1371796a30424ea5cfc158b4c77472",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107836.348834,
+    "postgres_finished": 1797107866.08298,
+    "published_ns": 1797107837284538174,
+    "worker_started": 1797107856.62473,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 935.7039928436279,
+    "broker_ms": 19340.192079544067,
+    "worker_to_finish_ms": 9458.249807357788
+  },
+  {
+    "id": "08f28429122143d186f1510771bf2748",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107836.648275,
+    "postgres_finished": 1797107875.260977,
+    "published_ns": 1797107837310257072,
+    "worker_started": 1797107866.107674,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 661.9822978973389,
+    "broker_ms": 28797.41668701172,
+    "worker_to_finish_ms": 9153.303146362305
+  },
+  {
+    "id": "c7d72897f1964de9860344bb270ccc97",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107837.254555,
+    "postgres_finished": 1797107885.110626,
+    "published_ns": 1797107837370724115,
+    "worker_started": 1797107875.2808034,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 116.16921424865723,
+    "broker_ms": 37910.07924079895,
+    "worker_to_finish_ms": 9829.822540283203
+  },
+  {
+    "id": "6954bb92b39644b482e6add811df41e4",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107837.449852,
+    "postgres_finished": 1797107894.994909,
+    "published_ns": 1797107839404667926,
+    "worker_started": 1797107885.1302116,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1954.8158645629883,
+    "broker_ms": 45725.5437374115,
+    "worker_to_finish_ms": 9864.697456359863
+  },
+  {
+    "id": "33ec08f5f25c467aa467123fcdff8360",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107835.451774,
+    "postgres_finished": 1797107846.829555,
+    "published_ns": 1797107837170231992,
+    "worker_started": 1797107837.1746752,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1718.4581756591797,
+    "broker_ms": 4.443168640136719,
+    "worker_to_finish_ms": 9654.879808425903
+  },
+  {
+    "id": "90238344a77c47d0a3bbfb3de3dbf35e",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107835.658976,
+    "postgres_finished": 1797107847.037571,
+    "published_ns": 1797107837190720441,
+    "worker_started": 1797107837.1953602,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1531.7444801330566,
+    "broker_ms": 4.639625549316406,
+    "worker_to_finish_ms": 9842.21076965332
+  },
+  {
+    "id": "f4d9dbab39f44f8aa6fd9d726f503f11",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107835.952479,
+    "postgres_finished": 1797107856.462502,
+    "published_ns": 1797107837228889841,
+    "worker_started": 1797107847.0609472,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1276.4110565185547,
+    "broker_ms": 9832.057237625122,
+    "worker_to_finish_ms": 9401.554822921753
+  },
+  {
+    "id": "c877b2d649ce4cf7a0970b79933bc842",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107836.148787,
+    "postgres_finished": 1797107866.170013,
+    "published_ns": 1797107837260009826,
+    "worker_started": 1797107856.4806683,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1111.222743988037,
+    "broker_ms": 19220.658540725708,
+    "worker_to_finish_ms": 9689.344644546509
+  },
+  {
+    "id": "21b2d77dd8b240208d768dbc2ee474a5",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107836.550438,
+    "postgres_finished": 1797107875.200963,
+    "published_ns": 1797107837303400521,
+    "worker_started": 1797107866.04226,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 752.962589263916,
+    "broker_ms": 28738.85941505432,
+    "worker_to_finish_ms": 9158.703088760376
+  },
+  {
+    "id": "aceb99fd562f4d0c869e8e07035cf0c1",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107836.857301,
+    "postgres_finished": 1797107875.203045,
+    "published_ns": 1797107837330532948,
+    "worker_started": 1797107866.1993375,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 473.2317924499512,
+    "broker_ms": 28868.804693222046,
+    "worker_to_finish_ms": 9003.70740890503
+  },
+  {
+    "id": "8f3ab43bdc284679aef69c33eea49b43",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107837.153388,
+    "postgres_finished": 1797107885.230464,
+    "published_ns": 1797107837362464620,
+    "worker_started": 1797107875.2257178,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 209.0764045715332,
+    "broker_ms": 37863.253355026245,
+    "worker_to_finish_ms": 10004.746198654175
+  },
+  {
+    "id": "477b9ce3435a46939fb7a5817922cf9c",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107835.345423,
+    "postgres_finished": 1797107847.028699,
+    "published_ns": 1797107837146758414,
+    "worker_started": 1797107837.1596727,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1801.335334777832,
+    "broker_ms": 12.914419174194336,
+    "worker_to_finish_ms": 9869.026184082031
+  },
+  {
+    "id": "0bbdaa4308c64ebea3deb98cf442cc30",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107835.859389,
+    "postgres_finished": 1797107856.606408,
+    "published_ns": 1797107837220179684,
+    "worker_started": 1797107846.856304,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1360.790729522705,
+    "broker_ms": 9636.12413406372,
+    "worker_to_finish_ms": 9750.104188919067
+  },
+  {
+    "id": "de56aa133b944e18953196023eec16a6",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107836.050889,
+    "postgres_finished": 1797107856.653421,
+    "published_ns": 1797107837241234968,
+    "worker_started": 1797107847.062218,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1190.3460025787354,
+    "broker_ms": 9820.982933044434,
+    "worker_to_finish_ms": 9591.202974319458
+  },
+  {
+    "id": "3c96360940ef4110a3c113146bd58ffb",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107836.445315,
+    "postgres_finished": 1797107866.015927,
+    "published_ns": 1797107837294080376,
+    "worker_started": 1797107856.678093,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 848.7653732299805,
+    "broker_ms": 19384.012699127197,
+    "worker_to_finish_ms": 9337.834119796753
+  },
+  {
+    "id": "c50c43f8bc4b4caf92a6f7b4b970f2d2",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107836.251827,
+    "postgres_finished": 1797107866.084727,
+    "published_ns": 1797107837272555895,
+    "worker_started": 1797107856.5407777,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1020.7288265228271,
+    "broker_ms": 19268.221855163574,
+    "worker_to_finish_ms": 9543.949365615845
+  },
+  {
+    "id": "9bd894db759947eab1c5a2c6814adf6c",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107836.755162,
+    "postgres_finished": 1797107875.15941,
+    "published_ns": 1797107837322244639,
+    "worker_started": 1797107866.1096113,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 567.0826435089111,
+    "broker_ms": 28787.36662864685,
+    "worker_to_finish_ms": 9049.798727035522
+  },
+  {
+    "id": "366eb871ddd24ef185482ade54d501a9",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107837.053473,
+    "postgres_finished": 1797107885.074439,
+    "published_ns": 1797107837354384745,
+    "worker_started": 1797107875.224492,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 300.91166496276855,
+    "broker_ms": 37870.10741233826,
+    "worker_to_finish_ms": 9849.946975708008
+  },
+  {
+    "id": "4c73015532f94b5bab9c9f431390c028",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107837.351955,
+    "postgres_finished": 1797107894.973078,
+    "published_ns": 1797107837378675684,
+    "worker_started": 1797107885.093802,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 26.720762252807617,
+    "broker_ms": 47715.126276016235,
+    "worker_to_finish_ms": 9879.276037216187
+  },
+  {
+    "id": "dd6a84fd13f24ca093d01a44577ee379",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107836.951664,
+    "postgres_finished": 1797107885.305754,
+    "published_ns": 1797107837343393359,
+    "worker_started": 1797107875.1876018,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 391.72935485839844,
+    "broker_ms": 37844.20847892761,
+    "worker_to_finish_ms": 10118.152141571045
+  },
+  {
+    "id": "e1857798bc3641038c0a0abc1f76718d",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107837.648902,
+    "postgres_finished": 1797107894.905212,
+    "published_ns": 1797107839436646457,
+    "worker_started": 1797107885.329252,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1787.7445220947266,
+    "broker_ms": 45892.6055431366,
+    "worker_to_finish_ms": 9575.959920883179
+  },
+  {
+    "id": "6c87fdcd25a0435a80f41000ffec097f",
+    "block": 0,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107837.548675,
+    "postgres_finished": 1797107894.986564,
+    "published_ns": 1797107839421044642,
+    "worker_started": 1797107885.24848,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1872.3697662353516,
+    "broker_ms": 45827.43525505066,
+    "worker_to_finish_ms": 9738.083839416504
+  },
+  {
+    "id": "66b90250c584492cbb651bc276893105",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107895.459043,
+    "postgres_finished": 1797107905.161802,
+    "published_ns": 1797107895662756421,
+    "worker_started": 1797107895.6765385,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 203.71341705322266,
+    "broker_ms": 13.782024383544922,
+    "worker_to_finish_ms": 9485.263586044312
+  },
+  {
+    "id": "dd7b70eee48a449f9ce00ae8f05073e6",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107895.5565,
+    "postgres_finished": 1797107905.32295,
+    "published_ns": 1797107895680899054,
+    "worker_started": 1797107895.683476,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 124.39918518066406,
+    "broker_ms": 2.5768280029296875,
+    "worker_to_finish_ms": 9639.473915100098
+  },
+  {
+    "id": "141c44391b71413e834d07fc0e5a8d9c",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107896.063516,
+    "postgres_finished": 1797107914.549991,
+    "published_ns": 1797107897740740179,
+    "worker_started": 1797107905.3442364,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1677.2241592407227,
+    "broker_ms": 7603.496313095093,
+    "worker_to_finish_ms": 9205.754518508911
+  },
+  {
+    "id": "ffd89b91c195419c96f969bd022b6ec2",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107896.462091,
+    "postgres_finished": 1797107923.457813,
+    "published_ns": 1797107897794162625,
+    "worker_started": 1797107914.5747023,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1332.0717811584473,
+    "broker_ms": 16780.539512634277,
+    "worker_to_finish_ms": 8883.110761642456
+  },
+  {
+    "id": "30a6d289e13b4d0db217a0dff977444e",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107896.260887,
+    "postgres_finished": 1797107923.562024,
+    "published_ns": 1797107897767672113,
+    "worker_started": 1797107914.4131691,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1506.7851543426514,
+    "broker_ms": 16645.49708366394,
+    "worker_to_finish_ms": 9148.854970932007
+  },
+  {
+    "id": "5781c92bc579490db5867dbd706dd1ec",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107897.161475,
+    "postgres_finished": 1797107943.283427,
+    "published_ns": 1797107897879172522,
+    "worker_started": 1797107932.8561757,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 717.6976203918457,
+    "broker_ms": 34977.00309753418,
+    "worker_to_finish_ms": 10427.25133895874
+  },
+  {
+    "id": "80c392cbe0a944319d65afa5c96ea28c",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107897.65996,
+    "postgres_finished": 1797107953.152448,
+    "published_ns": 1797107897944714682,
+    "worker_started": 1797107943.3068428,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 284.75475311279297,
+    "broker_ms": 45362.128019332886,
+    "worker_to_finish_ms": 9845.60513496399
+  },
+  {
+    "id": "249611cb0c3a40c0bc80dd900925e044",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107897.461112,
+    "postgres_finished": 1797107953.23534,
+    "published_ns": 1797107897916213206,
+    "worker_started": 1797107943.2607949,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 455.10125160217285,
+    "broker_ms": 45344.581604003906,
+    "worker_to_finish_ms": 9974.545240402222
+  },
+  {
+    "id": "e1db3b79a47f4b888829543217d68244",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107895.354003,
+    "postgres_finished": 1797107905.221295,
+    "published_ns": 1797107895647879719,
+    "worker_started": 1797107895.650693,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 293.87664794921875,
+    "broker_ms": 2.8133392333984375,
+    "worker_to_finish_ms": 9570.602178573608
+  },
+  {
+    "id": "cc184518cf70490ba87a73de4ca6353c",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107895.876625,
+    "postgres_finished": 1797107914.227487,
+    "published_ns": 1797107897717793176,
+    "worker_started": 1797107905.2413642,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1841.1681652069092,
+    "broker_ms": 7523.571014404297,
+    "worker_to_finish_ms": 8986.122846603394
+  },
+  {
+    "id": "e7b21504600c4e47a017a40418621299",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107896.163248,
+    "postgres_finished": 1797107923.437572,
+    "published_ns": 1797107897753409008,
+    "worker_started": 1797107914.2500558,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1590.160846710205,
+    "broker_ms": 16496.646881103516,
+    "worker_to_finish_ms": 9187.516212463379
+  },
+  {
+    "id": "2abb9a9d68b44203bcc4316f0ec5287d",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107896.560844,
+    "postgres_finished": 1797107932.757783,
+    "published_ns": 1797107897805406014,
+    "worker_started": 1797107923.4560986,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1244.5619106292725,
+    "broker_ms": 25650.69270133972,
+    "worker_to_finish_ms": 9301.684379577637
+  },
+  {
+    "id": "9e221690841d401685c1f84df49833df",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107896.860598,
+    "postgres_finished": 1797107932.856602,
+    "published_ns": 1797107897839549119,
+    "worker_started": 1797107923.61429,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 978.9512157440186,
+    "broker_ms": 25774.74069595337,
+    "worker_to_finish_ms": 9242.311954498291
+  },
+  {
+    "id": "d2219c1e7c244ab9a64dbbfafbc3575f",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107897.261703,
+    "postgres_finished": 1797107943.203261,
+    "published_ns": 1797107897891013280,
+    "worker_started": 1797107932.8756733,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 629.3103694915771,
+    "broker_ms": 34984.65991020203,
+    "worker_to_finish_ms": 10327.587604522705
+  },
+  {
+    "id": "9b71eebdb8bc437f96ad8dc2a4826cc7",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107897.064229,
+    "postgres_finished": 1797107943.264763,
+    "published_ns": 1797107897867320699,
+    "worker_started": 1797107932.7850564,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 803.0915260314941,
+    "broker_ms": 34917.73581504822,
+    "worker_to_finish_ms": 10479.706764221191
+  },
+  {
+    "id": "6d43918a40264f47ad3e331a34dc7e81",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107897.56277,
+    "postgres_finished": 1797107953.15853,
+    "published_ns": 1797107897929386983,
+    "worker_started": 1797107943.2862105,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 366.61720275878906,
+    "broker_ms": 45356.823444366455,
+    "worker_to_finish_ms": 9872.319459915161
+  },
+  {
+    "id": "6a0a842e36e64159b99dc9fc0b7e7b29",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107895.672014,
+    "postgres_finished": 1797107905.232637,
+    "published_ns": 1797107895689574765,
+    "worker_started": 1797107895.6944578,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 17.560720443725586,
+    "broker_ms": 4.883050918579102,
+    "worker_to_finish_ms": 9538.179159164429
+  },
+  {
+    "id": "2c4611d9a69249efbab5e24697eca6b8",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107895.77445,
+    "postgres_finished": 1797107914.391124,
+    "published_ns": 1797107897705185775,
+    "worker_started": 1797107905.1837468,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1930.7358264923096,
+    "broker_ms": 7478.560924530029,
+    "worker_to_finish_ms": 9207.377195358276
+  },
+  {
+    "id": "a48f2acef3fe48888118e5e50d48a277",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107895.961408,
+    "postgres_finished": 1797107914.475485,
+    "published_ns": 1797107897728550486,
+    "worker_started": 1797107905.2561045,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1767.1425342559814,
+    "broker_ms": 7527.554035186768,
+    "worker_to_finish_ms": 9219.380617141724
+  },
+  {
+    "id": "bd3c6a970be34e88996bb981de8e5f5f",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107896.36437,
+    "postgres_finished": 1797107923.595326,
+    "published_ns": 1797107897781189961,
+    "worker_started": 1797107914.4950001,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1416.8198108673096,
+    "broker_ms": 16713.810205459595,
+    "worker_to_finish_ms": 9100.3258228302
+  },
+  {
+    "id": "2d4466ee7f824eb385da50608503a82f",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107896.76146,
+    "postgres_finished": 1797107932.740962,
+    "published_ns": 1797107897827971690,
+    "worker_started": 1797107923.58137,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1066.511631011963,
+    "broker_ms": 25753.398418426514,
+    "worker_to_finish_ms": 9159.591913223267
+  },
+  {
+    "id": "83af59047d6840b2b69c098e1980ce92",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107896.662261,
+    "postgres_finished": 1797107932.832376,
+    "published_ns": 1797107897817014613,
+    "worker_started": 1797107923.4760127,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1154.7534465789795,
+    "broker_ms": 25658.998250961304,
+    "worker_to_finish_ms": 9356.363296508789
+  },
+  {
+    "id": "b79b9dd138884de2a678fb803856d4dd",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107896.961942,
+    "postgres_finished": 1797107943.239116,
+    "published_ns": 1797107897855452490,
+    "worker_started": 1797107932.763003,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 893.5103416442871,
+    "broker_ms": 34907.55081176758,
+    "worker_to_finish_ms": 10476.112842559814
+  },
+  {
+    "id": "938a20e73562412fac075e697e3b7f28",
+    "block": 1,
+    "replicas": 2,
+    "warmup": true,
+    "postgres_created": 1797107897.358887,
+    "postgres_finished": 1797107953.203469,
+    "published_ns": 1797107897902241479,
+    "worker_started": 1797107943.219047,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 543.3545112609863,
+    "broker_ms": 45316.805601119995,
+    "worker_to_finish_ms": 9984.421968460083
+  },
+  {
+    "id": "30b78f7488584229906eee14fff8a0d5",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107956.400623,
+    "postgres_finished": 1797107965.145451,
+    "published_ns": 1797107958138659499,
+    "worker_started": 1797107958.1416628,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1738.0363941192627,
+    "broker_ms": 3.003358840942383,
+    "worker_to_finish_ms": 7003.788232803345
+  },
+  {
+    "id": "5f269d928f684e96807c67385582cb17",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107956.510713,
+    "postgres_finished": 1797107972.532851,
+    "published_ns": 1797107958146223935,
+    "worker_started": 1797107965.1671038,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1635.5106830596924,
+    "broker_ms": 7020.8799839019775,
+    "worker_to_finish_ms": 7365.7472133636475
+  },
+  {
+    "id": "241f2710c7d441bebfe4515918782e9f",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107956.806244,
+    "postgres_finished": 1797107978.885386,
+    "published_ns": 1797107958171807759,
+    "worker_started": 1797107972.5743215,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1365.5638694763184,
+    "broker_ms": 14402.5137424469,
+    "worker_to_finish_ms": 6311.0644817352295
+  },
+  {
+    "id": "366032df87924bc0b3eff8fade990db4",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107956.898442,
+    "postgres_finished": 1797107985.349977,
+    "published_ns": 1797107958179661316,
+    "worker_started": 1797107978.9103181,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1281.219244003296,
+    "broker_ms": 20730.65686225891,
+    "worker_to_finish_ms": 6439.658880233765
+  },
+  {
+    "id": "b6ecf5dfc5a84138b2d1198ad79655cf",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107957.207349,
+    "postgres_finished": 1797107991.655945,
+    "published_ns": 1797107958211929354,
+    "worker_started": 1797107985.3690672,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1004.5802593231201,
+    "broker_ms": 27157.137870788574,
+    "worker_to_finish_ms": 6286.877870559692
+  },
+  {
+    "id": "74653966b8ff4652a94deae061a366f8",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107957.304065,
+    "postgres_finished": 1797107997.335785,
+    "published_ns": 1797107958218560409,
+    "worker_started": 1797107991.6714287,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 914.4954681396484,
+    "broker_ms": 33452.86822319031,
+    "worker_to_finish_ms": 5664.356231689453
+  },
+  {
+    "id": "032860754432445189f1b8b43a6e616e",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107957.605108,
+    "postgres_finished": 1797108003.687073,
+    "published_ns": 1797107958237908442,
+    "worker_started": 1797107997.3522918,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 632.8003406524658,
+    "broker_ms": 39114.38345909119,
+    "worker_to_finish_ms": 6334.781169891357
+  },
+  {
+    "id": "544e1e3e3b344fde8e0352beb37d40d0",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107957.703882,
+    "postgres_finished": 1797108009.827288,
+    "published_ns": 1797107958243460307,
+    "worker_started": 1797108003.6990924,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 539.5784378051758,
+    "broker_ms": 45455.63197135925,
+    "worker_to_finish_ms": 6128.195524215698
+  },
+  {
+    "id": "36a57a6b3a1349e5861d7ce0d570f228",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107956.300268,
+    "postgres_finished": 1797107965.220565,
+    "published_ns": 1797107958123403063,
+    "worker_started": 1797107958.1258593,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1823.1351375579834,
+    "broker_ms": 2.456188201904297,
+    "worker_to_finish_ms": 7094.705820083618
+  },
+  {
+    "id": "74f97191b2a14a1d9f7e6fb057a78847",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107956.601033,
+    "postgres_finished": 1797107972.49006,
+    "published_ns": 1797107958156461503,
+    "worker_started": 1797107965.2471118,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1555.4285049438477,
+    "broker_ms": 7090.650320053101,
+    "worker_to_finish_ms": 7242.948293685913
+  },
+  {
+    "id": "8ce0779745f242bf9341aa5d6507b20b",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107956.698513,
+    "postgres_finished": 1797107978.991825,
+    "published_ns": 1797107958163540376,
+    "worker_started": 1797107972.5308406,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1465.0273323059082,
+    "broker_ms": 14367.300271987915,
+    "worker_to_finish_ms": 6460.984468460083
+  },
+  {
+    "id": "95ce045db44342bdbfeffc1576384a2b",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107957.008116,
+    "postgres_finished": 1797107985.350428,
+    "published_ns": 1797107958192815668,
+    "worker_started": 1797107979.0207856,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1184.699535369873,
+    "broker_ms": 20827.970027923584,
+    "worker_to_finish_ms": 6329.642534255981
+  },
+  {
+    "id": "59ff87399d2d407dbf71f6285311c0bc",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107957.102725,
+    "postgres_finished": 1797107991.710711,
+    "published_ns": 1797107958201502194,
+    "worker_started": 1797107985.3680024,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1098.7772941589355,
+    "broker_ms": 27166.500091552734,
+    "worker_to_finish_ms": 6342.708587646484
+  },
+  {
+    "id": "4e7012ffcf2e49c484d37befcc5fc3bd",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107957.404451,
+    "postgres_finished": 1797107997.335932,
+    "published_ns": 1797107958226571344,
+    "worker_started": 1797107991.7308555,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 822.1204280853271,
+    "broker_ms": 33504.284143447876,
+    "worker_to_finish_ms": 5605.076551437378
+  },
+  {
+    "id": "ed9d425e9f4f405496a6babead91eeb6",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107957.504125,
+    "postgres_finished": 1797108003.724064,
+    "published_ns": 1797107958232165238,
+    "worker_started": 1797107997.3522294,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 728.0399799346924,
+    "broker_ms": 39120.06425857544,
+    "worker_to_finish_ms": 6371.834754943848
+  },
+  {
+    "id": "40046dec48ec4769a8f82e3831e92948",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107957.805628,
+    "postgres_finished": 1797108009.72552,
+    "published_ns": 1797107958249141044,
+    "worker_started": 1797108003.7374516,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 443.5129165649414,
+    "broker_ms": 45488.31057548523,
+    "worker_to_finish_ms": 5988.068342208862
+  },
+  {
+    "id": "1dab90af80d844af9e194d5f5f80dd2e",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107958.007101,
+    "postgres_finished": 1797108015.640495,
+    "published_ns": 1797107958263166090,
+    "worker_started": 1797108009.8417203,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 256.06513023376465,
+    "broker_ms": 51578.55415344238,
+    "worker_to_finish_ms": 5798.774719238281
+  },
+  {
+    "id": "2782ff9450084243abed272e7cc600f7",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107957.898332,
+    "postgres_finished": 1797108015.664185,
+    "published_ns": 1797107958256852094,
+    "worker_started": 1797108009.7651122,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 358.5197925567627,
+    "broker_ms": 51508.26025009155,
+    "worker_to_finish_ms": 5899.072885513306
+  },
+  {
+    "id": "c5bb856302664661b860f26a47f45b20",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107958.204664,
+    "postgres_finished": 1797108021.991219,
+    "published_ns": 1797107958275972061,
+    "worker_started": 1797108015.6768079,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 71.30813598632812,
+    "broker_ms": 57400.83575248718,
+    "worker_to_finish_ms": 6314.411163330078
+  },
+  {
+    "id": "5af2f426056246ba81444fce682f4163",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107958.399729,
+    "postgres_finished": 1797108027.677579,
+    "published_ns": 1797107960316229338,
+    "worker_started": 1797108022.0037794,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1916.5003299713135,
+    "broker_ms": 61687.55006790161,
+    "worker_to_finish_ms": 5673.799514770508
+  },
+  {
+    "id": "6d2f1dd5260d4f04804cfa55239f6408",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107958.499818,
+    "postgres_finished": 1797108034.189201,
+    "published_ns": 1797107960329896871,
+    "worker_started": 1797108027.6908276,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1830.0788402557373,
+    "broker_ms": 67360.93068122864,
+    "worker_to_finish_ms": 6498.373508453369
+  },
+  {
+    "id": "a7984839915a49e2b8ca4ffd5acb1251",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107958.105712,
+    "postgres_finished": 1797108021.892246,
+    "published_ns": 1797107958270223947,
+    "worker_started": 1797108015.6542034,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 164.51191902160645,
+    "broker_ms": 57383.9795589447,
+    "worker_to_finish_ms": 6238.042593002319
+  },
+  {
+    "id": "ea19bb1684184e0894634c3b3d1a5735",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107958.303235,
+    "postgres_finished": 1797108027.742637,
+    "published_ns": 1797107960289577022,
+    "worker_started": 1797108021.9069953,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1986.341953277588,
+    "broker_ms": 61617.41828918457,
+    "worker_to_finish_ms": 5835.641622543335
+  },
+  {
+    "id": "2eea25fc472c4455ad95f25defa88d7a",
+    "block": 1,
+    "replicas": 1,
+    "warmup": true,
+    "postgres_created": 1797107958.599389,
+    "postgres_finished": 1797108034.113554,
+    "published_ns": 1797107960340049437,
+    "worker_started": 1797108027.756229,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1740.6604290008545,
+    "broker_ms": 67416.17941856384,
+    "worker_to_finish_ms": 6357.325077056885
+  },
+  {
+    "id": "5f1385f8c1704ac7b2fe7dba5e2e2f7f",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108036.049196,
+    "postgres_finished": 1797108085.79179,
+    "published_ns": 1797108036659488508,
+    "worker_started": 1797108080.1438518,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 610.2924346923828,
+    "broker_ms": 43484.363317489624,
+    "worker_to_finish_ms": 5647.938251495361
+  },
+  {
+    "id": "00f67685932f499c884a30110e104fc1",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108035.949464,
+    "postgres_finished": 1797108085.79291,
+    "published_ns": 1797108036651535971,
+    "worker_started": 1797108080.128264,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 702.0719051361084,
+    "broker_ms": 43476.7279624939,
+    "worker_to_finish_ms": 5664.646148681641
+  },
+  {
+    "id": "cf60981d418f4eb9b49ea9835a108cb2",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108036.248702,
+    "postgres_finished": 1797108091.738554,
+    "published_ns": 1797108036672311054,
+    "worker_started": 1797108085.8120599,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 423.60901832580566,
+    "broker_ms": 49139.7488117218,
+    "worker_to_finish_ms": 5926.494121551514
+  },
+  {
+    "id": "020c08a127c94a0f81927541921a2a73",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108034.549826,
+    "postgres_finished": 1797108042.805736,
+    "published_ns": 1797108036522833761,
+    "worker_started": 1797108036.5255463,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1973.0076789855957,
+    "broker_ms": 2.712726593017578,
+    "worker_to_finish_ms": 6280.189752578735
+  },
+  {
+    "id": "36214d02aca74028851c78b1657b7b7a",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108034.845521,
+    "postgres_finished": 1797108048.659921,
+    "published_ns": 1797108036561791847,
+    "worker_started": 1797108042.8186219,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1716.2706851959229,
+    "broker_ms": 6256.830215454102,
+    "worker_to_finish_ms": 5841.299057006836
+  },
+  {
+    "id": "d0fb65fc5d0c4d5aa8f0ea7803a26629",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108034.949773,
+    "postgres_finished": 1797108055.158374,
+    "published_ns": 1797108036570552974,
+    "worker_started": 1797108048.6908817,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1620.7799911499023,
+    "broker_ms": 12120.328664779663,
+    "worker_to_finish_ms": 6467.492341995239
+  },
+  {
+    "id": "af9b9261202b47398a16cafc89986ce8",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108035.147633,
+    "postgres_finished": 1797108061.315204,
+    "published_ns": 1797108036590392798,
+    "worker_started": 1797108055.175176,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1442.7597522735596,
+    "broker_ms": 18584.78307723999,
+    "worker_to_finish_ms": 6140.02799987793
+  },
+  {
+    "id": "9b36b93739b04baaaa38aceb4baf4922",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108035.356615,
+    "postgres_finished": 1797108067.380672,
+    "published_ns": 1797108036607433296,
+    "worker_started": 1797108061.3295448,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1250.8182525634766,
+    "broker_ms": 24722.111463546753,
+    "worker_to_finish_ms": 6051.127195358276
+  },
+  {
+    "id": "6eb5ab5ddee2420d8f03f1734426ee29",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108035.648926,
+    "postgres_finished": 1797108074.02548,
+    "published_ns": 1797108036627974208,
+    "worker_started": 1797108067.3934996,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 979.0480136871338,
+    "broker_ms": 30765.525579452515,
+    "worker_to_finish_ms": 6631.980419158936
+  },
+  {
+    "id": "a51f12eab39e4025acb7b76e48a7adb4",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108034.650437,
+    "postgres_finished": 1797108042.728274,
+    "published_ns": 1797108036540093705,
+    "worker_started": 1797108036.5423875,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1889.6565437316895,
+    "broker_ms": 2.293825149536133,
+    "worker_to_finish_ms": 6185.88662147522
+  },
+  {
+    "id": "cdce74bfca744991bf7db30b8e78c065",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108034.749573,
+    "postgres_finished": 1797108048.665167,
+    "published_ns": 1797108036549031529,
+    "worker_started": 1797108042.7402058,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1799.4585037231445,
+    "broker_ms": 6191.174268722534,
+    "worker_to_finish_ms": 5924.96132850647
+  },
+  {
+    "id": "7fe5417482b54eeeb6eaaa6f3dea0501",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108035.058567,
+    "postgres_finished": 1797108055.176903,
+    "published_ns": 1797108036579029422,
+    "worker_started": 1797108048.6969054,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1520.4625129699707,
+    "broker_ms": 12117.875814437866,
+    "worker_to_finish_ms": 6479.997634887695
+  },
+  {
+    "id": "163ba7ccce6f4080a4efe3706f4e5c72",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108035.245272,
+    "postgres_finished": 1797108061.319752,
+    "published_ns": 1797108036599423846,
+    "worker_started": 1797108055.190461,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1354.151725769043,
+    "broker_ms": 18591.037273406982,
+    "worker_to_finish_ms": 6129.29105758667
+  },
+  {
+    "id": "d6d91d2b4db949ac84d565643f11ca47",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108035.448073,
+    "postgres_finished": 1797108067.295092,
+    "published_ns": 1797108036613774723,
+    "worker_started": 1797108061.3327038,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1165.7018661499023,
+    "broker_ms": 24718.929052352905,
+    "worker_to_finish_ms": 5962.388277053833
+  },
+  {
+    "id": "b9d504056b2b4477a6fc253bbe027659",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108035.552966,
+    "postgres_finished": 1797108073.938322,
+    "published_ns": 1797108036621468981,
+    "worker_started": 1797108067.309646,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1068.5029029846191,
+    "broker_ms": 30688.17687034607,
+    "worker_to_finish_ms": 6628.676176071167
+  },
+  {
+    "id": "cd4ddbc175e34cc99a34d4aa022d841b",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108035.753512,
+    "postgres_finished": 1797108080.12785,
+    "published_ns": 1797108036634726413,
+    "worker_started": 1797108073.952267,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 881.2143802642822,
+    "broker_ms": 37317.540645599365,
+    "worker_to_finish_ms": 6175.583124160767
+  },
+  {
+    "id": "e1a14451ce03449a941419c46788f97f",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108035.850304,
+    "postgres_finished": 1797108080.108011,
+    "published_ns": 1797108036642361502,
+    "worker_started": 1797108074.04061,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 792.0577526092529,
+    "broker_ms": 37398.24843406677,
+    "worker_to_finish_ms": 6067.400932312012
+  },
+  {
+    "id": "275a421b86b14aac8c479780cc957322",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108036.147937,
+    "postgres_finished": 1797108091.746184,
+    "published_ns": 1797108036666190457,
+    "worker_started": 1797108085.8121185,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 518.2533264160156,
+    "broker_ms": 49145.928144454956,
+    "worker_to_finish_ms": 5934.065580368042
+  },
+  {
+    "id": "6e91da0e7a4e4f6f9da26e3a12e44407",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108036.448953,
+    "postgres_finished": 1797108097.685738,
+    "published_ns": 1797108036686122178,
+    "worker_started": 1797108091.7603512,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 237.1692657470703,
+    "broker_ms": 55074.2290019989,
+    "worker_to_finish_ms": 5925.386905670166
+  },
+  {
+    "id": "9623ff3b087d440d827f65d744c3f161",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108036.348569,
+    "postgres_finished": 1797108097.712,
+    "published_ns": 1797108036677977773,
+    "worker_started": 1797108091.7545218,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 329.4088840484619,
+    "broker_ms": 55076.54404640198,
+    "worker_to_finish_ms": 5957.478046417236
+  },
+  {
+    "id": "d3ec2732a49a4b7692d6ee8f68720e09",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108036.551927,
+    "postgres_finished": 1797108103.8051,
+    "published_ns": 1797108036692212432,
+    "worker_started": 1797108097.6968427,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 140.28549194335938,
+    "broker_ms": 61004.63008880615,
+    "worker_to_finish_ms": 6108.257293701172
+  },
+  {
+    "id": "792d7d2655404e25bfeeecf6aadd27df",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108036.645264,
+    "postgres_finished": 1797108103.823521,
+    "published_ns": 1797108036698953950,
+    "worker_started": 1797108097.727541,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 53.68995666503906,
+    "broker_ms": 61028.587102890015,
+    "worker_to_finish_ms": 6095.979928970337
+  },
+  {
+    "id": "24314ea838954d82aacf202c7a994220",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108036.846344,
+    "postgres_finished": 1797108109.555271,
+    "published_ns": 1797108038724702965,
+    "worker_started": 1797108103.839672,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1878.359079360962,
+    "broker_ms": 65114.96901512146,
+    "worker_to_finish_ms": 5715.598821640015
+  },
+  {
+    "id": "3ed8a075d2c14f7e8eed39f01e67fb52",
+    "block": 2,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108036.744143,
+    "postgres_finished": 1797108109.556852,
+    "published_ns": 1797108038709373016,
+    "worker_started": 1797108103.8230386,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1965.2299880981445,
+    "broker_ms": 65113.66558074951,
+    "worker_to_finish_ms": 5733.813524246216
+  },
+  {
+    "id": "5230eb177fa14370ab20566e771557d3",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108124.064523,
+    "postgres_finished": 1797108134.639567,
+    "published_ns": 1797108124995261389,
+    "worker_started": 1797108124.9990234,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 930.7384490966797,
+    "broker_ms": 3.7620067596435547,
+    "worker_to_finish_ms": 9640.543460845947
+  },
+  {
+    "id": "af41e6c299c1481ea7864e4b7f4e0c35",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108123.870683,
+    "postgres_finished": 1797108134.645328,
+    "published_ns": 1797108124941165245,
+    "worker_started": 1797108124.94382,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1070.4822540283203,
+    "broker_ms": 2.6547908782958984,
+    "worker_to_finish_ms": 9701.508045196533
+  },
+  {
+    "id": "9fc14ad0064c48b0ac12823024737457",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108125.472061,
+    "postgres_finished": 1797108170.124344,
+    "published_ns": 1797108127210837084,
+    "worker_started": 1797108161.0261319,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1738.7759685516357,
+    "broker_ms": 33815.29498100281,
+    "worker_to_finish_ms": 9098.212242126465
+  },
+  {
+    "id": "3f89e85b2096418d965e49031c359dd5",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108125.672495,
+    "postgres_finished": 1797108170.147788,
+    "published_ns": 1797108127234089763,
+    "worker_started": 1797108161.2235117,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1561.5947246551514,
+    "broker_ms": 33989.422082901,
+    "worker_to_finish_ms": 8924.276351928711
+  },
+  {
+    "id": "7c7a636a28134d36b9a343a78eb18466",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108125.574441,
+    "postgres_finished": 1797108170.243129,
+    "published_ns": 1797108127221591884,
+    "worker_started": 1797108161.1158297,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1647.1507549285889,
+    "broker_ms": 33894.237995147705,
+    "worker_to_finish_ms": 9127.299308776855
+  },
+  {
+    "id": "c6cf6e57bf9e470496e9f9eed33ac5e4",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108126.074707,
+    "postgres_finished": 1797108178.458147,
+    "published_ns": 1797108127296009646,
+    "worker_started": 1797108170.2618506,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1221.3027477264404,
+    "broker_ms": 42965.8408164978,
+    "worker_to_finish_ms": 8196.296453475952
+  },
+  {
+    "id": "bccf0391358f47538e7060983fd62baf",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108125.973063,
+    "postgres_finished": 1797108178.687829,
+    "published_ns": 1797108127279979922,
+    "worker_started": 1797108170.2167466,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1306.9169521331787,
+    "broker_ms": 42936.76662445068,
+    "worker_to_finish_ms": 8471.08244895935
+  },
+  {
+    "id": "0d7acffb8f82425dbf583046d54db76d",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108125.774466,
+    "postgres_finished": 1797108178.738802,
+    "published_ns": 1797108127251809995,
+    "worker_started": 1797108170.1428938,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1477.344036102295,
+    "broker_ms": 42891.08371734619,
+    "worker_to_finish_ms": 8595.908164978027
+  },
+  {
+    "id": "efa0bbc0264448f6aee56f175c8bc740",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108125.870161,
+    "postgres_finished": 1797108178.792723,
+    "published_ns": 1797108127264466937,
+    "worker_started": 1797108170.1660612,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1394.305944442749,
+    "broker_ms": 42901.594161987305,
+    "worker_to_finish_ms": 8626.661777496338
+  },
+  {
+    "id": "911c54bb98db45cdbec82187c5ad609c",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108123.967824,
+    "postgres_finished": 1797108134.521248,
+    "published_ns": 1797108124973120214,
+    "worker_started": 1797108124.9809952,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1005.2962303161621,
+    "broker_ms": 7.874965667724609,
+    "worker_to_finish_ms": 9540.252923965454
+  },
+  {
+    "id": "2365cead853e470db912f51a5f098e63",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108123.766113,
+    "postgres_finished": 1797108134.662549,
+    "published_ns": 1797108124923512150,
+    "worker_started": 1797108124.9251287,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1157.3989391326904,
+    "broker_ms": 1.6167163848876953,
+    "worker_to_finish_ms": 9737.420320510864
+  },
+  {
+    "id": "a30fc0cfdc514a84bc69f45924cb26ec",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108124.37118,
+    "postgres_finished": 1797108143.307134,
+    "published_ns": 1797108125048504054,
+    "worker_started": 1797108134.6695495,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 677.3240566253662,
+    "broker_ms": 9621.045351028442,
+    "worker_to_finish_ms": 8637.584447860718
+  },
+  {
+    "id": "07974c90603c4e36a9fdfc0da31811df",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108124.16502,
+    "postgres_finished": 1797108143.49686,
+    "published_ns": 1797108125021237575,
+    "worker_started": 1797108134.5584064,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 856.217622756958,
+    "broker_ms": 9537.168741226196,
+    "worker_to_finish_ms": 8938.453674316406
+  },
+  {
+    "id": "1c3ceaff00f440b49ffbdaf6686f00c2",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108124.272291,
+    "postgres_finished": 1797108143.619531,
+    "published_ns": 1797108125033076893,
+    "worker_started": 1797108134.6636717,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 760.7860565185547,
+    "broker_ms": 9630.594730377197,
+    "worker_to_finish_ms": 8955.859184265137
+  },
+  {
+    "id": "4fc3fc2c9f8d45ab93523c06e61b8545",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108124.465799,
+    "postgres_finished": 1797108143.655467,
+    "published_ns": 1797108125063135641,
+    "worker_started": 1797108134.7010205,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 597.3367691040039,
+    "broker_ms": 9637.884616851807,
+    "worker_to_finish_ms": 8954.44655418396
+  },
+  {
+    "id": "ec5b5cb03cd9439f8a447cd9c4ec7df6",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108124.665912,
+    "postgres_finished": 1797108152.333622,
+    "published_ns": 1797108125087477706,
+    "worker_started": 1797108143.5177016,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 421.5657711029053,
+    "broker_ms": 18430.22394180298,
+    "worker_to_finish_ms": 8815.920352935791
+  },
+  {
+    "id": "409a3057cb3f44ddb8c06f2768ee306e",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108124.864042,
+    "postgres_finished": 1797108152.339403,
+    "published_ns": 1797108125113015990,
+    "worker_started": 1797108143.6778054,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 248.97408485412598,
+    "broker_ms": 18564.789295196533,
+    "worker_to_finish_ms": 8661.597490310669
+  },
+  {
+    "id": "7c934638dc6e4f5a98609d50510b973a",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108124.770215,
+    "postgres_finished": 1797108152.520636,
+    "published_ns": 1797108125099372048,
+    "worker_started": 1797108143.657621,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 329.15711402893066,
+    "broker_ms": 18558.24875831604,
+    "worker_to_finish_ms": 8863.015174865723
+  },
+  {
+    "id": "357e0b1ac71548508123ab84970ead3b",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108124.564267,
+    "postgres_finished": 1797108152.433072,
+    "published_ns": 1797108125073726996,
+    "worker_started": 1797108143.3458962,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 509.4599723815918,
+    "broker_ms": 18272.16935157776,
+    "worker_to_finish_ms": 9087.175846099854
+  },
+  {
+    "id": "27aebd5fd992419eb72719273ff3ec0a",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108125.174687,
+    "postgres_finished": 1797108161.20759,
+    "published_ns": 1797108127153579106,
+    "worker_started": 1797108152.4743617,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1978.8920879364014,
+    "broker_ms": 25320.78266143799,
+    "worker_to_finish_ms": 8733.2284450531
+  },
+  {
+    "id": "f3478f565b3741d1874b00942bc17d08",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108125.078293,
+    "postgres_finished": 1797108160.991027,
+    "published_ns": 1797108125135417212,
+    "worker_started": 1797108152.3597007,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 57.12389945983887,
+    "broker_ms": 27224.283695220947,
+    "worker_to_finish_ms": 8631.32643699646
+  },
+  {
+    "id": "8679f53f11b541c6a5f5958b7add54a9",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108125.371138,
+    "postgres_finished": 1797108170.191278,
+    "published_ns": 1797108127198861299,
+    "worker_started": 1797108161.0151782,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1827.7232646942139,
+    "broker_ms": 33816.31684303284,
+    "worker_to_finish_ms": 9176.09977722168
+  },
+  {
+    "id": "fae656eed17043c595fe77036e16a82f",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108125.271559,
+    "postgres_finished": 1797108160.997487,
+    "published_ns": 1797108127182073566,
+    "worker_started": 1797108152.540078,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1910.5145931243896,
+    "broker_ms": 25358.004331588745,
+    "worker_to_finish_ms": 8457.409143447876
+  },
+  {
+    "id": "5c5d559f5365420e8b949de724e06c75",
+    "block": 2,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108124.984957,
+    "postgres_finished": 1797108161.090416,
+    "published_ns": 1797108125124781505,
+    "worker_started": 1797108152.3561163,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 139.82462882995605,
+    "broker_ms": 27231.334686279297,
+    "worker_to_finish_ms": 8734.299659729004
+  },
+  {
+    "id": "b2ff4264e9ae45cc983110c6af73efd5",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108180.031057,
+    "postgres_finished": 1797108205.83604,
+    "published_ns": 1797108181617150436,
+    "worker_started": 1797108196.9617517,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1586.0936641693115,
+    "broker_ms": 15344.601154327393,
+    "worker_to_finish_ms": 8874.288320541382
+  },
+  {
+    "id": "c0388e59dbb341f0a97df0846e208ebb",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108180.230682,
+    "postgres_finished": 1797108205.835459,
+    "published_ns": 1797108181654121447,
+    "worker_started": 1797108197.061333,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1423.4395027160645,
+    "broker_ms": 15407.211542129517,
+    "worker_to_finish_ms": 8774.126052856445
+  },
+  {
+    "id": "edf34ee6dfb74674a2b65f551cb97e1e",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108180.329148,
+    "postgres_finished": 1797108208.775157,
+    "published_ns": 1797108181669744142,
+    "worker_started": 1797108200.1910827,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1340.5959606170654,
+    "broker_ms": 18521.33870124817,
+    "worker_to_finish_ms": 8584.074258804321
+  },
+  {
+    "id": "8f5a6328d5b54abfa52483381e03c465",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108180.435337,
+    "postgres_finished": 1797108215.130244,
+    "published_ns": 1797108181685384723,
+    "worker_started": 1797108205.8543632,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1250.0476837158203,
+    "broker_ms": 24168.978452682495,
+    "worker_to_finish_ms": 9275.880813598633
+  },
+  {
+    "id": "ba8405c61b55406c94172029ef342ebb",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108180.533257,
+    "postgres_finished": 1797108215.268558,
+    "published_ns": 1797108181701957222,
+    "worker_started": 1797108205.854485,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1168.7002182006836,
+    "broker_ms": 24152.527809143066,
+    "worker_to_finish_ms": 9414.07299041748
+  },
+  {
+    "id": "23b7b4369d204e9c83d7587f8f03e8f6",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108181.036064,
+    "postgres_finished": 1797108224.49512,
+    "published_ns": 1797108181791105620,
+    "worker_started": 1797108215.296069,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 755.0415992736816,
+    "broker_ms": 33504.963397979736,
+    "worker_to_finish_ms": 9199.051141738892
+  },
+  {
+    "id": "5481e53003994992a57183c24b31ca09",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108180.755929,
+    "postgres_finished": 1797108217.973621,
+    "published_ns": 1797108181729508460,
+    "worker_started": 1797108208.79628,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 973.5794067382812,
+    "broker_ms": 27066.771507263184,
+    "worker_to_finish_ms": 9177.340984344482
+  },
+  {
+    "id": "2af0c266f58c49cfbdd37f29b0ce22c9",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108181.133373,
+    "postgres_finished": 1797108226.910361,
+    "published_ns": 1797108181821304200,
+    "worker_started": 1797108217.9930909,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 687.9312992095947,
+    "broker_ms": 36171.78654670715,
+    "worker_to_finish_ms": 8917.270183563232
+  },
+  {
+    "id": "25e180a98c494731820986ee01223f2a",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108181.546379,
+    "postgres_finished": 1797108234.924114,
+    "published_ns": 1797108181878203712,
+    "worker_started": 1797108226.9325917,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 331.82454109191895,
+    "broker_ms": 45054.38804626465,
+    "worker_to_finish_ms": 7991.522312164307
+  },
+  {
+    "id": "e9f21ff968624469b64dbac5242740db",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108180.939035,
+    "postgres_finished": 1797108224.065729,
+    "published_ns": 1797108181759264376,
+    "worker_started": 1797108215.2010732,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 820.2292919158936,
+    "broker_ms": 33441.8089389801,
+    "worker_to_finish_ms": 8864.65573310852
+  },
+  {
+    "id": "f2b33e66df1d46639272cb40f174dea7",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108181.330746,
+    "postgres_finished": 1797108233.229656,
+    "published_ns": 1797108181848437162,
+    "worker_started": 1797108224.398357,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 517.6913738250732,
+    "broker_ms": 42549.91960525513,
+    "worker_to_finish_ms": 8831.29906654358
+  },
+  {
+    "id": "4f644ec3dece40bf8799cc65cff3b7bf",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108179.535138,
+    "postgres_finished": 1797108191.242303,
+    "published_ns": 1797108181518428881,
+    "worker_started": 1797108181.526914,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1983.2911491394043,
+    "broker_ms": 8.484840393066406,
+    "worker_to_finish_ms": 9715.389013290405
+  },
+  {
+    "id": "66fb7892829c4df185c3bc31750e2c7d",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108179.933987,
+    "postgres_finished": 1797108200.172133,
+    "published_ns": 1797108181598575010,
+    "worker_started": 1797108191.2607763,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1664.588212966919,
+    "broker_ms": 9662.201166152954,
+    "worker_to_finish_ms": 8911.356687545776
+  },
+  {
+    "id": "1afba4d4e05c48d594a4f8080beb6202",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108181.433871,
+    "postgres_finished": 1797108233.333052,
+    "published_ns": 1797108181862190953,
+    "worker_started": 1797108224.5213635,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 428.31993103027344,
+    "broker_ms": 42659.17253494263,
+    "worker_to_finish_ms": 8811.688423156738
+  },
+  {
+    "id": "39adade06c854aaf9901512b3191d87d",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108179.441834,
+    "postgres_finished": 1797108188.196679,
+    "published_ns": 1797108179493105225,
+    "worker_started": 1797108179.4970005,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 51.27120018005371,
+    "broker_ms": 3.895282745361328,
+    "worker_to_finish_ms": 8699.678659439087
+  },
+  {
+    "id": "6587398506004e57939069b9882a7061",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108179.83717,
+    "postgres_finished": 1797108196.960167,
+    "published_ns": 1797108181583385721,
+    "worker_started": 1797108188.2179513,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1746.2158203125,
+    "broker_ms": 6634.565591812134,
+    "worker_to_finish_ms": 8742.215633392334
+  },
+  {
+    "id": "897adcf27a3049f68e282206ec6152f5",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108180.131984,
+    "postgres_finished": 1797108205.900765,
+    "published_ns": 1797108181639389434,
+    "worker_started": 1797108196.9793348,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1507.4055194854736,
+    "broker_ms": 15339.945316314697,
+    "worker_to_finish_ms": 8921.430110931396
+  },
+  {
+    "id": "3ee23dc5142e40f799299c394fc809fd",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108180.631167,
+    "postgres_finished": 1797108215.179471,
+    "published_ns": 1797108181717699015,
+    "worker_started": 1797108205.9231598,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1086.5321159362793,
+    "broker_ms": 24205.460786819458,
+    "worker_to_finish_ms": 9256.311178207397
+  },
+  {
+    "id": "b44ba8c3a10c4a4c9492fea48695c3bf",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108180.833338,
+    "postgres_finished": 1797108224.376599,
+    "published_ns": 1797108181743565380,
+    "worker_started": 1797108215.1506813,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 910.2272987365723,
+    "broker_ms": 33407.1159362793,
+    "worker_to_finish_ms": 9225.91781616211
+  },
+  {
+    "id": "27e2313ba9e547298f1ac4470c590130",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108181.233959,
+    "postgres_finished": 1797108233.288217,
+    "published_ns": 1797108181833230650,
+    "worker_started": 1797108224.0946014,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 599.2715358734131,
+    "broker_ms": 42261.37089729309,
+    "worker_to_finish_ms": 9193.615674972534
+  },
+  {
+    "id": "39439752b45f4cc5af941348288fde6a",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108179.336649,
+    "postgres_finished": 1797108187.882341,
+    "published_ns": 1797108179478460670,
+    "worker_started": 1797108179.4840605,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 141.81184768676758,
+    "broker_ms": 5.599737167358398,
+    "worker_to_finish_ms": 8398.280382156372
+  },
+  {
+    "id": "a5548a4dea17419f8bb7d58052526bcb",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108179.235438,
+    "postgres_finished": 1797108187.948734,
+    "published_ns": 1797108179463825067,
+    "worker_started": 1797108179.46752,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 228.38711738586426,
+    "broker_ms": 3.694772720336914,
+    "worker_to_finish_ms": 8481.214046478271
+  },
+  {
+    "id": "00fdab12c4904974a3959ce7fa15fcec",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108179.639566,
+    "postgres_finished": 1797108196.943601,
+    "published_ns": 1797108181545011613,
+    "worker_started": 1797108187.9006128,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1905.4458141326904,
+    "broker_ms": 6355.601072311401,
+    "worker_to_finish_ms": 9042.988061904907
+  },
+  {
+    "id": "eca304c7b0a04cd280c09a15506e8989",
+    "block": 3,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108179.748926,
+    "postgres_finished": 1797108197.032063,
+    "published_ns": 1797108181563374470,
+    "worker_started": 1797108187.9668818,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1814.448595046997,
+    "broker_ms": 6403.507232666016,
+    "worker_to_finish_ms": 9065.181255340576
+  },
+  {
+    "id": "311a8e077f8846b8b131d779b800367e",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108238.049212,
+    "postgres_finished": 1797108267.480661,
+    "published_ns": 1797108238132439226,
+    "worker_started": 1797108259.2827568,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 83.22739601135254,
+    "broker_ms": 21150.317430496216,
+    "worker_to_finish_ms": 8197.904109954834
+  },
+  {
+    "id": "e824ae7c67444cf48581f5ec7504b07d",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108238.349046,
+    "postgres_finished": 1797108277.904863,
+    "published_ns": 1797108240171431147,
+    "worker_started": 1797108267.6336334,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1822.3850727081299,
+    "broker_ms": 27462.202310562134,
+    "worker_to_finish_ms": 10271.22974395752
+  },
+  {
+    "id": "9c377eedfe9e4508ab1004c84ab3abfd",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108237.555146,
+    "postgres_finished": 1797108244.476461,
+    "published_ns": 1797108238080411695,
+    "worker_started": 1797108238.0826354,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 525.2656936645508,
+    "broker_ms": 2.2237300872802734,
+    "worker_to_finish_ms": 6393.825531005859
+  },
+  {
+    "id": "03fd5c1b146c4ec0a68f9fee6eba1189",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108238.450575,
+    "postgres_finished": 1797108284.769999,
+    "published_ns": 1797108240179240575,
+    "worker_started": 1797108277.9279127,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1728.6653518676758,
+    "broker_ms": 37748.67224693298,
+    "worker_to_finish_ms": 6842.086315155029
+  },
+  {
+    "id": "a71bf83c7ff04803a493f39982b82267",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108237.756899,
+    "postgres_finished": 1797108250.915048,
+    "published_ns": 1797108238104813163,
+    "worker_started": 1797108244.4908626,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 347.9139804840088,
+    "broker_ms": 6386.049509048462,
+    "worker_to_finish_ms": 6424.185276031494
+  },
+  {
+    "id": "f82d0d31739a4e058cc2195d450acfd3",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108237.850908,
+    "postgres_finished": 1797108259.25397,
+    "published_ns": 1797108238115952005,
+    "worker_started": 1797108250.9495025,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 265.0439739227295,
+    "broker_ms": 12833.550453186035,
+    "worker_to_finish_ms": 8304.46743965149
+  },
+  {
+    "id": "ec1dd759814843d0ba3ed43e55862fc0",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108238.249545,
+    "postgres_finished": 1797108277.939137,
+    "published_ns": 1797108240162674649,
+    "worker_started": 1797108267.5035307,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1913.1295680999756,
+    "broker_ms": 27340.856075286865,
+    "worker_to_finish_ms": 10435.606241226196
+  },
+  {
+    "id": "9c205a88a02042c4b266713291eedd7e",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108238.547938,
+    "postgres_finished": 1797108284.829807,
+    "published_ns": 1797108240189537058,
+    "worker_started": 1797108277.961191,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1641.5989398956299,
+    "broker_ms": 37771.65389060974,
+    "worker_to_finish_ms": 6868.616104125977
+  },
+  {
+    "id": "739202a7e9394451a19f08c9c577703c",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108238.748671,
+    "postgres_finished": 1797108292.165373,
+    "published_ns": 1797108240211948544,
+    "worker_started": 1797108284.857037,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1463.2775783538818,
+    "broker_ms": 44645.08843421936,
+    "worker_to_finish_ms": 7308.336019515991
+  },
+  {
+    "id": "9c743b63fe574c21b22a8d30cc8cfcc5",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108238.968265,
+    "postgres_finished": 1797108298.903303,
+    "published_ns": 1797108240232085461,
+    "worker_started": 1797108292.1857839,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1263.8204097747803,
+    "broker_ms": 51953.69839668274,
+    "worker_to_finish_ms": 6717.519044876099
+  },
+  {
+    "id": "9ea59f28c81245e4b0cb01707d86d8b2",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108239.062224,
+    "postgres_finished": 1797108305.717008,
+    "published_ns": 1797108240243185545,
+    "worker_started": 1797108298.926627,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1180.9618473052979,
+    "broker_ms": 58683.441162109375,
+    "worker_to_finish_ms": 6790.381193161011
+  },
+  {
+    "id": "520ca5ce31fc40d3a19ed71f5529d7b0",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108239.357366,
+    "postgres_finished": 1797108311.6577,
+    "published_ns": 1797108240273818499,
+    "worker_started": 1797108305.7357776,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 916.4526462554932,
+    "broker_ms": 65461.95888519287,
+    "worker_to_finish_ms": 5921.922445297241
+  },
+  {
+    "id": "d5d2802b762b4d34a8cec410bc06393a",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108238.151436,
+    "postgres_finished": 1797108267.606775,
+    "published_ns": 1797108240148301906,
+    "worker_started": 1797108259.285536,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1996.8657493591309,
+    "broker_ms": 19137.234210968018,
+    "worker_to_finish_ms": 8321.238994598389
+  },
+  {
+    "id": "f3f85134b94144ccabb8d954cce61645",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108238.659153,
+    "postgres_finished": 1797108292.103102,
+    "published_ns": 1797108240201561693,
+    "worker_started": 1797108284.7878692,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1542.4087047576904,
+    "broker_ms": 44586.307525634766,
+    "worker_to_finish_ms": 7315.232753753662
+  },
+  {
+    "id": "2c63e6f9b44a468f9e82038054b40c8f",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108238.84794,
+    "postgres_finished": 1797108298.926353,
+    "published_ns": 1797108240222428883,
+    "worker_started": 1797108292.1215725,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1374.4890689849854,
+    "broker_ms": 51899.14345741272,
+    "worker_to_finish_ms": 6804.78048324585
+  },
+  {
+    "id": "88868dd0b3fb4edea44110784e0895b1",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108239.463468,
+    "postgres_finished": 1797108316.881239,
+    "published_ns": 1797108240282143708,
+    "worker_started": 1797108311.6151822,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 818.6757564544678,
+    "broker_ms": 71333.03833007812,
+    "worker_to_finish_ms": 5266.056776046753
+  },
+  {
+    "id": "6ee3afda1d6b47839f1cba7e9ab4aca9",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108239.156387,
+    "postgres_finished": 1797108305.616114,
+    "published_ns": 1797108240252472449,
+    "worker_started": 1797108298.9494445,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1096.085548400879,
+    "broker_ms": 58696.97189331055,
+    "worker_to_finish_ms": 6666.6693687438965
+  },
+  {
+    "id": "471ed4b707c54a19bdef265b0626a8eb",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108239.264,
+    "postgres_finished": 1797108311.586729,
+    "published_ns": 1797108240264085862,
+    "worker_started": 1797108305.6292837,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1000.0858306884766,
+    "broker_ms": 65365.1978969574,
+    "worker_to_finish_ms": 5957.445383071899
+  },
+  {
+    "id": "667b6989a5bd4f959ed4fe5b96eb7ae6",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108239.562462,
+    "postgres_finished": 1797108316.775509,
+    "published_ns": 1797108240292948463,
+    "worker_started": 1797108311.6829286,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 730.4863929748535,
+    "broker_ms": 71389.98007774353,
+    "worker_to_finish_ms": 5092.580556869507
+  },
+  {
+    "id": "46e2d7968b58472d8b854453161282ac",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108239.757107,
+    "postgres_finished": 1797108322.543465,
+    "published_ns": 1797108240312461372,
+    "worker_started": 1797108316.8943007,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 555.3543567657471,
+    "broker_ms": 76581.83932304382,
+    "worker_to_finish_ms": 5649.164199829102
+  },
+  {
+    "id": "7cd11699ebf34a0189e160f217fe28bf",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108239.658344,
+    "postgres_finished": 1797108322.609531,
+    "published_ns": 1797108240304108140,
+    "worker_started": 1797108316.7873054,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 645.7641124725342,
+    "broker_ms": 76483.19721221924,
+    "worker_to_finish_ms": 5822.225570678711
+  },
+  {
+    "id": "f0c3fd15b7a54963b04125ac5dbcea06",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108237.448454,
+    "postgres_finished": 1797108244.390213,
+    "published_ns": 1797108238072047350,
+    "worker_started": 1797108238.0746732,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 623.5935688018799,
+    "broker_ms": 2.625703811645508,
+    "worker_to_finish_ms": 6315.539836883545
+  },
+  {
+    "id": "2c05d58afda949e6bb0aa3d7d3902987",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108237.650607,
+    "postgres_finished": 1797108250.929149,
+    "published_ns": 1797108238089407773,
+    "worker_started": 1797108244.4053304,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 438.800573348999,
+    "broker_ms": 6315.922737121582,
+    "worker_to_finish_ms": 6523.818492889404
+  },
+  {
+    "id": "9014b65331d54b52a3cec63b20980a72",
+    "block": 3,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108237.970932,
+    "postgres_finished": 1797108259.255273,
+    "published_ns": 1797108238124252241,
+    "worker_started": 1797108250.9636695,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 153.3200740814209,
+    "broker_ms": 12839.417457580566,
+    "worker_to_finish_ms": 8291.603565216064
+  },
+  {
+    "id": "ef29f1673ded4f0fb993b5e30655cc2b",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108322.943491,
+    "postgres_finished": 1797108330.133229,
+    "published_ns": 1797108324537599226,
+    "worker_started": 1797108324.5301566,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1594.1083431243896,
+    "broker_ms": -7.442712783813477,
+    "worker_to_finish_ms": 5603.07240486145
+  },
+  {
+    "id": "439c2f6722d14affb521ad8a259f07e5",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108323.042385,
+    "postgres_finished": 1797108330.168264,
+    "published_ns": 1797108324557045929,
+    "worker_started": 1797108324.5592127,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1514.6608352661133,
+    "broker_ms": 2.166748046875,
+    "worker_to_finish_ms": 5609.05122756958
+  },
+  {
+    "id": "fe48e35a6d554482a3cb8505d5bdc35a",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108323.153138,
+    "postgres_finished": 1797108335.830046,
+    "published_ns": 1797108324569210699,
+    "worker_started": 1797108330.1457767,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1416.0726070404053,
+    "broker_ms": 5576.566219329834,
+    "worker_to_finish_ms": 5684.269189834595
+  },
+  {
+    "id": "eb1c6d505317429c86df72480e4f60c1",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108323.352052,
+    "postgres_finished": 1797108340.718696,
+    "published_ns": 1797108324589506813,
+    "worker_started": 1797108335.8590696,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1237.454891204834,
+    "broker_ms": 11269.562721252441,
+    "worker_to_finish_ms": 4859.626531600952
+  },
+  {
+    "id": "806e843c35654f7fb1e9ba453e01b9b2",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108323.547913,
+    "postgres_finished": 1797108344.422187,
+    "published_ns": 1797108324610990826,
+    "worker_started": 1797108340.7316594,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1063.077688217163,
+    "broker_ms": 16120.668649673462,
+    "worker_to_finish_ms": 3690.5276775360107
+  },
+  {
+    "id": "8348922cc5554d73b0031f021130ce07",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108323.646316,
+    "postgres_finished": 1797108344.451388,
+    "published_ns": 1797108324618415226,
+    "worker_started": 1797108340.7376668,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 972.0990657806396,
+    "broker_ms": 16119.251728057861,
+    "worker_to_finish_ms": 3713.7210369110107
+  },
+  {
+    "id": "848f880cdbed4446a4356a2ee767afae",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108324.141812,
+    "postgres_finished": 1797108356.206876,
+    "published_ns": 1797108324659620321,
+    "worker_started": 1797108352.5725164,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 517.808198928833,
+    "broker_ms": 27912.896156311035,
+    "worker_to_finish_ms": 3634.35959815979
+  },
+  {
+    "id": "0cf859c3e85947a0818527fa9d23beee",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108324.64379,
+    "postgres_finished": 1797108364.160436,
+    "published_ns": 1797108324693901682,
+    "worker_started": 1797108360.1478274,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 50.11153221130371,
+    "broker_ms": 35453.9258480072,
+    "worker_to_finish_ms": 4012.608528137207
+  },
+  {
+    "id": "839a6b70c6a14a9abb059eac08b6aa25",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108324.941066,
+    "postgres_finished": 1797108372.550844,
+    "published_ns": 1797108326725751686,
+    "worker_started": 1797108367.9648302,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1784.6858501434326,
+    "broker_ms": 41239.07828330994,
+    "worker_to_finish_ms": 4586.0137939453125
+  },
+  {
+    "id": "d4ae07f038e045f085d95e33296b5ce5",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108323.247988,
+    "postgres_finished": 1797108335.83015,
+    "published_ns": 1797108324581817123,
+    "worker_started": 1797108330.182311,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1333.8291645050049,
+    "broker_ms": 5600.493907928467,
+    "worker_to_finish_ms": 5647.838830947876
+  },
+  {
+    "id": "53de5d21b8d04e688b13e951edf198dd",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108323.452402,
+    "postgres_finished": 1797108340.726442,
+    "published_ns": 1797108324599143480,
+    "worker_started": 1797108335.8604274,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1146.7413902282715,
+    "broker_ms": 11261.283874511719,
+    "worker_to_finish_ms": 4866.014719009399
+  },
+  {
+    "id": "0e8154295f17425e92ea0fb5f4c15524",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108323.841944,
+    "postgres_finished": 1797108348.564488,
+    "published_ns": 1797108324634753098,
+    "worker_started": 1797108344.4599164,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 792.809009552002,
+    "broker_ms": 19825.1633644104,
+    "worker_to_finish_ms": 4104.571580886841
+  },
+  {
+    "id": "49eafb8de166418a8a45ec9d7ba12d37",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108323.942864,
+    "postgres_finished": 1797108352.663677,
+    "published_ns": 1797108324642971417,
+    "worker_started": 1797108348.5742908,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 700.1073360443115,
+    "broker_ms": 23931.31947517395,
+    "worker_to_finish_ms": 4089.386224746704
+  },
+  {
+    "id": "43b0f9f36ae944ef81200e85f2fcfa8e",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108324.240688,
+    "postgres_finished": 1797108356.241978,
+    "published_ns": 1797108324666767211,
+    "worker_started": 1797108352.6796103,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 426.07903480529785,
+    "broker_ms": 28012.843132019043,
+    "worker_to_finish_ms": 3562.3676776885986
+  },
+  {
+    "id": "e13dbb70ab4a4dd2bac73163e6c3a3df",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108324.443152,
+    "postgres_finished": 1797108360.079409,
+    "published_ns": 1797108324679785644,
+    "worker_started": 1797108356.2523115,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 236.6337776184082,
+    "broker_ms": 31572.5257396698,
+    "worker_to_finish_ms": 3827.0974159240723
+  },
+  {
+    "id": "bf1be664335b4a19af343b95223f3f23",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108324.573203,
+    "postgres_finished": 1797108364.169453,
+    "published_ns": 1797108324686754252,
+    "worker_started": 1797108360.0897183,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 113.55113983154297,
+    "broker_ms": 35402.96411514282,
+    "worker_to_finish_ms": 4079.7345638275146
+  },
+  {
+    "id": "01e1073bda3d4846b7f75ec30b7750c9",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108324.842538,
+    "postgres_finished": 1797108367.99843,
+    "published_ns": 1797108326717172322,
+    "worker_started": 1797108364.177068,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1874.634027481079,
+    "broker_ms": 37459.895849227905,
+    "worker_to_finish_ms": 3821.362018585205
+  },
+  {
+    "id": "55baabb078644e3abd974b51401fb60a",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108325.041897,
+    "postgres_finished": 1797108372.52226,
+    "published_ns": 1797108326733953065,
+    "worker_started": 1797108368.0080256,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1692.0559406280518,
+    "broker_ms": 41274.07264709473,
+    "worker_to_finish_ms": 4514.234304428101
+  },
+  {
+    "id": "35ce2121228d4b4d8c80f30761917c05",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108325.141256,
+    "postgres_finished": 1797108376.071497,
+    "published_ns": 1797108326740960075,
+    "worker_started": 1797108372.5302792,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1599.7037887573242,
+    "broker_ms": 45789.31927680969,
+    "worker_to_finish_ms": 3541.217803955078
+  },
+  {
+    "id": "9d96478671554014aecf6cab5f19262c",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108323.741332,
+    "postgres_finished": 1797108348.63554,
+    "published_ns": 1797108324626339415,
+    "worker_started": 1797108344.4300952,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 885.007381439209,
+    "broker_ms": 19803.75576019287,
+    "worker_to_finish_ms": 4205.444812774658
+  },
+  {
+    "id": "68be87ab949b44b082879ead6d76f358",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108324.042957,
+    "postgres_finished": 1797108352.564146,
+    "published_ns": 1797108324652998129,
+    "worker_started": 1797108348.647081,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 610.0411415100098,
+    "broker_ms": 23994.08268928528,
+    "worker_to_finish_ms": 3917.065143585205
+  },
+  {
+    "id": "944337f98154486babb6de8452de2a8d",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108324.343619,
+    "postgres_finished": 1797108360.139744,
+    "published_ns": 1797108324673377054,
+    "worker_started": 1797108356.2159886,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 329.7579288482666,
+    "broker_ms": 31542.611598968506,
+    "worker_to_finish_ms": 3923.755407333374
+  },
+  {
+    "id": "87a402fdecd649499fe1f7d26201b0a3",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108324.742957,
+    "postgres_finished": 1797108367.95725,
+    "published_ns": 1797108326703659611,
+    "worker_started": 1797108364.168154,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1960.7024192810059,
+    "broker_ms": 37464.494466781616,
+    "worker_to_finish_ms": 3789.0961170196533
+  },
+  {
+    "id": "9e427eeebeb84adca532a797274d111d",
+    "block": 4,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108325.243008,
+    "postgres_finished": 1797108376.047098,
+    "published_ns": 1797108326751632744,
+    "worker_started": 1797108372.560025,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1508.624792098999,
+    "broker_ms": 45808.39228630066,
+    "worker_to_finish_ms": 3487.0729446411133
+  },
+  {
+    "id": "4f678d82f80a4438a502b37af2cf3e55",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108386.634017,
+    "postgres_finished": 1797108391.784537,
+    "published_ns": 1797108386870172731,
+    "worker_started": 1797108386.8717294,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 236.15574836730957,
+    "broker_ms": 1.5566349029541016,
+    "worker_to_finish_ms": 4912.8077030181885
+  },
+  {
+    "id": "86f40cc873644ee9b0ad7c955953d3a2",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108386.836291,
+    "postgres_finished": 1797108391.788906,
+    "published_ns": 1797108386882211693,
+    "worker_started": 1797108386.8837585,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 45.920610427856445,
+    "broker_ms": 1.5468597412109375,
+    "worker_to_finish_ms": 4905.147552490234
+  },
+  {
+    "id": "96ab40f2f0e2409f8d478d061635cb42",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108386.753552,
+    "postgres_finished": 1797108391.861413,
+    "published_ns": 1797108386876237323,
+    "worker_started": 1797108386.8789399,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 122.68543243408203,
+    "broker_ms": 2.702474594116211,
+    "worker_to_finish_ms": 4982.473134994507
+  },
+  {
+    "id": "4dfd1be52bc14500bf9ab640927adf67",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108386.936184,
+    "postgres_finished": 1797108394.318485,
+    "published_ns": 1797108388895339148,
+    "worker_started": 1797108388.8981912,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1959.1553211212158,
+    "broker_ms": 2.8519630432128906,
+    "worker_to_finish_ms": 5420.293807983398
+  },
+  {
+    "id": "0264ae4d85964e4fb53fd63bef521118",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108387.337315,
+    "postgres_finished": 1797108399.915119,
+    "published_ns": 1797108388933784439,
+    "worker_started": 1797108394.3569016,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1596.4691638946533,
+    "broker_ms": 5423.117399215698,
+    "worker_to_finish_ms": 5558.217287063599
+  },
+  {
+    "id": "3374dc7339cd4ef49108c2116327270f",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108387.736385,
+    "postgres_finished": 1797108407.471413,
+    "published_ns": 1797108388985791650,
+    "worker_started": 1797108400.0863378,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1249.4065761566162,
+    "broker_ms": 11100.54612159729,
+    "worker_to_finish_ms": 7385.075092315674
+  },
+  {
+    "id": "dd21947cc63b4e2ebbd350675f132300",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108388.133457,
+    "postgres_finished": 1797108416.45673,
+    "published_ns": 1797108389028161024,
+    "worker_started": 1797108407.4847324,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 894.7041034698486,
+    "broker_ms": 18456.571340560913,
+    "worker_to_finish_ms": 8971.997499465942
+  },
+  {
+    "id": "4c1d51e32ee6403dafd662872f13a193",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108388.535148,
+    "postgres_finished": 1797108423.578804,
+    "published_ns": 1797108389057588154,
+    "worker_started": 1797108416.4700184,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 522.4404335021973,
+    "broker_ms": 27412.43004798889,
+    "worker_to_finish_ms": 7108.785629272461
+  },
+  {
+    "id": "14f36eb577e449f0bc2bd2827ca1cea2",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108388.939694,
+    "postgres_finished": 1797108430.29012,
+    "published_ns": 1797108389085711041,
+    "worker_started": 1797108423.5932286,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 146.01707458496094,
+    "broker_ms": 34507.51757621765,
+    "worker_to_finish_ms": 6696.891307830811
+  },
+  {
+    "id": "81b5d068b1de4611aec24abbaa59c1ea",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108387.236689,
+    "postgres_finished": 1797108397.131679,
+    "published_ns": 1797108388924615645,
+    "worker_started": 1797108391.8865418,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1687.9265308380127,
+    "broker_ms": 2961.926221847534,
+    "worker_to_finish_ms": 5245.1372146606445
+  },
+  {
+    "id": "ac67771496fd4432ae8c0e31bda18dc4",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108387.440755,
+    "postgres_finished": 1797108405.315345,
+    "published_ns": 1797108388949253824,
+    "worker_started": 1797108397.1474166,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1508.4989070892334,
+    "broker_ms": 8198.16279411316,
+    "worker_to_finish_ms": 8167.928457260132
+  },
+  {
+    "id": "8c994816fb61466697c7093fc7d43a31",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108388.034078,
+    "postgres_finished": 1797108413.544483,
+    "published_ns": 1797108389019656212,
+    "worker_started": 1797108405.3284862,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 985.5782985687256,
+    "broker_ms": 16308.83002281189,
+    "worker_to_finish_ms": 8215.996742248535
+  },
+  {
+    "id": "aa8ba5d7a3e04ce0927aa9dd3c181566",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108388.435824,
+    "postgres_finished": 1797108421.088451,
+    "published_ns": 1797108389050885733,
+    "worker_started": 1797108413.5583334,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 615.0617599487305,
+    "broker_ms": 24507.447719573975,
+    "worker_to_finish_ms": 7530.117511749268
+  },
+  {
+    "id": "bb6abb5a0838428d8720a2d241948c38",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108388.84276,
+    "postgres_finished": 1797108429.215293,
+    "published_ns": 1797108389077892878,
+    "worker_started": 1797108421.1036842,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 235.13269424438477,
+    "broker_ms": 32025.79140663147,
+    "worker_to_finish_ms": 8111.6087436676025
+  },
+  {
+    "id": "ddb3e9e803974c01b8ced9a9aefab1aa",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108387.036583,
+    "postgres_finished": 1797108397.126679,
+    "published_ns": 1797108388906906024,
+    "worker_started": 1797108391.7987595,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1870.3231811523438,
+    "broker_ms": 2891.8533325195312,
+    "worker_to_finish_ms": 5327.919483184814
+  },
+  {
+    "id": "ba4b267abcb647438a19c94322608384",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108387.538452,
+    "postgres_finished": 1797108405.288388,
+    "published_ns": 1797108388961534754,
+    "worker_started": 1797108397.1573682,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1423.0828285217285,
+    "broker_ms": 8195.833444595337,
+    "worker_to_finish_ms": 8131.019830703735
+  },
+  {
+    "id": "f0074a37e451412ab2a8f1e73cd36e51",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108387.837434,
+    "postgres_finished": 1797108413.477203,
+    "published_ns": 1797108388998336551,
+    "worker_started": 1797108405.2990139,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1160.902500152588,
+    "broker_ms": 16300.677299499512,
+    "worker_to_finish_ms": 8178.189039230347
+  },
+  {
+    "id": "4a9c1123f88c48f99488df53a1acb988",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108388.234347,
+    "postgres_finished": 1797108421.047999,
+    "published_ns": 1797108389037446135,
+    "worker_started": 1797108413.4922726,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 803.0991554260254,
+    "broker_ms": 24454.82635498047,
+    "worker_to_finish_ms": 7555.7262897491455
+  },
+  {
+    "id": "5d13d3be289d497587a73e6566323280",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108388.633272,
+    "postgres_finished": 1797108429.092335,
+    "published_ns": 1797108389064373029,
+    "worker_started": 1797108421.0624077,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 431.10108375549316,
+    "broker_ms": 31998.034715652466,
+    "worker_to_finish_ms": 8029.9272537231445
+  },
+  {
+    "id": "7bb25d26afc84233b769b83652d87974",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108387.1433,
+    "postgres_finished": 1797108397.153185,
+    "published_ns": 1797108388915853699,
+    "worker_started": 1797108391.8016548,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1772.5536823272705,
+    "broker_ms": 2885.801076889038,
+    "worker_to_finish_ms": 5351.530075073242
+  },
+  {
+    "id": "6b16fe00536c42f6bf2f7febf1def25e",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108387.637296,
+    "postgres_finished": 1797108405.313946,
+    "published_ns": 1797108388976649275,
+    "worker_started": 1797108397.1817117,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1339.353322982788,
+    "broker_ms": 8205.06238937378,
+    "worker_to_finish_ms": 8132.234334945679
+  },
+  {
+    "id": "07b9462af3904e71a3ecf40e8100cb5a",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108387.935867,
+    "postgres_finished": 1797108413.478139,
+    "published_ns": 1797108389009693638,
+    "worker_started": 1797108405.3264449,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1073.826551437378,
+    "broker_ms": 16316.75124168396,
+    "worker_to_finish_ms": 8151.694059371948
+  },
+  {
+    "id": "ec15ef7225fc41c8a7f165aed5581f67",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108388.336457,
+    "postgres_finished": 1797108421.045784,
+    "published_ns": 1797108389043690795,
+    "worker_started": 1797108413.492932,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 707.2336673736572,
+    "broker_ms": 24449.241399765015,
+    "worker_to_finish_ms": 7552.851915359497
+  },
+  {
+    "id": "231d8ce982ce440e8fa2f9af462ebb45",
+    "block": 4,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108388.736816,
+    "postgres_finished": 1797108429.140938,
+    "published_ns": 1797108389071563974,
+    "worker_started": 1797108421.0624855,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 334.7480297088623,
+    "broker_ms": 31990.92149734497,
+    "worker_to_finish_ms": 8078.452587127686
+  },
+  {
+    "id": "300bafa33a414dfa854695ec04ac43f3",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108430.966058,
+    "postgres_finished": 1797108445.615945,
+    "published_ns": 1797108431210472746,
+    "worker_started": 1797108437.08651,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 244.4148063659668,
+    "broker_ms": 5876.037120819092,
+    "worker_to_finish_ms": 8529.435157775879
+  },
+  {
+    "id": "00b5533c208c417da169bf21db5e4395",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108431.062324,
+    "postgres_finished": 1797108445.657138,
+    "published_ns": 1797108431221867011,
+    "worker_started": 1797108437.1071362,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 159.54303741455078,
+    "broker_ms": 5885.2691650390625,
+    "worker_to_finish_ms": 8550.001859664917
+  },
+  {
+    "id": "a3e201cb3afe47b198fefa705839ea6a",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108430.862796,
+    "postgres_finished": 1797108445.664486,
+    "published_ns": 1797108431203662372,
+    "worker_started": 1797108437.0689273,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 340.8663272857666,
+    "broker_ms": 5865.264892578125,
+    "worker_to_finish_ms": 8595.558643341064
+  },
+  {
+    "id": "2f0967e8d70040e09b6e4c073f29cedb",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108432.363942,
+    "postgres_finished": 1797108494.880332,
+    "published_ns": 1797108433364293698,
+    "worker_started": 1797108464.931916,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 1000.3516674041748,
+    "broker_ms": 31567.622423171997,
+    "worker_to_finish_ms": 29948.415994644165
+  },
+  {
+    "id": "953252f1301943249ec2cf751f30c270",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108430.763846,
+    "postgres_finished": 1797108437.075707,
+    "published_ns": 1797108431195809733,
+    "worker_started": 1797108431.1976953,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 431.9639205932617,
+    "broker_ms": 1.8854141235351562,
+    "worker_to_finish_ms": 5878.011703491211
+  },
+  {
+    "id": "fdefd6aa0c75478f94416ea153373afd",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108431.465714,
+    "postgres_finished": 1797108455.484159,
+    "published_ns": 1797108433256841633,
+    "worker_started": 1797108445.6821463,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1791.1276817321777,
+    "broker_ms": 12425.304651260376,
+    "worker_to_finish_ms": 9802.01268196106
+  },
+  {
+    "id": "bc0dc8eb2fcb4c0084a5c249ea3f3f12",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108432.068662,
+    "postgres_finished": 1797108494.880127,
+    "published_ns": 1797108433329471875,
+    "worker_started": 1797108464.8507822,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 1260.810136795044,
+    "broker_ms": 31521.310091018677,
+    "worker_to_finish_ms": 30029.3447971344
+  },
+  {
+    "id": "46a23e454c604950bd83062492c980db",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108430.561735,
+    "postgres_finished": 1797108437.057796,
+    "published_ns": 1797108431185328172,
+    "worker_started": 1797108431.1871643,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 623.5933303833008,
+    "broker_ms": 1.8360614776611328,
+    "worker_to_finish_ms": 5870.631694793701
+  },
+  {
+    "id": "d6879adbd0a043569f197ef45ac7ff1f",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108432.465492,
+    "postgres_finished": 1797108506.172522,
+    "published_ns": 1797108433373048738,
+    "worker_started": 1797108468.8353603,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 907.5567722320557,
+    "broker_ms": 35462.31150627136,
+    "worker_to_finish_ms": 37337.16177940369
+  },
+  {
+    "id": "838f2ccf33304f11bf23dd77542961e6",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108431.262287,
+    "postgres_finished": 1797108455.490911,
+    "published_ns": 1797108433239981278,
+    "worker_started": 1797108445.6371973,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1977.6945114135742,
+    "broker_ms": 12397.215843200684,
+    "worker_to_finish_ms": 9853.713750839233
+  },
+  {
+    "id": "7eeea01f41bf472db8c18c7cfe892a33",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108432.265529,
+    "postgres_finished": 1797108494.885598,
+    "published_ns": 1797108433356352682,
+    "worker_started": 1797108464.9263237,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 1090.8238887786865,
+    "broker_ms": 31569.970846176147,
+    "worker_to_finish_ms": 29959.274291992188
+  },
+  {
+    "id": "51490fab109c4e9e8fc33a1887292c59",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108430.458317,
+    "postgres_finished": 1797108437.096595,
+    "published_ns": 1797108431177968896,
+    "worker_started": 1797108431.1798956,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 719.6519374847412,
+    "broker_ms": 1.9266605377197266,
+    "worker_to_finish_ms": 5916.699409484863
+  },
+  {
+    "id": "7e51ce41aeff46f196830aa533bd8333",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108432.764132,
+    "postgres_finished": 1797108506.177242,
+    "published_ns": 1797108433398810574,
+    "worker_started": 1797108468.878103,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 634.6786022186279,
+    "broker_ms": 35479.29239273071,
+    "worker_to_finish_ms": 37299.13902282715
+  },
+  {
+    "id": "393ccd8db72d4662a20907d59750ec32",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108431.159597,
+    "postgres_finished": 1797108445.655175,
+    "published_ns": 1797108431227305023,
+    "worker_started": 1797108437.160292,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 67.70801544189453,
+    "broker_ms": 5932.9869747161865,
+    "worker_to_finish_ms": 8494.883060455322
+  },
+  {
+    "id": "1a7f0fa70b9040b6be1d9f196e7ba074",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108430.663838,
+    "postgres_finished": 1797108437.150614,
+    "published_ns": 1797108431190855994,
+    "worker_started": 1797108431.1929314,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 527.0180702209473,
+    "broker_ms": 2.0754337310791016,
+    "worker_to_finish_ms": 5957.6826095581055
+  },
+  {
+    "id": "354f90669e694cdd90c2532adc83cd8f",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108431.393968,
+    "postgres_finished": 1797108455.504759,
+    "published_ns": 1797108433247904169,
+    "worker_started": 1797108445.6802163,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1853.9361953735352,
+    "broker_ms": 12432.31201171875,
+    "worker_to_finish_ms": 9824.542760848999
+  },
+  {
+    "id": "c185fe9a0564462d954fe6fcdc56b448",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108431.56548,
+    "postgres_finished": 1797108455.585708,
+    "published_ns": 1797108433280872882,
+    "worker_started": 1797108445.6879466,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1715.39306640625,
+    "broker_ms": 12407.073497772217,
+    "worker_to_finish_ms": 9897.761344909668
+  },
+  {
+    "id": "ecd4dddc9b2d4bbc8c29fbaa65837ee8",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108431.767797,
+    "postgres_finished": 1797108484.562116,
+    "published_ns": 1797108433301541860,
+    "worker_started": 1797108455.5104427,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 1533.7448120117188,
+    "broker_ms": 22208.900928497314,
+    "worker_to_finish_ms": 29051.67317390442
+  },
+  {
+    "id": "0b54bf2e84744a37a056710090ddf60f",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108431.968216,
+    "postgres_finished": 1797108484.56047,
+    "published_ns": 1797108433321660570,
+    "worker_started": 1797108455.6027966,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 1353.4448146820068,
+    "broker_ms": 22281.13579750061,
+    "worker_to_finish_ms": 28957.6735496521
+  },
+  {
+    "id": "682d0a55b6f348d082ef79c908feed09",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108431.667832,
+    "postgres_finished": 1797108484.572389,
+    "published_ns": 1797108433292413411,
+    "worker_started": 1797108455.5030847,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 1624.5815753936768,
+    "broker_ms": 22210.671186447144,
+    "worker_to_finish_ms": 29069.30422782898
+  },
+  {
+    "id": "67686ed550684e6199608396991eef9d",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108431.866426,
+    "postgres_finished": 1797108484.605667,
+    "published_ns": 1797108433312489271,
+    "worker_started": 1797108455.522324,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 1446.0632801055908,
+    "broker_ms": 22209.834814071655,
+    "worker_to_finish_ms": 29083.343029022217
+  },
+  {
+    "id": "460e22a8d6d14b468dfe63774b3f470f",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108432.168016,
+    "postgres_finished": 1797108494.929389,
+    "published_ns": 1797108433339306745,
+    "worker_started": 1797108464.9062562,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 1171.2908744812012,
+    "broker_ms": 31566.949367523193,
+    "worker_to_finish_ms": 30023.13280105591
+  },
+  {
+    "id": "7bd0a221f69942358e58a6a37a44a092",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108432.562332,
+    "postgres_finished": 1797108506.146453,
+    "published_ns": 1797108433381128891,
+    "worker_started": 1797108468.8597453,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 818.7971115112305,
+    "broker_ms": 35478.61623764038,
+    "worker_to_finish_ms": 37286.707639694214
+  },
+  {
+    "id": "14ea0142665a4498a430149980ffecb7",
+    "block": 5,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108432.665025,
+    "postgres_finished": 1797108506.18554,
+    "published_ns": 1797108433390315771,
+    "worker_started": 1797108468.8755605,
+    "publish_count": 2,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 725.2907752990723,
+    "broker_ms": 35485.24475097656,
+    "worker_to_finish_ms": 37309.97943878174
+  },
+  {
+    "id": "f0979dc4eccd45578d1db2364ec4dbb4",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108511.150898,
+    "postgres_finished": 1797108566.272778,
+    "published_ns": 1797108512826478039,
+    "worker_started": 1797108561.676115,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1675.5800247192383,
+    "broker_ms": 48849.637031555176,
+    "worker_to_finish_ms": 4596.662998199463
+  },
+  {
+    "id": "bc17b307282e4ab58734af9be0c095cb",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108511.049703,
+    "postgres_finished": 1797108566.309973,
+    "published_ns": 1797108512811903526,
+    "worker_started": 1797108561.6168103,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1762.2005939483643,
+    "broker_ms": 48804.90684509277,
+    "worker_to_finish_ms": 4693.162679672241
+  },
+  {
+    "id": "50e3f98f634342728a27111cb1c9a47e",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108509.389841,
+    "postgres_finished": 1797108517.289918,
+    "published_ns": 1797108510617043879,
+    "worker_started": 1797108510.621094,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1227.2028923034668,
+    "broker_ms": 4.050016403198242,
+    "worker_to_finish_ms": 6668.823957443237
+  },
+  {
+    "id": "163ec963c5484289aa0c0afe742450ff",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108509.249545,
+    "postgres_finished": 1797108517.357055,
+    "published_ns": 1797108510607572035,
+    "worker_started": 1797108510.610256,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1358.0269813537598,
+    "broker_ms": 2.683877944946289,
+    "worker_to_finish_ms": 6746.798992156982
+  },
+  {
+    "id": "4bfa0313e6d6497dbb90ced163573793",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108511.3565,
+    "postgres_finished": 1797108571.425497,
+    "published_ns": 1797108512849126526,
+    "worker_started": 1797108566.3345714,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1492.626428604126,
+    "broker_ms": 53485.44502258301,
+    "worker_to_finish_ms": 5090.925693511963
+  },
+  {
+    "id": "94d16241e43b4bf3ab7d3c6cf2a49623",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108509.610355,
+    "postgres_finished": 1797108523.627623,
+    "published_ns": 1797108510632353090,
+    "worker_started": 1797108517.3701422,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1021.9981670379639,
+    "broker_ms": 6737.789154052734,
+    "worker_to_finish_ms": 6257.48085975647
+  },
+  {
+    "id": "2779d31cd4f94a929e87b198a13b7228",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108511.258137,
+    "postgres_finished": 1797108571.499279,
+    "published_ns": 1797108512837647385,
+    "worker_started": 1797108566.2977273,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1579.5104503631592,
+    "broker_ms": 53460.07990837097,
+    "worker_to_finish_ms": 5201.551675796509
+  },
+  {
+    "id": "e939fd7e43a745c88d0f4f811ad935ec",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108509.658972,
+    "postgres_finished": 1797108529.045405,
+    "published_ns": 1797108510644340987,
+    "worker_started": 1797108523.6476946,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 985.3689670562744,
+    "broker_ms": 13003.353595733643,
+    "worker_to_finish_ms": 5397.71032333374
+  },
+  {
+    "id": "c8a8222e79954ae68bdb18679641f70a",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108509.865758,
+    "postgres_finished": 1797108534.586181,
+    "published_ns": 1797108510664906794,
+    "worker_started": 1797108529.0585384,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 799.1487979888916,
+    "broker_ms": 18393.63169670105,
+    "worker_to_finish_ms": 5527.642488479614
+  },
+  {
+    "id": "fce03f518cd0429fb81c80c0dcb1edea",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108510.0604,
+    "postgres_finished": 1797108540.544951,
+    "published_ns": 1797108510683452226,
+    "worker_started": 1797108534.5999293,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 623.0521202087402,
+    "broker_ms": 23916.47720336914,
+    "worker_to_finish_ms": 5945.021629333496
+  },
+  {
+    "id": "9ba3e6129c0749648e341a58d1a4bda0",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108510.356113,
+    "postgres_finished": 1797108545.736001,
+    "published_ns": 1797108510714148023,
+    "worker_started": 1797108540.5603318,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 358.0350875854492,
+    "broker_ms": 29846.18377685547,
+    "worker_to_finish_ms": 5175.669193267822
+  },
+  {
+    "id": "b2f12b7d7e8748f189b6f4b9ac1c7783",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108510.455264,
+    "postgres_finished": 1797108551.524418,
+    "published_ns": 1797108510722708088,
+    "worker_started": 1797108545.7489846,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 267.4438953399658,
+    "broker_ms": 35026.27658843994,
+    "worker_to_finish_ms": 5775.433540344238
+  },
+  {
+    "id": "c3c61837490546d6841d1e6579cd7994",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108510.780093,
+    "postgres_finished": 1797108556.194865,
+    "published_ns": 1797108512774734610,
+    "worker_started": 1797108551.5362225,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1994.6415424346924,
+    "broker_ms": 38761.48796081543,
+    "worker_to_finish_ms": 4658.642530441284
+  },
+  {
+    "id": "68f6e8e250154f5c91e6f15afc6a18ad",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108510.850071,
+    "postgres_finished": 1797108561.66336,
+    "published_ns": 1797108512786076271,
+    "worker_started": 1797108556.2059507,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1936.0051155090332,
+    "broker_ms": 43419.87466812134,
+    "worker_to_finish_ms": 5457.409381866455
+  },
+  {
+    "id": "58934dfec4bb46ccb946ad2bf52a2e41",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108509.490474,
+    "postgres_finished": 1797108523.665396,
+    "published_ns": 1797108510625331763,
+    "worker_started": 1797108517.3024545,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1134.8576545715332,
+    "broker_ms": 6677.1228313446045,
+    "worker_to_finish_ms": 6362.94150352478
+  },
+  {
+    "id": "6ef5440630124eb6817bed320505a7f9",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108511.56559,
+    "postgres_finished": 1797108576.236441,
+    "published_ns": 1797108512875373172,
+    "worker_started": 1797108571.5125134,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1309.7832202911377,
+    "broker_ms": 58637.14027404785,
+    "worker_to_finish_ms": 4723.9274978637695
+  },
+  {
+    "id": "34a747d76ee6441ab3493dfba2dc5bc1",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108509.800928,
+    "postgres_finished": 1797108529.046485,
+    "published_ns": 1797108510654363117,
+    "worker_started": 1797108523.6805844,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 853.4350395202637,
+    "broker_ms": 13026.22127532959,
+    "worker_to_finish_ms": 5365.90051651001
+  },
+  {
+    "id": "b2cf501292664d57958d796b729d662b",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108509.959938,
+    "postgres_finished": 1797108534.588013,
+    "published_ns": 1797108510674899199,
+    "worker_started": 1797108529.0585792,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 714.961051940918,
+    "broker_ms": 18383.68010520935,
+    "worker_to_finish_ms": 5529.433727264404
+  },
+  {
+    "id": "d25917c947cf41ab9f26f5f3f3260e1a",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108510.181388,
+    "postgres_finished": 1797108540.519385,
+    "published_ns": 1797108510692682391,
+    "worker_started": 1797108534.5999777,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 511.2946033477783,
+    "broker_ms": 23907.29522705078,
+    "worker_to_finish_ms": 5919.407367706299
+  },
+  {
+    "id": "5c25df7f3eb74efc8e1b5bf286705f27",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108510.260629,
+    "postgres_finished": 1797108545.796851,
+    "published_ns": 1797108510701560798,
+    "worker_started": 1797108540.536709,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 440.9317970275879,
+    "broker_ms": 29835.148334503174,
+    "worker_to_finish_ms": 5260.141849517822
+  },
+  {
+    "id": "76104e4bc30a464fbd2dd80b409f9755",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108510.54723,
+    "postgres_finished": 1797108551.462223,
+    "published_ns": 1797108510734026679,
+    "worker_started": 1797108545.8124864,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 186.7966651916504,
+    "broker_ms": 35078.45973968506,
+    "worker_to_finish_ms": 5649.736642837524
+  },
+  {
+    "id": "5ed3efa1953b43ce891f2d2c277a2443",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108511.453063,
+    "postgres_finished": 1797108576.26073,
+    "published_ns": 1797108512862521781,
+    "worker_started": 1797108571.4351335,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1409.458875656128,
+    "broker_ms": 58572.61157035828,
+    "worker_to_finish_ms": 4825.596570968628
+  },
+  {
+    "id": "d2c80accb36544a8b7a70431bd66bc9c",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108510.65038,
+    "postgres_finished": 1797108556.30234,
+    "published_ns": 1797108510750044461,
+    "worker_started": 1797108551.4745004,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 99.66444969177246,
+    "broker_ms": 40724.45607185364,
+    "worker_to_finish_ms": 4827.839612960815
+  },
+  {
+    "id": "7ea64855b6b14b2096af7fb7ee5d762a",
+    "block": 5,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108510.952229,
+    "postgres_finished": 1797108561.602958,
+    "published_ns": 1797108512797264360,
+    "worker_started": 1797108556.313964,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1845.0353145599365,
+    "broker_ms": 43516.69955253601,
+    "worker_to_finish_ms": 5288.994073867798
+  },
+  {
+    "id": "5f346147821842f39f33d1684762e2e6",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108576.547333,
+    "postgres_finished": 1797108582.164442,
+    "published_ns": 1797108577016570195,
+    "worker_started": 1797108577.020122,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 469.2370891571045,
+    "broker_ms": 3.551959991455078,
+    "worker_to_finish_ms": 5144.320011138916
+  },
+  {
+    "id": "cb0acdff89a044378affe25a7a52246c",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108576.646697,
+    "postgres_finished": 1797108582.249334,
+    "published_ns": 1797108577025949165,
+    "worker_started": 1797108577.027744,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 379.25219535827637,
+    "broker_ms": 1.7948150634765625,
+    "worker_to_finish_ms": 5221.590042114258
+  },
+  {
+    "id": "1ef0f9b7b7ef4884b0e37fb60372e9d9",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108576.858649,
+    "postgres_finished": 1797108586.925432,
+    "published_ns": 1797108577038305901,
+    "worker_started": 1797108582.2606304,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 179.6567440032959,
+    "broker_ms": 5222.32460975647,
+    "worker_to_finish_ms": 4664.801597595215
+  },
+  {
+    "id": "f5182e8a282940518ad0d97376bbc6cc",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108576.74229,
+    "postgres_finished": 1797108586.975508,
+    "published_ns": 1797108577031926228,
+    "worker_started": 1797108582.175326,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 289.63613510131836,
+    "broker_ms": 5143.399953842163,
+    "worker_to_finish_ms": 4800.181865692139
+  },
+  {
+    "id": "0c2dc01f1c2642b6af2948854670673b",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108576.952606,
+    "postgres_finished": 1797108592.1656,
+    "published_ns": 1797108577043391565,
+    "worker_started": 1797108586.9355931,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 90.78550338745117,
+    "broker_ms": 9892.201662063599,
+    "worker_to_finish_ms": 5230.00693321228
+  },
+  {
+    "id": "5a397b644dde430796f4e2e1f456f6ce",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108577.245769,
+    "postgres_finished": 1797108596.76996,
+    "published_ns": 1797108579069357978,
+    "worker_started": 1797108592.187511,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1823.5890865325928,
+    "broker_ms": 13118.152856826782,
+    "worker_to_finish_ms": 4582.448959350586
+  },
+  {
+    "id": "e38f81e124674bdd8784959a78909947",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108577.054885,
+    "postgres_finished": 1797108592.171479,
+    "published_ns": 1797108579054346918,
+    "worker_started": 1797108586.9863348,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1999.4621276855469,
+    "broker_ms": 7931.987762451172,
+    "worker_to_finish_ms": 5185.1441860198975
+  },
+  {
+    "id": "3412e1f9514645e6bd62b1a388161b39",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108577.145981,
+    "postgres_finished": 1797108596.771048,
+    "published_ns": 1797108579062506571,
+    "worker_started": 1797108592.1837397,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1916.5253639221191,
+    "broker_ms": 13121.233224868774,
+    "worker_to_finish_ms": 4587.308406829834
+  },
+  {
+    "id": "4c3a4a8dc59540db8cace6fb3b81fa17",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108577.344862,
+    "postgres_finished": 1797108601.946557,
+    "published_ns": 1797108579075465077,
+    "worker_started": 1797108596.7823083,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1730.6029796600342,
+    "broker_ms": 17706.843376159668,
+    "worker_to_finish_ms": 5164.248704910278
+  },
+  {
+    "id": "8dad065de02144fabb7963c101f424cf",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108577.546176,
+    "postgres_finished": 1797108606.614512,
+    "published_ns": 1797108579086841451,
+    "worker_started": 1797108601.9582405,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1540.6653881072998,
+    "broker_ms": 22871.39916419983,
+    "worker_to_finish_ms": 4656.271457672119
+  },
+  {
+    "id": "f612e21237aa46a08d0333682b2a042e",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108577.756084,
+    "postgres_finished": 1797108611.940441,
+    "published_ns": 1797108579108509969,
+    "worker_started": 1797108606.627434,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1352.4260520935059,
+    "broker_ms": 27518.92399787903,
+    "worker_to_finish_ms": 5313.00687789917
+  },
+  {
+    "id": "a348a465f1d1436a9b7ea6c39d9f9565",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108577.947666,
+    "postgres_finished": 1797108616.595183,
+    "published_ns": 1797108579126086447,
+    "worker_started": 1797108611.9527454,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1178.4205436706543,
+    "broker_ms": 32826.658964157104,
+    "worker_to_finish_ms": 4642.43745803833
+  },
+  {
+    "id": "79717bcc7119428781d12874912453ad",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108577.447019,
+    "postgres_finished": 1797108602.022103,
+    "published_ns": 1797108579080516567,
+    "worker_started": 1797108596.7823484,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1633.4974765777588,
+    "broker_ms": 17701.831817626953,
+    "worker_to_finish_ms": 5239.754676818848
+  },
+  {
+    "id": "df02051d666245a09c019697dd352cd4",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108577.645309,
+    "postgres_finished": 1797108606.620932,
+    "published_ns": 1797108579093611905,
+    "worker_started": 1797108602.0343297,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1448.302984237671,
+    "broker_ms": 22940.717697143555,
+    "worker_to_finish_ms": 4586.602449417114
+  },
+  {
+    "id": "588efc6bd5fb4ee680200c0d21c7f4e3",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108577.847192,
+    "postgres_finished": 1797108611.954757,
+    "published_ns": 1797108579118605676,
+    "worker_started": 1797108606.6320405,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1271.4135646820068,
+    "broker_ms": 27513.434886932373,
+    "worker_to_finish_ms": 5322.716474533081
+  },
+  {
+    "id": "83bc19d98e7a4478955220a25eac38f6",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108578.047862,
+    "postgres_finished": 1797108616.677514,
+    "published_ns": 1797108579132938082,
+    "worker_started": 1797108611.9659116,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1085.075855255127,
+    "broker_ms": 32832.97371864319,
+    "worker_to_finish_ms": 4711.602449417114
+  },
+  {
+    "id": "524b01a438e14089a7a5e98929bea670",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108578.245349,
+    "postgres_finished": 1797108623.339409,
+    "published_ns": 1797108579153631711,
+    "worker_started": 1797108616.6872725,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 908.2827568054199,
+    "broker_ms": 37533.64086151123,
+    "worker_to_finish_ms": 6652.136564254761
+  },
+  {
+    "id": "d4fc2fcac07d4c7fbb831098c83e2dba",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108578.146777,
+    "postgres_finished": 1797108623.395551,
+    "published_ns": 1797108579142796343,
+    "worker_started": 1797108616.606118,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 996.0193634033203,
+    "broker_ms": 37463.321685791016,
+    "worker_to_finish_ms": 6789.433002471924
+  },
+  {
+    "id": "611663b7d8124f77a893aafb694c2527",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108578.345355,
+    "postgres_finished": 1797108629.08474,
+    "published_ns": 1797108579161392643,
+    "worker_started": 1797108623.3523962,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 816.037654876709,
+    "broker_ms": 44191.0035610199,
+    "worker_to_finish_ms": 5732.343673706055
+  },
+  {
+    "id": "1aa50f36c79544db8b8c85b17929505e",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108578.449622,
+    "postgres_finished": 1797108629.118131,
+    "published_ns": 1797108579170057249,
+    "worker_started": 1797108623.4091887,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 720.435380935669,
+    "broker_ms": 44239.131450653076,
+    "worker_to_finish_ms": 5708.942174911499
+  },
+  {
+    "id": "a3da5c3e99c54b739ac8de316005a76a",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108578.64738,
+    "postgres_finished": 1797108635.914264,
+    "published_ns": 1797108579190519998,
+    "worker_started": 1797108629.1622932,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 543.1399345397949,
+    "broker_ms": 49971.77314758301,
+    "worker_to_finish_ms": 6751.9707679748535
+  },
+  {
+    "id": "ecece2708b764c5589fdf44587e1f937",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108578.547724,
+    "postgres_finished": 1797108635.945559,
+    "published_ns": 1797108579179961931,
+    "worker_started": 1797108629.1253502,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 632.2379112243652,
+    "broker_ms": 49945.388317108154,
+    "worker_to_finish_ms": 6820.208787918091
+  },
+  {
+    "id": "dc496c1ba3aa45a0ab358fb85a226d17",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108578.852239,
+    "postgres_finished": 1797108641.417478,
+    "published_ns": 1797108579214516325,
+    "worker_started": 1797108635.959319,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 362.2772693634033,
+    "broker_ms": 56744.802951812744,
+    "worker_to_finish_ms": 5458.15896987915
+  },
+  {
+    "id": "c4a5179d89484af5ae89d13dc4b30040",
+    "block": 6,
+    "replicas": 1,
+    "warmup": false,
+    "postgres_created": 1797108578.747175,
+    "postgres_finished": 1797108641.468702,
+    "published_ns": 1797108579203312424,
+    "worker_started": 1797108635.9262888,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 456.13741874694824,
+    "broker_ms": 56722.97644615173,
+    "worker_to_finish_ms": 5542.413234710693
+  },
+  {
+    "id": "88b0d5741b894f30b582de07b502f059",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108654.09759,
+    "postgres_finished": 1797108690.892695,
+    "published_ns": 1797108655543530773,
+    "worker_started": 1797108679.4708369,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1445.9407329559326,
+    "broker_ms": 23927.306175231934,
+    "worker_to_finish_ms": 11421.858072280884
+  },
+  {
+    "id": "98cf17d93863419ca34b8a5dd2cbeb8e",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108654.198804,
+    "postgres_finished": 1797108690.936392,
+    "published_ns": 1797108655556988205,
+    "worker_started": 1797108679.4782624,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1358.1843376159668,
+    "broker_ms": 23921.274185180664,
+    "worker_to_finish_ms": 11458.12964439392
+  },
+  {
+    "id": "dbb72ac9704c4cbc8db4f5289032ad5c",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108654.299025,
+    "postgres_finished": 1797108690.997247,
+    "published_ns": 1797108655570817875,
+    "worker_started": 1797108679.5226629,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1271.7926502227783,
+    "broker_ms": 23951.845169067383,
+    "worker_to_finish_ms": 11474.584102630615
+  },
+  {
+    "id": "f1614652c8d94e68a8242657e6928295",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108655.097706,
+    "postgres_finished": 1797108712.563954,
+    "published_ns": 1797108655670445137,
+    "worker_started": 1797108701.9950294,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 572.7388858795166,
+    "broker_ms": 46324.58448410034,
+    "worker_to_finish_ms": 10568.92466545105
+  },
+  {
+    "id": "505402966422475e8da829a51c18867d",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108654.909216,
+    "postgres_finished": 1797108712.594938,
+    "published_ns": 1797108655648229579,
+    "worker_started": 1797108701.9326663,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 739.013671875,
+    "broker_ms": 46284.43670272827,
+    "worker_to_finish_ms": 10662.271738052368
+  },
+  {
+    "id": "d14d77ecacdd49d68e3fc795f34a795b",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108653.087216,
+    "postgres_finished": 1797108662.646719,
+    "published_ns": 1797108653407312501,
+    "worker_started": 1797108653.4092677,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 320.096492767334,
+    "broker_ms": 1.955270767211914,
+    "worker_to_finish_ms": 9237.451314926147
+  },
+  {
+    "id": "cb8f5ddb7a7042779671f6aa03308496",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108653.490393,
+    "postgres_finished": 1797108670.919997,
+    "published_ns": 1797108655448186847,
+    "worker_started": 1797108662.6680138,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1957.793951034546,
+    "broker_ms": 7219.826936721802,
+    "worker_to_finish_ms": 8251.983165740967
+  },
+  {
+    "id": "6e6b899c42a24ea5a0723836ba22065f",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108653.998398,
+    "postgres_finished": 1797108679.54468,
+    "published_ns": 1797108655529430356,
+    "worker_started": 1797108670.9342043,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1531.0323238372803,
+    "broker_ms": 15404.773950576782,
+    "worker_to_finish_ms": 8610.475778579712
+  },
+  {
+    "id": "42ee41c8f2e6483b8a1342cac287f266",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108652.883618,
+    "postgres_finished": 1797108662.379823,
+    "published_ns": 1797108653395533036,
+    "worker_started": 1797108653.3981657,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 511.9149684906006,
+    "broker_ms": 2.632617950439453,
+    "worker_to_finish_ms": 8981.657266616821
+  },
+  {
+    "id": "2a961aedfe304bed878f2c9154d8976f",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108653.286351,
+    "postgres_finished": 1797108670.738142,
+    "published_ns": 1797108653425610483,
+    "worker_started": 1797108662.403599,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 139.25957679748535,
+    "broker_ms": 8977.988481521606,
+    "worker_to_finish_ms": 8334.542989730835
+  },
+  {
+    "id": "5565dbd810ae4d50afeeef18e5fd9073",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108653.796191,
+    "postgres_finished": 1797108679.499838,
+    "published_ns": 1797108655500245201,
+    "worker_started": 1797108670.7524292,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1704.054355621338,
+    "broker_ms": 15252.18391418457,
+    "worker_to_finish_ms": 8747.408866882324
+  },
+  {
+    "id": "4f5bea21d61f4c4e9939438e9c3f58ca",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108654.399834,
+    "postgres_finished": 1797108690.895191,
+    "published_ns": 1797108655584334639,
+    "worker_started": 1797108679.584565,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1184.5006942749023,
+    "broker_ms": 24000.230312347412,
+    "worker_to_finish_ms": 11310.626029968262
+  },
+  {
+    "id": "375bdb3973e248ec90a94310196a00c7",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108654.817379,
+    "postgres_finished": 1797108701.91504,
+    "published_ns": 1797108655637555398,
+    "worker_started": 1797108691.0204937,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 820.176362991333,
+    "broker_ms": 35382.938385009766,
+    "worker_to_finish_ms": 10894.546270370483
+  },
+  {
+    "id": "f55f08b69cd44322a69b821c67a69227",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108654.705305,
+    "postgres_finished": 1797108701.933642,
+    "published_ns": 1797108655627029383,
+    "worker_started": 1797108690.9628882,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 921.7243194580078,
+    "broker_ms": 35335.8588218689,
+    "worker_to_finish_ms": 10970.75366973877
+  },
+  {
+    "id": "b47566fe4a85444c90dad068911f5072",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108653.694192,
+    "postgres_finished": 1797108679.434186,
+    "published_ns": 1797108655481669895,
+    "worker_started": 1797108670.6525798,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1787.477970123291,
+    "broker_ms": 15170.909881591797,
+    "worker_to_finish_ms": 8781.606197357178
+  },
+  {
+    "id": "598b32d26d4046d09f73836ebf7f6bd4",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108654.635547,
+    "postgres_finished": 1797108701.975504,
+    "published_ns": 1797108655615233635,
+    "worker_started": 1797108690.9149122,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 979.6864986419678,
+    "broker_ms": 35299.678802490234,
+    "worker_to_finish_ms": 11060.591697692871
+  },
+  {
+    "id": "6549c1670a2141f9ba6ab51d9c3b1ef9",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108654.505309,
+    "postgres_finished": 1797108702.043934,
+    "published_ns": 1797108655600897968,
+    "worker_started": 1797108690.9141574,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1095.5889225006104,
+    "broker_ms": 35313.25936317444,
+    "worker_to_finish_ms": 11129.7767162323
+  },
+  {
+    "id": "165a54f89a964eea92061de98d8be2d9",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108655.002863,
+    "postgres_finished": 1797108712.494082,
+    "published_ns": 1797108655660527247,
+    "worker_started": 1797108701.9502103,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 657.6645374298096,
+    "broker_ms": 46289.68286514282,
+    "worker_to_finish_ms": 10543.871641159058
+  },
+  {
+    "id": "c1a4b8cce1054690b65c6035ead67ae6",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108655.205119,
+    "postgres_finished": 1797108712.553426,
+    "published_ns": 1797108655681880916,
+    "worker_started": 1797108702.0624135,
+    "publish_count": 1,
+    "events": {
+      "task-received": 2,
+      "task-started": 2,
+      "task-succeeded": 2
+    },
+    "dispatch_ms": 476.762056350708,
+    "broker_ms": 46380.53250312805,
+    "worker_to_finish_ms": 10491.012573242188
+  },
+  {
+    "id": "27f81d42ccc54877828bb684124db061",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108653.190216,
+    "postgres_finished": 1797108662.537634,
+    "published_ns": 1797108653418620364,
+    "worker_started": 1797108653.421131,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 228.40428352355957,
+    "broker_ms": 2.510547637939453,
+    "worker_to_finish_ms": 9116.5030002594
+  },
+  {
+    "id": "5c203ae02b0345d4b53b269027665b30",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108652.988352,
+    "postgres_finished": 1797108662.749749,
+    "published_ns": 1797108653400978476,
+    "worker_started": 1797108653.4039395,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 412.6262664794922,
+    "broker_ms": 2.9611587524414062,
+    "worker_to_finish_ms": 9345.80945968628
+  },
+  {
+    "id": "5ae1898895b24fdf930d556a14c93af6",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108653.589798,
+    "postgres_finished": 1797108670.632944,
+    "published_ns": 1797108655465772114,
+    "worker_started": 1797108662.781193,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1875.9739398956299,
+    "broker_ms": 7315.421104431152,
+    "worker_to_finish_ms": 7851.751089096069
+  },
+  {
+    "id": "7f8500fa28be4a5ea49b9be169b16e93",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108653.389013,
+    "postgres_finished": 1797108670.891713,
+    "published_ns": 1797108653432604694,
+    "worker_started": 1797108662.5847511,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 43.59173774719238,
+    "broker_ms": 9152.146339416504,
+    "worker_to_finish_ms": 8306.96177482605
+  },
+  {
+    "id": "49a270895d4b47758e743651a0ff0c66",
+    "block": 6,
+    "replicas": 2,
+    "warmup": false,
+    "postgres_created": 1797108653.893661,
+    "postgres_finished": 1797108679.431548,
+    "published_ns": 1797108655515485782,
+    "worker_started": 1797108670.9078035,
+    "publish_count": 1,
+    "events": {
+      "task-received": 1,
+      "task-started": 1,
+      "task-succeeded": 1
+    },
+    "dispatch_ms": 1621.8247413635254,
+    "broker_ms": 15392.317771911621,
+    "worker_to_finish_ms": 8523.744583129883
+  }
+]

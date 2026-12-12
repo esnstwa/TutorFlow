@@ -1,0 +1,9 @@
+tf-pz4-worker-2 Exited (0) 3 minutes ago
+tf-pz4-worker-1 Exited (0) 3 minutes ago
+tf-pz4-dispatch Exited (137) 3 minutes ago
+tf-pz4-events Exited (137) 3 minutes ago
+tf-pz4-runner Exited (0) 25 seconds ago
+tf-pz4-runner-unused-port Exited (0) 43 minutes ago
+tf-pz4-dind Exited (0) 25 seconds ago
+tf-pz4-redis Exited (0) 25 seconds ago
+tf-pz4-pg Exited (0) 25 seconds ago
