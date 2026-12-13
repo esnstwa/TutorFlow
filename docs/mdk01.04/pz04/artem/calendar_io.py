@@ -26,7 +26,7 @@ from app.services import lesson_dict
 ORIGINAL = Path("tests/test_schedule_calendar_sqlalchemy.py")
 ORIGINAL_BLOB = "e819b2de4593e3d3c9117873f3d1ac8630b5717e"
 LAB_DB = os.getenv("PZ04_LAB_DB", "pz04_lab")
-if LAB_DB not in {"pz04_lab", "pz04_lab_review"}:
+if LAB_DB not in {"pz04_lab", "pz04_lab_review", "pz04_lab_confirm"}:
     raise ValueError("Only dedicated PZ04 database names are allowed")
 LAB_URL = f"postgresql+psycopg://postgres@127.0.0.1:55484/{LAB_DB}"
 
@@ -115,6 +115,7 @@ def retained_data(out):
             lessons = db.execute(select(Lesson.teacher_id, Lesson.student_id, Lesson.id, Lesson.start_at)).all()
             reviews = db.execute(select(Homework.teacher_id, HomeworkRecipient.student_id,
                                         HomeworkRecipient.id, HomeworkRecipient.submitted_at)
+                                 .select_from(HomeworkRecipient)
                                  .join(Homework, Homework.id == HomeworkRecipient.homework_id)).all()
         def snapshot(rows, label):
             return [(label, t, s, i, stamp.astimezone(MOSCOW).isoformat()) for t,s,i,stamp in rows]

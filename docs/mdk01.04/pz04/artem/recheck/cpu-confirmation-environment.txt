@@ -1,0 +1,8 @@
+Docker Desktop engine offline
+2026-12-13T23:38:34.9313508+03:00
+
+LastBootUpTime      FreePhysicalMemory
+--------------      ------------------
+13.12.2026 23:34:39            6202236
+
+GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная)

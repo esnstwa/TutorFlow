@@ -19,10 +19,11 @@ from app.programming.models import Attempt, TestCase, TestSuite
 from app.programming.schemas import AttemptInput
 from app.programming.service import IN_PROGRESS, new_attempt
 
-REVIEW = LAB_DB == "pz04_lab_review"
-WORKER = "tf-pz4-review-worker" if REVIEW else "tf-pz4-worker"
+REVIEW = LAB_DB != "pz04_lab"
+BROKER_DB = 2 if LAB_DB == "pz04_lab_confirm" else int(REVIEW)
+WORKER = "tf-pz4-" + LAB_DB.removeprefix("pz04_lab_") + "-worker" if REVIEW else "tf-pz4-worker"
 BROKER_OPTIONS = (
-    "-e", f"PROGRAMMING_REDIS_URL=redis://redis:6379/{int(REVIEW)}",
+    "-e", f"PROGRAMMING_REDIS_URL=redis://redis:6379/{BROKER_DB}",
     "-e", f"DATABASE_URL=postgresql+psycopg://postgres@db/{LAB_DB}",
 )
 NETWORK = "tf-pz4-lab"

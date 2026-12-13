@@ -1,0 +1,379 @@
+{
+  "protocol": "f4b7a02d74333e2e8095a13a2bfe89a50db1f89e",
+  "source_sha256": "58a33aa097fc3ca1f02ef9a3915df9e3252f32929cf2b5161b5c047070b90484",
+  "result_sha256": "3da07e7ef144077921d25ef7f4d7609f5bf8b683970b520cb74b288014264623",
+  "input_size": 65536,
+  "python": "3.12.13",
+  "cpu_count": 12,
+  "rows": [
+    {
+      "block": 0,
+      "warmup": true,
+      "p": 0,
+      "wall_ns": 1638997000,
+      "build_ns": 10800,
+      "merge_ns": 2148900,
+      "processes": [
+        {
+          "pid": 3564,
+          "start_ns": 6285398785000,
+          "end_ns": 6287035608000,
+          "cpu_ns": 1515625000
+        }
+      ]
+    },
+    {
+      "block": 0,
+      "warmup": true,
+      "p": 2,
+      "wall_ns": 3545822100,
+      "build_ns": 14900,
+      "merge_ns": 34952000,
+      "processes": [
+        {
+          "pid": 22324,
+          "start_ns": 6289248002500,
+          "end_ns": 6289993818300,
+          "cpu_ns": 718750000
+        },
+        {
+          "pid": 15828,
+          "start_ns": 6289248156400,
+          "end_ns": 6289993038700,
+          "cpu_ns": 750000000
+        }
+      ],
+      "submit_ns": 86535400,
+      "compute_and_transfer_ns": 3215271900,
+      "shutdown_ns": 208112500
+    },
+    {
+      "block": 1,
+      "warmup": true,
+      "p": 2,
+      "wall_ns": 3329201400,
+      "build_ns": 12100,
+      "merge_ns": 37232500,
+      "processes": [
+        {
+          "pid": 22364,
+          "start_ns": 6292663812200,
+          "end_ns": 6293404039700,
+          "cpu_ns": 734375000
+        },
+        {
+          "pid": 19816,
+          "start_ns": 6292664456900,
+          "end_ns": 6293407068700,
+          "cpu_ns": 703125000
+        }
+      ],
+      "submit_ns": 39115100,
+      "compute_and_transfer_ns": 3047979300,
+      "shutdown_ns": 204079400
+    },
+    {
+      "block": 1,
+      "warmup": true,
+      "p": 0,
+      "wall_ns": 1849432600,
+      "build_ns": 10000,
+      "merge_ns": 40760400,
+      "processes": [
+        {
+          "pid": 3564,
+          "start_ns": 6294126453100,
+          "end_ns": 6295934378800,
+          "cpu_ns": 1687500000
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "warmup": true,
+      "p": 0,
+      "wall_ns": 1633239600,
+      "build_ns": 10900,
+      "merge_ns": 36240500,
+      "processes": [
+        {
+          "pid": 3564,
+          "start_ns": 6296023622800,
+          "end_ns": 6297619751000,
+          "cpu_ns": 1531250000
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "warmup": true,
+      "p": 2,
+      "wall_ns": 3475233500,
+      "build_ns": 11200,
+      "merge_ns": 32470300,
+      "processes": [
+        {
+          "pid": 8124,
+          "start_ns": 6299804532600,
+          "end_ns": 6300539093400,
+          "cpu_ns": 687500000
+        },
+        {
+          "pid": 20080,
+          "start_ns": 6299804728000,
+          "end_ns": 6300548782200,
+          "cpu_ns": 703125000
+        }
+      ],
+      "submit_ns": 41169700,
+      "compute_and_transfer_ns": 3195952000,
+      "shutdown_ns": 204645400
+    },
+    {
+      "block": 3,
+      "warmup": true,
+      "p": 2,
+      "wall_ns": 3625885800,
+      "build_ns": 11700,
+      "merge_ns": 38384600,
+      "processes": [
+        {
+          "pid": 10836,
+          "start_ns": 6303467179000,
+          "end_ns": 6304231745400,
+          "cpu_ns": 750000000
+        },
+        {
+          "pid": 11748,
+          "start_ns": 6303467347900,
+          "end_ns": 6304226384000,
+          "cpu_ns": 750000000
+        }
+      ],
+      "submit_ns": 46106800,
+      "compute_and_transfer_ns": 3320168600,
+      "shutdown_ns": 220458900
+    },
+    {
+      "block": 3,
+      "warmup": true,
+      "p": 0,
+      "wall_ns": 1854914200,
+      "build_ns": 11100,
+      "merge_ns": 46002300,
+      "processes": [
+        {
+          "pid": 3564,
+          "start_ns": 6304969057100,
+          "end_ns": 6306777044000,
+          "cpu_ns": 1718750000
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "warmup": false,
+      "p": 0,
+      "wall_ns": 1601164200,
+      "build_ns": 9900,
+      "merge_ns": 32751600,
+      "processes": [
+        {
+          "pid": 3564,
+          "start_ns": 6306875738500,
+          "end_ns": 6308442866700,
+          "cpu_ns": 1531250000
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "warmup": false,
+      "p": 2,
+      "wall_ns": 3611984900,
+      "build_ns": 12000,
+      "merge_ns": 29856200,
+      "processes": [
+        {
+          "pid": 19520,
+          "start_ns": 6310746736400,
+          "end_ns": 6311500068400,
+          "cpu_ns": 734375000
+        },
+        {
+          "pid": 19948,
+          "start_ns": 6310746783400,
+          "end_ns": 6311493606800,
+          "cpu_ns": 750000000
+        }
+      ],
+      "submit_ns": 32725900,
+      "compute_and_transfer_ns": 3344510800,
+      "shutdown_ns": 203953100
+    },
+    {
+      "block": 5,
+      "warmup": false,
+      "p": 2,
+      "wall_ns": 3378004000,
+      "build_ns": 11700,
+      "merge_ns": 39785500,
+      "processes": [
+        {
+          "pid": 2696,
+          "start_ns": 6314179253500,
+          "end_ns": 6314930125400,
+          "cpu_ns": 703125000
+        },
+        {
+          "pid": 16672,
+          "start_ns": 6314179379100,
+          "end_ns": 6314939761300,
+          "cpu_ns": 718750000
+        }
+      ],
+      "submit_ns": 41169600,
+      "compute_and_transfer_ns": 3089053600,
+      "shutdown_ns": 207257800
+    },
+    {
+      "block": 5,
+      "warmup": false,
+      "p": 0,
+      "wall_ns": 1804548700,
+      "build_ns": 11200,
+      "merge_ns": 41475700,
+      "processes": [
+        {
+          "pid": 3564,
+          "start_ns": 6315665838000,
+          "end_ns": 6317428195000,
+          "cpu_ns": 1671875000
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "warmup": false,
+      "p": 0,
+      "wall_ns": 1609215300,
+      "build_ns": 64700,
+      "merge_ns": 34166000,
+      "processes": [
+        {
+          "pid": 3564,
+          "start_ns": 6317524901900,
+          "end_ns": 6319098995800,
+          "cpu_ns": 1484375000
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "warmup": false,
+      "p": 2,
+      "wall_ns": 3423698300,
+      "build_ns": 12500,
+      "merge_ns": 29450000,
+      "processes": [
+        {
+          "pid": 24284,
+          "start_ns": 6321143652600,
+          "end_ns": 6321913019000,
+          "cpu_ns": 703125000
+        },
+        {
+          "pid": 6656,
+          "start_ns": 6321143803100,
+          "end_ns": 6321940970800,
+          "cpu_ns": 750000000
+        }
+      ],
+      "submit_ns": 40847300,
+      "compute_and_transfer_ns": 3138047800,
+      "shutdown_ns": 214417300
+    },
+    {
+      "block": 7,
+      "warmup": false,
+      "p": 2,
+      "wall_ns": 4240668200,
+      "build_ns": 12300,
+      "merge_ns": 39474600,
+      "processes": [
+        {
+          "pid": 15232,
+          "start_ns": 6325401081900,
+          "end_ns": 6326295797500,
+          "cpu_ns": 812500000
+        },
+        {
+          "pid": 11940,
+          "start_ns": 6325401248800,
+          "end_ns": 6326280068800,
+          "cpu_ns": 859375000
+        }
+      ],
+      "submit_ns": 39126000,
+      "compute_and_transfer_ns": 3950305800,
+      "shutdown_ns": 210872800
+    },
+    {
+      "block": 7,
+      "warmup": false,
+      "p": 0,
+      "wall_ns": 1892208700,
+      "build_ns": 15900,
+      "merge_ns": 33180900,
+      "processes": [
+        {
+          "pid": 3564,
+          "start_ns": 6327013246800,
+          "end_ns": 6328871535900,
+          "cpu_ns": 1765625000
+        }
+      ]
+    },
+    {
+      "block": 8,
+      "warmup": false,
+      "p": 0,
+      "wall_ns": 1520737300,
+      "build_ns": 23100,
+      "merge_ns": 34746000,
+      "processes": [
+        {
+          "pid": 3564,
+          "start_ns": 6328953103200,
+          "end_ns": 6330437940100,
+          "cpu_ns": 1437500000
+        }
+      ]
+    },
+    {
+      "block": 8,
+      "warmup": false,
+      "p": 2,
+      "wall_ns": 3341631800,
+      "build_ns": 10500,
+      "merge_ns": 27195000,
+      "processes": [
+        {
+          "pid": 14040,
+          "start_ns": 6332513515300,
+          "end_ns": 6333246855300,
+          "cpu_ns": 718750000
+        },
+        {
+          "pid": 19952,
+          "start_ns": 6332513648300,
+          "end_ns": 6333249287400,
+          "cpu_ns": 718750000
+        }
+      ],
+      "submit_ns": 32659000,
+      "compute_and_transfer_ns": 3077945800,
+      "shutdown_ns": 202902700
+    }
+  ]
+}

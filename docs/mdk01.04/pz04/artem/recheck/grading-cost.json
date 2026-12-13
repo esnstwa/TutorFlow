@@ -1,0 +1,204 @@
+{
+  "protocol": "f4b7a02d74333e2e8095a13a2bfe89a50db1f89e",
+  "source_sha256": "dc9910ce6d1f781a43c1b83921342629da844da40629be7a8dab686b8d21e5a9",
+  "rows": [
+    {
+      "mode": "lock",
+      "index": 0,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 11828500
+    },
+    {
+      "mode": "merge",
+      "index": 0,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 7883000
+    },
+    {
+      "mode": "merge",
+      "index": 1,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 8020900
+    },
+    {
+      "mode": "lock",
+      "index": 1,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 11241000
+    },
+    {
+      "mode": "lock",
+      "index": 2,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 11158700
+    },
+    {
+      "mode": "merge",
+      "index": 2,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 7648800
+    },
+    {
+      "mode": "merge",
+      "index": 3,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 7548700
+    },
+    {
+      "mode": "lock",
+      "index": 3,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 10848900
+    },
+    {
+      "mode": "lock",
+      "index": 4,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 10762100
+    },
+    {
+      "mode": "merge",
+      "index": 4,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 8076100
+    },
+    {
+      "mode": "merge",
+      "index": 5,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 7486000
+    },
+    {
+      "mode": "lock",
+      "index": 5,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 11303500
+    },
+    {
+      "mode": "lock",
+      "index": 6,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 10492300
+    },
+    {
+      "mode": "merge",
+      "index": 6,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 8367900
+    },
+    {
+      "mode": "merge",
+      "index": 7,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 7917000
+    },
+    {
+      "mode": "lock",
+      "index": 7,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 10284800
+    },
+    {
+      "mode": "lock",
+      "index": 8,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 11086400
+    },
+    {
+      "mode": "merge",
+      "index": 8,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 7540100
+    },
+    {
+      "mode": "merge",
+      "index": 9,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 7146200
+    },
+    {
+      "mode": "lock",
+      "index": 9,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 10451800
+    },
+    {
+      "mode": "lock",
+      "index": 10,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 10503800
+    },
+    {
+      "mode": "merge",
+      "index": 10,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 9495600
+    }
+  ]
+}

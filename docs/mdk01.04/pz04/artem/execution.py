@@ -13,7 +13,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 from threading import Barrier, Lock
-from time import perf_counter_ns, process_time_ns, sleep
+from time import perf_counter_ns, process_time_ns, sleep, time_ns
 
 from app.programming.grading import RunResult, grade
 from app.programming.models import TestCase
@@ -163,7 +163,7 @@ def cpu_series(out, module, replay=None, modes=MODES, review=False, minimum_drop
         result = merge([part for part, _ in rows], module)
         end = perf_counter_ns()
         assert result == reference
-        series.append(dict(block=block, warmup=warming, p=p, wall_ns=end-t, build_ns=ready-t,
+        series.append(dict(block=block, warmup=warming, p=p, wall_ns=end-t, sampled_at_ns=time_ns(), build_ns=ready-t,
                            merge_ns=end-received, processes=[details for _, details in rows], **stages))
         write(out / f"{module}-cpu.json", {"protocol": PROTOCOL, "source_sha256": checksum,
               "result_sha256": expected_hash, "input_size": size, "python": platform.python_version(),

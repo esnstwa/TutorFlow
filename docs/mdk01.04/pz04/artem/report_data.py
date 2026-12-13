@@ -35,11 +35,12 @@ def summarize(out):
         data = read(out, f"{module}-cpu")
         assert data["protocol"] == PROTOCOL
         rows = [r for r in data["rows"] if not r["warmup"]]
-        if len(rows) != 30:
+        modes = sorted({row["p"] for row in rows})
+        if not modes or len(rows) != 5 * len(modes):
             continue
         base = median(r["wall_ns"] for r in rows if not r["p"])
         table = []
-        for p in (0, 1, 2, 4, 8, 12):
+        for p in modes:
             group = [r for r in rows if r["p"] == p]
             assert len(group) == 5
             w = spread([r["wall_ns"]/1e6 for r in group])
@@ -157,12 +158,14 @@ RANGE = [("min", "Мин., мс"), ("median", "Медиана, мс"), ("max", "
          ("relative_span", "Размах / медиана")]
 
 
-def figures(out, stats):
+def figures(out, stats, raw_folder=None):
+    if raw_folder is None:
+        raw_folder = out
     pages = out / "views"
     pages.mkdir(exist_ok=True)
     views = {}
     if "calendar-cpu" in stats:
-        raw = read(out, "calendar-cpu")
+        raw = read(raw_folder, "calendar-cpu")
         source = "\n".join(inspect.getsource(getattr(execution, n)).strip() for n in
                            ("ranges", "sequential", "parallel", "merge"))
         views[1] = ("Рисунок 1 · Разбиение и слияние",
@@ -179,7 +182,7 @@ def figures(out, stats):
                     "на операцию, последовательный режим обозначен k = 1. Проекции совпали."),
                     table(stats["calendar-io"], [("executors","k"), *RANGE, ("q","Чтений/с"), ("runs","Серий")]))
     if "calendar-race" in stats:
-        raw = read(out, "calendar-race")
+        raw = read(raw_folder, "calendar-race")
         ex = next((r for r in raw["rows"] if not r["equivalent"]), None)
         views[4] = ("Рисунок 4 · Воспроизведение гонки",
                     ("Инвариант — совпадают агрегаты по дню и виду и кратность каждого ID. "

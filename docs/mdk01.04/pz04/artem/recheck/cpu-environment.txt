@@ -1,0 +1,7 @@
+2026-12-13T22:02:53.4386983+03:00
+9f82081c5a14fdd6e5cafa2f03d5badf295cf510
+GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная)
+
+Name                                 NumberOfCores NumberOfLogicalProcessors LoadPercentage
+----                                 ------------- ------------------------- --------------
+12th Gen Intel(R) Core(TM) i5-12450H             8                        12              1

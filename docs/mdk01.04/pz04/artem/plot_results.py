@@ -54,6 +54,11 @@ def main(out):
             x = [row["executors"] for row in rows]
             errorbars(axis, rows, x, "q", title)
             axis.set_xticks(x)
+        else:
+            axis.text(.5, .5, "Только прогрев\nНет зачётных серий",
+                      transform=axis.transAxes, ha="center", va="center")
+            axis.set_xticks([])
+            axis.set_yticks([])
         axis.set(title=title, xlabel="Исполнители", ylabel="Успешные работы / с")
         axis.grid(alpha=.22)
     fig.savefig(folder/"io-throughput.png", dpi=180)
