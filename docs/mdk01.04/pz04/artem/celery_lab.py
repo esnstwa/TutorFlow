@@ -7,7 +7,7 @@ from math import ceil
 from pathlib import Path
 from time import perf_counter_ns, sleep, time_ns
 
-from calendar_io import LAB_URL
+from calendar_io import LAB_DB, LAB_URL
 from execution import PROTOCOL, freeze, write
 from runner_io import examples
 from sqlalchemy import create_engine, select, text
@@ -19,9 +19,11 @@ from app.programming.models import Attempt, TestCase, TestSuite
 from app.programming.schemas import AttemptInput
 from app.programming.service import IN_PROGRESS, new_attempt
 
+REVIEW = LAB_DB == "pz04_lab_review"
+WORKER = "tf-pz4-review-worker" if REVIEW else "tf-pz4-worker"
 BROKER_OPTIONS = (
-    "-e", "PROGRAMMING_REDIS_URL=redis://redis:6379/0",
-    "-e", "DATABASE_URL=postgresql+psycopg://postgres@db/pz04_lab",
+    "-e", f"PROGRAMMING_REDIS_URL=redis://redis:6379/{int(REVIEW)}",
+    "-e", f"DATABASE_URL=postgresql+psycopg://postgres@db/{LAB_DB}",
 )
 NETWORK = "tf-pz4-lab"
 IMAGE = "tf-pz4-app:local"
@@ -33,7 +35,7 @@ def docker(*args):
 
 
 def ensure_worker(number):
-    name = f"tf-pz4-worker-{number}"
+    name = f"{WORKER}-{number}"
     state = subprocess.run(["docker", "inspect", "-f", "{{.State.Status}}", name],
                            capture_output=True, text=True, check=False)
     if state.returncode:
@@ -56,7 +58,7 @@ def ensure_worker(number):
 
 def seed(factory, cases):
     with factory.begin() as db:
-        assert db.scalar(text("select current_database()")) == "pz04_lab"
+        assert db.scalar(text("select current_database()")) == LAB_DB
         assert not db.scalar(select(User.id).where(User.email == "pz4-study-teacher@example.test"))
         teacher = User(email="pz4-study-teacher@example.test", first_name="Учитель",
                        role="teacher", password_hash="fixture")
@@ -231,34 +233,43 @@ def candidate(out):
                       "arrival_interval_ms": 100, "replicas": ORDER})
     data = [AttemptInput(version=1, mode="full", source=solutions[i%2]) for i in range(24)]
     rows = []
-    for block, pair in enumerate(ORDER):
-        for replicas in pair:
-            ensure_worker(1)
-            if replicas == 2:
-                ensure_worker(2)
-            else:
-                status = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", "tf-pz4-worker-2"],
-                                        capture_output=True, text=True, check=False)
-                if status.stdout.strip() == "true":
-                    docker("stop", "tf-pz4-worker-2")
-            if block == 0:
-                resources = {}
-                for number in range(1, replicas + 1):
-                    name = f"tf-pz4-worker-{number}"
-                    resources[name] = docker("exec", name, "sh", "-c",
-                        "grep Cpus_allowed_list /proc/self/status; cat /sys/fs/cgroup/cpu.max; "
-                        "cat /sys/fs/cgroup/memory.max; celery --version")
-                write(out / f"worker-{replicas}-resources.json", resources)
-            before = clocks(factory)
-            row = run_batch(factory, recipients, data, expected)
-            rows.append(dict(block=block, warmup=block<2, replicas=replicas,
-                             clock_before=before, clock_after=clocks(factory), **row))
-            write(out / "celery.json", {"protocol": PROTOCOL, "source_sha256": checksum, "rows": rows})
-            print("celery", block, replicas, round(row["wall_ns"]/1e9, 3), row["correct"], row["p95_s"],
-                  flush=True)
-            if not row["complete"]:
-                raise RuntimeError("Series did not drain before the deadline")
-    duplicate_delivery(factory, out, rows[-1])
+    if REVIEW:
+        from warmup import observe, review_blocks
+
+        schedule = observe(review_blocks((1, 2), infrastructure=True))
+    else:
+        schedule = ((block, replicas, block < 2, None)
+                    for block, pair in enumerate(ORDER) for replicas in pair)
+    for block, replicas, warming, record in schedule:
+        ensure_worker(1)
+        if replicas == 2:
+            ensure_worker(2)
+        else:
+            status = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", f"{WORKER}-2"],
+                                    capture_output=True, text=True, check=False)
+            if status.stdout.strip() == "true":
+                docker("stop", f"{WORKER}-2")
+        if block == 0:
+            resources = {}
+            for number in range(1, replicas + 1):
+                name = f"{WORKER}-{number}"
+                resources[name] = docker("exec", name, "sh", "-c",
+                    "grep Cpus_allowed_list /proc/self/status; cat /sys/fs/cgroup/cpu.max; "
+                    "cat /sys/fs/cgroup/memory.max; celery --version")
+            write(out / f"worker-{replicas}-resources.json", resources)
+        before = clocks(factory)
+        row = run_batch(factory, recipients, data, expected)
+        rows.append(dict(block=block, warmup=warming, replicas=replicas,
+                         clock_before=before, clock_after=clocks(factory), **row))
+        write(out / "celery.json", {"protocol": PROTOCOL, "source_sha256": checksum, "infrastructure_warmup": REVIEW, "rows": rows})
+        print("celery", block, replicas, round(row["wall_ns"]/1e9, 3), row["correct"], row["p95_s"],
+              flush=True)
+        if not row["complete"]:
+            raise RuntimeError("Series did not drain before the deadline")
+        if record:
+            record(row["wall_ns"])
+    if not REVIEW:
+        duplicate_delivery(factory, out, rows[-1])
     engine.dispose()
 
 

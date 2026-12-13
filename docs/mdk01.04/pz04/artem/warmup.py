@@ -15,7 +15,15 @@ def warmed(values, minimum_drop=0.0):
                      and (recent[0] - recent[2]) / recent[0] >= minimum_drop))
 
 
-def review_blocks(modes, *, admission=None, ordered=None, minimum_drop=0.0):
+def warmed_io(values):
+    recent = values[-6:]
+    if len(recent) < 6:
+        return False
+    center = sorted(recent)[1:-1]
+    return (max(center) - min(center)) / median(recent) <= .25 and median(recent[3:]) >= .95 * median(recent[:3])
+
+
+def review_blocks(modes, *, admission=None, ordered=None, minimum_drop=0.0, infrastructure=False):
     """Send each mode's wall or unchanged latency statistic back to the generator."""
     history = defaultdict(list)
     warmup = True
@@ -31,9 +39,10 @@ def review_blocks(modes, *, admission=None, ordered=None, minimum_drop=0.0):
                 history[mode].append(value)
         block += 1
         if warmup:
-            if all(warmed(history[mode], minimum_drop) for mode in modes):
+            if all(warmed_io(history[mode]) if infrastructure else
+                   warmed(history[mode], minimum_drop) for mode in modes):
                 warmup = False
-            elif block == MAX_WARMUP:
+            elif block == (16 if infrastructure else MAX_WARMUP):
                 raise RuntimeError("Warmup criterion not reached; diagnostic series retained")
         else:
             measurements += 1

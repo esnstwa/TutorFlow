@@ -1,11 +1,14 @@
 """R3 and R5–R6: one frozen calendar input and a single loader change."""
 import argparse
 import hashlib
+import json
+import os
 import runpy
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from statistics import median
 from threading import local
 from time import perf_counter_ns, thread_time_ns
 
@@ -22,7 +25,10 @@ from app.services import lesson_dict
 
 ORIGINAL = Path("tests/test_schedule_calendar_sqlalchemy.py")
 ORIGINAL_BLOB = "e819b2de4593e3d3c9117873f3d1ac8630b5717e"
-LAB_URL = "postgresql+psycopg://postgres@127.0.0.1:55484/pz04_lab"
+LAB_DB = os.getenv("PZ04_LAB_DB", "pz04_lab")
+if LAB_DB not in {"pz04_lab", "pz04_lab_review"}:
+    raise ValueError("Only dedicated PZ04 database names are allowed")
+LAB_URL = f"postgresql+psycopg://postgres@127.0.0.1:55484/{LAB_DB}"
 
 
 def projection(session, teacher, dates, source):
@@ -56,7 +62,7 @@ def scaled_data(out):
     start = datetime(2027, 1, 1, tzinfo=MOSCOW)
     teachers, snapshot = [], []
     with factory.begin() as session:
-        assert session.scalar(text("select current_database()")) == "pz04_lab"
+        assert session.scalar(text("select current_database()")) == LAB_DB
         assert not session.scalar(select(User.id).where(User.email.like("pz4-cal-%")).limit(1)), (
             "Recreate the disposable database before repeating the scaled series"
         )
@@ -97,7 +103,29 @@ def scaled_data(out):
         engine.dispose()
 
 
-def samples(engine, factory, schedule, dates, out, ab_matrices, label):
+@contextmanager
+def retained_data(out):
+    evidence = json.loads((out / "scaled-input.json").read_text(encoding="utf-8"))
+    teachers = evidence["schedule"][:8]
+    engine = create_engine(LAB_URL, pool_size=8, max_overflow=0)
+    factory = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
+    try:
+        with factory() as db:
+            assert db.scalar(text("select current_database()")) == LAB_DB
+            lessons = db.execute(select(Lesson.teacher_id, Lesson.student_id, Lesson.id, Lesson.start_at)).all()
+            reviews = db.execute(select(Homework.teacher_id, HomeworkRecipient.student_id,
+                                        HomeworkRecipient.id, HomeworkRecipient.submitted_at)
+                                 .join(Homework, Homework.id == HomeworkRecipient.homework_id)).all()
+        def snapshot(rows, label):
+            return [(label, t, s, i, stamp.astimezone(MOSCOW).isoformat()) for t,s,i,stamp in rows]
+        assert sorted(snapshot(lessons,"lesson") + snapshot(reviews,"review")) == sorted(
+            tuple(item) for item in evidence["snapshot"])
+        yield engine, factory, teachers * 4, (date(2027, 1, 1), date(2027, 1, 7))
+    finally:
+        engine.dispose()
+
+
+def samples(engine, factory, schedule, dates, out, ab_matrices, label, review=False, infrastructure=False):
     state = local()
 
     @event.listens_for(engine, "before_cursor_execute")
@@ -131,7 +159,14 @@ def samples(engine, factory, schedule, dates, out, ab_matrices, label):
 
     for name, sequence in ab_matrices.items():
         rows = []
-        for block, mode in sequence:
+        if review:
+            from warmup import observe, review_blocks
+
+            modes = ("A", "B") if label == "original" else (1, 2, 4, 8)
+            series = observe(review_blocks(modes, infrastructure=infrastructure))
+        else:
+            series = ((block, mode, block < 2, None) for block, mode in sequence)
+        for block, mode, warming, record in series:
             source = JoinedCalendarSource if mode == "B" else SQLAlchemyCalendarEventSource
             began = perf_counter_ns()
             if isinstance(mode, int) and mode > 1:
@@ -140,26 +175,38 @@ def samples(engine, factory, schedule, dates, out, ab_matrices, label):
                 result = serial(source)
             elapsed = perf_counter_ns()-began
             assert expected == [part for part, _ in result]
-            rows.append({"block": block, "mode": mode, "warmup": block<2, "wall_ns": elapsed,
+            rows.append({"block": block, "mode": mode, "warmup": warming, "wall_ns": elapsed,
                              "calls": [details for _, details in result], "equivalent": True})
             checksum = (out / f"{label}-input.sha256").read_text(encoding="ascii").split()[0]
             write(out / f"{name}.json", {"protocol": PROTOCOL, "source_sha256": checksum,
-                  "database": engine.dialect.name, "cache": "warm", "rows": rows})
-            print(name, block, mode, round(elapsed/1e6, 2), flush=True)
+                  "database": engine.dialect.name, "cache": "warm", "infrastructure_warmup": infrastructure, "rows": rows})
+            print(name, block, mode, round(elapsed/1e6, 2), "warmup" if warming else "sample", flush=True)
+            if record:
+                record(median(call["end_ns"] - call["start_ns"] for _, call in result)
+                       if label == "original" else elapsed)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
     parser.add_argument("--scope", choices=("original", "scaled", "both"), default="both")
+    parser.add_argument("--review-warmup", action="store_true")
+    parser.add_argument("--retained-snapshot", action="store_true")
     args = parser.parse_args()
     ab = [(block, mode) for block, order in enumerate(("AB", "BA", "AB", "BA", "AB", "BA", "AB"))
           for mode in order]
     if args.scope != "scaled":
         with original_data(args.out) as env:
-            samples(*env, args.out, {"calendar-ab-pz02": ab}, "original")
+            samples(*env, args.out, {"calendar-ab-pz02": ab}, "original", args.review_warmup)
+    if args.retained_snapshot:
+        with retained_data(args.out) as env:
+            samples(*env, args.out, {"calendar-io": ()}, "scaled", True, True)
+        return
     if args.scope != "original":
         with scaled_data(args.out) as env:
+            if args.review_warmup:
+                samples(*env, args.out, {"calendar-io": ()}, "scaled", True)
+                return
             samples(*env, args.out, {"calendar-io": blocks((1, 2, 4, 8)),
                                     "calendar-ab-postgres": ab}, "scaled")
 
