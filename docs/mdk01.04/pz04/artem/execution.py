@@ -131,7 +131,7 @@ def merge(parts, module):
     return [row for part in parts for row in part]
 
 
-def cpu_series(out, module, replay=None, modes=MODES, review=False):
+def cpu_series(out, module, replay=None, modes=MODES, review=False, minimum_drop=0.0):
     if module == "calendar":
         data = calendar_inputs()
         identity = [{"type": type(row).__name__, "id": index, "stamp": (row.start_at if
@@ -151,7 +151,7 @@ def cpu_series(out, module, replay=None, modes=MODES, review=False):
     if review:
         from warmup import observe, review_blocks
 
-        schedule = observe(review_blocks(modes))
+        schedule = observe(review_blocks(modes, minimum_drop=minimum_drop))
     else:
         schedule = ((block, p, block < 2, None) for block, p in blocks(modes))
     for block, p, warming, record in schedule:
@@ -167,7 +167,7 @@ def cpu_series(out, module, replay=None, modes=MODES, review=False):
                            merge_ns=end-received, processes=[details for _, details in rows], **stages))
         write(out / f"{module}-cpu.json", {"protocol": PROTOCOL, "source_sha256": checksum,
               "result_sha256": expected_hash, "input_size": size, "python": platform.python_version(),
-              "cpu_count": os.cpu_count(), "rows": series})
+              "cpu_count": os.cpu_count(), "minimum_warmup_drop": minimum_drop, "rows": series})
         print(module, "CPU", block, p, round((end-t)/1e6, 2), "warmup" if warming else "sample", flush=True)
         if record:
             record(end-t)
@@ -260,10 +260,12 @@ def main():
     parser.add_argument("--replay", type=Path)
     parser.add_argument("--processes", type=int, nargs="+", default=MODES)
     parser.add_argument("--review-warmup", action="store_true")
+    parser.add_argument("--minimum-warmup-drop", type=float, choices=(0.0, 0.05), default=0.0)
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
     if args.series == "cpu":
-        cpu_series(args.out, args.module, args.replay, tuple(args.processes), args.review_warmup)
+        cpu_series(args.out, args.module, args.replay, tuple(args.processes), args.review_warmup,
+                   args.minimum_warmup_drop)
     else:
         race_series(args.out, args.module)
 
