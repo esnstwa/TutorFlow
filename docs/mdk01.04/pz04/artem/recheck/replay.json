@@ -1,0 +1,88 @@
+{
+  "variants": [
+    [
+      "a, b = map(int, input().split())\nprint(a + b)\n",
+      [
+        {
+          "status": "accepted",
+          "stdout": "5\n",
+          "invalid_utf8": false,
+          "stdout_bytes": 2,
+          "elapsed_ms": 665,
+          "exit_code": 0,
+          "image_id": "sha256:0aa6cce8c505dd979ea6b7c5a1379b28dcbd348417f782555b0efac9bd38ca9f"
+        },
+        {
+          "status": "accepted",
+          "stdout": "-2\n",
+          "invalid_utf8": false,
+          "stdout_bytes": 3,
+          "elapsed_ms": 690,
+          "exit_code": 0,
+          "image_id": "sha256:0aa6cce8c505dd979ea6b7c5a1379b28dcbd348417f782555b0efac9bd38ca9f"
+        },
+        {
+          "status": "accepted",
+          "stdout": "42\n",
+          "invalid_utf8": false,
+          "stdout_bytes": 3,
+          "elapsed_ms": 665,
+          "exit_code": 0,
+          "image_id": "sha256:0aa6cce8c505dd979ea6b7c5a1379b28dcbd348417f782555b0efac9bd38ca9f"
+        }
+      ]
+    ],
+    [
+      "a, b = map(int, input().split())\nprint(abs(a + b))\n",
+      [
+        {
+          "status": "accepted",
+          "stdout": "5\n",
+          "invalid_utf8": false,
+          "stdout_bytes": 2,
+          "elapsed_ms": 618,
+          "exit_code": 0,
+          "image_id": "sha256:0aa6cce8c505dd979ea6b7c5a1379b28dcbd348417f782555b0efac9bd38ca9f"
+        },
+        {
+          "status": "accepted",
+          "stdout": "2\n",
+          "invalid_utf8": false,
+          "stdout_bytes": 2,
+          "elapsed_ms": 570,
+          "exit_code": 0,
+          "image_id": "sha256:0aa6cce8c505dd979ea6b7c5a1379b28dcbd348417f782555b0efac9bd38ca9f"
+        },
+        {
+          "status": "accepted",
+          "stdout": "42\n",
+          "invalid_utf8": false,
+          "stdout_bytes": 3,
+          "elapsed_ms": 795,
+          "exit_code": 0,
+          "image_id": "sha256:0aa6cce8c505dd979ea6b7c5a1379b28dcbd348417f782555b0efac9bd38ca9f"
+        }
+      ]
+    ]
+  ],
+  "cases": [
+    {
+      "number": 1,
+      "public": true,
+      "stdin": "2 3\n",
+      "expected": "5\n"
+    },
+    {
+      "number": 2,
+      "public": false,
+      "stdin": "-7 5\n",
+      "expected": "-2\n"
+    },
+    {
+      "number": 3,
+      "public": false,
+      "stdin": "12 30\n",
+      "expected": "42\n"
+    }
+  ]
+}

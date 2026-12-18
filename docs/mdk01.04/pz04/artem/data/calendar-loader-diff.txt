@@ -1,0 +1,11 @@
+--- A
++++ B
+@@ -6,7 +6,7 @@
+         date_to: date | None = None,
+     ) -> Sequence[CalendarLesson]:
+         statement = select(Lesson).options(
+-            selectinload(Lesson.student).selectinload(Student.user),
++            joinedload(Lesson.student).joinedload(Student.user),
+             selectinload(Lesson.materials),
+             selectinload(Lesson.homeworks).selectinload(Homework.attachments),
+             selectinload(Lesson.homeworks)

@@ -1,0 +1,20 @@
+2026-12-12T23:12:24.3014535+03:00
+f4b7a02d74333e2e8095a13a2bfe89a50db1f89e
+Python 3.12.13
+
+BuildNumber            : 26200
+TotalVisibleMemorySize : 16494840
+FreePhysicalMemory     : 720548
+
+
+LoadPercentage : 30
+
+GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная)
+12 8185982976
+Cpus_allowed_list:	0-11
+max 100000
+max
+runsc version release-20261207.0
+spec: 1.2.1
+postgres (PostgreSQL) 16.16 (Debian 16.16-1.pgdg13+1)
+Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=97c9b7ac751c8f00
