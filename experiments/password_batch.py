@@ -75,8 +75,10 @@ def require_memory(workers: int) -> None:
 
 def partition(cases: tuple[Case, ...], workers: int) -> tuple[tuple[IndexedCase, ...], ...]:
     """Balanced contiguous blocks, carrying the original position of each pair."""
-    if type(workers) is not int or not 1 <= workers <= len(cases):
-        raise ValueError("workers must be an integer between 1 and the number of cases")
+    # ProcessPoolExecutor's Windows limit applies to CLI preflight too.
+    maximum = min(len(cases), 61) if sys.platform == "win32" else len(cases)
+    if type(workers) is not int or not 1 <= workers <= maximum:
+        raise ValueError(f"workers must be an integer in 1..{maximum} on {sys.platform}")
     quotient, remainder = divmod(len(cases), workers)
     blocks = []
     offset = 0

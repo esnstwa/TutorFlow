@@ -1,4 +1,5 @@
 import multiprocessing
+from unittest.mock import Mock
 
 from argon2 import PasswordHasher, extract_parameters
 from argon2.low_level import Type
@@ -28,6 +29,62 @@ def test_partition_is_complete_balanced_and_ordered(workers):
 def test_invalid_worker_count(workers):
     with pytest.raises(ValueError):
         batch.partition(batch.CASES, workers)
+
+
+@pytest.mark.parametrize("workers", [12, 61])
+def test_windows_preflight_accepts_supported_count_without_starting_work(monkeypatch, workers):
+    monkeypatch.setattr(batch.sys, "platform", "win32")
+    memory = Mock(return_value=batch.required_memory(workers))
+    monkeypatch.setattr(batch, "available_memory", memory)
+    forbidden = Mock(side_effect=AssertionError("Preflight started computation or a pool"))
+    for name in ("ProcessPoolExecutor", "sequential", "parallel"):
+        monkeypatch.setattr(batch, name, forbidden)
+    monkeypatch.setattr(batch.sys, "argv", ["password_batch", "--workers", str(workers), "--preflight-only"])
+    assert batch.main() == 0
+    memory.assert_called_once_with()
+    forbidden.assert_not_called()
+
+
+@pytest.mark.parametrize("workers", [62, 72])
+@pytest.mark.parametrize("entry", ["partition", "parallel", "cli", "preflight"])
+def test_windows_limit_refuses_before_memory_or_pool(monkeypatch, capsys, workers, entry):
+    monkeypatch.setattr(batch.sys, "platform", "win32")
+    memory = Mock(return_value=batch.required_memory(72))
+    monkeypatch.setattr(batch, "available_memory", memory)
+    forbidden = Mock(side_effect=AssertionError("Invalid count reached computation or a pool"))
+    monkeypatch.setattr(batch, "ProcessPoolExecutor", forbidden)
+    monkeypatch.setattr(batch, "sequential", forbidden)
+    if entry in ("partition", "parallel"):
+        with pytest.raises(ValueError, match=r"1\.\.61.*win32"):
+            if entry == "partition":
+                batch.partition(batch.CASES, workers)
+            else:
+                batch.parallel(workers=workers)
+    else:
+        args = ["password_batch", "--workers", str(workers)]
+        if entry == "preflight":
+            args.append("--preflight-only")
+        monkeypatch.setattr(batch.sys, "argv", args)
+        with pytest.raises(SystemExit) as error:
+            batch.main()
+        assert error.value.code == 1
+        assert "1..61" in capsys.readouterr().err
+    memory.assert_not_called()
+    forbidden.assert_not_called()
+
+
+@pytest.mark.parametrize("workers", [62, 72])
+def test_linux_preflight_does_not_apply_windows_limit(monkeypatch, workers):
+    monkeypatch.setattr(batch.sys, "platform", "linux")
+    memory = Mock(return_value=batch.required_memory(workers))
+    monkeypatch.setattr(batch, "available_memory", memory)
+    forbidden = Mock(side_effect=AssertionError("Preflight created a pool"))
+    monkeypatch.setattr(batch, "ProcessPoolExecutor", forbidden)
+    monkeypatch.setattr(batch.sys, "argv", ["password_batch", "--workers", str(workers), "--preflight-only"])
+    assert len(batch.partition(batch.CASES, workers)) == workers
+    assert batch.main() == 0
+    memory.assert_called_once_with()
+    forbidden.assert_not_called()
 
 
 def test_merge_restores_order_and_checks_completeness():
