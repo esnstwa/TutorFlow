@@ -22,6 +22,8 @@ from experiments import password_batch as r1
 
 BASE = "ca02219b456e01b8a233285e0b0eb95743c803a7"
 EXPECTATIONS_COMMIT = "b4a4415c92b0c107238763f1971d9b780eb24a1b"
+EXPECTATIONS_PATH = "docs/mdk01.04/pz04/student/r2/EXPECTATIONS.md"
+EXPECTATIONS_BLOB = "5dbd1835ce8b9840b4b6c223f8cfd88c64fab2d6"
 ROOT = Path(__file__).resolve().parents[1]
 CASES, EXPECTED = r1.CASES * 4, r1.EXPECTED * 4
 INPUT_SHA256 = "6170b8398ebb4f18bd170cedab4426a428de4c3448ddd532896eb3c7abdb6491"
@@ -79,8 +81,11 @@ def metadata(idle_seconds):
         errors.append("Password verifier differs from the accepted base")
     if git("rev-parse", f"{BASE}:uv.lock") != git("rev-parse", "HEAD:uv.lock"):
         errors.append("Dependency lock differs from the registered base")
-    if subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", EXPECTATIONS_COMMIT, "HEAD"], capture_output=True).returncode:
-        errors.append("The expectations commit must precede the measurement")
+    # Squash integration may omit the original commit from ancestry; its
+    # registered document must still be exactly the preregistered Git object.
+    expectations_in_history = subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", EXPECTATIONS_COMMIT, "HEAD"], capture_output=True).returncode == 0
+    if git("rev-parse", f"HEAD:{EXPECTATIONS_PATH}") != EXPECTATIONS_BLOB:
+        errors.append("Expectations differ from the preregistered document")
     cpu = {}
     if sys.platform == "win32":
         command = "$c=Get-CimInstance Win32_Processor; [pscustomobject]@{Name=$c.Name;NumberOfCores=$c.NumberOfCores;NumberOfLogicalProcessors=$c.NumberOfLogicalProcessors;TotalPhysicalMemory=(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory} | ConvertTo-Json -Compress"
@@ -92,10 +97,11 @@ def metadata(idle_seconds):
         errors.append("Unexpected Argon2 binding version")
     return {"protocol": "r2-cpu-v1", "created_utc": now(), "code_commit": git("rev-parse", "HEAD"), "base_commit": BASE,
             "expectations_commit": EXPECTATIONS_COMMIT, "python": platform.python_version(),
+            "expectations_blob": EXPECTATIONS_BLOB, "expectations_commit_in_history": expectations_in_history,
             "os": platform.platform(), "cpu": cpu, "dependencies": dependencies,
             "installed_packages": dict(sorted((d.metadata["Name"], d.version) for d in distributions())),
             "lock_sha256": hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest(),
-            "expectations_sha256": hashlib.sha256((ROOT / "docs/mdk01.04/pz04/student/r2/EXPECTATIONS.md").read_bytes()).hexdigest(),
+            "expectations_sha256": hashlib.sha256((ROOT / EXPECTATIONS_PATH).read_bytes()).hexdigest(),
             "input_sha256": INPUT_SHA256, "records": 288, "heavy": 96, "true": 48,
             "distribution": distribution(), "idle_seconds": idle_seconds, "minimum_ram_bytes": MIN_RAM,
             "max_background_cpu_percent": MAX_CPU, "power_scheme": POWER_SCHEME,
