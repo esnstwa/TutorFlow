@@ -36,12 +36,17 @@ $env:PYTHONUTF8 = '1'
 $env:PYTHONIOENCODING = 'utf-8'
 $Python = Join-Path $PWD '.venv\Scripts\python.exe'
 & $Python -B -m experiments.password_batch_r2 --check-only --idle-seconds 30
-$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Допуск не пройден; измерения не запускать' }
 ```
 
 Нужны `ready: true` и exit 0. При false выполнить указанные условия, не
 обходить проверки и не уменьшать p. Check-only не создаёт выходные файлы.
 Не устанавливать `PYTHONDEVMODE=1`, не использовать `-X dev` и отладчик.
+Окно 30 секунд относится только к предварительной проверке фона; далее
+одинаковое окно 5 секунд применяется перед каждым вызовом всех вариантов,
+включая прогревы. Оба окна находятся вне таймера и используют порог CPU 5%.
+Это два этапа допуска, а не две разные методики измерения. После помех или
+неуспешной сессии повторить предварительную проверку перед новым запуском.
 
 ## Будущий запуск — сейчас не выполнялся
 
@@ -51,7 +56,7 @@ $LASTEXITCODE
 git rev-parse HEAD
 $Run = Join-Path 'D:\TutorFlow-pz04-r2-runs' (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
 & $Python -B -m experiments.password_batch_r2 --out $Run --idle-seconds 5
-$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw "Сессия не завершена; исходные данные сохранены в $Run" }
 ```
 
 Не создавать `$Run` заранее: инструмент сам создаёт новый каталог и
