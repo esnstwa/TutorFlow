@@ -1,0 +1,50 @@
+{
+  "code_commit": "df895090ad2a76951f72165572dd239f98200dba",
+  "code_path": "experiments/password_batch.py",
+  "local_branch": "feature/0104-pz04-r1-password-batch",
+  "capture": "Фактические снимки редактора, выполненные автором работы; в терминале видны HEAD, ветка и чистый status.",
+  "files": [
+    {
+      "path": "figure-01a.png",
+      "caption": "Рисунок 1а – Последовательный обход и разбиение пакета проверок паролей.",
+      "width": 1470,
+      "height": 757,
+      "format": "PNG",
+      "sha256": "62327a886d8315dd7f570fd3eb2cc1c19f89523da57d13341e66bb83697ab71e",
+      "source_sha256": "62327a886d8315dd7f570fd3eb2cc1c19f89523da57d13341e66bb83697ab71e",
+      "source_name": "Рисунок 1а – Последовательный обход и разбиение пакета проверок паролей.png",
+      "copied_byte_for_byte": true,
+      "visible_lines": {
+        "left": [
+          111,
+          124
+        ],
+        "right": [
+          76,
+          90
+        ]
+      }
+    },
+    {
+      "path": "figure-01b.png",
+      "caption": "Рисунок 1б – Передача блоков исполнителям и объединение результатов по исходным индексам.",
+      "width": 1460,
+      "height": 837,
+      "format": "PNG",
+      "sha256": "0fda13ae4e94fc001ca6d9b1befdb52fee20c45c5a31ce49cc7f22d133ed92ce",
+      "source_sha256": "0fda13ae4e94fc001ca6d9b1befdb52fee20c45c5a31ce49cc7f22d133ed92ce",
+      "source_name": "Рисунок 1б – Передача блоков исполнителям и объединение результатов по исходным индексам.png",
+      "copied_byte_for_byte": true,
+      "visible_lines": {
+        "left": [
+          92,
+          108
+        ],
+        "right": [
+          116,
+          134
+        ]
+      }
+    }
+  ]
+}
