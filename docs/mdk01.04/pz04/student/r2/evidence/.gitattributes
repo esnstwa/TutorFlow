@@ -1,1 +1,2 @@
 failed-sessions/** -text whitespace=cr-at-eol
+successful-sessions/** -text whitespace=cr-at-eol

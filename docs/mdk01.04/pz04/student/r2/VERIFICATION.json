@@ -1,0 +1,24 @@
+{
+  "session": "20261221-165202-030",
+  "experiment_commit": "e9d49c847ca4bc234c2d7824bdc70e17e7b0cae2",
+  "verifier": "report_results.py (independent of measurement harness; read-only)",
+  "file_count": 8,
+  "conditions_sha256": "d0053cda9f122ceeff017402e65e29510ec008d33f64574fa1081807c73c9e98",
+  "phase_counts": {
+    "correctness": 6,
+    "warmup": 12,
+    "main": 36
+  },
+  "full_expected_vectors": 54,
+  "admission_probe_count": 56,
+  "admission_statuses": {
+    "READY": 54,
+    "CPU_BUSY": 2
+  },
+  "all_15_pairwise_ranges_separated": true,
+  "summary_json_matches_recalculation": true,
+  "summary_csv_matches_json": true,
+  "cyclic_order_valid": true,
+  "session_status": "COMPLETED",
+  "failed_sessions_used_for_comparison": false
+}
