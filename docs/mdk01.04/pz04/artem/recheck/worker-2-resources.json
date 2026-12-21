@@ -1,0 +1,4 @@
+{
+  "tf-pz4-confirm-worker-1": "Cpus_allowed_list:\t0-11\nmax 100000\nmax\n5.7.0 (collider)",
+  "tf-pz4-confirm-worker-2": "Cpus_allowed_list:\t0-11\nmax 100000\nmax\n5.7.0 (collider)"
+}

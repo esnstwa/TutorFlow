@@ -1,0 +1,4337 @@
+{
+  "protocol": "f4b7a02d74333e2e8095a13a2bfe89a50db1f89e",
+  "source_sha256": "2eccf45177e2d205f54b47d2c6a8ad5ead3c2329777925ac281aa9ef2f773645",
+  "infrastructure_warmup": true,
+  "rows": [
+    {
+      "block": 0,
+      "warmup": true,
+      "replicas": 1,
+      "clock_before": {
+        "local_start": 1797189713.551003,
+        "remote": 1797189713.553834,
+        "local_end": 1797189713.5600164,
+        "offset_min": -0.006182432174682617,
+        "offset_max": 0.002830982208251953
+      },
+      "clock_after": {
+        "local_start": 1797189801.136995,
+        "remote": 1797189801.141837,
+        "local_end": 1797189801.141526,
+        "offset_min": 0.0003108978271484375,
+        "offset_max": 0.004841804504394531
+      },
+      "wall_ns": 87473625900,
+      "complete": true,
+      "correct": 24,
+      "attempts": {
+        "5852abddc43044d89c4794a6e865e4e1": {
+          "recipient": 272,
+          "ordinal": 14,
+          "planned_offset_ns": 1400000000,
+          "sent_offset_ns": 1400290700,
+          "committed_offset_ns": 1436848800,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 49.824902,
+          "created": "2026-12-13T19:21:54.984961+00:00",
+          "finished": "2026-12-13T19:22:44.809863+00:00",
+          "observed_offset_ns": 51269409300,
+          "submission_id": 15,
+          "runs": 1,
+          "gateway_ms": [
+            735,
+            835,
+            722
+          ],
+          "equivalent": true
+        },
+        "5a6fa221b1fb4bb0aea621cec3060130": {
+          "recipient": 276,
+          "ordinal": 18,
+          "planned_offset_ns": 1800000000,
+          "sent_offset_ns": 1800576800,
+          "committed_offset_ns": 1839380500,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 64.59954,
+          "created": "2026-12-13T19:21:55.388257+00:00",
+          "finished": "2026-12-13T19:22:59.987797+00:00",
+          "observed_offset_ns": 66438378500,
+          "submission_id": 19,
+          "runs": 1,
+          "gateway_ms": [
+            1282,
+            1028,
+            735
+          ],
+          "equivalent": true
+        },
+        "677598f55d5043a7b18f7215687270ec": {
+          "recipient": 280,
+          "ordinal": 22,
+          "planned_offset_ns": 2200000000,
+          "sent_offset_ns": 2200592900,
+          "committed_offset_ns": 2265455500,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 77.466253,
+          "created": "2026-12-13T19:21:55.805509+00:00",
+          "finished": "2026-12-13T19:23:13.271762+00:00",
+          "observed_offset_ns": 79734396400,
+          "submission_id": 23,
+          "runs": 1,
+          "gateway_ms": [
+            1006,
+            859,
+            707
+          ],
+          "equivalent": true
+        },
+        "e6d09b5203d540e2b6cd9e24d0e87e00": {
+          "recipient": 259,
+          "ordinal": 1,
+          "planned_offset_ns": 100000000,
+          "sent_offset_ns": 100692800,
+          "committed_offset_ns": 133767000,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 11.113654,
+          "created": "2026-12-13T19:21:53.684511+00:00",
+          "finished": "2026-12-13T19:22:04.798165+00:00",
+          "observed_offset_ns": 11278311300,
+          "submission_id": 2,
+          "runs": 1,
+          "gateway_ms": [
+            998,
+            747,
+            768
+          ],
+          "equivalent": true
+        },
+        "c0fa3a762102469485a06287194c9303": {
+          "recipient": 260,
+          "ordinal": 2,
+          "planned_offset_ns": 200000000,
+          "sent_offset_ns": 200280100,
+          "committed_offset_ns": 237295500,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 12.360986,
+          "created": "2026-12-13T19:21:53.783961+00:00",
+          "finished": "2026-12-13T19:22:06.144947+00:00",
+          "observed_offset_ns": 12619695600,
+          "submission_id": 3,
+          "runs": 1,
+          "gateway_ms": [
+            985,
+            706,
+            1007
+          ],
+          "equivalent": true
+        },
+        "e06da8e2c56f4984a7c7ba3bca60ba3c": {
+          "recipient": 261,
+          "ordinal": 3,
+          "planned_offset_ns": 300000000,
+          "sent_offset_ns": 300852000,
+          "committed_offset_ns": 338859400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 17.427349,
+          "created": "2026-12-13T19:21:53.886506+00:00",
+          "finished": "2026-12-13T19:22:11.313855+00:00",
+          "observed_offset_ns": 17767848500,
+          "submission_id": 4,
+          "runs": 1,
+          "gateway_ms": [
+            829,
+            815,
+            676
+          ],
+          "equivalent": true
+        },
+        "1854f0a184fc4449abb7bf4a73c69544": {
+          "recipient": 263,
+          "ordinal": 5,
+          "planned_offset_ns": 500000000,
+          "sent_offset_ns": 500454000,
+          "committed_offset_ns": 553066900,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 23.668335,
+          "created": "2026-12-13T19:21:54.096871+00:00",
+          "finished": "2026-12-13T19:22:17.765206+00:00",
+          "observed_offset_ns": 24250860600,
+          "submission_id": 6,
+          "runs": 1,
+          "gateway_ms": [
+            752,
+            718,
+            868
+          ],
+          "equivalent": true
+        },
+        "889191094094457591d511d8177444d3": {
+          "recipient": 268,
+          "ordinal": 10,
+          "planned_offset_ns": 1000000000,
+          "sent_offset_ns": 1001234500,
+          "committed_offset_ns": 1039727800,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 36.93475,
+          "created": "2026-12-13T19:21:54.586341+00:00",
+          "finished": "2026-12-13T19:22:31.521091+00:00",
+          "observed_offset_ns": 37988536000,
+          "submission_id": 11,
+          "runs": 1,
+          "gateway_ms": [
+            736,
+            834,
+            725
+          ],
+          "equivalent": true
+        },
+        "8a6e78c0f26b4b62a4bea2538ab15cf1": {
+          "recipient": 262,
+          "ordinal": 4,
+          "planned_offset_ns": 400000000,
+          "sent_offset_ns": 400466700,
+          "committed_offset_ns": 440073600,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 18.342026,
+          "created": "2026-12-13T19:21:53.986704+00:00",
+          "finished": "2026-12-13T19:22:12.328730+00:00",
+          "observed_offset_ns": 18802656800,
+          "submission_id": 5,
+          "runs": 1,
+          "gateway_ms": [
+            783,
+            704,
+            762
+          ],
+          "equivalent": true
+        },
+        "1eec7f66db2a419a8e3aba8b936869bf": {
+          "recipient": 264,
+          "ordinal": 6,
+          "planned_offset_ns": 600000000,
+          "sent_offset_ns": 600583500,
+          "committed_offset_ns": 643381300,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 24.950231,
+          "created": "2026-12-13T19:21:54.186450+00:00",
+          "finished": "2026-12-13T19:22:19.136681+00:00",
+          "observed_offset_ns": 25620120600,
+          "submission_id": 7,
+          "runs": 1,
+          "gateway_ms": [
+            761,
+            1253,
+            1075
+          ],
+          "equivalent": true
+        },
+        "10953150fafa49cc8d9036906deea8c4": {
+          "recipient": 265,
+          "ordinal": 7,
+          "planned_offset_ns": 700000000,
+          "sent_offset_ns": 700367600,
+          "committed_offset_ns": 737121000,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 29.622401,
+          "created": "2026-12-13T19:21:54.285433+00:00",
+          "finished": "2026-12-13T19:22:23.907834+00:00",
+          "observed_offset_ns": 30376445100,
+          "submission_id": 8,
+          "runs": 1,
+          "gateway_ms": [
+            760,
+            704,
+            652
+          ],
+          "equivalent": true
+        },
+        "2086a1dd25ae4ab789a833603dde8864": {
+          "recipient": 266,
+          "ordinal": 8,
+          "planned_offset_ns": 800000000,
+          "sent_offset_ns": 800476100,
+          "committed_offset_ns": 839481500,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 30.584355,
+          "created": "2026-12-13T19:21:54.387160+00:00",
+          "finished": "2026-12-13T19:22:24.971515+00:00",
+          "observed_offset_ns": 31457600500,
+          "submission_id": 9,
+          "runs": 1,
+          "gateway_ms": [
+            712,
+            774,
+            719
+          ],
+          "equivalent": true
+        },
+        "8ff927946a2d425192421974b673d801": {
+          "recipient": 267,
+          "ordinal": 9,
+          "planned_offset_ns": 900000000,
+          "sent_offset_ns": 900484200,
+          "committed_offset_ns": 938515900,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 36.187719,
+          "created": "2026-12-13T19:21:54.485337+00:00",
+          "finished": "2026-12-13T19:22:30.673056+00:00",
+          "observed_offset_ns": 37172226700,
+          "submission_id": 10,
+          "runs": 1,
+          "gateway_ms": [
+            1129,
+            880,
+            860
+          ],
+          "equivalent": true
+        },
+        "db75561fb2a2434098f2e40b758e1d4f": {
+          "recipient": 269,
+          "ordinal": 11,
+          "planned_offset_ns": 1100000000,
+          "sent_offset_ns": 1100550700,
+          "committed_offset_ns": 1136025600,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 43.320592,
+          "created": "2026-12-13T19:21:54.683896+00:00",
+          "finished": "2026-12-13T19:22:38.004488+00:00",
+          "observed_offset_ns": 44504292700,
+          "submission_id": 12,
+          "runs": 1,
+          "gateway_ms": [
+            1496,
+            791,
+            867
+          ],
+          "equivalent": true
+        },
+        "d1bfcdabb9b24b5e9dea4e4efbcc904c": {
+          "recipient": 270,
+          "ordinal": 12,
+          "planned_offset_ns": 1200000000,
+          "sent_offset_ns": 1200802100,
+          "committed_offset_ns": 1235075900,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 44.02219,
+          "created": "2026-12-13T19:21:54.784848+00:00",
+          "finished": "2026-12-13T19:22:38.807038+00:00",
+          "observed_offset_ns": 45264860700,
+          "submission_id": 13,
+          "runs": 1,
+          "gateway_ms": [
+            766,
+            1310,
+            910
+          ],
+          "equivalent": true
+        },
+        "838b06e33cf24a5399f3736164365b8a": {
+          "recipient": 271,
+          "ordinal": 13,
+          "planned_offset_ns": 1300000000,
+          "sent_offset_ns": 1300435500,
+          "committed_offset_ns": 1330312500,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 49.087499,
+          "created": "2026-12-13T19:21:54.877119+00:00",
+          "finished": "2026-12-13T19:22:43.964618+00:00",
+          "observed_offset_ns": 50456562900,
+          "submission_id": 14,
+          "runs": 1,
+          "gateway_ms": [
+            732,
+            762,
+            788
+          ],
+          "equivalent": true
+        },
+        "9fb394c73d2842babe2cfea9349d42e3": {
+          "recipient": 273,
+          "ordinal": 15,
+          "planned_offset_ns": 1500000000,
+          "sent_offset_ns": 1500596700,
+          "committed_offset_ns": 1532005800,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 56.229315,
+          "created": "2026-12-13T19:21:55.081900+00:00",
+          "finished": "2026-12-13T19:22:51.311215+00:00",
+          "observed_offset_ns": 57799882500,
+          "submission_id": 16,
+          "runs": 1,
+          "gateway_ms": [
+            984,
+            1609,
+            790
+          ],
+          "equivalent": true
+        },
+        "1f20f2c353ea47c69629750451cff470": {
+          "recipient": 274,
+          "ordinal": 16,
+          "planned_offset_ns": 1600000000,
+          "sent_offset_ns": 1600690100,
+          "committed_offset_ns": 1637429600,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 56.836198,
+          "created": "2026-12-13T19:21:55.190817+00:00",
+          "finished": "2026-12-13T19:22:52.027015+00:00",
+          "observed_offset_ns": 58506066100,
+          "submission_id": 17,
+          "runs": 1,
+          "gateway_ms": [
+            907,
+            798,
+            810
+          ],
+          "equivalent": true
+        },
+        "62c17ae5574b4a82841baa715ce247d2": {
+          "recipient": 275,
+          "ordinal": 17,
+          "planned_offset_ns": 1700000000,
+          "sent_offset_ns": 1700344500,
+          "committed_offset_ns": 1731468800,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 63.964452,
+          "created": "2026-12-13T19:21:55.282478+00:00",
+          "finished": "2026-12-13T19:22:59.246930+00:00",
+          "observed_offset_ns": 65719788300,
+          "submission_id": 18,
+          "runs": 1,
+          "gateway_ms": [
+            1072,
+            1455,
+            967
+          ],
+          "equivalent": true
+        },
+        "43b9dfd9462e4b759438c36716e1c71c": {
+          "recipient": 277,
+          "ordinal": 19,
+          "planned_offset_ns": 1900000000,
+          "sent_offset_ns": 1900531200,
+          "committed_offset_ns": 1953408900,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 69.541572,
+          "created": "2026-12-13T19:21:55.497551+00:00",
+          "finished": "2026-12-13T19:23:05.039123+00:00",
+          "observed_offset_ns": 71513170900,
+          "submission_id": 20,
+          "runs": 1,
+          "gateway_ms": [
+            700,
+            764,
+            741
+          ],
+          "equivalent": true
+        },
+        "9e35fafaa9c542d9a856cf01ffb4a634": {
+          "recipient": 279,
+          "ordinal": 21,
+          "planned_offset_ns": 2100000000,
+          "sent_offset_ns": 2100661700,
+          "committed_offset_ns": 2137210300,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 76.770673,
+          "created": "2026-12-13T19:21:55.684483+00:00",
+          "finished": "2026-12-13T19:23:12.455156+00:00",
+          "observed_offset_ns": 78921412100,
+          "submission_id": 22,
+          "runs": 1,
+          "gateway_ms": [
+            939,
+            870,
+            893
+          ],
+          "equivalent": true
+        },
+        "38ec745255bf4544ad86d2299a7260fd": {
+          "recipient": 281,
+          "ordinal": 23,
+          "planned_offset_ns": 2300000000,
+          "sent_offset_ns": 2300132000,
+          "committed_offset_ns": 2336477300,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 84.353248,
+          "created": "2026-12-13T19:21:55.889698+00:00",
+          "finished": "2026-12-13T19:23:20.242946+00:00",
+          "observed_offset_ns": 86703752500,
+          "submission_id": 24,
+          "runs": 1,
+          "gateway_ms": [
+            826,
+            1007,
+            1502
+          ],
+          "equivalent": true
+        },
+        "e06f5a5d6b3342dea298848f468adf2f": {
+          "recipient": 278,
+          "ordinal": 20,
+          "planned_offset_ns": 2000000000,
+          "sent_offset_ns": 2000600300,
+          "committed_offset_ns": 2044157800,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 70.699095,
+          "created": "2026-12-13T19:21:55.589549+00:00",
+          "finished": "2026-12-13T19:23:06.288644+00:00",
+          "observed_offset_ns": 72756577300,
+          "submission_id": 21,
+          "runs": 1,
+          "gateway_ms": [
+            753,
+            700,
+            1021
+          ],
+          "equivalent": true
+        },
+        "500dce3ef71f40ffa5dc2173d2aa374c": {
+          "recipient": 258,
+          "ordinal": 0,
+          "planned_offset_ns": 0,
+          "sent_offset_ns": 18000,
+          "committed_offset_ns": 42657100,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 87.40188,
+          "created": "2026-12-13T19:21:53.588822+00:00",
+          "finished": "2026-12-13T19:23:20.990702+00:00",
+          "observed_offset_ns": 87473625900,
+          "submission_id": 25,
+          "runs": 2,
+          "gateway_ms": [
+            776,
+            1000,
+            789
+          ],
+          "equivalent": true
+        }
+      },
+      "one_submission_per_recipient": true,
+      "p95_s": 84.353248
+    },
+    {
+      "block": 0,
+      "warmup": true,
+      "replicas": 2,
+      "clock_before": {
+        "local_start": 1797189820.6086476,
+        "remote": 1797189820.613454,
+        "local_end": 1797189820.6134696,
+        "offset_min": -1.5497207641601562e-05,
+        "offset_max": 0.0048065185546875
+      },
+      "clock_after": {
+        "local_start": 1797189897.4136815,
+        "remote": 1797189897.416745,
+        "local_end": 1797189897.4183736,
+        "offset_min": -0.0016286373138427734,
+        "offset_max": 0.0030634403228759766
+      },
+      "wall_ns": 76680607000,
+      "complete": true,
+      "correct": 24,
+      "attempts": {
+        "8b833aed779146e3a0f7a366a90af5dd": {
+          "recipient": 276,
+          "ordinal": 18,
+          "planned_offset_ns": 1800000000,
+          "sent_offset_ns": 1800412300,
+          "committed_offset_ns": 1832384700,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 61.703617,
+          "created": "2026-12-13T19:23:42.431227+00:00",
+          "finished": "2026-12-13T19:24:44.134844+00:00",
+          "observed_offset_ns": 63569536100,
+          "submission_id": 42,
+          "runs": 1,
+          "gateway_ms": [
+            2228,
+            1873,
+            1404
+          ],
+          "equivalent": true
+        },
+        "a6f20b101d5f4c15b66782052d7e051e": {
+          "recipient": 275,
+          "ordinal": 17,
+          "planned_offset_ns": 1700000000,
+          "sent_offset_ns": 1700348800,
+          "committed_offset_ns": 1730706300,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 61.838864,
+          "created": "2026-12-13T19:23:42.332294+00:00",
+          "finished": "2026-12-13T19:24:44.171158+00:00",
+          "observed_offset_ns": 63618770200,
+          "submission_id": 43,
+          "runs": 1,
+          "gateway_ms": [
+            2459,
+            1860,
+            1465
+          ],
+          "equivalent": true
+        },
+        "470093fee5a44aa09002062a40f9cacd": {
+          "recipient": 261,
+          "ordinal": 3,
+          "planned_offset_ns": 300000000,
+          "sent_offset_ns": 300640100,
+          "committed_offset_ns": 348801400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 14.436012,
+          "created": "2026-12-13T19:23:40.947624+00:00",
+          "finished": "2026-12-13T19:23:55.383636+00:00",
+          "observed_offset_ns": 14796254200,
+          "submission_id": 28,
+          "runs": 1,
+          "gateway_ms": [
+            2243,
+            1136,
+            1376
+          ],
+          "equivalent": true
+        },
+        "dd05d882a7f148d8a75e156be40f1c58": {
+          "recipient": 264,
+          "ordinal": 6,
+          "planned_offset_ns": 600000000,
+          "sent_offset_ns": 600209700,
+          "committed_offset_ns": 636373400,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 26.550349,
+          "created": "2026-12-13T19:23:41.235495+00:00",
+          "finished": "2026-12-13T19:24:07.785844+00:00",
+          "observed_offset_ns": 27199366700,
+          "submission_id": 33,
+          "runs": 1,
+          "gateway_ms": [
+            1200,
+            1197,
+            2183
+          ],
+          "equivalent": true
+        },
+        "51f5ffed2b85490daa6e42a1f4ce9b1e": {
+          "recipient": 269,
+          "ordinal": 11,
+          "planned_offset_ns": 1100000000,
+          "sent_offset_ns": 1101382900,
+          "committed_offset_ns": 1132074800,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 38.78496,
+          "created": "2026-12-13T19:23:41.736782+00:00",
+          "finished": "2026-12-13T19:24:20.521742+00:00",
+          "observed_offset_ns": 39956094400,
+          "submission_id": 36,
+          "runs": 1,
+          "gateway_ms": [
+            1250,
+            2030,
+            2317
+          ],
+          "equivalent": true
+        },
+        "6af0d3cf65154559be2203f83022d063": {
+          "recipient": 272,
+          "ordinal": 14,
+          "planned_offset_ns": 1400000000,
+          "sent_offset_ns": 1400648800,
+          "committed_offset_ns": 1431565000,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 50.407434,
+          "created": "2026-12-13T19:23:42.031379+00:00",
+          "finished": "2026-12-13T19:24:32.438813+00:00",
+          "observed_offset_ns": 51849438300,
+          "submission_id": 40,
+          "runs": 1,
+          "gateway_ms": [
+            1114,
+            1863,
+            2021
+          ],
+          "equivalent": true
+        },
+        "757bda5c85a2402984ad078e7165ff43": {
+          "recipient": 279,
+          "ordinal": 21,
+          "planned_offset_ns": 2100000000,
+          "sent_offset_ns": 2100089400,
+          "committed_offset_ns": 2129764300,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 74.534413,
+          "created": "2026-12-13T19:23:42.734516+00:00",
+          "finished": "2026-12-13T19:24:57.268929+00:00",
+          "observed_offset_ns": 76680607000,
+          "submission_id": 49,
+          "runs": 1,
+          "gateway_ms": [
+            1583,
+            1105,
+            2326
+          ],
+          "equivalent": true
+        },
+        "c60628cb227d49aaa801f2e0c540f4c2": {
+          "recipient": 277,
+          "ordinal": 19,
+          "planned_offset_ns": 1900000000,
+          "sent_offset_ns": 1900275300,
+          "committed_offset_ns": 1930225300,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 61.645218,
+          "created": "2026-12-13T19:23:42.531004+00:00",
+          "finished": "2026-12-13T19:24:44.176222+00:00",
+          "observed_offset_ns": 63618770200,
+          "submission_id": 44,
+          "runs": 1,
+          "gateway_ms": [
+            2174,
+            1831,
+            1401
+          ],
+          "equivalent": true
+        },
+        "53765304356c4103bf369eb3c5f42003": {
+          "recipient": 280,
+          "ordinal": 22,
+          "planned_offset_ns": 2200000000,
+          "sent_offset_ns": 2200413000,
+          "committed_offset_ns": 2231835000,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 74.421399,
+          "created": "2026-12-13T19:23:42.835858+00:00",
+          "finished": "2026-12-13T19:24:57.257257+00:00",
+          "observed_offset_ns": 76680607000,
+          "submission_id": 48,
+          "runs": 1,
+          "gateway_ms": [
+            1376,
+            1197,
+            2267
+          ],
+          "equivalent": true
+        },
+        "0bd0d88b9a6b452b81ec32e23944e33c": {
+          "recipient": 259,
+          "ordinal": 1,
+          "planned_offset_ns": 100000000,
+          "sent_offset_ns": 100633300,
+          "committed_offset_ns": 140288200,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 14.604923,
+          "created": "2026-12-13T19:23:40.739315+00:00",
+          "finished": "2026-12-13T19:23:55.344238+00:00",
+          "observed_offset_ns": 14796254200,
+          "submission_id": 26,
+          "runs": 1,
+          "gateway_ms": [
+            1922,
+            1941,
+            1311
+          ],
+          "equivalent": true
+        },
+        "6a9f65fec97d4cfb9e5a782468eb7f7e": {
+          "recipient": 262,
+          "ordinal": 4,
+          "planned_offset_ns": 400000000,
+          "sent_offset_ns": 400577200,
+          "committed_offset_ns": 440901200,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 26.72433,
+          "created": "2026-12-13T19:23:41.038148+00:00",
+          "finished": "2026-12-13T19:24:07.762478+00:00",
+          "observed_offset_ns": 27199366700,
+          "submission_id": 32,
+          "runs": 1,
+          "gateway_ms": [
+            1343,
+            1555,
+            2086
+          ],
+          "equivalent": true
+        },
+        "0c3f9df4d30e4f0d85937e27d1c50a65": {
+          "recipient": 268,
+          "ordinal": 10,
+          "planned_offset_ns": 1000000000,
+          "sent_offset_ns": 1000460200,
+          "committed_offset_ns": 1040362200,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 38.867665,
+          "created": "2026-12-13T19:23:41.638341+00:00",
+          "finished": "2026-12-13T19:24:20.506006+00:00",
+          "observed_offset_ns": 39956094400,
+          "submission_id": 35,
+          "runs": 1,
+          "gateway_ms": [
+            1228,
+            2006,
+            2269
+          ],
+          "equivalent": true
+        },
+        "c0ebb08d83fb43948d19c3371ab45881": {
+          "recipient": 274,
+          "ordinal": 16,
+          "planned_offset_ns": 1600000000,
+          "sent_offset_ns": 1600456400,
+          "committed_offset_ns": 1634067900,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 61.987282,
+          "created": "2026-12-13T19:23:42.234842+00:00",
+          "finished": "2026-12-13T19:24:44.222124+00:00",
+          "observed_offset_ns": 63668222900,
+          "submission_id": 45,
+          "runs": 1,
+          "gateway_ms": [
+            2284,
+            1771,
+            1555
+          ],
+          "equivalent": true
+        },
+        "ece1f074cb9043d0aadfe321eeda018a": {
+          "recipient": 281,
+          "ordinal": 23,
+          "planned_offset_ns": 2300000000,
+          "sent_offset_ns": 2300346500,
+          "committed_offset_ns": 2342627400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 74.207709,
+          "created": "2026-12-13T19:23:42.940228+00:00",
+          "finished": "2026-12-13T19:24:57.147937+00:00",
+          "observed_offset_ns": 76579839600,
+          "submission_id": 46,
+          "runs": 1,
+          "gateway_ms": [
+            1461,
+            1207,
+            2140
+          ],
+          "equivalent": true
+        },
+        "93a0a07aba9745d9895c1fa9416a5e43": {
+          "recipient": 260,
+          "ordinal": 2,
+          "planned_offset_ns": 200000000,
+          "sent_offset_ns": 200616500,
+          "committed_offset_ns": 244355000,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 14.516285,
+          "created": "2026-12-13T19:23:40.838166+00:00",
+          "finished": "2026-12-13T19:23:55.354451+00:00",
+          "observed_offset_ns": 14796254200,
+          "submission_id": 27,
+          "runs": 1,
+          "gateway_ms": [
+            1473,
+            1214,
+            1342
+          ],
+          "equivalent": true
+        },
+        "4f213a5ad1a741e3a9dc08bbaa7dd1d3": {
+          "recipient": 258,
+          "ordinal": 0,
+          "planned_offset_ns": 0,
+          "sent_offset_ns": 9600,
+          "committed_offset_ns": 28612300,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 14.75589,
+          "created": "2026-12-13T19:23:40.634124+00:00",
+          "finished": "2026-12-13T19:23:55.390014+00:00",
+          "observed_offset_ns": 14850237600,
+          "submission_id": 29,
+          "runs": 1,
+          "gateway_ms": [
+            1464,
+            1628,
+            1925
+          ],
+          "equivalent": true
+        },
+        "d769de55f22143cfae16ec1eedc9596b": {
+          "recipient": 263,
+          "ordinal": 5,
+          "planned_offset_ns": 500000000,
+          "sent_offset_ns": 500807900,
+          "committed_offset_ns": 571971500,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 26.552722,
+          "created": "2026-12-13T19:23:41.170432+00:00",
+          "finished": "2026-12-13T19:24:07.723154+00:00",
+          "observed_offset_ns": 27145230200,
+          "submission_id": 30,
+          "runs": 1,
+          "gateway_ms": [
+            1178,
+            1282,
+            2089
+          ],
+          "equivalent": true
+        },
+        "f658b8dff28a4b4a9a6cc88de5767cfc": {
+          "recipient": 265,
+          "ordinal": 7,
+          "planned_offset_ns": 700000000,
+          "sent_offset_ns": 700780200,
+          "committed_offset_ns": 741357300,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 26.403579,
+          "created": "2026-12-13T19:23:41.337967+00:00",
+          "finished": "2026-12-13T19:24:07.741546+00:00",
+          "observed_offset_ns": 27145230200,
+          "submission_id": 31,
+          "runs": 1,
+          "gateway_ms": [
+            1233,
+            1426,
+            2057
+          ],
+          "equivalent": true
+        },
+        "e777f3c136624dd8bd78ead356496a64": {
+          "recipient": 266,
+          "ordinal": 8,
+          "planned_offset_ns": 800000000,
+          "sent_offset_ns": 800797900,
+          "committed_offset_ns": 839751800,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 39.030289,
+          "created": "2026-12-13T19:23:41.438332+00:00",
+          "finished": "2026-12-13T19:24:20.468621+00:00",
+          "observed_offset_ns": 39905692700,
+          "submission_id": 34,
+          "runs": 1,
+          "gateway_ms": [
+            1288,
+            2132,
+            2247
+          ],
+          "equivalent": true
+        },
+        "881291a7ca6143a699095220ef04dc1d": {
+          "recipient": 271,
+          "ordinal": 13,
+          "planned_offset_ns": 1300000000,
+          "sent_offset_ns": 1300483800,
+          "committed_offset_ns": 1334179500,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 50.460734,
+          "created": "2026-12-13T19:23:41.934469+00:00",
+          "finished": "2026-12-13T19:24:32.395203+00:00",
+          "observed_offset_ns": 51849438300,
+          "submission_id": 39,
+          "runs": 1,
+          "gateway_ms": [
+            1171,
+            1374,
+            1090
+          ],
+          "equivalent": true
+        },
+        "b5f66da3654e48e6b9c2676a35c9b496": {
+          "recipient": 267,
+          "ordinal": 9,
+          "planned_offset_ns": 900000000,
+          "sent_offset_ns": 900740600,
+          "committed_offset_ns": 942224900,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 39.028148,
+          "created": "2026-12-13T19:23:41.537557+00:00",
+          "finished": "2026-12-13T19:24:20.565705+00:00",
+          "observed_offset_ns": 40007181200,
+          "submission_id": 37,
+          "runs": 1,
+          "gateway_ms": [
+            1617,
+            1924,
+            2389
+          ],
+          "equivalent": true
+        },
+        "7cb2d3de8cbe40be9bfeea51665b25fb": {
+          "recipient": 278,
+          "ordinal": 20,
+          "planned_offset_ns": 2000000000,
+          "sent_offset_ns": 2000119200,
+          "committed_offset_ns": 2039198900,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 74.606908,
+          "created": "2026-12-13T19:23:42.640549+00:00",
+          "finished": "2026-12-13T19:24:57.247457+00:00",
+          "observed_offset_ns": 76680607000,
+          "submission_id": 47,
+          "runs": 1,
+          "gateway_ms": [
+            1470,
+            1179,
+            2275
+          ],
+          "equivalent": true
+        },
+        "b4623378f643486b9b0e54f1a201a1f2": {
+          "recipient": 273,
+          "ordinal": 15,
+          "planned_offset_ns": 1500000000,
+          "sent_offset_ns": 1500509300,
+          "committed_offset_ns": 1540895200,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 50.303594,
+          "created": "2026-12-13T19:23:42.139152+00:00",
+          "finished": "2026-12-13T19:24:32.442746+00:00",
+          "observed_offset_ns": 51849438300,
+          "submission_id": 41,
+          "runs": 1,
+          "gateway_ms": [
+            1126,
+            2120,
+            1144
+          ],
+          "equivalent": true
+        },
+        "0d00adb881e84b93832be95c971739ea": {
+          "recipient": 270,
+          "ordinal": 12,
+          "planned_offset_ns": 1200000000,
+          "sent_offset_ns": 1200637800,
+          "committed_offset_ns": 1241204100,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 50.489838,
+          "created": "2026-12-13T19:23:41.838335+00:00",
+          "finished": "2026-12-13T19:24:32.328173+00:00",
+          "observed_offset_ns": 51748651500,
+          "submission_id": 38,
+          "runs": 1,
+          "gateway_ms": [
+            1521,
+            1322,
+            1171
+          ],
+          "equivalent": true
+        }
+      },
+      "one_submission_per_recipient": true,
+      "p95_s": 74.534413
+    },
+    {
+      "block": 1,
+      "warmup": true,
+      "replicas": 2,
+      "clock_before": {
+        "local_start": 1797189897.7896204,
+        "remote": 1797189897.791779,
+        "local_end": 1797189897.7933514,
+        "offset_min": -0.0015723705291748047,
+        "offset_max": 0.002158641815185547
+      },
+      "clock_after": {
+        "local_start": 1797189974.0650954,
+        "remote": 1797189974.071152,
+        "local_end": 1797189974.0706875,
+        "offset_min": 0.00046443939208984375,
+        "offset_max": 0.006056547164916992
+      },
+      "wall_ns": 76160943300,
+      "complete": true,
+      "correct": 24,
+      "attempts": {
+        "1fb1ccd6d06b45e59244364635bdf346": {
+          "recipient": 260,
+          "ordinal": 2,
+          "planned_offset_ns": 200000000,
+          "sent_offset_ns": 200388800,
+          "committed_offset_ns": 247652500,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 13.174444,
+          "created": "2026-12-13T19:24:58.017726+00:00",
+          "finished": "2026-12-13T19:25:11.192170+00:00",
+          "observed_offset_ns": 13449035900,
+          "submission_id": 52,
+          "runs": 1,
+          "gateway_ms": [
+            1328,
+            1582,
+            1272
+          ],
+          "equivalent": true
+        },
+        "ce4aa63a6ea94a1988d0e8cac4d60dec": {
+          "recipient": 264,
+          "ordinal": 6,
+          "planned_offset_ns": 600000000,
+          "sent_offset_ns": 600436500,
+          "committed_offset_ns": 649304500,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 24.457852,
+          "created": "2026-12-13T19:24:58.422024+00:00",
+          "finished": "2026-12-13T19:25:22.879876+00:00",
+          "observed_offset_ns": 25127326400,
+          "submission_id": 55,
+          "runs": 1,
+          "gateway_ms": [
+            1092,
+            1934,
+            1438
+          ],
+          "equivalent": true
+        },
+        "f7d7103a972342be975cf7de35b8504d": {
+          "recipient": 267,
+          "ordinal": 9,
+          "planned_offset_ns": 900000000,
+          "sent_offset_ns": 902301000,
+          "committed_offset_ns": 947544100,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 36.33169,
+          "created": "2026-12-13T19:24:58.721793+00:00",
+          "finished": "2026-12-13T19:25:35.053483+00:00",
+          "observed_offset_ns": 37315426700,
+          "submission_id": 58,
+          "runs": 1,
+          "gateway_ms": [
+            2596,
+            1205,
+            1705
+          ],
+          "equivalent": true
+        },
+        "aad44df88c4340bc8536ee1ea97acd0f": {
+          "recipient": 271,
+          "ordinal": 13,
+          "planned_offset_ns": 1300000000,
+          "sent_offset_ns": 1300464000,
+          "committed_offset_ns": 1337141700,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 48.344898,
+          "created": "2026-12-13T19:24:59.113996+00:00",
+          "finished": "2026-12-13T19:25:47.458894+00:00",
+          "observed_offset_ns": 49698910700,
+          "submission_id": 63,
+          "runs": 1,
+          "gateway_ms": [
+            1229,
+            1722,
+            1798
+          ],
+          "equivalent": true
+        },
+        "7ec4a25aea4f4f3987bf0eae94dcc506": {
+          "recipient": 261,
+          "ordinal": 3,
+          "planned_offset_ns": 300000000,
+          "sent_offset_ns": 300457900,
+          "committed_offset_ns": 347786000,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 13.096183,
+          "created": "2026-12-13T19:24:58.117873+00:00",
+          "finished": "2026-12-13T19:25:11.214056+00:00",
+          "observed_offset_ns": 13449035900,
+          "submission_id": 53,
+          "runs": 1,
+          "gateway_ms": [
+            1259,
+            1636,
+            1303
+          ],
+          "equivalent": true
+        },
+        "d32a096572654587a13fbc3b764aae31": {
+          "recipient": 265,
+          "ordinal": 7,
+          "planned_offset_ns": 700000000,
+          "sent_offset_ns": 700438800,
+          "committed_offset_ns": 747027400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 24.39613,
+          "created": "2026-12-13T19:24:58.517942+00:00",
+          "finished": "2026-12-13T19:25:22.914072+00:00",
+          "observed_offset_ns": 25177801400,
+          "submission_id": 56,
+          "runs": 1,
+          "gateway_ms": [
+            1155,
+            1759,
+            1516
+          ],
+          "equivalent": true
+        },
+        "16ace570d0bb432fb9d641ed564e209a": {
+          "recipient": 262,
+          "ordinal": 4,
+          "planned_offset_ns": 400000000,
+          "sent_offset_ns": 400501500,
+          "committed_offset_ns": 446256700,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 24.699318,
+          "created": "2026-12-13T19:24:58.218734+00:00",
+          "finished": "2026-12-13T19:25:22.918052+00:00",
+          "observed_offset_ns": 25177801400,
+          "submission_id": 57,
+          "runs": 1,
+          "gateway_ms": [
+            1233,
+            1175,
+            1461
+          ],
+          "equivalent": true
+        },
+        "ce0e4eac02ea4e2ea0272b57563f53af": {
+          "recipient": 269,
+          "ordinal": 11,
+          "planned_offset_ns": 1100000000,
+          "sent_offset_ns": 1112786500,
+          "committed_offset_ns": 1179781800,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 36.196842,
+          "created": "2026-12-13T19:24:58.957504+00:00",
+          "finished": "2026-12-13T19:25:35.154346+00:00",
+          "observed_offset_ns": 37414846900,
+          "submission_id": 60,
+          "runs": 1,
+          "gateway_ms": [
+            2602,
+            1240,
+            1789
+          ],
+          "equivalent": true
+        },
+        "9b7a176e87dc4d53b79e51df62b15a37": {
+          "recipient": 266,
+          "ordinal": 8,
+          "planned_offset_ns": 800000000,
+          "sent_offset_ns": 802069200,
+          "committed_offset_ns": 849431400,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 36.612621,
+          "created": "2026-12-13T19:24:58.619513+00:00",
+          "finished": "2026-12-13T19:25:35.232134+00:00",
+          "observed_offset_ns": 37464625500,
+          "submission_id": 61,
+          "runs": 1,
+          "gateway_ms": [
+            2692,
+            1198,
+            1923
+          ],
+          "equivalent": true
+        },
+        "0908881583b54671bae2676a33376599": {
+          "recipient": 270,
+          "ordinal": 12,
+          "planned_offset_ns": 1200000000,
+          "sent_offset_ns": 1200401800,
+          "committed_offset_ns": 1231962700,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 48.487853,
+          "created": "2026-12-13T19:24:59.012269+00:00",
+          "finished": "2026-12-13T19:25:47.500122+00:00",
+          "observed_offset_ns": 49748050400,
+          "submission_id": 64,
+          "runs": 1,
+          "gateway_ms": [
+            1313,
+            1713,
+            1764
+          ],
+          "equivalent": true
+        },
+        "c928bd2dc4ee4dd2a277c1d7ff75f5c7": {
+          "recipient": 273,
+          "ordinal": 15,
+          "planned_offset_ns": 1500000000,
+          "sent_offset_ns": 1500287700,
+          "committed_offset_ns": 1528556800,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 48.223754,
+          "created": "2026-12-13T19:24:59.315800+00:00",
+          "finished": "2026-12-13T19:25:47.539554+00:00",
+          "observed_offset_ns": 49798927200,
+          "submission_id": 65,
+          "runs": 1,
+          "gateway_ms": [
+            1276,
+            1507,
+            2048
+          ],
+          "equivalent": true
+        },
+        "17122ea181b541d8895b8cc521e4ba7f": {
+          "recipient": 272,
+          "ordinal": 14,
+          "planned_offset_ns": 1400000000,
+          "sent_offset_ns": 1400660700,
+          "committed_offset_ns": 1436584300,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 48.203347,
+          "created": "2026-12-13T19:24:59.219309+00:00",
+          "finished": "2026-12-13T19:25:47.422656+00:00",
+          "observed_offset_ns": 49698910700,
+          "submission_id": 62,
+          "runs": 1,
+          "gateway_ms": [
+            1333,
+            1649,
+            1700
+          ],
+          "equivalent": true
+        },
+        "6564672d0e694cd9821a76932769a833": {
+          "recipient": 280,
+          "ordinal": 22,
+          "planned_offset_ns": 2200000000,
+          "sent_offset_ns": 2200760200,
+          "committed_offset_ns": 2252275800,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 73.824535,
+          "created": "2026-12-13T19:25:00.031836+00:00",
+          "finished": "2026-12-13T19:26:13.856371+00:00",
+          "observed_offset_ns": 76112122500,
+          "submission_id": 70,
+          "runs": 1,
+          "gateway_ms": [
+            2003,
+            1920,
+            1371
+          ],
+          "equivalent": true
+        },
+        "80c954c8c3f64e839bf5be343023dc3b": {
+          "recipient": 278,
+          "ordinal": 20,
+          "planned_offset_ns": 2000000000,
+          "sent_offset_ns": 2000577000,
+          "committed_offset_ns": 2055183400,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 74.087539,
+          "created": "2026-12-13T19:24:59.818011+00:00",
+          "finished": "2026-12-13T19:26:13.905550+00:00",
+          "observed_offset_ns": 76160943300,
+          "submission_id": 73,
+          "runs": 1,
+          "gateway_ms": [
+            2177,
+            1767,
+            1475
+          ],
+          "equivalent": true
+        },
+        "4e5634f6ac904212a70a6ece7fb4aaef": {
+          "recipient": 259,
+          "ordinal": 1,
+          "planned_offset_ns": 100000000,
+          "sent_offset_ns": 100635000,
+          "committed_offset_ns": 139983400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 13.173477,
+          "created": "2026-12-13T19:24:57.923257+00:00",
+          "finished": "2026-12-13T19:25:11.096734+00:00",
+          "observed_offset_ns": 13346361100,
+          "submission_id": 50,
+          "runs": 1,
+          "gateway_ms": [
+            1337,
+            1565,
+            1156
+          ],
+          "equivalent": true
+        },
+        "f39fa62dc3a044eb832c01c950427d5b": {
+          "recipient": 258,
+          "ordinal": 0,
+          "planned_offset_ns": 0,
+          "sent_offset_ns": 16100,
+          "committed_offset_ns": 41976800,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 13.352226,
+          "created": "2026-12-13T19:24:57.816131+00:00",
+          "finished": "2026-12-13T19:25:11.168357+00:00",
+          "observed_offset_ns": 13396962000,
+          "submission_id": 51,
+          "runs": 1,
+          "gateway_ms": [
+            1243,
+            1758,
+            1265
+          ],
+          "equivalent": true
+        },
+        "2f62dec82c0d4b02b83345cfa4540af6": {
+          "recipient": 263,
+          "ordinal": 5,
+          "planned_offset_ns": 500000000,
+          "sent_offset_ns": 500604300,
+          "committed_offset_ns": 575006800,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 24.54759,
+          "created": "2026-12-13T19:24:58.327012+00:00",
+          "finished": "2026-12-13T19:25:22.874602+00:00",
+          "observed_offset_ns": 25127326400,
+          "submission_id": 54,
+          "runs": 1,
+          "gateway_ms": [
+            1147,
+            1556,
+            1427
+          ],
+          "equivalent": true
+        },
+        "eba621731fd949a898d0e0b40db72465": {
+          "recipient": 268,
+          "ordinal": 10,
+          "planned_offset_ns": 1000000000,
+          "sent_offset_ns": 1000641200,
+          "committed_offset_ns": 1040753600,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 36.273997,
+          "created": "2026-12-13T19:24:58.814527+00:00",
+          "finished": "2026-12-13T19:25:35.088524+00:00",
+          "observed_offset_ns": 37365184600,
+          "submission_id": 59,
+          "runs": 1,
+          "gateway_ms": [
+            2640,
+            1251,
+            1725
+          ],
+          "equivalent": true
+        },
+        "754ef48ab8d349b5b5fdb1b8a60554a6": {
+          "recipient": 277,
+          "ordinal": 19,
+          "planned_offset_ns": 1900000000,
+          "sent_offset_ns": 1900545800,
+          "committed_offset_ns": 1944111700,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 60.340205,
+          "created": "2026-12-13T19:24:59.716816+00:00",
+          "finished": "2026-12-13T19:26:00.057021+00:00",
+          "observed_offset_ns": 62280887900,
+          "submission_id": 66,
+          "runs": 1,
+          "gateway_ms": [
+            1178,
+            1297,
+            1368
+          ],
+          "equivalent": true
+        },
+        "4c02a819d207449d81beaa3dd11b9e6a": {
+          "recipient": 274,
+          "ordinal": 16,
+          "planned_offset_ns": 1600000000,
+          "sent_offset_ns": 1600597600,
+          "committed_offset_ns": 1626774100,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 60.750815,
+          "created": "2026-12-13T19:24:59.413618+00:00",
+          "finished": "2026-12-13T19:26:00.164433+00:00",
+          "observed_offset_ns": 62436109300,
+          "submission_id": 67,
+          "runs": 1,
+          "gateway_ms": [
+            1318,
+            1269,
+            1472
+          ],
+          "equivalent": true
+        },
+        "144db730219741fcb38420b199083201": {
+          "recipient": 279,
+          "ordinal": 21,
+          "planned_offset_ns": 2100000000,
+          "sent_offset_ns": 2100194400,
+          "committed_offset_ns": 2137597900,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 73.96936,
+          "created": "2026-12-13T19:24:59.921536+00:00",
+          "finished": "2026-12-13T19:26:13.890896+00:00",
+          "observed_offset_ns": 76112122500,
+          "submission_id": 72,
+          "runs": 1,
+          "gateway_ms": [
+            2102,
+            1769,
+            1429
+          ],
+          "equivalent": true
+        },
+        "f20b741a8c764a2384dfda81449a49de": {
+          "recipient": 276,
+          "ordinal": 18,
+          "planned_offset_ns": 1800000000,
+          "sent_offset_ns": 1800570500,
+          "committed_offset_ns": 1843164000,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 60.5508,
+          "created": "2026-12-13T19:24:59.620457+00:00",
+          "finished": "2026-12-13T19:26:00.171257+00:00",
+          "observed_offset_ns": 62436109300,
+          "submission_id": 69,
+          "runs": 1,
+          "gateway_ms": [
+            1223,
+            1287,
+            1527
+          ],
+          "equivalent": true
+        },
+        "ba0937e020944bddb75d053da9874cc9": {
+          "recipient": 275,
+          "ordinal": 17,
+          "planned_offset_ns": 1700000000,
+          "sent_offset_ns": 1700440200,
+          "committed_offset_ns": 1751254100,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 60.644405,
+          "created": "2026-12-13T19:24:59.511593+00:00",
+          "finished": "2026-12-13T19:26:00.155998+00:00",
+          "observed_offset_ns": 62436109300,
+          "submission_id": 68,
+          "runs": 1,
+          "gateway_ms": [
+            1171,
+            1552,
+            1432
+          ],
+          "equivalent": true
+        },
+        "5e9438d267954071b8837e5f41f77107": {
+          "recipient": 281,
+          "ordinal": 23,
+          "planned_offset_ns": 2300000000,
+          "sent_offset_ns": 2300453100,
+          "committed_offset_ns": 2356808000,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 73.749536,
+          "created": "2026-12-13T19:25:00.131716+00:00",
+          "finished": "2026-12-13T19:26:13.881252+00:00",
+          "observed_offset_ns": 76112122500,
+          "submission_id": 71,
+          "runs": 1,
+          "gateway_ms": [
+            1840,
+            1828,
+            1418
+          ],
+          "equivalent": true
+        }
+      },
+      "one_submission_per_recipient": true,
+      "p95_s": 73.96936
+    },
+    {
+      "block": 1,
+      "warmup": true,
+      "replicas": 1,
+      "clock_before": {
+        "local_start": 1797189977.3087804,
+        "remote": 1797189977.314497,
+        "local_end": 1797189977.3148127,
+        "offset_min": -0.00031566619873046875,
+        "offset_max": 0.005716562271118164
+      },
+      "clock_after": {
+        "local_start": 1797190071.2314773,
+        "remote": 1797190071.238435,
+        "local_end": 1797190071.2372322,
+        "offset_min": 0.0012028217315673828,
+        "offset_max": 0.0069577693939208984
+      },
+      "wall_ns": 93816070900,
+      "complete": true,
+      "correct": 24,
+      "attempts": {
+        "bb74c3fa38da456586968e0c6d8ef38a": {
+          "recipient": 262,
+          "ordinal": 4,
+          "planned_offset_ns": 400000000,
+          "sent_offset_ns": 400450700,
+          "committed_offset_ns": 427886900,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 23.47319,
+          "created": "2026-12-13T19:26:17.737283+00:00",
+          "finished": "2026-12-13T19:26:41.210473+00:00",
+          "observed_offset_ns": 23951957100,
+          "submission_id": 78,
+          "runs": 1,
+          "gateway_ms": [
+            832,
+            1135,
+            837
+          ],
+          "equivalent": true
+        },
+        "8231eb2d1d9f420a985c17ff25aa8dc2": {
+          "recipient": 259,
+          "ordinal": 1,
+          "planned_offset_ns": 100000000,
+          "sent_offset_ns": 100467000,
+          "committed_offset_ns": 142307900,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 7.800003,
+          "created": "2026-12-13T19:26:17.441635+00:00",
+          "finished": "2026-12-13T19:26:25.241638+00:00",
+          "observed_offset_ns": 7969391700,
+          "submission_id": 75,
+          "runs": 1,
+          "gateway_ms": [
+            1067,
+            1041,
+            916
+          ],
+          "equivalent": true
+        },
+        "19e9d5f5001f44f695e07154a01adab6": {
+          "recipient": 268,
+          "ordinal": 10,
+          "planned_offset_ns": 1000000000,
+          "sent_offset_ns": 1000483800,
+          "committed_offset_ns": 1051205600,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 44.241114,
+          "created": "2026-12-13T19:26:18.336295+00:00",
+          "finished": "2026-12-13T19:27:02.577409+00:00",
+          "observed_offset_ns": 45316777800,
+          "submission_id": 84,
+          "runs": 1,
+          "gateway_ms": [
+            882,
+            901,
+            770
+          ],
+          "equivalent": true
+        },
+        "32bbea7ff5f5497eab6a20db30777988": {
+          "recipient": 261,
+          "ordinal": 3,
+          "planned_offset_ns": 300000000,
+          "sent_offset_ns": 300605800,
+          "committed_offset_ns": 343939000,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 15.965156,
+          "created": "2026-12-13T19:26:17.639611+00:00",
+          "finished": "2026-12-13T19:26:33.604767+00:00",
+          "observed_offset_ns": 16341726800,
+          "submission_id": 77,
+          "runs": 1,
+          "gateway_ms": [
+            998,
+            950,
+            1325
+          ],
+          "equivalent": true
+        },
+        "264095f0218949888dc0570366ea7f6c": {
+          "recipient": 270,
+          "ordinal": 12,
+          "planned_offset_ns": 1200000000,
+          "sent_offset_ns": 1200189500,
+          "committed_offset_ns": 1240248700,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 52.41766,
+          "created": "2026-12-13T19:26:18.536865+00:00",
+          "finished": "2026-12-13T19:27:10.954525+00:00",
+          "observed_offset_ns": 53684303000,
+          "submission_id": 87,
+          "runs": 1,
+          "gateway_ms": [
+            1212,
+            984,
+            1063
+          ],
+          "equivalent": true
+        },
+        "1003af26161a4790aafefe9d508c1017": {
+          "recipient": 276,
+          "ordinal": 18,
+          "planned_offset_ns": 1800000000,
+          "sent_offset_ns": 1800633000,
+          "committed_offset_ns": 1849753700,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 76.543912,
+          "created": "2026-12-13T19:26:19.141253+00:00",
+          "finished": "2026-12-13T19:27:35.685165+00:00",
+          "observed_offset_ns": 78420748800,
+          "submission_id": 92,
+          "runs": 1,
+          "gateway_ms": [
+            984,
+            931,
+            867
+          ],
+          "equivalent": true
+        },
+        "43abb676aef94dbd9879b44da38dba3e": {
+          "recipient": 278,
+          "ordinal": 20,
+          "planned_offset_ns": 2000000000,
+          "sent_offset_ns": 2000513600,
+          "committed_offset_ns": 2056603200,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 83.704757,
+          "created": "2026-12-13T19:26:19.349391+00:00",
+          "finished": "2026-12-13T19:27:43.054148+00:00",
+          "observed_offset_ns": 85791370500,
+          "submission_id": 94,
+          "runs": 1,
+          "gateway_ms": [
+            961,
+            842,
+            901
+          ],
+          "equivalent": true
+        },
+        "0112c6a14e8e4e6eb2c8818abe188098": {
+          "recipient": 263,
+          "ordinal": 5,
+          "planned_offset_ns": 500000000,
+          "sent_offset_ns": 500317900,
+          "committed_offset_ns": 555240300,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 23.393288,
+          "created": "2026-12-13T19:26:17.854647+00:00",
+          "finished": "2026-12-13T19:26:41.247935+00:00",
+          "observed_offset_ns": 23951957100,
+          "submission_id": 79,
+          "runs": 1,
+          "gateway_ms": [
+            839,
+            1057,
+            971
+          ],
+          "equivalent": true
+        },
+        "2571e2e24b944c25b7dd5649eac66abb": {
+          "recipient": 265,
+          "ordinal": 7,
+          "planned_offset_ns": 700000000,
+          "sent_offset_ns": 700405200,
+          "committed_offset_ns": 760002500,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 31.165223,
+          "created": "2026-12-13T19:26:18.054812+00:00",
+          "finished": "2026-12-13T19:26:49.220035+00:00",
+          "observed_offset_ns": 31949931700,
+          "submission_id": 81,
+          "runs": 1,
+          "gateway_ms": [
+            833,
+            975,
+            1279
+          ],
+          "equivalent": true
+        },
+        "29e49eadad4e4446a0e117f36439a8da": {
+          "recipient": 267,
+          "ordinal": 9,
+          "planned_offset_ns": 900000000,
+          "sent_offset_ns": 900558700,
+          "committed_offset_ns": 947439300,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 37.382193,
+          "created": "2026-12-13T19:26:18.241829+00:00",
+          "finished": "2026-12-13T19:26:55.624022+00:00",
+          "observed_offset_ns": 38398710200,
+          "submission_id": 83,
+          "runs": 1,
+          "gateway_ms": [
+            919,
+            910,
+            779
+          ],
+          "equivalent": true
+        },
+        "59cc7ff328924b46b65fe191ef61bf9d": {
+          "recipient": 271,
+          "ordinal": 13,
+          "planned_offset_ns": 1300000000,
+          "sent_offset_ns": 1300165600,
+          "committed_offset_ns": 1348332600,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 52.31264,
+          "created": "2026-12-13T19:26:18.640876+00:00",
+          "finished": "2026-12-13T19:27:10.953516+00:00",
+          "observed_offset_ns": 53684303000,
+          "submission_id": 86,
+          "runs": 1,
+          "gateway_ms": [
+            1035,
+            1130,
+            1033
+          ],
+          "equivalent": true
+        },
+        "e45ea1baf5b74bd7ba6fc3fcddddffc3": {
+          "recipient": 277,
+          "ordinal": 19,
+          "planned_offset_ns": 1900000000,
+          "sent_offset_ns": 1900688300,
+          "committed_offset_ns": 1950944200,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 76.537383,
+          "created": "2026-12-13T19:26:19.242894+00:00",
+          "finished": "2026-12-13T19:27:35.780277+00:00",
+          "observed_offset_ns": 78529484100,
+          "submission_id": 93,
+          "runs": 1,
+          "gateway_ms": [
+            864,
+            927,
+            920
+          ],
+          "equivalent": true
+        },
+        "7acf091574d64fbc9926536e48770b5f": {
+          "recipient": 281,
+          "ordinal": 23,
+          "planned_offset_ns": 2300000000,
+          "sent_offset_ns": 2300283000,
+          "committed_offset_ns": 2344921800,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 91.445665,
+          "created": "2026-12-13T19:26:19.646449+00:00",
+          "finished": "2026-12-13T19:27:51.092114+00:00",
+          "observed_offset_ns": 93816070900,
+          "submission_id": 97,
+          "runs": 1,
+          "gateway_ms": [
+            777,
+            1104,
+            1091
+          ],
+          "equivalent": true
+        },
+        "0077418d69a64306adb9df21d0b7b1bc": {
+          "recipient": 280,
+          "ordinal": 22,
+          "planned_offset_ns": 2200000000,
+          "sent_offset_ns": 2203085700,
+          "committed_offset_ns": 2265472300,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 91.521792,
+          "created": "2026-12-13T19:26:19.568309+00:00",
+          "finished": "2026-12-13T19:27:51.090101+00:00",
+          "observed_offset_ns": 93816070900,
+          "submission_id": 96,
+          "runs": 1,
+          "gateway_ms": [
+            929,
+            981,
+            1090
+          ],
+          "equivalent": true
+        },
+        "812fa06ae1cd471f8a674d04652b6e0d": {
+          "recipient": 258,
+          "ordinal": 0,
+          "planned_offset_ns": 0,
+          "sent_offset_ns": 18600,
+          "committed_offset_ns": 65860000,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 7.875865,
+          "created": "2026-12-13T19:26:17.344331+00:00",
+          "finished": "2026-12-13T19:26:25.220196+00:00",
+          "observed_offset_ns": 7969391700,
+          "submission_id": 74,
+          "runs": 1,
+          "gateway_ms": [
+            1125,
+            948,
+            868
+          ],
+          "equivalent": true
+        },
+        "6e0815921afc48fd954eec7458f14859": {
+          "recipient": 260,
+          "ordinal": 2,
+          "planned_offset_ns": 200000000,
+          "sent_offset_ns": 200888500,
+          "committed_offset_ns": 249577900,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 16.064092,
+          "created": "2026-12-13T19:26:17.544131+00:00",
+          "finished": "2026-12-13T19:26:33.608223+00:00",
+          "observed_offset_ns": 16341726800,
+          "submission_id": 76,
+          "runs": 1,
+          "gateway_ms": [
+            1098,
+            948,
+            1311
+          ],
+          "equivalent": true
+        },
+        "ba13e5060024402ba8f9c916ebaca233": {
+          "recipient": 264,
+          "ordinal": 6,
+          "planned_offset_ns": 600000000,
+          "sent_offset_ns": 600514500,
+          "committed_offset_ns": 685628800,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 31.255982,
+          "created": "2026-12-13T19:26:17.956960+00:00",
+          "finished": "2026-12-13T19:26:49.212942+00:00",
+          "observed_offset_ns": 31949931700,
+          "submission_id": 80,
+          "runs": 1,
+          "gateway_ms": [
+            957,
+            849,
+            1328
+          ],
+          "equivalent": true
+        },
+        "3ba11a8de36d435cbbde1a46e55b4f89": {
+          "recipient": 266,
+          "ordinal": 8,
+          "planned_offset_ns": 800000000,
+          "sent_offset_ns": 800282100,
+          "committed_offset_ns": 840753800,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 37.451159,
+          "created": "2026-12-13T19:26:18.140920+00:00",
+          "finished": "2026-12-13T19:26:55.592079+00:00",
+          "observed_offset_ns": 38342544000,
+          "submission_id": 82,
+          "runs": 1,
+          "gateway_ms": [
+            803,
+            1004,
+            761
+          ],
+          "equivalent": true
+        },
+        "a428b91124994717924ec79095fba0f0": {
+          "recipient": 269,
+          "ordinal": 11,
+          "planned_offset_ns": 1100000000,
+          "sent_offset_ns": 1100335000,
+          "committed_offset_ns": 1135739400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 44.186742,
+          "created": "2026-12-13T19:26:18.436251+00:00",
+          "finished": "2026-12-13T19:27:02.622993+00:00",
+          "observed_offset_ns": 45365202700,
+          "submission_id": 85,
+          "runs": 1,
+          "gateway_ms": [
+            913,
+            850,
+            915
+          ],
+          "equivalent": true
+        },
+        "213b324a878a4c9c9379c38590029c47": {
+          "recipient": 272,
+          "ordinal": 14,
+          "planned_offset_ns": 1400000000,
+          "sent_offset_ns": 1400866600,
+          "committed_offset_ns": 1444542900,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 62.983169,
+          "created": "2026-12-13T19:26:18.741065+00:00",
+          "finished": "2026-12-13T19:27:21.724234+00:00",
+          "observed_offset_ns": 64421828000,
+          "submission_id": 88,
+          "runs": 1,
+          "gateway_ms": [
+            1066,
+            2332,
+            1916
+          ],
+          "equivalent": true
+        },
+        "018ad24b337c45258ea951c3a481a103": {
+          "recipient": 273,
+          "ordinal": 15,
+          "planned_offset_ns": 1500000000,
+          "sent_offset_ns": 1503887400,
+          "committed_offset_ns": 1570354500,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 62.865871,
+          "created": "2026-12-13T19:26:18.858452+00:00",
+          "finished": "2026-12-13T19:27:21.724323+00:00",
+          "observed_offset_ns": 64471402100,
+          "submission_id": 89,
+          "runs": 1,
+          "gateway_ms": [
+            1120,
+            2372,
+            1909
+          ],
+          "equivalent": true
+        },
+        "bb5e971b39e64b5caa0c9012007b8e55": {
+          "recipient": 274,
+          "ordinal": 16,
+          "planned_offset_ns": 1600000000,
+          "sent_offset_ns": 1600523700,
+          "committed_offset_ns": 1650632600,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 70.129325,
+          "created": "2026-12-13T19:26:18.943175+00:00",
+          "finished": "2026-12-13T19:27:29.072500+00:00",
+          "observed_offset_ns": 71802471700,
+          "submission_id": 90,
+          "runs": 1,
+          "gateway_ms": [
+            760,
+            1455,
+            889
+          ],
+          "equivalent": true
+        },
+        "75d004f526e644d3a3dd80d194004bd3": {
+          "recipient": 275,
+          "ordinal": 17,
+          "planned_offset_ns": 1700000000,
+          "sent_offset_ns": 1700244500,
+          "committed_offset_ns": 1748323400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 70.101182,
+          "created": "2026-12-13T19:26:19.041109+00:00",
+          "finished": "2026-12-13T19:27:29.142291+00:00",
+          "observed_offset_ns": 71855658600,
+          "submission_id": 91,
+          "runs": 1,
+          "gateway_ms": [
+            751,
+            1357,
+            1046
+          ],
+          "equivalent": true
+        },
+        "9fd143592a014e09bd3eca557900d8be": {
+          "recipient": 279,
+          "ordinal": 21,
+          "planned_offset_ns": 2100000000,
+          "sent_offset_ns": 2100514900,
+          "committed_offset_ns": 2149604400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 83.700429,
+          "created": "2026-12-13T19:26:19.453943+00:00",
+          "finished": "2026-12-13T19:27:43.154372+00:00",
+          "observed_offset_ns": 85886267500,
+          "submission_id": 95,
+          "runs": 1,
+          "gateway_ms": [
+            965,
+            823,
+            1023
+          ],
+          "equivalent": true
+        }
+      },
+      "one_submission_per_recipient": true,
+      "p95_s": 91.445665
+    },
+    {
+      "block": 2,
+      "warmup": true,
+      "replicas": 1,
+      "clock_before": {
+        "local_start": 1797190071.5960898,
+        "remote": 1797190071.602548,
+        "local_end": 1797190071.600819,
+        "offset_min": 0.0017287731170654297,
+        "offset_max": 0.0064580440521240234
+      },
+      "clock_after": {
+        "local_start": 1797190187.5013611,
+        "remote": 1797190187.510607,
+        "local_end": 1797190187.515562,
+        "offset_min": -0.0049550533294677734,
+        "offset_max": 0.009245872497558594
+      },
+      "wall_ns": 115637912200,
+      "complete": true,
+      "correct": 24,
+      "attempts": {
+        "dc2a1d2040cd4656be55337fa386e1a8": {
+          "recipient": 279,
+          "ordinal": 21,
+          "planned_offset_ns": 2100000000,
+          "sent_offset_ns": 2100462600,
+          "committed_offset_ns": 2132048700,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 99.718222,
+          "created": "2026-12-13T19:27:53.724311+00:00",
+          "finished": "2026-12-13T19:29:33.442533+00:00",
+          "observed_offset_ns": 101863008900,
+          "submission_id": 118,
+          "runs": 1,
+          "gateway_ms": [
+            1264,
+            1567,
+            1262
+          ],
+          "equivalent": true
+        },
+        "19d8c0ef403d4e5a9f7431b6545848c5": {
+          "recipient": 258,
+          "ordinal": 0,
+          "planned_offset_ns": 0,
+          "sent_offset_ns": 15900,
+          "committed_offset_ns": 35137900,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 8.764621,
+          "created": "2026-12-13T19:27:51.621296+00:00",
+          "finished": "2026-12-13T19:28:00.385917+00:00",
+          "observed_offset_ns": 8842048100,
+          "submission_id": 98,
+          "runs": 1,
+          "gateway_ms": [
+            868,
+            1248,
+            933
+          ],
+          "equivalent": true
+        },
+        "1e9d6ae554714029815466b0f52162b0": {
+          "recipient": 259,
+          "ordinal": 1,
+          "planned_offset_ns": 100000000,
+          "sent_offset_ns": 100210900,
+          "committed_offset_ns": 148836100,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 8.68167,
+          "created": "2026-12-13T19:27:51.728407+00:00",
+          "finished": "2026-12-13T19:28:00.410077+00:00",
+          "observed_offset_ns": 8842048100,
+          "submission_id": 99,
+          "runs": 1,
+          "gateway_ms": [
+            877,
+            1226,
+            975
+          ],
+          "equivalent": true
+        },
+        "4cde55742df541d9a53104961a25ab0c": {
+          "recipient": 260,
+          "ordinal": 2,
+          "planned_offset_ns": 200000000,
+          "sent_offset_ns": 200668800,
+          "committed_offset_ns": 239226900,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 16.464976,
+          "created": "2026-12-13T19:27:51.824461+00:00",
+          "finished": "2026-12-13T19:28:08.289437+00:00",
+          "observed_offset_ns": 16738957600,
+          "submission_id": 100,
+          "runs": 1,
+          "gateway_ms": [
+            956,
+            1003,
+            1011
+          ],
+          "equivalent": true
+        },
+        "1afd2d0cfa8a4bb3a63b195ca5a6678c": {
+          "recipient": 262,
+          "ordinal": 4,
+          "planned_offset_ns": 400000000,
+          "sent_offset_ns": 400187700,
+          "committed_offset_ns": 430665100,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 23.804989,
+          "created": "2026-12-13T19:27:52.019763+00:00",
+          "finished": "2026-12-13T19:28:15.824752+00:00",
+          "observed_offset_ns": 24302064800,
+          "submission_id": 103,
+          "runs": 1,
+          "gateway_ms": [
+            1073,
+            1065,
+            1040
+          ],
+          "equivalent": true
+        },
+        "2ac9fddf9d4941238502dd144e45936c": {
+          "recipient": 269,
+          "ordinal": 11,
+          "planned_offset_ns": 1100000000,
+          "sent_offset_ns": 1100356200,
+          "committed_offset_ns": 1145756000,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 50.306934,
+          "created": "2026-12-13T19:27:52.730648+00:00",
+          "finished": "2026-12-13T19:28:43.037582+00:00",
+          "observed_offset_ns": 51469807200,
+          "submission_id": 108,
+          "runs": 1,
+          "gateway_ms": [
+            1896,
+            1148,
+            961
+          ],
+          "equivalent": true
+        },
+        "4739f16abc364eef8174057f7e2ba95c": {
+          "recipient": 261,
+          "ordinal": 3,
+          "planned_offset_ns": 300000000,
+          "sent_offset_ns": 300308000,
+          "committed_offset_ns": 332677100,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 16.385295,
+          "created": "2026-12-13T19:27:51.920912+00:00",
+          "finished": "2026-12-13T19:28:08.306207+00:00",
+          "observed_offset_ns": 16854470800,
+          "submission_id": 101,
+          "runs": 1,
+          "gateway_ms": [
+            899,
+            906,
+            1177
+          ],
+          "equivalent": true
+        },
+        "b4e7cded52e443f887ce3591dd56cc27": {
+          "recipient": 263,
+          "ordinal": 5,
+          "planned_offset_ns": 500000000,
+          "sent_offset_ns": 500574300,
+          "committed_offset_ns": 549211400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 23.579899,
+          "created": "2026-12-13T19:27:52.134173+00:00",
+          "finished": "2026-12-13T19:28:15.714072+00:00",
+          "observed_offset_ns": 24190620600,
+          "submission_id": 102,
+          "runs": 1,
+          "gateway_ms": [
+            921,
+            1191,
+            950
+          ],
+          "equivalent": true
+        },
+        "172635123fe4435a8d1334c495b8eecc": {
+          "recipient": 268,
+          "ordinal": 10,
+          "planned_offset_ns": 1000000000,
+          "sent_offset_ns": 1000555900,
+          "committed_offset_ns": 1033627600,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 50.503122,
+          "created": "2026-12-13T19:27:52.627833+00:00",
+          "finished": "2026-12-13T19:28:43.130955+00:00",
+          "observed_offset_ns": 51577049700,
+          "submission_id": 109,
+          "runs": 1,
+          "gateway_ms": [
+            1913,
+            1140,
+            1073
+          ],
+          "equivalent": true
+        },
+        "dd6c44d575474e3b807c1393bb2eaf02": {
+          "recipient": 264,
+          "ordinal": 6,
+          "planned_offset_ns": 600000000,
+          "sent_offset_ns": 600716700,
+          "committed_offset_ns": 637265700,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 33.08166,
+          "created": "2026-12-13T19:27:52.224067+00:00",
+          "finished": "2026-12-13T19:28:25.305727+00:00",
+          "observed_offset_ns": 33751085800,
+          "submission_id": 105,
+          "runs": 1,
+          "gateway_ms": [
+            1256,
+            1279,
+            1104
+          ],
+          "equivalent": true
+        },
+        "8d37d7355c32450c9c52fbe09e45cdb4": {
+          "recipient": 267,
+          "ordinal": 9,
+          "planned_offset_ns": 900000000,
+          "sent_offset_ns": 900749400,
+          "committed_offset_ns": 952806400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 41.532158,
+          "created": "2026-12-13T19:27:52.530949+00:00",
+          "finished": "2026-12-13T19:28:34.063107+00:00",
+          "observed_offset_ns": 42479773600,
+          "submission_id": 107,
+          "runs": 1,
+          "gateway_ms": [
+            1430,
+            952,
+            922
+          ],
+          "equivalent": true
+        },
+        "88bbb0f480124782a92679faf48ab9f8": {
+          "recipient": 271,
+          "ordinal": 13,
+          "planned_offset_ns": 1300000000,
+          "sent_offset_ns": 1300304100,
+          "committed_offset_ns": 1340718300,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 59.277124,
+          "created": "2026-12-13T19:27:52.921646+00:00",
+          "finished": "2026-12-13T19:28:52.198770+00:00",
+          "observed_offset_ns": 60640122400,
+          "submission_id": 111,
+          "runs": 1,
+          "gateway_ms": [
+            1066,
+            1118,
+            1279
+          ],
+          "equivalent": true
+        },
+        "9375f151735146b2ba042100415c4e53": {
+          "recipient": 273,
+          "ordinal": 15,
+          "planned_offset_ns": 1500000000,
+          "sent_offset_ns": 1500643600,
+          "committed_offset_ns": 1529599800,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 68.240406,
+          "created": "2026-12-13T19:27:53.118481+00:00",
+          "finished": "2026-12-13T19:29:01.358887+00:00",
+          "observed_offset_ns": 69822239100,
+          "submission_id": 113,
+          "runs": 1,
+          "gateway_ms": [
+            1072,
+            1119,
+            1066
+          ],
+          "equivalent": true
+        },
+        "4c03fad33e2a433fb489e29cc9dafe8e": {
+          "recipient": 275,
+          "ordinal": 17,
+          "planned_offset_ns": 1700000000,
+          "sent_offset_ns": 1700499500,
+          "committed_offset_ns": 1734092600,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 78.567468,
+          "created": "2026-12-13T19:27:53.322846+00:00",
+          "finished": "2026-12-13T19:29:11.890314+00:00",
+          "observed_offset_ns": 80346205500,
+          "submission_id": 114,
+          "runs": 1,
+          "gateway_ms": [
+            1035,
+            3042,
+            1143
+          ],
+          "equivalent": true
+        },
+        "f1c7d6076d664047b9434ad4e81dbf9c": {
+          "recipient": 276,
+          "ordinal": 18,
+          "planned_offset_ns": 1800000000,
+          "sent_offset_ns": 1800466200,
+          "committed_offset_ns": 1833009200,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 88.7534,
+          "created": "2026-12-13T19:27:53.420126+00:00",
+          "finished": "2026-12-13T19:29:22.173526+00:00",
+          "observed_offset_ns": 90596468100,
+          "submission_id": 116,
+          "runs": 1,
+          "gateway_ms": [
+            1343,
+            1436,
+            1223
+          ],
+          "equivalent": true
+        },
+        "3c844d3f4793490e977d051a7aea0c86": {
+          "recipient": 265,
+          "ordinal": 7,
+          "planned_offset_ns": 700000000,
+          "sent_offset_ns": 700519900,
+          "committed_offset_ns": 742935300,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 32.965721,
+          "created": "2026-12-13T19:27:52.329286+00:00",
+          "finished": "2026-12-13T19:28:25.295007+00:00",
+          "observed_offset_ns": 33751085800,
+          "submission_id": 104,
+          "runs": 1,
+          "gateway_ms": [
+            1220,
+            1518,
+            1014
+          ],
+          "equivalent": true
+        },
+        "6739044fb77545f9b46a9b72d6783747": {
+          "recipient": 266,
+          "ordinal": 8,
+          "planned_offset_ns": 800000000,
+          "sent_offset_ns": 801496200,
+          "committed_offset_ns": 841692400,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 41.63193,
+          "created": "2026-12-13T19:27:52.431215+00:00",
+          "finished": "2026-12-13T19:28:34.063145+00:00",
+          "observed_offset_ns": 42479773600,
+          "submission_id": 106,
+          "runs": 1,
+          "gateway_ms": [
+            1402,
+            998,
+            905
+          ],
+          "equivalent": true
+        },
+        "e392dcbf5cb843ff920fe49845443752": {
+          "recipient": 270,
+          "ordinal": 12,
+          "planned_offset_ns": 1200000000,
+          "sent_offset_ns": 1200322900,
+          "committed_offset_ns": 1234867400,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 59.35827,
+          "created": "2026-12-13T19:27:52.822157+00:00",
+          "finished": "2026-12-13T19:28:52.180427+00:00",
+          "observed_offset_ns": 60640122400,
+          "submission_id": 110,
+          "runs": 1,
+          "gateway_ms": [
+            1167,
+            1100,
+            1258
+          ],
+          "equivalent": true
+        },
+        "17bdf746a1db47488431748914f2a820": {
+          "recipient": 272,
+          "ordinal": 14,
+          "planned_offset_ns": 1400000000,
+          "sent_offset_ns": 1400469600,
+          "committed_offset_ns": 1425429800,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 68.328484,
+          "created": "2026-12-13T19:27:53.020583+00:00",
+          "finished": "2026-12-13T19:29:01.349067+00:00",
+          "observed_offset_ns": 69766974300,
+          "submission_id": 112,
+          "runs": 1,
+          "gateway_ms": [
+            1096,
+            1052,
+            1069
+          ],
+          "equivalent": true
+        },
+        "5ac26d63a34846ec95d60e6813b3aa7a": {
+          "recipient": 274,
+          "ordinal": 16,
+          "planned_offset_ns": 1600000000,
+          "sent_offset_ns": 1600420100,
+          "committed_offset_ns": 1645463600,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 78.721081,
+          "created": "2026-12-13T19:27:53.231297+00:00",
+          "finished": "2026-12-13T19:29:11.952378+00:00",
+          "observed_offset_ns": 80398500700,
+          "submission_id": 115,
+          "runs": 1,
+          "gateway_ms": [
+            1157,
+            2976,
+            1216
+          ],
+          "equivalent": true
+        },
+        "9c63a4ffe68247cb822b60c6fd7bb725": {
+          "recipient": 277,
+          "ordinal": 19,
+          "planned_offset_ns": 1900000000,
+          "sent_offset_ns": 1900111200,
+          "committed_offset_ns": 1932639400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 88.655926,
+          "created": "2026-12-13T19:27:53.521687+00:00",
+          "finished": "2026-12-13T19:29:22.177613+00:00",
+          "observed_offset_ns": 90596468100,
+          "submission_id": 117,
+          "runs": 1,
+          "gateway_ms": [
+            1248,
+            1754,
+            1096
+          ],
+          "equivalent": true
+        },
+        "056295ff15fe4b7894927ccf65fa4709": {
+          "recipient": 278,
+          "ordinal": 20,
+          "planned_offset_ns": 2000000000,
+          "sent_offset_ns": 2000568800,
+          "committed_offset_ns": 2029502500,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 99.812899,
+          "created": "2026-12-13T19:27:53.619636+00:00",
+          "finished": "2026-12-13T19:29:33.432535+00:00",
+          "observed_offset_ns": 101916930400,
+          "submission_id": 119,
+          "runs": 1,
+          "gateway_ms": [
+            1092,
+            1606,
+            1235
+          ],
+          "equivalent": true
+        },
+        "925c29af6583469f9ddc67804bd401f2": {
+          "recipient": 281,
+          "ordinal": 23,
+          "planned_offset_ns": 2300000000,
+          "sent_offset_ns": 2300586500,
+          "committed_offset_ns": 2350162400,
+          "status": "wrong_answer",
+          "score": 66,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "wrong_answer",
+              "2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 113.18423,
+          "created": "2026-12-13T19:27:53.940806+00:00",
+          "finished": "2026-12-13T19:29:47.125036+00:00",
+          "observed_offset_ns": 115581280000,
+          "submission_id": 120,
+          "runs": 1,
+          "gateway_ms": [
+            2099,
+            2328,
+            1676
+          ],
+          "equivalent": true
+        },
+        "91dbee91f6eb45f2ae9010052513ee8b": {
+          "recipient": 280,
+          "ordinal": 22,
+          "planned_offset_ns": 2200000000,
+          "sent_offset_ns": 2200144400,
+          "committed_offset_ns": 2231741400,
+          "status": "accepted",
+          "score": 100,
+          "cases": [
+            [
+              "accepted",
+              "5\n"
+            ],
+            [
+              "accepted",
+              "-2\n"
+            ],
+            [
+              "accepted",
+              "42\n"
+            ]
+          ],
+          "latency_s": 113.344271,
+          "created": "2026-12-13T19:27:53.825726+00:00",
+          "finished": "2026-12-13T19:29:47.169997+00:00",
+          "observed_offset_ns": 115637912200,
+          "submission_id": 121,
+          "runs": 1,
+          "gateway_ms": [
+            2147,
+            2243,
+            1697
+          ],
+          "equivalent": true
+        }
+      },
+      "one_submission_per_recipient": true,
+      "p95_s": 113.18423
+    }
+  ]
+}

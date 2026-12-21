@@ -1,0 +1,5 @@
+2026-12-14 MSK
+Queue warmup interrupted after 21 completed batches. No scored observations.
+00:06:35 last write to Docker events. 00:11:54 drive C free 569503744 bytes.
+Docker API containers/json returned HTTP 500. 00:12:09 load generator stopped.
+No causal attribution. Broker and engine traces incomplete. See celery.json.

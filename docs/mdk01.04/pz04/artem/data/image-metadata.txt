@@ -1,0 +1,7 @@
+/tf-pz4-dind sha256:b7a14a1a15d878e4b05f802a588a788f405661fe548a0f963086a5fd49911124 NanoCPUs=0 memory=0
+/tf-pz4-runner sha256:91ffbbc490b707e6fe73bd1cbbe9825c187294464015dcfb720e173833ba23a8 NanoCPUs=0 memory=0
+/tf-pz4-pg sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f NanoCPUs=0 memory=0
+/tf-pz4-redis sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe NanoCPUs=0 memory=0
+sha256:0aa6cce8c505dd979ea6b7c5a1379b28dcbd348417f782555b0efac9bd38ca9f
+Docker Compose version v5.5.1
+Celery 5.7.0 SQLAlchemy 2.1.4

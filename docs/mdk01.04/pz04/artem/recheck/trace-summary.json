@@ -1,0 +1,72 @@
+{
+  "runner": {
+    "events": 0,
+    "actions": {},
+    "containers": 0,
+    "segments": {
+      "create_to_start": {
+        "n": 0,
+        "median_ms": null
+      },
+      "start_to_die": {
+        "n": 0,
+        "median_ms": null
+      },
+      "die_to_destroy": {
+        "n": 0,
+        "median_ms": null
+      },
+      "create_to_destroy": {
+        "n": 0,
+        "median_ms": null
+      }
+    }
+  },
+  "celery": {
+    "events": 7599,
+    "actions": {
+      "create": 1534,
+      "attach": 1514,
+      "start": 1514,
+      "die": 1514,
+      "destroy": 1523
+    },
+    "containers": 1534,
+    "segments": {
+      "create_to_start": {
+        "n": 1514,
+        "median_ms": 147.6342565
+      },
+      "start_to_die": {
+        "n": 1514,
+        "median_ms": 407.828937
+      },
+      "die_to_destroy": {
+        "n": 1514,
+        "median_ms": 213.3505835
+      },
+      "create_to_destroy": {
+        "n": 1523,
+        "median_ms": 828.568928
+      }
+    }
+  },
+  "celery_by_replica": {
+    "1": {
+      "n": 0,
+      "publications": 0,
+      "started": 0,
+      "dispatch_ms": null,
+      "broker_ms": null,
+      "worker_to_finish_ms": null
+    },
+    "2": {
+      "n": 0,
+      "publications": 0,
+      "started": 0,
+      "dispatch_ms": null,
+      "broker_ms": null,
+      "worker_to_finish_ms": null
+    }
+  }
+}

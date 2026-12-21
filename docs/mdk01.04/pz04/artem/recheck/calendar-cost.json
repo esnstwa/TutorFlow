@@ -1,0 +1,186 @@
+{
+  "protocol": "f4b7a02d74333e2e8095a13a2bfe89a50db1f89e",
+  "source_sha256": "8ba12a352118ae8465fd70502b87435e93618849f6ed47d557413304f492f920",
+  "rows": [
+    {
+      "mode": "lock",
+      "index": 0,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 11619100
+    },
+    {
+      "mode": "merge",
+      "index": 0,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 10527100
+    },
+    {
+      "mode": "merge",
+      "index": 1,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 10958500
+    },
+    {
+      "mode": "lock",
+      "index": 1,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 15196300
+    },
+    {
+      "mode": "lock",
+      "index": 2,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 12052600
+    },
+    {
+      "mode": "merge",
+      "index": 2,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 11155600
+    },
+    {
+      "mode": "merge",
+      "index": 3,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 9502400
+    },
+    {
+      "mode": "lock",
+      "index": 3,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 13504300
+    },
+    {
+      "mode": "lock",
+      "index": 4,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 12918800
+    },
+    {
+      "mode": "merge",
+      "index": 4,
+      "warmup": true,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 11522700
+    },
+    {
+      "mode": "merge",
+      "index": 5,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 13249600
+    },
+    {
+      "mode": "lock",
+      "index": 5,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 15712900
+    },
+    {
+      "mode": "lock",
+      "index": 6,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 11988600
+    },
+    {
+      "mode": "merge",
+      "index": 6,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 9100700
+    },
+    {
+      "mode": "merge",
+      "index": 7,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 9437300
+    },
+    {
+      "mode": "lock",
+      "index": 7,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 10895700
+    },
+    {
+      "mode": "lock",
+      "index": 8,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 10964500
+    },
+    {
+      "mode": "merge",
+      "index": 8,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 13731600
+    },
+    {
+      "mode": "merge",
+      "index": 9,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 9251300
+    },
+    {
+      "mode": "lock",
+      "index": 9,
+      "warmup": false,
+      "widened": false,
+      "equivalent": true,
+      "mismatches": 0,
+      "elapsed_ns": 10874100
+    }
+  ]
+}

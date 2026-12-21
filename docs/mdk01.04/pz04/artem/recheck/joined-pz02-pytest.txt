@@ -1,0 +1,71 @@
+test_schedule_calendar.py a75a1aade9de8a17e62a81b34054fb4f2000a65d
+test_schedule_calendar_sqlalchemy.py e819b2de4593e3d3c9117873f3d1ac8630b5717e
+test_schedule_pz02.py 09c6618205181b571cab0ec091bb5b5110f32373
+...............................................                          [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\config\__init__.py:1290
+  C:\Users\artem\.codex\worktrees\tutorflow-pz04-artem\TutorFlow\.venv\Lib\site-packages\_pytest\config\__init__.py:1290: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\artem\.codex\worktrees\tutorflow-pz04-artem\TutorFlow\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_calendar.py::test_in_memory_source_builds_calendar_event_for_the_shared_consumer
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_calendar.py::test_in_memory_source_matches_teacher_and_inclusive_local_date_bounds
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_calendar.py::test_reversed_range_has_no_lessons_but_keeps_legacy_unfiltered_reviews
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_calendar.py::test_in_memory_source_returns_independent_snapshots
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_calendar.py::test_lesson_source_error_precedes_submission_read
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_calendar.py::test_submitted_record_without_timestamp_propagates_data_error
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_calendar_sqlalchemy.py::test_sqlalchemy_source_scopes_orders_and_preserves_calendar_rows
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_calendar_sqlalchemy.py::test_shared_consumer_returns_same_calendar_for_both_sources
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_calendar_sqlalchemy.py::test_sqlalchemy_source_preserves_missing_submission_time_error
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_calendar_sqlalchemy.py::test_sqlalchemy_source_does_not_autoflush_caller_pending_writes[lessons_for_teacher]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_calendar_sqlalchemy.py::test_sqlalchemy_source_does_not_autoflush_caller_pending_writes[submissions_for_teacher]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_01_create_own_active_student_lesson_persists
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_02_03_reject_non_positive_interval[equal-boundary]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_02_03_reject_non_positive_interval[end-before-start]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_04_05_reject_foreign_or_archived_student[foreign]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_04_05_reject_foreign_or_archived_student[archived]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_08_reject_partial_or_contained_overlap_on_create[overlap-left]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_08_reject_partial_or_contained_overlap_on_create[contained]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_08_reject_partial_or_contained_overlap_on_create[overlap-right]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_07_accept_only_documented_lesson_statuses[scheduled]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_07_accept_only_documented_lesson_statuses[completed-unpaid]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_07_accept_only_documented_lesson_statuses[completed-paid]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_07_accept_only_documented_lesson_statuses[cancelled]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_07_accept_only_documented_lesson_statuses[unknown]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_06_teacher_note_length_boundary[max-500]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_06_teacher_note_length_boundary[over-max-501]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_11_reject_partial_overlap_on_reschedule_without_mutation[overlap-left]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_11_reject_partial_overlap_on_reschedule_without_mutation[contained]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_11_reject_partial_overlap_on_reschedule_without_mutation[overlap-right]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_10_reschedule_preserves_duration_and_persists
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_13_missing_lesson_operations_return_errors_without_insert
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_07_creation_rejects_unknown_status_without_insert
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_14_invalid_lesson_update_payload_rolls_back[empty-topic]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_14_invalid_lesson_update_payload_rolls_back[materials-not-list]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_15_missing_required_create_field_does_not_insert
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_25_direct_create_rejects_blank_topic[empty]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_25_direct_create_rejects_blank_topic[whitespace-only]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_26_direct_create_enforces_teacher_note_limit[empty-note]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_26_direct_create_enforces_teacher_note_limit[maximum-500]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_26_direct_create_enforces_teacher_note_limit[over-maximum-501]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_16_reschedule_missing_start_preserves_original_interval
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_17_delete_existing_lesson_removes_persisted_record
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_18_schedule_compat_creation_route_persists_or_rejects[valid]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_18_schedule_compat_creation_route_persists_or_rejects[empty-required-field]
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_18_non_object_payload_is_rejected
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_19_database_integrity_failure_rolls_back_creation
+PASSED ..\..\..\..\AppData\Local\Temp\pz04-pz02-wfbabi6x\test_schedule_pz02.py::test_a_sch_20_schedule_page_renders_created_lesson
+47 passed, 2 warnings in 11.51s
+JOINED test_a_sch_01_create_own_active_student_lesson_persists lessons=2 submissions=2
+JOINED test_a_sch_20_schedule_page_renders_created_lesson lessons=1 submissions=1
+JOINED test_shared_consumer_returns_same_calendar_for_both_sources lessons=2 submissions=2
+JOINED test_sqlalchemy_source_does_not_autoflush_caller_pending_writes[lessons_for_teacher] lessons=1 submissions=0
+JOINED test_sqlalchemy_source_does_not_autoflush_caller_pending_writes[submissions_for_teacher] lessons=0 submissions=1
+JOINED test_sqlalchemy_source_preserves_missing_submission_time_error lessons=1 submissions=1
+JOINED test_sqlalchemy_source_scopes_orders_and_preserves_calendar_rows lessons=1 submissions=1
