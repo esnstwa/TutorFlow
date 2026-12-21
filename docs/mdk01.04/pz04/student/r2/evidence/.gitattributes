@@ -1,2 +1,3 @@
 failed-sessions/** -text whitespace=cr-at-eol
 successful-sessions/** -text whitespace=cr-at-eol
+figure-02*.png -text

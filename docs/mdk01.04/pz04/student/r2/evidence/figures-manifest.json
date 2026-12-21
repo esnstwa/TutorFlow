@@ -1,0 +1,32 @@
+{
+  "session": "20261221-165202-030",
+  "experiment_commit": "e9d49c847ca4bc234c2d7824bdc70e17e7b0cae2",
+  "presentation_commit": "fe333fc9b84a8e4255761244053d4162be130643",
+  "method": "User screenshots of read-only report_results.py output, without new measurements",
+  "files": [
+    {
+      "path": "figure-02a.png",
+      "format": "PNG",
+      "width": 1015,
+      "height": 610,
+      "size_bytes": 215113,
+      "sha256": "a08333f7c29b41924393c6f1113d45aff3281391d280204e5064309354894ef8",
+      "source_sha256": "a08333f7c29b41924393c6f1113d45aff3281391d280204e5064309354894ef8",
+      "conversion": false,
+      "source_name": "Рисунок 2а – Условия, прогревы и исходные серии CPU-bound эксперимента.png",
+      "source_type": "user_attachment"
+    },
+    {
+      "path": "figure-02b.png",
+      "format": "PNG",
+      "width": 1072,
+      "height": 627,
+      "size_bytes": 126207,
+      "sha256": "54e2ba20f05a7e0553a4c5ae4b10b9e0679c5a1e62c0597638eb8eda3904986b",
+      "source_sha256": "54e2ba20f05a7e0553a4c5ae4b10b9e0679c5a1e62c0597638eb8eda3904986b",
+      "conversion": false,
+      "source_name": "Рисунок 2б – Ускорение, эффективность и сравнение с предварительным прогнозом.png",
+      "source_type": "user_attachment"
+    }
+  ]
+}
