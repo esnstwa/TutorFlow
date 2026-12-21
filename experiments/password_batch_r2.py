@@ -7,6 +7,7 @@ from functools import partial
 import hashlib
 from importlib.metadata import distributions, version
 import json
+import math
 import multiprocessing
 import os
 from pathlib import Path
@@ -31,6 +32,7 @@ VARIANTS = ("sequential", "parallel-1", "parallel-2", "parallel-4", "parallel-8"
 POWER_SCHEME = "381b4222-f694-41f0-9685-ff5bb260df2e"
 MIN_RAM = 3 * 1024**3
 MAX_CPU = 5.0
+CPU_WAIT_SECONDS = 120.0
 REPEATS = 6
 MIN_WARMUPS, MAX_WARMUPS, WARMUP_CHANGE = 2, 6, 0.05
 
@@ -95,7 +97,7 @@ def metadata(idle_seconds):
     dependencies = {n: version(n) for n in ("argon2-cffi", "argon2-cffi-bindings", "pytest")}
     if dependencies["argon2-cffi"] != "25.1.0":
         errors.append("Unexpected Argon2 binding version")
-    return {"protocol": "r2-cpu-v1", "created_utc": now(), "code_commit": git("rev-parse", "HEAD"), "base_commit": BASE,
+    return {"protocol": "r2-cpu-v2", "created_utc": now(), "code_commit": git("rev-parse", "HEAD"), "base_commit": BASE,
             "expectations_commit": EXPECTATIONS_COMMIT, "python": platform.python_version(),
             "expectations_blob": EXPECTATIONS_BLOB, "expectations_commit_in_history": expectations_in_history,
             "os": platform.platform(), "cpu": cpu, "dependencies": dependencies,
@@ -105,6 +107,7 @@ def metadata(idle_seconds):
             "input_sha256": INPUT_SHA256, "records": 288, "heavy": 96, "true": 48,
             "distribution": distribution(), "idle_seconds": idle_seconds, "minimum_ram_bytes": MIN_RAM,
             "max_background_cpu_percent": MAX_CPU, "power_scheme": POWER_SCHEME,
+            "cpu_wait_limit_s": CPU_WAIT_SECONDS,
             "minimum_warmups": MIN_WARMUPS, "maximum_warmups": MAX_WARMUPS,
             "warmup_relative_change": WARMUP_CHANGE, "main_repeats": REPEATS,
             "clock": "time.perf_counter_ns", "clock_resolution_s": time.get_clock_info("perf_counter").resolution,
@@ -173,6 +176,48 @@ def violations(state, *, before=False):
 def operation(variant):
     # Resolve variant/arguments before starting the timer.
     return partial(r1.sequential, CASES) if variant == "sequential" else partial(r1.parallel, CASES, workers=workers(variant))
+
+
+def admission(probe, idle_seconds, emit, *, monotonic=time.monotonic):
+    """Retry only high CPU, before execution; persist each probe immediately."""
+    start = monotonic()
+    count = 0
+    last = None
+    while True:
+        elapsed = monotonic() - start
+        remaining = CPU_WAIT_SECONDS - elapsed
+        if remaining <= 0:
+            return {"status": "CPU_WAIT_TIMEOUT", "before": last,
+                    "admission_checks": count, "admission_elapsed_s": elapsed}
+        count += 1
+        interval = min(idle_seconds, remaining)
+        emit({"event": "probe_started", "check": count, "utc": now(),
+              "elapsed_s": elapsed, "sample_seconds": interval})
+        try:
+            last = probe(interval)
+        except Exception as error:
+            emit({"event": "probe_result", "check": count, "utc": now(),
+                  "elapsed_s": monotonic() - start, "status": "PROBE_ERROR",
+                  "error_type": type(error).__name__, "error": str(error)})
+            raise
+        elapsed = monotonic() - start
+        strict = violations(last)
+        cpu = last.get("background_cpu_percent")
+        valid = type(cpu) in (int, float) and math.isfinite(cpu) and 0 <= cpu <= 100
+        if strict or not valid:
+            status = "CONDITION_FAILED"
+        elif elapsed > CPU_WAIT_SECONDS:
+            status = "CPU_WAIT_TIMEOUT"
+        else:
+            status = "READY" if cpu <= MAX_CPU else "CPU_BUSY"
+        reasons = strict + ([] if valid else ["Background CPU probe is invalid"])
+        if valid and cpu > MAX_CPU:
+            reasons.append("Background CPU exceeds 5%")
+        emit({"event": "probe_result", "check": count, "utc": now(),
+              "elapsed_s": elapsed, "status": status, "state": last, "reasons": reasons})
+        if status != "CPU_BUSY":
+            return {"status": status, "before": last, "admission_checks": count,
+                    "admission_elapsed_s": elapsed, "reasons": reasons}
 
 
 def stable(records):
@@ -249,13 +294,14 @@ def save_summary(out):
     return rows
 
 
-def run(out, meta, *, execute=None, before=None, after=None, clock=time.perf_counter_ns):
+def run(out, meta, *, execute=None, before=None, after=None, clock=time.perf_counter_ns,
+        monotonic=time.monotonic):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=False)  # Do not overwrite or mix sessions.
     meta = {**meta, "session_id": uuid.uuid4().hex}
     digest = condition_digest(meta)
     (out / "conditions.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-    before = before or (lambda: snapshot(meta["idle_seconds"]))
+    probe = snapshot if before is None else lambda seconds: before()
     after = after or snapshot
     state = {"status": "RUNNING", "started_utc": now()}
     warmups = []
@@ -275,11 +321,18 @@ def run(out, meta, *, execute=None, before=None, after=None, clock=time.perf_cou
         append(record)
         record = {**record, "event": "result", "status": "PROBE_ERROR", "elapsed_ns": None}
         try:
-            record["before"] = before()
-            problems = violations(record["before"], before=True)
-            if problems:
-                record.update(status="CONDITION_FAILED", reasons=problems)
+            def emit_probe(value):
+                value = {**value, "ordinal": ordinal, "phase": phase, "round": round_number,
+                         "variant": variant, "session_id": meta["session_id"],
+                         "conditions_sha256": digest}
+                with (out / "admission.jsonl").open("a", encoding="utf8") as stream:
+                    stream.write(json.dumps(value, ensure_ascii=False) + "\n")
+                    stream.flush()
+            admitted = admission(probe, meta["idle_seconds"], emit_probe, monotonic=monotonic)
+            record.update(admitted)
+            if admitted["status"] != "READY":
                 return record
+            record["status"] = "PROBE_ERROR"
             timed = phase != "correctness"
             call = operation(variant) if execute is None else partial(execute, variant)
             record["operation_start_utc"] = now()
@@ -376,13 +429,16 @@ def main():
         meta = {"created_utc": now(), "idle_seconds": args.idle_seconds,
                 "errors": [f"Metadata probe failed: {type(error).__name__}: {error}"]}
     if args.check_only:
+        checks = []
         try:
-            state = snapshot(args.idle_seconds)
-            reasons = meta["errors"] + violations(state, before=True)
+            admitted = admission(snapshot, args.idle_seconds, checks.append)
+            state = admitted["before"]
+            reasons = meta["errors"] + ([] if admitted["status"] == "READY" else [admitted["status"], *admitted.get("reasons", [])])
         except Exception as error:
             state = {"probe_error": f"{type(error).__name__}: {error}"}
             reasons = meta["errors"] + [state["probe_error"]]
-        print(json.dumps({"metadata": meta, "probe": state, "ready": not reasons, "reasons": reasons}, ensure_ascii=False, indent=2))
+        print(json.dumps({"metadata": meta, "probe": state, "admission_checks": checks,
+                          "ready": not reasons, "reasons": reasons}, ensure_ascii=False, indent=2))
         return int(bool(reasons))
     state = run(args.out, meta)
     print(json.dumps(state, ensure_ascii=False, indent=2))

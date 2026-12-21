@@ -124,7 +124,7 @@ def test_incomplete_or_invalid_raw_series_is_not_filtered(completed, failure):
 
 
 @pytest.mark.parametrize("change", [{"ram_bytes": bench.MIN_RAM - 1}, {"ac_online": False},
-                                  {"power_scheme": "other"}, {"background_cpu_percent": 5.01}])
+                                  {"power_scheme": "other"}])
 def test_condition_failure_is_saved_without_running_work(tmp_path, change):
     out = tmp_path / "refused"
     driver = ControlledRun()
@@ -235,3 +235,92 @@ def test_unstable_warmup_stops_without_main_series(tmp_path):
     assert state["status"] == "FAILED" and "stabilize" in state["error"]
     assert len([r for r in records(out, "warmup") if r["event"] == "result"]) == 36
     assert not (out / "main.jsonl").exists()
+
+
+def test_cpu_wait_recovers_and_logs_every_probe():
+    tick = [0.0]
+    events = []
+    values = iter([14.51, 7.97, 5.0])
+    def probe(seconds):
+        tick[0] += seconds
+        return {**good_state(), "background_cpu_percent": next(values)}
+    result = bench.admission(probe, 5, events.append, monotonic=lambda: tick[0])
+    assert result["status"] == "READY"
+    assert result["admission_checks"] == 3 and result["admission_elapsed_s"] == 15
+    assert [r["status"] for r in events if r["event"] == "probe_result"] == ["CPU_BUSY", "CPU_BUSY", "READY"]
+    assert len(events) == 6
+
+
+def test_cpu_wait_is_bounded_and_never_relaxes_threshold():
+    tick = [0.0]
+    events = []
+    def probe(seconds):
+        tick[0] += seconds
+        return {**good_state(), "background_cpu_percent": 5.01}
+    result = bench.admission(probe, 5, events.append, monotonic=lambda: tick[0])
+    assert result["status"] == "CPU_WAIT_TIMEOUT"
+    assert result["admission_elapsed_s"] == 120 and result["admission_checks"] == 24
+    assert all(r["status"] == "CPU_BUSY" for r in events if r["event"] == "probe_result")
+
+
+@pytest.mark.parametrize("change", [{"ram_bytes": bench.MIN_RAM - 1}, {"ac_online": False},
+                                  {"power_scheme": "other"}, {"background_cpu_percent": None},
+                                  {"background_cpu_percent": float("nan")}])
+def test_cpu_wait_does_not_retry_other_violations(change):
+    events = []
+    result = bench.admission(lambda _: {**good_state(), "background_cpu_percent": 8, **change},
+                             5, events.append)
+    assert result["status"] == "CONDITION_FAILED" and result["admission_checks"] == 1
+
+
+def test_cpu_probe_exception_is_logged_and_propagated():
+    events = []
+    def probe(_):
+        raise OSError("controlled probe error")
+    with pytest.raises(OSError, match="controlled probe error"):
+        bench.admission(probe, 5, events.append)
+    assert events[-1]["status"] == "PROBE_ERROR"
+
+
+def test_late_good_probe_is_not_admitted():
+    tick = [0.0]
+    def probe(seconds):
+        tick[0] += 121
+        return good_state()
+    result = bench.admission(probe, 5, lambda _: None, monotonic=lambda: tick[0])
+    assert result["status"] == "CPU_WAIT_TIMEOUT"
+
+
+def test_wait_is_outside_timer_and_persisted_for_all_variants(tmp_path):
+    out = tmp_path / "wait-recovery"
+    driver = ControlledRun()
+    tick = [0.0]
+    count = [0]
+    def before():
+        tick[0] += 5
+        count[0] += 1
+        state = driver.probe()
+        return {**state, "background_cpu_percent": 8 if count[0] % 2 else 1}
+    assert driver.run(out, before=before, monotonic=lambda: tick[0])["status"] == "COMPLETED"
+    attempts = [r for phase in ("correctness", "warmup", "main")
+                for r in records(out, phase) if r["event"] == "result"]
+    assert all(r["admission_checks"] == 2 and r["admission_elapsed_s"] == 10 for r in attempts)
+    assert len(driver.calls) == len(attempts) == 54
+    assert json.loads((out / "summary.json").read_text())[0]["median_s"] == 100
+    probes = records(out, "admission")
+    assert len(probes) == 4 * len(attempts)
+    assert all("conditions_sha256" in r and "variant" in r for r in probes)
+
+
+def test_cpu_timeout_stops_session_and_keeps_probe_logs(tmp_path):
+    out = tmp_path / "timeout"
+    driver = ControlledRun()
+    tick = [0.0]
+    def before():
+        tick[0] += 5
+        return {**good_state(), "background_cpu_percent": 8}
+    assert driver.run(out, before=before, monotonic=lambda: tick[0])["status"] == "FAILED"
+    assert not driver.calls and not driver.clock_calls
+    assert records(out, "correctness")[-1]["status"] == "CPU_WAIT_TIMEOUT"
+    assert len(records(out, "admission")) == 48
+    assert not (out / "summary.json").exists()
