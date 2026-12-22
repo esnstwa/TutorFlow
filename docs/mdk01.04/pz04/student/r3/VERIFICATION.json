@@ -1,0 +1,31 @@
+{
+  "session": "20261222-142247-534",
+  "experiment_commit": "2a2bdfb3694fd89a8802b26484abb7dca743044e",
+  "file_count": 9,
+  "conditions_sha256": "08a7d852f6027e34ebe9a3843db757459b31cb93da06dae8a9185d3d4e17ac84",
+  "input_sha256": "1294fc34d82c67a42d27a7db9a536d8980ac5458222d9beb683a933d7c5f9fcf",
+  "phase_counts": {
+    "correctness": 5,
+    "warmup": 10,
+    "main": 25
+  },
+  "normalized_vectors": 40,
+  "file_saves": 1600,
+  "probe_counts": {
+    "READY": 40,
+    "BUSY": 18
+  },
+  "busy_by_variant": {
+    "sequential": 2,
+    "concurrent-1": 6,
+    "concurrent-2": 0,
+    "concurrent-4": 0,
+    "concurrent-8": 10
+  },
+  "separated_pairs": 9,
+  "pair_count": 10,
+  "all_recorded_cleanup_checks_pass": true,
+  "summary_json_csv_verified": true,
+  "cyclic_order_verified": true,
+  "storage_empty": true
+}
