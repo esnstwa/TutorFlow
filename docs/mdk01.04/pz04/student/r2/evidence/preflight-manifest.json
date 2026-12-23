@@ -1,0 +1,27 @@
+{
+  "source_name": "result%286%29.md",
+  "user_label": "result(6).md",
+  "provenance": "Provided by the user as the saved PowerShell output from 2026-12-21; original bytes preserved",
+  "session": "20261221-165202-030",
+  "experiment_commit": "e9d49c847ca4bc234c2d7824bdc70e17e7b0cae2",
+  "extraction": {
+    "source_path": "preflight/preflight-20261221-powershell.md",
+    "json_start_byte": 622,
+    "json_length_bytes": 5717,
+    "method": "json.JSONDecoder.raw_decode after check-only command; reserialized JSON, no new execution"
+  },
+  "files": [
+    {
+      "path": "preflight/preflight-20261221-powershell.md",
+      "size_bytes": 7867,
+      "sha256": "46803f36b0e1ec59129821f8d8b26a9fb2b89127e70e2957029ba013d697073c",
+      "kind": "original"
+    },
+    {
+      "path": "preflight/preflight-20261221-extracted.json",
+      "size_bytes": 5719,
+      "sha256": "4999bc9196a5d50aa0d34fbf695306a53bec4b247f2e52dc735c4aa98875ba06",
+      "kind": "derived_json"
+    }
+  ]
+}

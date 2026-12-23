@@ -18,6 +18,10 @@
 - [figure-02a.png](evidence/figure-02a.png), [figure-02b.png](evidence/figure-02b.png) — утверждённые снимки чтения сохранённой сессии.
 - [Манифест рисунков](evidence/figures-manifest.json) — исходные имена, разрешение и SHA-256.
 - [COMPLETENESS.md](COMPLETENESS.md) — итоговая матрица требований Р2 и состав для review.
+- [PREFLIGHT.md](PREFLIGHT.md) — историческое свидетельство отдельного предварительного допуска и незадокументированные ручные условия.
+- [Оригинал PowerShell](evidence/preflight/preflight-20261221-powershell.md),
+  [извлечённый JSON](evidence/preflight/preflight-20261221-extracted.json),
+  [манифест](evidence/preflight-manifest.json), [проверка](PREFLIGHT-VERIFICATION.json).
 - [Оболочка](../../../../../experiments/password_batch_r2.py) вызывает неизменённые функции Р1.
 - [Тесты](../../../../../tests/test_password_batch_r2.py) используют подставленные часы,
   условия и векторы; они не вызывают настоящие функции проверки паролей.
@@ -137,7 +141,7 @@ $Rows | Select-Object variant, minimum_s, median_s, maximum_s, relative_range, s
 ## Проверка инструментария
 
 ```powershell
-& $Python -B -m pytest --noconftest tests/test_password_batch_r2.py tests/test_password_batch_r2_report.py -q -p no:cacheprovider
+& $Python -B -m pytest --noconftest tests/test_password_batch_r2.py tests/test_password_batch_r2_report.py tests/test_password_batch_r2_preflight.py -q -p no:cacheprovider
 ```
 
 Сценарии: равномерность дорогой работы, циклический порядок, минимум прогревов,
