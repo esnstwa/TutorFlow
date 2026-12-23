@@ -1,0 +1,30 @@
+{
+  "session": "20261222-142247-534",
+  "experiment_commit": "2a2bdfb3694fd89a8802b26484abb7dca743044e",
+  "presentation_commit": "4e043e811e2558d286cb87f7089b3530c661d6a9",
+  "method": "User screenshots of saved session reader; no repeated measurements",
+  "files": [
+    {
+      "path": "figure-03a.png",
+      "source_name": "Рисунок 3а – Условия, прогревы и исходные серии IO-bound эксперимента.png",
+      "source_type": "user_attachment",
+      "width": 997,
+      "height": 557,
+      "size_bytes": 117486,
+      "sha256": "70c93ff47afc97e138b3ea448580d63dc98781b9a06b3e0e3d670788b7cf6a26",
+      "source_sha256": "70c93ff47afc97e138b3ea448580d63dc98781b9a06b3e0e3d670788b7cf6a26",
+      "conversion": false
+    },
+    {
+      "path": "figure-03b.png",
+      "source_name": "Рисунок 3б – Время, пропускная способность и сравнение с предварительными ожиданиями.png",
+      "source_type": "user_attachment",
+      "width": 1062,
+      "height": 677,
+      "size_bytes": 145597,
+      "sha256": "20e4f12ba903854346372adeeca3827f74caa88e83e0fb89cbac710906fb5790",
+      "source_sha256": "20e4f12ba903854346372adeeca3827f74caa88e83e0fb89cbac710906fb5790",
+      "conversion": false
+    }
+  ]
+}

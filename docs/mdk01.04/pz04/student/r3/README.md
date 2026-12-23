@@ -3,8 +3,8 @@
 Ксения Иванова, МДК.01.04 ПР №4. [Issue №59](https://github.com/esnstwa/TutorFlow/issues/59).
 База 2ac13c7d4fb16df53295237fae0aa2bb69d7982d, ветка feature/0104-pz04-r3-io.
 Р2 не включён. Сессия 20261222-142247-534 успешно завершена на
-2a2bdfb3694fd89a8802b26484abb7dca743044e. Рисунки 3а/3б ещё не получены;
-окончательный PR пока не открыт.
+2a2bdfb3694fd89a8802b26484abb7dca743044e. Утверждённые рисунки 3а/3б
+включены в комплект; материалы подготовлены к независимому review.
 
 - [CONDITIONS.md](CONDITIONS.md) — протокол и ограничения.
 - [EXPECTATIONS.md](EXPECTATIONS.md) — отдельный коммит до серий:
@@ -17,6 +17,9 @@
   [манифест SHA-256](evidence/session-manifest.json) — побайтовые копии с происхождением.
 - [report_results.py](report_results.py) — чтение и независимый пересчёт без измерений.
 - [FIGURE-03.md](FIGURE-03.md) — команды для самостоятельных снимков 3а/3б.
+- [Рисунок 3а](evidence/figure-03a.png), [рисунок 3б](evidence/figure-03b.png),
+  [манифест](evidence/figures-manifest.json) — утверждённое представление сохранённой сессии.
+- [COMPLETENESS.md](COMPLETENESS.md) — итоговая матрица требований Р3 и навигация review.
 - [Обе версии](../../../../../experiments/attachment_batch_r3.py),
   [измерительный инструмент](../../../../../experiments/attachment_batch_r3_run.py),
   [тесты](../../../../../tests/test_attachment_batch_r3.py).
