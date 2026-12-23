@@ -1,0 +1,97 @@
+{
+  "historical_experiment": "2a2bdfb3694fd89a8802b26484abb7dca743044e",
+  "functions": [
+    {
+      "file": "experiments/attachment_batch_r3.py",
+      "function": "prepare",
+      "unchanged": true,
+      "ast_sha256": "b12bf7e7fe62548388dd60000a17158f54fa9bef08cf1121b59e77c0e3f17fb7"
+    },
+    {
+      "file": "experiments/attachment_batch_r3.py",
+      "function": "manifest",
+      "unchanged": true,
+      "ast_sha256": "427e43391f8e6c051b14fc56a8e83a785d3d0d7e8c8197f6922d4595b748438c"
+    },
+    {
+      "file": "experiments/attachment_batch_r3.py",
+      "function": "storage_scope",
+      "unchanged": true,
+      "ast_sha256": "3338c3efde946b2d72ee32f21c7c561c132b9c15897eb6a93f48cbe6a0ee543e"
+    },
+    {
+      "file": "experiments/attachment_batch_r3.py",
+      "function": "save_one",
+      "unchanged": true,
+      "ast_sha256": "6f907200d528a5e9d45e974297d8fc2d597348324866ebcb751b95911d786b45"
+    },
+    {
+      "file": "experiments/attachment_batch_r3.py",
+      "function": "sequential",
+      "unchanged": true,
+      "ast_sha256": "df9840971482ba4f17342b208843761af2f0dad432c5e6701f9d0a730cc1e5ae"
+    },
+    {
+      "file": "experiments/attachment_batch_r3.py",
+      "function": "concurrent",
+      "unchanged": true,
+      "ast_sha256": "5a49f2b1f60faee49f063dc79c3fdd1b1dc7f437e42370aad017c98703ad00ee"
+    },
+    {
+      "file": "experiments/attachment_batch_r3.py",
+      "function": "execute",
+      "unchanged": true,
+      "ast_sha256": "84f76f9d1c94872a942fbcafa8ea7566e6fca822e4ccbcc18326b98432885ff7"
+    },
+    {
+      "file": "experiments/attachment_batch_r3.py",
+      "function": "verify",
+      "unchanged": true,
+      "ast_sha256": "b8c45c731487f85a3224607c3aac17ab4fdc464cf38fc403ec4c5d720f1a1ca3"
+    },
+    {
+      "file": "experiments/attachment_batch_r3.py",
+      "function": "cleanup",
+      "unchanged": true,
+      "ast_sha256": "70d017bc3a5ab4c5013bfed04ec5fe768c40803613cf091c5589f341704066b8"
+    },
+    {
+      "file": "experiments/attachment_batch_r3_run.py",
+      "function": "snapshot",
+      "unchanged": true,
+      "ast_sha256": "2db20d46425cdceeaa42305f56781916ca26a2e45c1c3fba11525624bce56ba6"
+    },
+    {
+      "file": "experiments/attachment_batch_r3_run.py",
+      "function": "admission",
+      "unchanged": true,
+      "ast_sha256": "f13e5cc1102450f755996d76a2d6b9768855f52df12069bd9e36d1a642548006"
+    },
+    {
+      "file": "experiments/attachment_batch_r3_run.py",
+      "function": "order",
+      "unchanged": true,
+      "ast_sha256": "2289a9b66565486a0c868647e8f626e30246aa5fd55d8f8dc4afecdee1da66e9"
+    },
+    {
+      "file": "experiments/attachment_batch_r3_run.py",
+      "function": "stable",
+      "unchanged": true,
+      "ast_sha256": "ad8f120cee61094578180589f582e78f0daa28034c945a456682ada0ce97b2d6"
+    },
+    {
+      "file": "experiments/attachment_batch_r3_run.py",
+      "function": "summarize",
+      "unchanged": true,
+      "ast_sha256": "4bd838ff568d3fa4c613ac88b92cb0eb2e5679fc71f224d13ead63a39b766d92"
+    },
+    {
+      "file": "experiments/attachment_batch_r3_run.py",
+      "function": "attempt",
+      "unchanged": true,
+      "ast_sha256": "553d3aad6062184f9a4abef1f6f215ee68c810c7c2a8abc0e9628e2c63dbd7d1"
+    }
+  ],
+  "unchanged_registered_files": true,
+  "scope": "Only pre-write path validation, explicit telemetry target and protocol metadata change; timing attempt body unchanged"
+}

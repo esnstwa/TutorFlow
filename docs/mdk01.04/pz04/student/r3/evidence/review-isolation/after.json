@@ -1,0 +1,7 @@
+{
+  "scenario": "Same temporary overlap as before; no workload",
+  "exception": "ValueError",
+  "message": "Session and configured storage must be disjoint",
+  "created_paths": [],
+  "previous_file_preserved": true
+}

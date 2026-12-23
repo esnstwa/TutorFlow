@@ -1,0 +1,34 @@
+{
+  "source_name": "result(7).md",
+  "provenance": "Provided by author as saved output immediately after the 2026-12-22 experiment",
+  "extraction": {
+    "json_start_byte": 670,
+    "json_length_bytes": 27207,
+    "method": "JSONDecoder.raw_decode, reserialized without new execution or field additions"
+  },
+  "files": [
+    {
+      "path": "preflight/preflight-20261222-extracted.json",
+      "size_bytes": 27209,
+      "sha256": "edb8732fffa591e685d969017280c8f8a3cc012a2909c28afe2eee9f467db902",
+      "kind": "derived_json"
+    },
+    {
+      "path": "preflight/preflight-20261222-powershell.md",
+      "size_bytes": 29593,
+      "sha256": "d9ca714364983c4de7d935881936972a7c64757ee289e67ab7ab07191e8b4670",
+      "kind": "original"
+    },
+    {
+      "path": "preflight/historical-runner.py.txt",
+      "size_bytes": 18619,
+      "sha256": "bfbb6e0867aa98396fc84230c1eaa7bc49e436ee0f164365e80f35dfe1551ec1",
+      "kind": "historical_source_from_git"
+    }
+  ],
+  "historical_code": {
+    "commit": "2a2bdfb3694fd89a8802b26484abb7dca743044e",
+    "path": "experiments/attachment_batch_r3_run.py",
+    "git_blob": "852145f7491f1cda05fe71ed0fdf5ad80e404628"
+  }
+}

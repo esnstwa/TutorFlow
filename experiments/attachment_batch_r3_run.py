@@ -160,6 +160,14 @@ def order(round_number):
     return batch.VARIANTS[offset:] + batch.VARIANTS[:offset]
 
 
+def session_target(path):
+    # This check must precede mkdir, metadata files, logs and storage_scope.
+    target = batch.isolated_path(path)
+    if target.is_relative_to(ROOT):
+        raise ValueError('Session directory must be outside checkout')
+    return target
+
+
 def stable(records):
     for variant in batch.VARIANTS:
         values = [r['wall_ns'] for r in records if r['variant'] == variant]
@@ -216,7 +224,7 @@ def metadata(interval, cases):
     inputs = batch.manifest(cases)
     if digest(inputs) != INPUT_SHA256:
         errors.append('Input differs from preregistered dataset')
-    return dict(protocol='r3-io-v1', created_utc=now(), code_commit=git('rev-parse','HEAD'), base_commit=BASE,
+    return dict(protocol='r3-io-v2', created_utc=now(), code_commit=git('rev-parse','HEAD'), base_commit=BASE,
                 expectations_commit=EXPECTATIONS_COMMIT, expectations_blob=EXPECTATIONS_BLOB,
                 python=platform.python_version(), os=platform.platform(), cpu=machine,
                 packages=dict(sorted((d.metadata['Name'],d.version) for d in distributions())),
@@ -232,7 +240,7 @@ def metadata(interval, cases):
 
 def run(out, meta, cases, *, execute=batch.execute, verify=batch.verify, probe=None,
         after=None, wall=time.perf_counter_ns, cpu=time.process_time_ns, monotonic=time.monotonic):
-    out = Path(out).resolve()
+    out = session_target(out)
     out.mkdir(parents=True, exist_ok=False)
     root = out/'storage'
     root.mkdir()
@@ -332,10 +340,13 @@ def main():
     group.add_argument('--check-only',action='store_true')
     group.add_argument('--out',type=Path)
     group.add_argument('--summarize',type=Path)
+    parser.add_argument('--target-path',type=Path,help='Prospective session path for check-only (default: D:/TutorFlow-pz04-r3-runs)')
     parser.add_argument('--idle-seconds',type=int,default=5)
     args=parser.parse_args()
     if args.idle_seconds < 1 or args.idle_seconds > 30 or (args.out and args.idle_seconds != 5):
         parser.error('Use 5 seconds for measurement; 1..30 for check-only')
+    if args.target_path is not None and not args.check_only:
+        parser.error('--target-path is only used with --check-only; --out sets the run target')
     if args.summarize:
         out=args.summarize
         if json.loads((out/'status.json').read_text())['status']!='COMPLETED':
@@ -345,19 +356,24 @@ def main():
         print(json.dumps(summarize(raw,meta),ensure_ascii=False,indent=2));return 0
     if args.out and (args.out.exists() or args.out.resolve().is_relative_to(ROOT)):
         parser.error('Use a new session directory outside checkout')
+    try:
+        target = session_target(args.out if args.out else args.target_path or Path('D:/TutorFlow-pz04-r3-runs'))
+    except (ValueError, OSError) as error:
+        parser.error(str(error))  # Rejection is printed, never written into the target.
     cases=batch.prepare()
     try: meta=metadata(args.idle_seconds,cases)
     except Exception as error:
         meta=dict(errors=[f'Metadata: {type(error).__name__}: {error}'],idle_seconds=args.idle_seconds,
                   input_manifest=batch.manifest(cases))
+    meta.update(target_path=str(target), volume=str(target.anchor))
     if args.check_only:
         checks=[]
         try:
-            result=admission(lambda seconds:snapshot(seconds,'D:\\'),args.idle_seconds,checks.append)
+            result=admission(lambda seconds:snapshot(seconds,target.anchor),args.idle_seconds,checks.append)
         except Exception as error: result=dict(status='PROBE_ERROR',error=str(error))
         ready=not meta['errors'] and result['status']=='READY'
         print(json.dumps(dict(metadata=meta,admission=result,checks=checks,ready=ready),ensure_ascii=False,indent=2));return int(not ready)
-    state=run(args.out,meta,cases)
+    state=run(target,meta,cases)
     print(json.dumps(state,ensure_ascii=False,indent=2));return int(state['status']!='COMPLETED')
 
 

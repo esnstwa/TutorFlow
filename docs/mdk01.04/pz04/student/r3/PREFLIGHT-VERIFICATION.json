@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "source_sha256": "d9ca714364983c4de7d935881936972a7c64757ee289e67ab7ab07191e8b4670",
+  "source_size_bytes": 29593,
+  "experiment_commit": "2a2bdfb3694fd89a8802b26484abb7dca743044e",
+  "common_fields": 32,
+  "matched_fields": [
+    "base_commit",
+    "block_bytes",
+    "blocks_per_file",
+    "cache",
+    "code_commit",
+    "cpu",
+    "cpu_max",
+    "delay_s",
+    "disk_bytes_s_max",
+    "errors",
+    "expectations_blob",
+    "expectations_commit",
+    "expected_results",
+    "file_count",
+    "free_space_min",
+    "input_manifest",
+    "input_sha256",
+    "lock_sha256",
+    "main_rounds",
+    "os",
+    "packages",
+    "power_scheme",
+    "protocol",
+    "python",
+    "ram_min",
+    "total_bytes",
+    "wait_limit_s",
+    "warmup_change",
+    "warmup_max",
+    "warmup_min"
+  ],
+  "expected_differences": [
+    "created_utc",
+    "idle_seconds"
+  ],
+  "session_only_fields": [
+    "session_id",
+    "storage_isolated",
+    "volume"
+  ],
+  "volume_basis": "Historical main() AST snapshot argument; no field added to original JSON",
+  "historical_volume": "D:",
+  "preflight_statuses": [
+    "BUSY",
+    "READY"
+  ],
+  "ready": true,
+  "completed_utc": "2026-12-22T11:22:35.041595+00:00",
+  "session_started_utc": "2026-12-22T11:22:49.780430+00:00",
+  "gap_seconds": 14.738835,
+  "cpu_percent": 1.920875206716699,
+  "ram_bytes": 7083511808,
+  "disk_bytes_s": 4317.4651151457165,
+  "separate_intr_session_probes": 58
+}

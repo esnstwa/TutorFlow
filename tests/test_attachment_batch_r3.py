@@ -219,11 +219,11 @@ def test_warmup_and_variability_and_cpu_ratio(tmp_path):
     assert row['comparison']=='difference not established' and row['cpu_to_wall']==[2]*5
 
 
-def test_check_only_cannot_execute_work(monkeypatch,capsys):
+def test_check_only_cannot_execute_work(monkeypatch,capsys,tmp_path):
     monkeypatch.setattr(r,'metadata',lambda *args:{'errors':[]})
     monkeypatch.setattr(r,'snapshot',lambda *args:good())
     monkeypatch.setattr(r,'run',lambda *args:pytest.fail('Unexpected workload'))
-    monkeypatch.setattr(r.sys,'argv',['r3','--check-only'])
+    monkeypatch.setattr(r.sys,'argv',['r3','--check-only','--target-path',str(tmp_path/'session')])
     assert r.main()==0 and json.loads(capsys.readouterr().out)['ready']
 
 
@@ -256,3 +256,82 @@ def test_scope_does_not_touch_configured_files(tmp_path):
             b.sequential(small(),worker=lambda c:b.save_one(c,delay=0));b.cleanup(root)
         assert marker.read_bytes()==b'old' and settings.file_storage_path==str(configured)
     finally: settings.file_storage_path=original
+
+
+@pytest.mark.parametrize('relation',['equal','inside','contains','relative'])
+def test_session_overlap_rejected_before_any_write(tmp_path,monkeypatch,relation):
+    from app.core.config import settings
+    configured=tmp_path/'configured';configured.mkdir()
+    marker=configured/'previous.bin';marker.write_bytes(b'preserved')
+    if relation=='equal': target=configured
+    elif relation=='inside': target=configured/'new'
+    elif relation=='contains': target=tmp_path
+    else:
+        monkeypatch.chdir(tmp_path)
+        target=Path('configured/../configured/new')
+    monkeypatch.setattr(settings,'file_storage_path',str(configured))
+    if relation=='relative':
+        monkeypatch.setattr(settings,'file_storage_path','configured')
+    before=sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob('*'))
+    with monkeypatch.context() as guarded:
+        guarded.setattr(Path,'mkdir',lambda *a,**k:pytest.fail('mkdir before rejection'))
+        guarded.setattr(Path,'write_text',lambda *a,**k:pytest.fail('write before rejection'))
+        with pytest.raises(ValueError,match='disjoint'): Controlled().run(target)
+    assert before==sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob('*'))
+    assert marker.read_bytes()==b'preserved'
+
+
+@pytest.mark.parametrize('kind',['symlink','junction'])
+def test_reparse_alias_overlap_is_rejected(tmp_path,monkeypatch,kind):
+    import os
+    import subprocess
+    from app.core.config import settings
+    configured=tmp_path/'configured';configured.mkdir();marker=configured/'previous.bin';marker.write_bytes(b'old')
+    alias=tmp_path/'alias'
+    if kind=='symlink':
+        try: alias.symlink_to(configured,target_is_directory=True)
+        except OSError as error: pytest.skip('Directory symlink unavailable: '+str(error))
+    else:
+        if os.name!='nt': pytest.skip('Windows junction only')
+        result=subprocess.run(['cmd','/c','mklink','/J',str(alias),str(configured)],capture_output=True)
+        assert result.returncode==0
+    monkeypatch.setattr(settings,'file_storage_path',str(configured))
+    with pytest.raises(ValueError,match='disjoint'): Controlled().run(alias/'new')
+    assert not (configured/'new').exists() and marker.read_bytes()==b'old'
+    monkeypatch.setattr(settings,'file_storage_path',str(alias))
+    with pytest.raises(ValueError,match='disjoint'): Controlled().run(configured/'new')
+    assert not (configured/'new').exists()
+
+
+def test_similar_neighbor_is_allowed_and_target_volume_is_shared(tmp_path,monkeypatch,capsys):
+    from app.core.config import settings
+    configured=tmp_path/'uploads';configured.mkdir();marker=configured/'previous.bin';marker.write_bytes(b'old')
+    monkeypatch.setattr(settings,'file_storage_path',str(configured))
+    target=tmp_path/'uploads-other'/'session';observed=[]
+    monkeypatch.setattr(r,'metadata',lambda *a:{'errors':[]})
+    monkeypatch.setattr(r,'snapshot',lambda seconds,volume:(observed.append(volume) or good()))
+    monkeypatch.setattr(r.sys,'argv',['r3','--check-only','--target-path',str(target)])
+    assert r.main()==0
+    output=json.loads(capsys.readouterr().out)
+    assert observed==[target.resolve().anchor] and output['metadata']['target_path']==str(target.resolve())
+    assert not target.exists()  # check-only does not create even an allowed target.
+    assert Controlled().run(target)['status']=='COMPLETED'
+    assert marker.read_bytes()==b'old' and settings.file_storage_path==str(configured)
+
+
+def test_unsafe_cli_target_rejected_without_writing(tmp_path,monkeypatch):
+    from app.core.config import settings
+    configured=tmp_path/'configured';configured.mkdir()
+    monkeypatch.setattr(settings,'file_storage_path',str(configured))
+    for args in (['--out',str(configured/'new')],['--check-only','--target-path',str(configured/'new')]):
+        monkeypatch.setattr(r.sys,'argv',['r3',*args])
+        with pytest.raises(SystemExit) as exc: r.main()
+        assert exc.value.code==2 and not list(configured.iterdir())
+
+
+def test_missing_configured_descendant_rejected_without_creating_parent(tmp_path,monkeypatch):
+    from app.core.config import settings
+    target=tmp_path/'new-session'
+    monkeypatch.setattr(settings,'file_storage_path',str(target/'future-uploads'))
+    with pytest.raises(ValueError,match='disjoint'):Controlled().run(target)
+    assert not target.exists()

@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "path": "review-isolation/after.json",
+      "size_bytes": 224,
+      "sha256": "c8092d6360ff0a1bf8c031a96d1b670c1065c205212e9c81fefd4b95d92582e8"
+    },
+    {
+      "path": "review-isolation/before.json",
+      "size_bytes": 454,
+      "sha256": "bce316fa28317a512544e466c1e609f215144201000f1c0ead2dbd5f8fad2948"
+    },
+    {
+      "path": "review-isolation/compatibility.json",
+      "size_bytes": 3491,
+      "sha256": "ee630ad2cb358564e9ecce974dfa44f7b4c79acc56faafd3e2c2ec1d0aa10234"
+    }
+  ],
+  "note": "Functional reproduction in disposable temporary directories, not performance measurements"
+}

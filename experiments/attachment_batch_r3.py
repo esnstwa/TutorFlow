@@ -13,6 +13,20 @@ VARIANTS = ('sequential', 'concurrent-1', 'concurrent-2', 'concurrent-4', 'concu
 _scope_lock = Lock()
 
 
+def isolated_path(target):
+    """Resolve existing aliases and missing suffixes, then reject overlapping trees.
+
+    Read-only: callers must invoke this before creating any session artifact.
+    No other process may retarget filesystem links during the standalone run.
+    """
+    from app.core.config import settings
+    target = Path(target).expanduser().resolve()
+    configured = Path(settings.file_storage_path).expanduser().resolve()
+    if target.is_relative_to(configured) or configured.is_relative_to(target):
+        raise ValueError('Session and configured storage must be disjoint')
+    return target
+
+
 @dataclass(frozen=True)
 class Case:
     index: int

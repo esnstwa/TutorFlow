@@ -11,6 +11,8 @@
   996faab8b6474038a1e0e48564d9af29315019ed, blob 1c0d09b3d180ffc67a5754455f3d1129f91d7f48.
 - [INPUT-MANIFEST.json](INPUT-MANIFEST.json) — фиксированный синтетический набор.
 - [CHECKS.md](CHECKS.md) — проверка реализации и текущие условия допуска.
+- [REVIEW-FIXES.md](REVIEW-FIXES.md) — устранение пяти замечаний, исторический допуск и применимость серии.
+- [PREFLIGHT-VERIFICATION.json](PREFLIGHT-VERIFICATION.json), [исходный вывод](evidence/preflight/preflight-20261222-powershell.md), [манифест](evidence/preflight-manifest.json).
 - [RESULTS.md](RESULTS.md) — условия, все серии, расчёты и ограничения.
 - [VERIFICATION.json](VERIFICATION.json) — итог независимого пересчёта.
 - [Девять первичных файлов](evidence/sessions/20261222-142247-534),
@@ -31,6 +33,10 @@
 
 ## Подготовка и допуск
 
+Текущий инструментарий — r3-io-v2 (проверка пути до любой записи и общий
+выбор цели для обеих команд). Историческая серия остаётся r3-io-v1 на 2a2bdfb…;
+её данные и рисунки не переиздавались как измерения исправленной версии.
+
 Подключить питание, оставить Balanced и неизменный режим Windows/охлаждения.
 Дождаться завершения фоновых обновлений, закрыть лишние программы и
 синхронизации, проверить общую дисковую активность в Resource Monitor.
@@ -47,7 +53,8 @@ $env:PYTHONUTF8 = '1'
 $env:PYTHONIOENCODING = 'utf-8'
 $env:APP_ENV = 'test'
 $Python = Join-Path $PWD '.venv\Scripts\python.exe'
-& $Python -B -m experiments.attachment_batch_r3_run --check-only --idle-seconds 30
+$Run = Join-Path 'D:\TutorFlow-pz04-r3-runs' (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
+& $Python -B -m experiments.attachment_batch_r3_run --check-only --target-path $Run --idle-seconds 30
 if ($LASTEXITCODE -ne 0) { throw 'Допуск не пройден; серию не запускать' }
 ```
 
@@ -64,12 +71,13 @@ if ($LASTEXITCODE -ne 0) { throw 'Допуск не пройден; серию �
 
 ```powershell
 git rev-parse HEAD
-$Run = Join-Path 'D:\TutorFlow-pz04-r3-runs' (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
 & $Python -B -m experiments.attachment_batch_r3_run --out $Run --idle-seconds 5
 if ($LASTEXITCODE -ne 0) { throw "Сессия не завершена; журналы: $Run" }
 ```
 
-Не создавать $Run заранее. Инструмент создаёт новый каталог и out/storage,
+Использовать тот же $Run, который проверялся в check-only. Не создавать
+каталог заранее. Инструмент проверяет непересечение всего --out с настроенным
+хранилищем до первой записи, затем создаёт новый каталог и out/storage,
 который становится единственным хранилищем этого процесса. Весь пакет
 использует одну неизменяемую настройку; после join и проверки файлы удаляются.
 Не использовать рабочее хранилище, HTTP, БД или настоящие пользовательские данные.
@@ -91,7 +99,7 @@ $Session = 'docs/mdk01.04/pz04/student/r3/evidence/sessions/20261222-142247-534'
 ## Тесты и будущий рисунок 3
 
 ```powershell
-& $Python -B -m pytest --noconftest tests/test_attachment_batch_r3.py tests/test_attachment_batch_r3_report.py -q -p no:cacheprovider
+& $Python -B -m pytest --noconftest tests/test_attachment_batch_r3.py tests/test_attachment_batch_r3_report.py tests/test_attachment_batch_r3_review.py -q -rs -p no:cacheprovider
 ```
 
 Тесты реального модуля используют маленькие синтетические файлы и delay=0;
@@ -103,4 +111,5 @@ Windows/Python/оборудование, N/размер/общий объём, �
 режим кэша, варианты k, исходные времена и итог min/median/max/D/S/E/файлов/с/
 МиБ/с, число прогревов, статус COMPLETED. При необходимости разделить снимок
 на условия/серии и расчёты; читать сохранённые результаты, не повторять ради
-снимка измерения. Реальный рисунок пока не создаётся.
+снимка измерения. Рисунки 3а/3б уже получены, утверждены и сохранены —
+см. [FIGURE-03.md](FIGURE-03.md); повторно создавать их не требуется.
