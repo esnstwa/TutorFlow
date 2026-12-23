@@ -1,0 +1,53 @@
+{
+  "purpose": "Failed v1 sessions only; excluded from comparative statistics",
+  "files": [
+    {
+      "path": "failed-sessions/20261221-161337-899/conditions.json",
+      "source": "D:\\TutorFlow-pz04-r2-runs\\20261221-161337-899\\conditions.json",
+      "size_bytes": 4412,
+      "sha256": "4351545f4f3d650baed07f3b172a647b39d4f3918a87f486c668cd32a2eda5e2"
+    },
+    {
+      "path": "failed-sessions/20261221-161337-899/correctness.jsonl",
+      "source": "D:\\TutorFlow-pz04-r2-runs\\20261221-161337-899\\correctness.jsonl",
+      "size_bytes": 10196,
+      "sha256": "a04cdd50a33c3f2c4e8384e8c3b89c3f1cde47dd9a89ad92c4b82cb1825adb50"
+    },
+    {
+      "path": "failed-sessions/20261221-161337-899/status.json",
+      "source": "D:\\TutorFlow-pz04-r2-runs\\20261221-161337-899\\status.json",
+      "size_bytes": 243,
+      "sha256": "20f0d571a68ff5d34cad1d371fffb0499100ca76539d1df9826782bb2484f89a"
+    },
+    {
+      "path": "failed-sessions/20261221-163522-534/conditions.json",
+      "source": "D:\\TutorFlow-pz04-r2-runs\\20261221-163522-534\\conditions.json",
+      "size_bytes": 4412,
+      "sha256": "e49b5d3a38feb97b475f6bf672ec1e865b1902eba05cde804f633addb4952b71"
+    },
+    {
+      "path": "failed-sessions/20261221-163522-534/correctness.jsonl",
+      "source": "D:\\TutorFlow-pz04-r2-runs\\20261221-163522-534\\correctness.jsonl",
+      "size_bytes": 18608,
+      "sha256": "19377d8ff07bf82fcaa3acbb012c7dc4f1e7b6633defe67f967039e9aa5ceaa2"
+    },
+    {
+      "path": "failed-sessions/20261221-163522-534/main.jsonl",
+      "source": "D:\\TutorFlow-pz04-r2-runs\\20261221-163522-534\\main.jsonl",
+      "size_bytes": 25640,
+      "sha256": "664a0cbbc3b9d1abc592bdb35e919f7ee6148e5abd1aaecce6fa81a9093e5bc0"
+    },
+    {
+      "path": "failed-sessions/20261221-163522-534/status.json",
+      "source": "D:\\TutorFlow-pz04-r2-runs\\20261221-163522-534\\status.json",
+      "size_bytes": 236,
+      "sha256": "6061d3c123e3438c8bd47f1a463514d94a8a71aa4d6e3f2f7245817f18ce0177"
+    },
+    {
+      "path": "failed-sessions/20261221-163522-534/warmup.jsonl",
+      "source": "D:\\TutorFlow-pz04-r2-runs\\20261221-163522-534\\warmup.jsonl",
+      "size_bytes": 37183,
+      "sha256": "c317bd861fce83ca6f0feb17fb28f4a11734f634e23074e60a20864ad184ec5e"
+    }
+  ]
+}

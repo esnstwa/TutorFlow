@@ -1,0 +1,5 @@
+failed-sessions/** -text whitespace=cr-at-eol
+successful-sessions/** -text whitespace=cr-at-eol
+figure-02*.png -text
+preflight/preflight-20261221-powershell.md -text -diff
+preflight/*.json -text whitespace=cr-at-eol

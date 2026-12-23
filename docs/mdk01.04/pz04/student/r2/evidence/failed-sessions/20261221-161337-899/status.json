@@ -1,0 +1,7 @@
+{
+  "status": "FAILED",
+  "started_utc": "2026-12-21T13:13:42.296759+00:00",
+  "error_type": "RuntimeError",
+  "error": "correctness/parallel-4: CONDITION_FAILED; session stopped",
+  "finished_utc": "2026-12-21T13:14:13.413446+00:00"
+}
