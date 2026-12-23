@@ -1,0 +1,14 @@
+{
+  "version": "9512045412566759f1547969472a44e1e15dbcd6",
+  "scenario": "Temporary configured storage, --out inside it; no application or measurement calls",
+  "status": "FAILED",
+  "error": "Experimental and configured storage must be disjoint",
+  "created_paths": [
+    "attempt",
+    "attempt/conditions.json",
+    "attempt/input-manifest.json",
+    "attempt/status.json",
+    "attempt/storage"
+  ],
+  "previous_file_preserved": true
+}

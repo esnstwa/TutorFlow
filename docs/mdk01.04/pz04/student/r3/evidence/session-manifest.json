@@ -1,0 +1,60 @@
+{
+  "session": "20261222-142247-534",
+  "experiment_commit": "2a2bdfb3694fd89a8802b26484abb7dca743044e",
+  "files": [
+    {
+      "path": "sessions/20261222-142247-534/admission.jsonl",
+      "source": "D:\\TutorFlow-pz04-r3-runs\\20261222-142247-534\\admission.jsonl",
+      "size_bytes": 85396,
+      "sha256": "62a104d563946826c3579b32bbccf2ec1e56a4eae7e4c28f31307db7a778c8a0"
+    },
+    {
+      "path": "sessions/20261222-142247-534/conditions.json",
+      "source": "D:\\TutorFlow-pz04-r3-runs\\20261222-142247-534\\conditions.json",
+      "size_bytes": 21825,
+      "sha256": "d33572b95dbd5ee4c831678a46674046ee07a1ef8bd6f682256333bea744cde0"
+    },
+    {
+      "path": "sessions/20261222-142247-534/correctness.jsonl",
+      "source": "D:\\TutorFlow-pz04-r3-runs\\20261222-142247-534\\correctness.jsonl",
+      "size_bytes": 48154,
+      "sha256": "0f73bee19f9cad4f88cb57bd6ddc5bf07499d4b06ff036e3d39854087f8b918e"
+    },
+    {
+      "path": "sessions/20261222-142247-534/input-manifest.json",
+      "source": "D:\\TutorFlow-pz04-r3-runs\\20261222-142247-534\\input-manifest.json",
+      "size_bytes": 8235,
+      "sha256": "1d67090db07a508bef4d2afe090e0ec0c40b07e3631de2e89f47d5373418707a"
+    },
+    {
+      "path": "sessions/20261222-142247-534/main.jsonl",
+      "source": "D:\\TutorFlow-pz04-r3-runs\\20261222-142247-534\\main.jsonl",
+      "size_bytes": 240756,
+      "sha256": "4a420bcc6ff791bdd1215aafefcf987baed14db8e53d277181f91de6e479a91e"
+    },
+    {
+      "path": "sessions/20261222-142247-534/status.json",
+      "source": "D:\\TutorFlow-pz04-r3-runs\\20261222-142247-534\\status.json",
+      "size_bytes": 166,
+      "sha256": "057d4408ce4aa75a69e04728332543e8a64eb6eb8a4310684f8144b0ab88993e"
+    },
+    {
+      "path": "sessions/20261222-142247-534/summary.csv",
+      "source": "D:\\TutorFlow-pz04-r3-runs\\20261222-142247-534\\summary.csv",
+      "size_bytes": 887,
+      "sha256": "88c54eab272ee6acd4414892451d1dc45e7dbcca31f662ea9f602fd0ab8b4e27"
+    },
+    {
+      "path": "sessions/20261222-142247-534/summary.json",
+      "source": "D:\\TutorFlow-pz04-r3-runs\\20261222-142247-534\\summary.json",
+      "size_bytes": 3899,
+      "sha256": "fe66274a27bfc0553258cd17190b5ba7e61892f997beb4276672a84c4674728f"
+    },
+    {
+      "path": "sessions/20261222-142247-534/warmup.jsonl",
+      "source": "D:\\TutorFlow-pz04-r3-runs\\20261222-142247-534\\warmup.jsonl",
+      "size_bytes": 96297,
+      "sha256": "0f752d43fa21e8badab826c83d578fd31c7a1a4bc2bbd12816ee8e5b7b4b37d1"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+sessions/** -text whitespace=cr-at-eol
+figure-03*.png -text
+preflight/*.md -text -diff
+preflight/*.json -text whitespace=cr-at-eol
+preflight/*.txt -text whitespace=cr-at-eol
+review-isolation/*.json -text whitespace=cr-at-eol
