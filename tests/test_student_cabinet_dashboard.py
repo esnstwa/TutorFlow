@@ -179,7 +179,8 @@ def test_dashboard_html_has_shared_navigation_and_safe_content(cabinet):
     for label in ["Главная", "Расписание", "Задания", "История", "Профиль"]:
         assert label in page.text
     assert 'aria-current="page"' in page.text
-    assert page.text.count('aria-disabled="true"') == 3
+    for path in ("schedule", "history", "profile"):
+        assert f'href="/student/{path}"' in page.text
     assert 'href="/schedule"' not in page.text and 'href="/profile"' not in page.text
     assert 'href="#student-main"' in page.text
     assert 'data-study-content' in page.text
@@ -361,3 +362,23 @@ def test_archived_student_keeps_access_and_zero_rows_are_truthful(cabinet):
     page = client.get("/student")
     assert "Пока без занятий" in page.text and "Заданий пока нет" in page.text
     assert page.text.count('data-week-day=') == 7
+
+
+@pytest.mark.parametrize("section", ["schedule", "history", "profile"])
+def test_study_sections_only_show_linked_students_data(cabinet, section):
+    from app.models import HomeworkReview
+
+    url = f"/student/{section}"
+    assert cabinet["login"](cabinet["teacher"]).get(url).status_code == 403
+    assert cabinet["login"](cabinet["unlinked"]).get(url).headers["location"] == "/student/connect"
+    for student, label in [(cabinet["student"], "Своя"), (cabinet["other"], "Чужая")]:
+        add_lesson(cabinet, label + " тема", datetime.now(MOSCOW) + timedelta(days=2), student=student)
+        work = add_homework(cabinet, label + " работа", "COMPLETED", student=student)
+        work.reviews.append(HomeworkReview(action="COMPLETED", teacher_comment=label + " проверка"))
+    cabinet["db"].commit()
+    page = cabinet["login"]().get(url)
+    assert page.status_code == 200 and page.headers["cache-control"] == "no-store"
+    expected = {"schedule": "Своя тема", "history": "Своя проверка", "profile": cabinet["user"].email}
+    assert expected[section] in page.text
+    for private in ["PRIVATE-TEACHER-NOTE", "Чужая", cabinet["outsider"].email, cabinet["teacher"].email]:
+        assert private not in page.text

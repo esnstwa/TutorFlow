@@ -293,3 +293,41 @@ body:has(> .teacher-dashboard) { min-width: 0; background: #fff; }
   .dashboard-detail-hero { align-items: flex-start; flex-wrap: wrap; }
   .dashboard-message-form { flex-direction: column; }
 }
+
+.student-profile-history .dashboard-card-heading { flex-wrap: wrap; margin-bottom: 16px; gap: 12px; }
+.student-profile-history .dashboard-card-heading h2 { margin: 0; }
+.progress-summary button { border: 0; background: transparent; cursor: pointer; }
+.progress-totals { display: flex; flex-wrap: wrap; gap: 16px; color: var(--dashboard-muted); font-size: 13px; }
+.progress-totals div { flex: 1 1 114px; }
+.progress-totals strong { display: block; font-size: 26px; margin-bottom: 4px; color: var(--color-text); }
+.progress-scale { display: flex; align-items: center; gap: 12px; margin-top: 18px; color: var(--color-primary); font-size: 14px; }
+.progress-scale progress { flex: 1; min-width: 0; height: 10px; border: 0; border-radius: 6px; overflow: hidden; accent-color: var(--color-primary); }
+.progress-scale progress::-webkit-progress-bar { background: var(--dashboard-soft-blue); }
+.progress-scale progress::-webkit-progress-value { background: var(--color-primary); border-radius: 6px; }
+.progress-work select { font: inherit; font-size: 13px; padding: 8px; border-radius: 9px; background: white; border: 1px solid var(--dashboard-border); }
+.student-profile-history .dashboard-entity-row { padding-inline: 0; overflow-wrap: anywhere; }
+.progress-work .dashboard-status { text-decoration: none; gap: 4px; font-size: 12px; }
+.progress-work .dashboard-status svg { width: 13px; height: 13px; }
+.progress-work .dashboard-status:hover { text-decoration: underline; }
+[data-work-state="COMPLETED"] .dashboard-status { background: #e4f7ef; color: #116348; }
+[data-work-state="OVERDUE"] .dashboard-status { background: #ffebeb; color: #ad2828; }
+[data-work-state="REVISION_REQUIRED"] .dashboard-status { background: #fff3df; color: #884a09; }
+.progress-work p { margin: 8px 0 0; font-size: 13px; line-height: 1.45; white-space: pre-wrap; }
+.report-identity, .progress-work [hidden] { display: none; }
+@media (max-width: 510px) {
+  .student-profile-history .dashboard-entity-row { align-items: flex-start; flex-direction: column; }
+  .student-profile-history .dashboard-entity-main { max-width: 100%; }
+}
+@media print {
+  .teacher-dashboard:has(.progress-summary) :is(.dashboard-sidebar, .dashboard-header, .dashboard-skip, [data-student-lifecycle], button, select, svg, [data-no-results]) { display: none !important; }
+  .teacher-dashboard:has(.progress-summary), .teacher-dashboard:has(.progress-summary) :is(.dashboard-main, .dashboard-detail-grid, .student-profile-history, .report-identity) { display: block; margin: 0; padding: 0; }
+  .student-profile-history .dashboard-card { padding: 10px 0; box-shadow: none; border: none; }
+  .student-profile-history .dashboard-entity-row, .progress-work [data-work-state][hidden] { display: flex !important; min-height: 0; padding: 8px 0; break-inside: avoid; }
+  .student-profile-history .dashboard-card-heading, .progress-lessons h2 { break-after: avoid; }
+  .progress-summary .report-identity { margin-bottom: 14px !important; }
+}
+
+.teacher-dashboard [data-student-lifecycle] { align-self: start; }
+.teacher-dashboard [data-student-lifecycle] .dashboard-details { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.teacher-dashboard [data-student-lifecycle] .dashboard-details > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.teacher-dashboard [data-student-lifecycle] .dashboard-details dd { margin: 0; min-width: 0; }

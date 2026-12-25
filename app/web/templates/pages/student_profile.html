@@ -55,9 +55,6 @@
     </dialog>
     {% endif %}
   </section>
-  <div class="student-profile-history">
-  <section class="dashboard-card dashboard-page-card"><h2>Занятия</h2><div class="dashboard-entity-list">{% for item in lessons if item.student_id == student.id %}<article class="dashboard-entity-row"><time class="dashboard-entity-time">{{ item.start }}</time><div class="dashboard-entity-main"><a href="{{ url_for('lesson', lesson_id=item.id) }}" data-spa><strong>{{ item.topic }}</strong></a><span>{{ item.date }}</span></div>{{ icon('chevron') }}</article>{% else %}<div class="dashboard-empty"><p>Занятий пока нет.</p></div>{% endfor %}</div></section>
-  <section class="dashboard-card dashboard-page-card"><h2>Задания</h2><div class="dashboard-entity-list">{% for item in student_assignments %}<article class="dashboard-entity-row"><div class="dashboard-entity-main"><a href="{{ url_for('assignment', assignment_id=item.id) }}" data-spa><strong>{{ item.title }}</strong></a><span>Срок: {{ item.due }}</span></div>{{ icon('chevron') }}</article>{% else %}<div class="dashboard-empty"><p>Заданий пока нет.</p></div>{% endfor %}</div></section>
-  </div>
+  {% include "components/progress.html" %}
 </div>
 {% endblock %}

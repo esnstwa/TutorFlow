@@ -15,6 +15,8 @@ from app.homework.schemas import HomeworkCreate
 from app.homework.service import (
     homework_dict,
     recipient_dict,
+    recipient_status,
+    aware,
     teacher_homework,
     teacher_homeworks,
     teacher_recipient,
@@ -267,7 +269,7 @@ def cabinet_data(db: Session, teacher: User) -> dict[str, Any]:
                         server_now=now.isoformat())
     assignment_rows = [assignment_dict(item) for item in assignments]
     today = now.astimezone(MOSCOW).date()
-    notifications = notification_rows(db, teacher.id)
+    notifications = notification_rows(db, teacher.id, assignments)
     return {
         "teacher": teacher_dict(teacher),
         "students": [student_dict(item) for item in students],
@@ -285,18 +287,43 @@ def cabinet_data(db: Session, teacher: User) -> dict[str, Any]:
     }
 
 
-def notification_rows(db: Session, teacher_id: int) -> list[dict[str, Any]]:
-    rows: list[dict[str, Any]] = []
-    submission = db.scalar(select(HomeworkRecipient).join(Homework).options(selectinload(HomeworkRecipient.student), selectinload(HomeworkRecipient.homework)).where(Homework.teacher_id == teacher_id, HomeworkRecipient.status == "SUBMITTED").order_by(HomeworkRecipient.submitted_at.desc()))
-    if submission:
-        rows.append({"id": submission.id, "kind": "submission", "target_id": submission.id, "icon": "assignment", "tone": "blue", "title": "Новая работа на проверку", "description": f"{student_dict(submission.student)['name']} · {submission.homework.title}", "when": "Недавно"})
-    overdue = db.scalar(select(HomeworkRecipient).join(Homework).options(selectinload(HomeworkRecipient.student), selectinload(HomeworkRecipient.homework)).where(Homework.teacher_id == teacher_id, Homework.due_at < datetime.now(timezone.utc), HomeworkRecipient.status == "ASSIGNED").order_by(Homework.due_at))
-    if overdue:
-        rows.append({"id": overdue.homework_id, "kind": "assignment", "target_id": overdue.homework_id, "icon": "alert", "tone": "orange", "title": "Просроченное задание", "description": f"{student_dict(overdue.student)['name']} · {overdue.homework.title}", "when": date_label(overdue.homework.due_at)})
-    conversation = db.scalar(select(Conversation).options(selectinload(Conversation.student), selectinload(Conversation.messages)).where(Conversation.teacher_id == teacher_id).order_by(Conversation.updated_at.desc()))
-    if conversation and conversation.messages:
-        message = sorted(conversation.messages, key=lambda item: item.sent_at)[-1]
-        rows.append({"id": conversation.id, "kind": "message", "target_id": conversation.id, "icon": "message", "tone": "purple", "title": "Новое сообщение", "description": f"{conversation.student.first_name}: «{message.body}»", "when": localize(message.sent_at).strftime("%H:%M")})
+def notification_rows(db: Session, teacher_id: int, assignments: list[Homework]) -> list[dict[str, Any]]:
+    submissions, overdue = [], []
+    for work in assignments:
+        for row in work.recipients:
+            status, _ = recipient_status(row)
+            if status == "SUBMITTED":
+                submissions.append(row)
+            elif status == "OVERDUE":
+                overdue.append(row)
+    submissions.sort(key=lambda row: aware(row.submitted_at or row.assigned_at), reverse=True)
+    overdue.sort(key=lambda row: localize(row.homework.due_at))
+    rows = []
+    for row in submissions + overdue:
+        submitted = row.status == "SUBMITTED"
+        when = (aware(row.submitted_at or row.assigned_at).astimezone(MOSCOW)
+                if submitted else localize(row.homework.due_at))
+        target = row.id if submitted else row.homework_id
+        rows.append({
+            "id": target, "target_id": target, "kind": "submission" if submitted else "assignment",
+            "icon": "assignment" if submitted else "alert", "tone": "blue" if submitted else "orange",
+            "title": "Новая работа на проверку" if submitted else "Просроченное задание",
+            "description": f"{student_dict(row.student)['name']} · {row.homework.title}",
+            "when": when.strftime("%d.%m %H:%M"),
+        })
+    conversations = db.scalars(
+        select(Conversation).options(selectinload(Conversation.student), selectinload(Conversation.messages))
+        .where(Conversation.teacher_id == teacher_id).order_by(Conversation.updated_at.desc())
+    )
+    for conversation in conversations:
+        message = max(conversation.messages, key=lambda item: (item.sent_at, item.id), default=None)
+        if message and message.author_role == "student":
+            rows.append({
+                "id": conversation.id, "kind": "message", "target_id": conversation.id,
+                "icon": "message", "tone": "purple", "title": "Сообщение ученика",
+                "description": f"{conversation.student.first_name}: «{message.body}»",
+                "when": localize(message.sent_at).strftime("%d.%m %H:%M"),
+            })
     return rows
 
 

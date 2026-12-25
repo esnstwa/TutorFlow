@@ -1,3 +1,16 @@
 {% extends "teacher_layout.html" %}
-{% block teacher_title %}Настройки{% endblock %}{% block page_heading %}Настройки{% endblock %}{% block page_description %}Основные параметры кабинета.{% endblock %}
-{% block teacher_content %}<section class="dashboard-card dashboard-form-card"><h2>Профиль преподавателя</h2><form data-settings-form><label>Имя<input name="name" value="{{ teacher.name }}"></label><label>Предмет<input name="subject" value="{{ teacher.subject }}"></label><button class="dashboard-primary" type="submit">Сохранить</button><span class="dashboard-inline-status" role="status"></span></form></section>{% endblock %}
+{% block teacher_title %}Настройки{% endblock %}
+{% block page_heading %}Настройки{% endblock %}
+{% block page_description %}Данные профиля видны вашим ученикам.{% endblock %}
+{% block teacher_content %}
+<section class="dashboard-card dashboard-form-card">
+  <h2>Профиль преподавателя</h2>
+  <form data-settings-form data-profile="{{ url_for('teacher_profile') }}">
+    <label>Имя<input name="first_name" autocomplete="given-name" required maxlength="100" value="{{ teacher.first_name }}"></label>
+    <label>Фамилия<input name="last_name" autocomplete="family-name" maxlength="100" value="{{ teacher.last_name }}"></label>
+    <label>Почта для входа<input type="email" readonly value="{{ teacher.email }}"></label>
+    <button class="dashboard-primary" type="submit">Сохранить</button>
+    <span class="dashboard-inline-status" role="status"></span>
+  </form>
+</section>
+{% endblock %}

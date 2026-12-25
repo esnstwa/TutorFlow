@@ -1,4 +1,8 @@
 {% extends "teacher_layout.html" %}
+{% macro file_link(file) -%}
+  {% if file.downloadable %}<a href="/api/files/{{ file.id }}/download" download>{{ file.name }}</a>
+  {% else %}<span>{{ file.name }}</span>{% endif %}
+{%- endmacro %}
 {% block teacher_title %}Работа {{ submission.student.name }}{% endblock %}
 {% block page_heading %}{{ submission.assignment.title }}{% endblock %}
 {% block page_description %}Работа ученика {{ submission.student.name }}{% endblock %}
@@ -26,7 +30,7 @@
     <p>{{ submission.assignment.description or 'Описание не добавлено' }}</p>
     {% if submission.assignment.attachments %}
     <ul class="homework-files">
-      {% for file in submission.assignment.attachments %}<li>{{ icon('book') }}<span>{{ file.name }}</span></li>{% endfor %}
+      {% for file in submission.assignment.attachments %}<li>{{ icon('book') }}{{ file_link(file) }}</li>{% endfor %}
     </ul>
     {% endif %}
   </section>
@@ -37,7 +41,7 @@
       <article>
         <header><strong>Отправка №{{ loop.index }}</strong><time>{{ attempt.created }}</time></header>
         {% if attempt.comment %}<p>{{ attempt.comment }}</p>{% endif %}
-        {% for file in attempt.attachments %}<div class="homework-history-file">{{ icon('book') }}{{ file.name }}</div>{% endfor %}
+        {% for file in attempt.attachments %}<div class="homework-history-file">{{ icon('book') }}{{ file_link(file) }}</div>{% endfor %}
       </article>
       {% else %}
       <div class="dashboard-empty"><p>Ученик ещё не отправлял работу.</p></div>

@@ -195,3 +195,39 @@ def test_dashboard_reflects_persisted_create_reschedule_and_cancel(dashboard):
     assert "data-lesson-countdown" not in page.text
     db.expire_all()
     assert db.get(Lesson, lesson_id).status == "cancelled"
+
+
+def test_save_teacher_settings_and_validate_csrf(dashboard):
+    client, db, teacher, _ = dashboard
+    payload = {"first_name": " Ирина ", "last_name": " Смирнова "}
+    url = "/api/teacher/settings"
+    assert client.patch(url, json=payload, headers={"X-CSRF-Token": "invalid"}).status_code == 403
+    assert client.patch(url, json={**payload, "first_name": "   "}).status_code == 422
+    assert client.patch(url, json={**payload, "role": "student"}).status_code == 422
+    assert client.patch(url, json=payload).status_code == 200
+    db.refresh(teacher)
+    assert (teacher.first_name, teacher.last_name) == ("Ирина", "Смирнова")
+    assert "Ирина Смирнова" in client.get("/profile").text
+
+
+def test_progress_is_per_recipient_and_notifications_include_all(dashboard):
+    from app.models import Homework, HomeworkRecipient
+
+    client, db, teacher, _ = dashboard
+    student = db.query(Student).one()
+    second = Student(teacher_id=teacher.id, first_name="Кира", subject="Физика", grade="10")
+    db.add(second)
+    for index in range(4):
+        work = Homework(teacher_id=teacher.id, title=f"Практика {index}", description="")
+        work.recipients.append(HomeworkRecipient(student=student, status="SUBMITTED"))
+        work.recipients.append(HomeworkRecipient(student=second, status="COMPLETED"))
+        db.add(work)
+    db.commit()
+    assert "0 из 4" in client.get(f"/students/{student.id}").text
+    page = client.get(f"/students/{second.id}")
+    assert "4 из 4" in page.text and 'data-work-state="SUBMITTED"' not in page.text
+    assert "no-store" in page.headers["cache-control"]
+    events = client.get("/notifications").text
+    for index in range(4):
+        assert f"Практика {index}" in events
+    assert client.get("/dashboard").text.count("Новая работа на проверку") == 3

@@ -57,7 +57,15 @@
         <section class="login-card" aria-labelledby="login-title">
           <div class="login-card__heading">
             <h1 id="login-title">С возвращением<br>в Tutor<span>Flow</span>.</h1>
+            {% if request.app.state.demo_password is defined %}
+            <p>Демоверсия · войдите в один клик</p>
+            <div class="demo-access" data-demo-password="{{ request.app.state.demo_password }}">
+              <button type="button" data-demo-role="teacher">Преподаватель</button>
+              <button type="button" data-demo-role="student">Ученик</button>
+            </div>
+            {% else %}
             <p>Продолжите там, где остановились.</p>
+            {% endif %}
           </div>
 
           <form class="login-form" aria-label="Вход в аккаунт" method="post" action="/api/auth/login">

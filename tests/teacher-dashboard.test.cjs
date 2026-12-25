@@ -90,7 +90,8 @@ function page({now = '2035-01-12T10:00:00Z', countdown = null, modal = null, stu
     async navigate(url, node = null) { nextCountdown = node; await window.TutorFlow.navigate(url); },
     async settings() {
       const status = {textContent: ''};
-      const form = {matches: selector => selector === '[data-settings-form]', querySelector: () => status};
+      const form = {matches: selector => selector === '[data-settings-form]', querySelector: () => status,
+        values: {first_name: 'Анна', last_name: 'Иванова'}, isConnected: true, dataset: {profile: '/profile'}};
       for (const callback of listeners.get('submit') || []) await callback({target: form, preventDefault() {}});
       return status;
     },
@@ -309,12 +310,19 @@ test('page restoration cannot reset the server clock or duplicate an expiry refr
   assert.equal(expired.requests.length, 1);
 });
 
-test('unsupported settings never report a successful save', async () => {
+test('settings remain editable on failed save and open the profile on success', async () => {
   const runtime = page();
+  runtime.respond(() => ({ok: false, status: 422}));
   const status = await runtime.settings();
-  assert.match(status.textContent, /недоступно/);
-  assert.doesNotMatch(status.textContent, /Сохранено/);
-  assert.equal(runtime.requests.length, 0);
+  assert.match(status.textContent, /Укажите имя/);
+  assert.equal(status.disabled, false);
+  assert.equal(runtime.requests.length, 1);
+  assert.equal(runtime.requests[0].url, '/api/teacher/settings');
+  assert.equal(runtime.requests[0].options.method, 'PATCH');
+  assert.equal(JSON.parse(runtime.requests[0].options.body).first_name, 'Анна');
+  runtime.respond(null);
+  await runtime.settings();
+  assert.equal(runtime.shellUrl, 'http://testserver/profile');
 });
 
 function modal() {

@@ -231,9 +231,42 @@
     }
     if (event.target.matches("[data-settings-form]")) {
       event.preventDefault();
-      const status = event.target.querySelector(".dashboard-inline-status");
-      status.textContent = "Сохранение настроек пока недоступно. Данные не изменены.";
+      const form = event.target;
+      const status = form.querySelector(".dashboard-inline-status");
+      const button = form.querySelector("button");
+      if (button.disabled) return;
+      button.disabled = true;
+      status.textContent = "Сохраняем…";
+      try {
+        const response = await fetch("/api/teacher/settings", {
+          method: "PATCH", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (response.status === 422) {
+          status.textContent = "Укажите имя и проверьте длину полей.";
+          return;
+        }
+        if (!response.ok) throw new Error();
+        if (form.isConnected) await navigate(form.dataset.profile, {replace: true});
+      } catch {
+        status.textContent = "Не удалось сохранить данные. Повторите попытку.";
+      } finally { button.disabled = false; }
     }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-print-report]")) window.print();
+  });
+  document.addEventListener("change", (event) => {
+    if (!event.target.matches("[data-work-filter]")) return;
+    const section = event.target.closest("section");
+    const filter = event.target.value;
+    let visible = 0;
+    section.querySelectorAll("[data-work-state]").forEach((row) => {
+      row.hidden = Boolean(filter && row.dataset.workState !== filter);
+      if (!row.hidden) visible++;
+    });
+    section.querySelector("[data-no-results]").hidden = visible > 0;
   });
 
   document.addEventListener("keydown", (event) => {

@@ -376,3 +376,9 @@
     transform: translate3d(-2.5rem, 0, 0) rotate(1deg) scale(.9) !important;
   }
 }
+.demo-access { display: flex; gap: 8px; margin-top: 12px; }
+.demo-access button {
+  flex: 1; background: #edf2ff; color: #2549bf; border-radius: 12px; border: 1px solid #cddaff;
+  padding: 12px 6px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.demo-access button:hover { background: #dde7ff; }

@@ -14,7 +14,7 @@
   <a class="student-skip" href="#student-main">Перейти к содержимому</a>
   {% include "components/student_navigation.html" %}
   <div class="student-workspace">
-    {{ student_header(request, 'Главная' if on_home else 'Задания', student.first_name, student.first_name[:1]|upper) }}
+    {{ student_header(request, 'Главная' if on_home else section|default('Задания'), student.first_name, student.first_name[:1]|upper) }}
     <main class="student-main" id="student-main" tabindex="-1">{% block student_content %}{% endblock %}</main>
     {% with footer_home = '/student' %}{% include "components/footer.html" %}{% endwith %}
   </div>

@@ -236,6 +236,14 @@
     const error = document.querySelector("[data-login-error]");
     if (!form || !email || !password || !submit || !error) return;
     let pending = false;
+    document.querySelectorAll("[data-demo-role]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (pending) return;
+        email.value = button.dataset.demoRole + "@example.com";
+        password.value = button.parentElement.dataset.demoPassword;
+        form.requestSubmit();
+      });
+    });
     const message = (node, text) => { node.textContent = text; node.hidden = !text; };
     const fields = [
       [email, document.querySelector("[data-login-email-error]")],

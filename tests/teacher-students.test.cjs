@@ -298,13 +298,15 @@ test('clipboard fallback selects the readonly URL without a request or token sto
 
 test('profile renders real student-scoped lesson and homework history outside the archive/edit branch', () => {
   const html = source('templates/pages/student_profile.html');
-  assert.match(html, /for item in lessons if item.student_id == student.id/);
-  assert.match(html, /url_for\('lesson', lesson_id=item.id\)/);
-  const history = html.slice(html.indexOf('  </section>'));
-  assert.match(history, /for item in student_assignments/);
-  assert.match(history, /url_for\('assignment', assignment_id=item.id\)/);
-  assert.match(history, /{{ item.title }}/);
-  assert.match(history, /{{ item.due }}/);
+  assert.match(html.slice(html.indexOf('  </section>')), /include "components\/progress.html"/);
+  const history = source('templates/components/progress.html');
+  assert.match(history, /for item in student_lessons/);
+  assert.match(history, /url_for\('lesson', lesson_id=item.id\)/);
+  assert.match(history, /for row in student_assignments/);
+  assert.match(history, /url_for\('assignment', assignment_id=row.assignment_id\)/);
+  assert.match(history, /url_for\('homework_recipient', recipient_id=row.id\)/);
+  assert.match(history, /{{ row.title }}/);
+  assert.match(history, /{{ row.due }}/);
   assert.match(history, /Занятий пока нет/);
   assert.match(history, /Заданий пока нет/);
   assert.doesNotMatch(history, /if not student.archived/);

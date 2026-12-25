@@ -11,9 +11,9 @@
   <a class="app-wordmark" href="/student" aria-label="TutorFlow — главная ученика"><span>Tutor</span><em>Flow</em></a>
   <nav class="student-navigation" aria-label="Кабинет ученика">
     <a class="student-nav-item" href="/student"{% if on_home %} aria-current="page"{% endif %}>{{ nav_icon('home') }}<span>Главная</span></a>
-    <span class="student-nav-item" aria-disabled="true">{{ nav_icon('calendar') }}<span>Расписание</span><small>Скоро</small></span>
-    <a class="student-nav-item" href="/student/homework"{% if not on_home %} aria-current="page"{% endif %}>{{ nav_icon('assignment') }}<span>Задания</span></a>
-    <span class="student-nav-item" aria-disabled="true">{{ nav_icon('history') }}<span>История</span><small>Скоро</small></span>
-    <span class="student-nav-item" aria-disabled="true">{{ nav_icon('profile') }}<span>Профиль</span><small>Скоро</small></span>
+    <a class="student-nav-item" href="/student/schedule"{% if section == "Расписание" %} aria-current="page"{% endif %}>{{ nav_icon('calendar') }}<span>Расписание</span></a>
+    <a class="student-nav-item" href="/student/homework"{% if not on_home and not section %} aria-current="page"{% endif %}>{{ nav_icon('assignment') }}<span>Задания</span></a>
+    <a class="student-nav-item" href="/student/history"{% if section == "История" %} aria-current="page"{% endif %}>{{ nav_icon('history') }}<span>История</span></a>
+    <a class="student-nav-item" href="/student/profile"{% if section == "Профиль" %} aria-current="page"{% endif %}>{{ nav_icon('profile') }}<span>Профиль</span></a>
   </nav>
 </aside>

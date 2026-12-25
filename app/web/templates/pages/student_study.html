@@ -1,0 +1,49 @@
+{% extends "student_layout.html" %}
+{% block student_title %}{{ section }}{% endblock %}
+{% block student_content %}
+<div class="study-records">
+  <h1>{{ section }}</h1>
+  {% if section == "Расписание" %}
+  <p>Время занятий указано по Москве.</p>
+  {% for title, lessons in [('Ближайшие занятия', upcoming), ('Прошедшие занятия', past)] %}
+  <section class="student-panel">
+    <h2>{{ title }}</h2>
+    {% for lesson in lessons %}
+    <article>
+      <time datetime="{{ lesson.start.isoformat() }}">{{ lesson.start.strftime('%d.%m.%Y') }}<b>{{ lesson.start.strftime('%H:%M') }}–{% if lesson.start.date() != lesson.end.date() %}{{ lesson.end.strftime('%d.%m.%Y') }} {% endif %}{{ lesson.end.strftime('%H:%M') }}</b></time>
+      <div>
+        <h3>{{ lesson.topic }}</h3>
+        <p>{{ lesson.subject }}{% if lesson.cancelled %} · Отменено{% elif lesson.location and lesson.location != lesson.meeting %} · {{ lesson.location }}{% endif %}</p>
+        {% if lesson.meeting %}<a href="{{ lesson.meeting }}" target="_blank" rel="noopener noreferrer">Подключиться к занятию ↗</a>{% endif %}
+        {% for file in lesson.files %}<a href="/api/files/{{ file.id }}/download" download>Скачать · {{ file.original_name }}</a>{% endfor %}
+      </div>
+    </article>
+    {% else %}<p>Здесь пока нет занятий.</p>{% endfor %}
+  </section>
+  {% endfor %}
+  {% elif section == "История" %}
+  <p>Результаты проверки и комментарии преподавателя.</p>
+  <section class="student-panel">
+    <h2>Проверенные работы</h2>
+    {% for review in reviews %}
+    <article>
+      <time datetime="{{ review.created_at }}">{{ review.created }}<b>{{ 'Принято' if review.action == 'COMPLETED' else 'На доработку' }}</b></time>
+      <div><h3>{{ review.title }}</h3><p>{{ review.teacher_comment or 'Без комментария' }}</p>
+      <a href="/student/homework/{{ review.recipient }}">Открыть работу →</a></div>
+    </article>
+    {% else %}<p>Здесь появятся отзывы после первой проверки.</p><a href="/student/homework">К заданиям →</a>{% endfor %}
+  </section>
+  {% else %}
+  <section class="student-panel">
+    <h2>{{ account.first_name }} {{ account.last_name }}</h2>
+    <dl>
+      <dt>Почта для входа</dt><dd>{{ account.email }}</dd>
+      <dt>Преподаватель</dt><dd>{{ teacher.first_name }} {{ teacher.last_name }}</dd>
+      <dt>Предмет</dt><dd>{{ student.subject or 'Не указан' }}</dd>
+      <dt>Класс</dt><dd>{{ student.grade or 'Не указан' }}</dd>
+    </dl>
+    <a href="/student/history">Посмотреть результаты →</a>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

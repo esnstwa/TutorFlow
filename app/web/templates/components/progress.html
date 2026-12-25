@@ -1,0 +1,55 @@
+<div class="student-profile-history">
+  <section class="dashboard-card progress-summary">
+    <div class="dashboard-card-heading">
+      <h2>Прогресс ученика</h2>
+      <button class="dashboard-text-link" type="button" data-print-report>Печать / PDF</button>
+    </div>
+    <p class="report-identity">{{ student.name }} · {{ student.subject }} · {{ student.grade }} · {{ calendar_today.split("-")|reverse|join(".") }}</p>
+    <div class="progress-totals">
+      <div><strong>{{ completed }} из {{ student_assignments|length }}</strong>Заданий принято</div>
+      <div><strong>{{ held }}</strong>Занятий проведено</div>
+      <div><strong>{{ student_assignments|selectattr('status_value', 'eq', 'OVERDUE')|list|length }}</strong>Просрочено</div>
+    </div>
+    {% if student_assignments %}
+    <div class="progress-scale"><progress aria-label="Доля принятых заданий" value="{{ completed }}" max="{{ student_assignments|length }}"></progress>{{ progress }}%</div>
+    {% endif %}
+  </section>
+  <section class="dashboard-card progress-work">
+    <div class="dashboard-card-heading">
+      <h2>Задания</h2>
+      {% if student_assignments %}
+      <select aria-label="Статус задания" data-work-filter>
+        <option value="">Все статусы</option>
+        {% for status, rows in student_assignments|groupby('status_value') %}
+        <option value="{{ status }}">{{ rows[0].status }} ({{ rows|length }})</option>
+        {% endfor %}
+      </select>
+      {% endif %}
+    </div>
+    {% for row in student_assignments %}
+    <article class="dashboard-entity-row" data-work-state="{{ row.status_value }}">
+      <div class="dashboard-entity-main">
+        <a href="{{ url_for('assignment', assignment_id=row.assignment_id) }}" data-spa><strong>{{ row.title }}</strong></a>
+        <span>{{ row.due }}</span>
+        {% if row.latest_review and row.latest_review.teacher_comment %}
+        <p>{{ row.latest_review.teacher_comment }}</p>
+        {% endif %}
+      </div>
+      <a class="dashboard-status" href="{{ url_for('homework_recipient', recipient_id=row.id) }}" data-spa aria-label="{{ row.title }} · {{ row.status }}">{{ row.status }} {{ icon('chevron') }}</a>
+    </article>
+    {% else %}<p>Заданий пока нет.</p>{% endfor %}
+    <p data-no-results hidden role="status">Заданий с этим статусом нет.</p>
+  </section>
+  <section class="dashboard-card progress-lessons">
+    <h2>Занятия</h2>
+    {% for item in student_lessons|reverse %}
+    <article class="dashboard-entity-row">
+      <div class="dashboard-entity-main">
+        <a href="{{ url_for('lesson', lesson_id=item.id) }}" data-spa><strong>{{ item.topic }}</strong></a>
+        <span>{{ item.date_iso.split("-")|reverse|join(".") }} · {{ item.start }}–{{ item.end }}</span>
+      </div>
+      <span class="dashboard-status">{{ {'scheduled':'В расписании', 'cancelled':'Отменено'}.get(item.status, 'Проведено') }}</span>
+    </article>
+    {% else %}<p>Занятий пока нет.</p>{% endfor %}
+  </section>
+</div>

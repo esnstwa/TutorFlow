@@ -190,7 +190,7 @@ a.student-nav-item:not([aria-current]):hover { background: var(--student-soft); 
   }
   .student-nav-item {
     display: grid;
-    grid-template-rows: 20px 13px 10px;
+    grid-template-rows: 20px 13px;
     justify-items: center;
     align-content: center;
     min-width: 0;
@@ -204,4 +204,23 @@ a.student-nav-item:not([aria-current]):hover { background: var(--student-soft); 
   }
   .student-nav-item small { margin: 0; }
   .student-nav-item:focus-visible { outline-offset: -2px; }
+}
+
+.study-records { max-width: 940px; overflow-wrap: anywhere; }
+.study-records h1 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.04em; margin: 0; }
+.study-records .student-panel { margin-top: 20px; }
+.study-records h2 { font-size: 19px; margin: 0 0 16px; }
+.study-records article { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; border-top: 1px solid var(--student-border); padding: 20px 0; }
+.study-records article:last-child { padding-bottom: 0; }
+.study-records h3 { font-size: 16px; margin: 0; }
+.study-records p, .study-records time, .study-records dt { color: var(--student-muted); line-height: 1.55; margin: 6px 0; white-space: pre-wrap; }
+.study-records time { margin: 0; font-size: 13px; }
+.study-records b { display: block; color: var(--color-primary); }
+.study-records a { display: block; width: fit-content; color: var(--color-primary); text-decoration: none; padding: 6px 0; }
+.study-records a:hover { text-decoration: underline; }
+.study-records dl { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; }
+.study-records dd { margin: 0; font-weight: 500; }
+@media (max-width: 620px) {
+  .study-records article, .study-records dl { grid-template-columns: 1fr; gap: 6px; }
+  .study-records b { display: inline; margin-left: 10px; }
 }

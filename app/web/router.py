@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
-from pydantic import ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
@@ -128,11 +128,21 @@ def student_profile(request: Request, student_id: int, db: Session = Depends(get
     item = scoped_student(db, teacher.id, student_id)
     if not item:
         raise HTTPException(status_code=404, detail="Ученик не найден")
-    student_assignments = [
-        homework_dict(homework) for homework in teacher_homeworks(db, teacher.id)
-        if any(recipient.student_id == item.id for recipient in homework.recipients)
+    data = cabinet_data(db, teacher)
+    rows = [
+        {**recipient, "title": work["title"], "due": work["due"], "assignment_id": work["id"]}
+        for work in data["assignments"] for recipient in work["recipients"]
+        if recipient["student"]["id"] == item.id
     ]
-    return render_teacher(request, "pages/student_profile.html", section="students", db=db, teacher=teacher, student=student_dict(item), student_assignments=student_assignments)
+    completed = sum(row["status_value"] == "COMPLETED" for row in rows)
+    lessons = [lesson for lesson in data["lessons"] if lesson["student_id"] == item.id]
+    return templates.TemplateResponse(
+        request=request, name="pages/student_profile.html", headers={"Cache-Control": "private, no-store"},
+        context={**data, "active_section": "students", "teacher_navigation": TEACHER_NAVIGATION,
+                 "student": student_dict(item), "student_assignments": rows, "student_lessons": lessons,
+                 "completed": completed, "progress": round(100 * completed / len(rows)) if rows else 0,
+                 "held": sum(lesson["status"].startswith("completed_") for lesson in lessons)},
+    )
 
 
 @router.get("/assignments", response_class=HTMLResponse, name="assignments")
@@ -176,6 +186,21 @@ def lesson(request: Request, lesson_id: int, db: Session = Depends(get_db), teac
     if not item:
         raise HTTPException(status_code=404, detail="Занятие не найдено")
     return render_teacher(request, "pages/lesson.html", section="schedule", db=db, teacher=teacher, lesson=lesson_dict(item))
+
+
+class TeacherSettings(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    first_name: str = Field(min_length=1, max_length=100)
+    last_name: str = Field(max_length=100)
+
+
+@router.patch("/api/teacher/settings")
+def update_teacher_settings(data: TeacherSettings, db: Session = Depends(get_db),
+                            teacher: User = Depends(get_current_teacher)):
+    teacher.first_name = data.first_name
+    teacher.last_name = data.last_name
+    commit_or_422(db)
+    return {"ok": True}
 
 
 @router.get("/settings", response_class=HTMLResponse, name="settings")

@@ -52,6 +52,7 @@ def attachment_dict(item: FileResource) -> dict[str, Any]:
         "id": item.id,
         "title": item.title,
         "name": item.original_name,
+        "downloadable": bool(item.stored_name and item.storage_path),
         "kind": item.kind,
         "size": item.size,
         "mime_type": item.mime_type,
