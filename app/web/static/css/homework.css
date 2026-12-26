@@ -68,6 +68,9 @@
 .programming-actions [aria-pressed=true] { outline: 2px solid currentColor; outline-offset: -2px; }
 .programming-editor {
   display: flex;
+  position: relative;
+  padding-left: 6ch;
+  font: 14px/1.5 ui-monospace, Consolas, monospace;
   border: 1px solid #c9c6d4;
   border-radius: 12px;
   overflow: hidden;
@@ -84,12 +87,26 @@
   tab-size: 4;
   white-space: pre;
 }
-.programming-editor .programming-lines { text-align: right; overflow: hidden; flex: 0 0 4.5ch; color: #5e596a; }
+.programming-editor:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px #253aff18; }
+.programming-editor .programming-lines {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6ch;
+  padding-inline: 3px 8px;
+  text-align: right;
+  overflow: hidden;
+  color: #68677b;
+  background: #f0f1f8;
+  border-right: 1px solid #dedfed;
+  user-select: none;
+}
 .programming-editor .programming-highlight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .programming-editor textarea {
   display: block;
   position: relative;
   width: 100%;
+  outline: none;
+  overflow: auto;
   min-height: 10em;
   color: transparent;
   background: transparent;
@@ -97,6 +114,17 @@
   resize: vertical;
 }
 .programming-editor textarea::selection { background: #b7acf280; }
+[data-programming-attempt-form] > label:first-child { display: block; font-weight: 600; }
+#python-editor-help { display: block; margin: 4px 0 10px; color: #596176; font-size: 13px; }
+.programming-upload input::file-selector-button {
+  padding: 8px 12px;
+  margin-right: 10px;
+  border: 1px solid #d5daf0;
+  border-radius: 8px;
+  background: #f1f4ff;
+  color: #2438b5;
+  cursor: pointer;
+}
 .programming-editor .keyword, .programming-code .keyword { color: #653cad; font-weight: 600; }
 .programming-editor .string, .programming-code .string { color: #0c694f; }
 .programming-editor .number, .programming-code .number { color: #914219; }

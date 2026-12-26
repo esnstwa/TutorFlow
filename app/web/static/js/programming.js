@@ -175,6 +175,11 @@
   function activateEditor(source) {
     const highlight = find(source.parentElement, ".programming-highlight");
     const lines = find(source.closest(".programming-editor"), ".programming-lines");
+    function resize() {
+      highlight.style.width = source.clientWidth + "px";
+      highlight.style.height = lines.style.height = source.clientHeight + "px";
+      scroll();
+    }
     function scroll() {
       highlight.scrollTop = lines.scrollTop = source.scrollTop;
       highlight.scrollLeft = source.scrollLeft;
@@ -182,10 +187,11 @@
     function render() {
       highlight.replaceChildren(highlightPython(source.value), "\n");
       lines.textContent = source.value.split("\n").map((_, i) => i + 1).join("\n");
-      scroll();
+      resize();
     }
     source.addEventListener("input", render);
     source.addEventListener("scroll", scroll);
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(source);
     source.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         source.dataset.releaseTab = "true";
