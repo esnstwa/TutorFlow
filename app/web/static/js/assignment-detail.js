@@ -2,7 +2,7 @@
   "use strict";
   const {json, write, readText, readTestFile} = window.TutorFlowProgramming;
   const fields = ["title", "description", "due_at"];
-  const suiteFields = ["input_format", "output_format", "constraints"];
+  const suiteFields = ["function_name", "input_format", "output_format", "constraints"];
   let activeEditor;
 
   function initFilters(root) {
@@ -91,6 +91,7 @@
         ...values(fields),
         ...(programming ? {programming: {
           language: "python3.12", ...values(suiteFields),
+          function_name: inputs.function_name.value.trim() || null,
           tests: tests.map(({number, public: visibility, stdin, expected}) => ({
             number, public: visibility, stdin, expected,
           })),
@@ -152,7 +153,7 @@
         if (programming) {
           const suite = await json(url + "/programming");
           if (opened !== revision || !root.isConnected) return;
-          for (const key of suiteFields) inputs[key].value = suite[key];
+          for (const key of suiteFields) inputs[key].value = suite[key] ?? "";
           tests = suite.tests;
           selected = tests[0];
           find("[data-edit-version]").textContent = suite.version;

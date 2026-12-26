@@ -28,7 +28,7 @@
       <div class="sectionline"><h2>Условие задачи</h2><span class="chip gray" data-statement-version>v{{ submission.statement.version }}</span></div>
       <p class="taskdesc" data-review-description>{{ submission.assignment.description }}</p>
       <p class="muted" data-statement-fallback hidden>Текст этой версии не сохранён. Показано текущее условие.</p>
-      {% for key, label in [('input_format', 'Входные данные'), ('output_format', 'Выходные данные'), ('constraints', 'Ограничения')] %}
+      {% for key, label in [('function_name', 'Функция для проверки'), ('input_format', 'Входные данные'), ('output_format', 'Выходные данные'), ('constraints', 'Ограничения')] %}
       <div class="spec" data-review-statement-field="{{ key }}"{% if not submission.statement[key] %} hidden{% endif %}>
         <h3>{{ label }}</h3><p>{{ submission.statement[key] }}</p>
       </div>

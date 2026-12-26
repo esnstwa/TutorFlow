@@ -283,3 +283,43 @@ def test_student_attempt_requires_observed_version(programming):
     base = f"/api/student/homework/{recipient}/programming"
     assert client.post(base + "/attempts", json={"mode": "full", "source": "print(5)"}).status_code == 422
     assert client.get(base + "/attempts").json()["attempts"] == []
+
+
+def test_function_upload_is_wrapped_only_for_its_version(programming):
+    homework, recipient, suite = programming
+    base = f"/api/student/homework/{recipient}/programming"
+    edit = f"/api/homework/{homework}"
+    first = submit(recipient, "examples")
+    suite.update(function_name="delivery_stats", tests=[
+        {"number": 1, "public": True, "stdin": "[18,35]", "expected": "(2, 26.5, 1)"},
+        {"number": 2, "public": False, "stdin": "[]", "expected": "(0, 0, 0)"},
+    ])
+    assert client.patch(edit, json={"programming": suite}).status_code == 200
+    assert client.get(base).json()["function_name"] == "delivery_stats"
+    code = "def delivery_stats(times):\n    return (len(times), sum(times)/len(times), 1)"
+    response = client.post(base + "/attempts", json={"source": code, "version": 2, "mode": "examples"})
+    assert response.status_code == 202
+    with TestingSessionLocal() as db:
+        assert claim(db, first)[2] == "print(5)"
+        attempt_id = response.json()["id"]
+        _, _, source, tests = claim(db, attempt_id)
+        assert db.get(Attempt, attempt_id).source == code
+        assert source.startswith(code) and "delivery_stats" in source[len(code):]
+        assert [test.stdin for test in tests] == ["[18,35]"]
+
+
+@pytest.mark.parametrize("name", ["class", "x()", "a.b", "f;print(1)", "a b", "1f"])
+def test_function_name_must_be_an_identifier(name):
+    from app.programming.schemas import TestSuiteInput
+
+    with pytest.raises(ValueError, match="имя функции"):
+        TestSuiteInput(function_name=name, tests=[dict(number=1, public=True, stdin="[]", expected="0")])
+
+
+def test_function_input_must_be_one_json_argument():
+    from app.programming.schemas import TestSuiteInput
+
+    with pytest.raises(ValueError, match="JSON"):
+        TestSuiteInput(function_name="solve", tests=[dict(number=1, public=True, stdin="3 4", expected="7")])
+
+

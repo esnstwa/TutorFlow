@@ -1,3 +1,5 @@
+import json
+import keyword
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -36,10 +38,21 @@ class TestSuiteInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     language: Literal["python3.12"] = "python3.12"
+    function_name: str | None = Field(default=None, max_length=64)
     input_format: str = Field(default="", max_length=4000)
     output_format: str = Field(default="", max_length=4000)
     constraints: str = Field(default="", max_length=4000)
     tests: list[TestCaseInput] = Field(min_length=1, max_length=MAX_TESTS)
+
+    @field_validator("function_name")
+    @classmethod
+    def validate_function(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        name = value.strip()
+        if not name or not name.isidentifier() or keyword.iskeyword(name) or name == "__debug__":
+            raise ValueError("Укажите имя функции Python без скобок, например delivery_stats")
+        return name
 
     @field_validator("input_format", "output_format", "constraints")
     @classmethod
@@ -50,7 +63,17 @@ class TestSuiteInput(BaseModel):
     def unique_numbers(self):
         if len({test.number for test in self.tests}) != len(self.tests):
             raise ValueError("Номера тестов должны быть уникальными")
+        if self.function_name:
+            for test in self.tests:
+                try:
+                    json.loads(test.stdin, parse_constant=reject_constant)
+                except (ValueError, RecursionError):
+                    raise ValueError(f"Тест {test.number}: укажите один аргумент в формате JSON") from None
         return self
+
+
+def reject_constant(value: str):
+    raise ValueError(value)
 
 
 class AttemptInput(BaseModel):

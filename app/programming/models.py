@@ -20,6 +20,7 @@ class TestSuite(Base):
     version: Mapped[int]
     language: Mapped[str] = mapped_column(String(16))
     description: Mapped[str | None] = mapped_column(Text)
+    function_name: Mapped[str | None] = mapped_column(String(64))
     input_format: Mapped[str] = mapped_column(Text)
     output_format: Mapped[str] = mapped_column(Text)
     constraints: Mapped[str] = mapped_column(Text)

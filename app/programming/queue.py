@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.database import SessionLocal, engine
 from app.models import HomeworkRecipient, HomeworkReview, HomeworkSubmission
-from app.programming.grading import HttpRunner, Runner, RunnerUnavailable, grade
+from app.programming.grading import HttpRunner, Runner, RunnerUnavailable, function_source, grade
 from app.programming.models import Attempt
 from app.programming.schemas import RUNTIME_VERSION
 from app.programming.service import IN_PROGRESS, now
@@ -71,7 +71,8 @@ def claim(db: Session, attempt_id: str):
     attempt.lease_token = uuid4().hex
     attempt.available_at = timestamp + timedelta(seconds=LEASE_SECONDS)
     tests = [test for test in attempt.suite.tests if test.public or attempt.mode == "full"]
-    job = (attempt.lease_token, attempt.runtime, attempt.source, tests)
+    source = function_source(attempt.source, attempt.suite.function_name)
+    job = (attempt.lease_token, attempt.runtime, source, tests)
     db.commit()
     return job
 

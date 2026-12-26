@@ -59,6 +59,16 @@ def normalize_output(value: str) -> str:
     return "\n".join(line.rstrip(" \t") for line in lines).rstrip("\n")
 
 
+def function_source(source: str, name: str | None) -> str:
+    """Append the call only to the sandbox copy. Each test supplies one JSON value."""
+    if not name:
+        return source
+    return (
+        source + "\n\nimport builtins as _tf_io, json as _tf_json, sys as _tf_sys\n"
+        f"_tf_io.print(_tf_io.globals()[{name!r}](_tf_json.load(_tf_sys.stdin)))\n"
+    )
+
+
 def grade(runner: Runner, source: str, tests: list[TestCase]) -> tuple[str, int, list[dict]]:
     results = []
     for case in tests:

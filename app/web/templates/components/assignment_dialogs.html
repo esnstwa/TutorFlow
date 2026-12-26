@@ -10,6 +10,7 @@
   <div class="modalbody statement">
     <h3>Условие</h3><p>{{ assignment.description or 'Содержание не указано.' }}</p>
     {% if programming %}
+      {% if suite.function_name %}<p>Функция для проверки · <code>{{ suite.function_name }}</code></p>{% endif %}
       {% for key, title in [('input_format', 'Формат входных данных'), ('output_format', 'Формат выходных данных'), ('constraints', 'Ограничения')] %}
       <div class="spec"><h3>{{ title }}</h3><p>{{ suite[key] or 'Не указано.' }}</p></div>
       {% endfor %}
@@ -50,6 +51,10 @@
           <div class="field full"><label for="assignment-name">Название задания</label><input id="assignment-name" name="title" maxlength="200" value="{{ assignment.title }}" required></div>
           <div class="field full"><label for="assignment-description">Условие</label><textarea id="assignment-description" name="description" rows="3" maxlength="20000"{% if programming %} required{% endif %}>{{ assignment.description }}</textarea></div>
           {% if programming %}
+          <div class="field full"><label for="assignment-function">Имя функции для автопроверки</label>
+            <input id="assignment-function" name="function_name" placeholder="Например, delivery_stats" maxlength="64" autocomplete="off">
+            <small class="muted">Оставьте поле пустым для программы с input() и print(). Для функции укажите имя без скобок. Вход каждого теста — один аргумент JSON, например [1, 2, 3]. В поле ответа укажите результат в формате Python, например (3, 2.0, 0).</small>
+          </div>
           <div class="field"><label for="assignment-input">Формат входных данных</label><textarea id="assignment-input" name="input_format" rows="3" maxlength="4000"></textarea></div>
           <div class="field"><label for="assignment-output">Формат выходных данных</label><textarea id="assignment-output" name="output_format" rows="3" maxlength="4000"></textarea></div>
           <div class="field"><label for="assignment-limits">Ограничения</label><textarea id="assignment-limits" name="constraints" rows="2" maxlength="4000"></textarea></div>

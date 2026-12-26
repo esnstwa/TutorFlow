@@ -93,6 +93,7 @@
     if (!tests.length) throw new Error("Добавьте хотя бы один тест.");
     return {
       language: "python3.12", tests,
+      function_name: form.elements.function_name?.value.trim() || null,
       input_format: form.elements.input_format.value,
       output_format: form.elements.output_format.value,
       constraints: form.elements.constraints.value,
@@ -103,6 +104,7 @@
     const group = fields(form);
     if (!group) return;
     group.hidden = true;
+    if (form.elements.function_name) form.elements.function_name.value = "";
     group.disabled = true;
     find(group, "[data-programming-tests]").replaceChildren();
     find(group, "[data-test-message]").textContent = "";
@@ -278,6 +280,11 @@
       const description = find(panel.closest("[data-student-homework]"), "[data-programming-description]");
       const contents = document.createDocumentFragment();
       contents.append(node("small", "Версия тестов " + current.version));
+      if (current.function_name) {
+        contents.append(node("h4", "Решение в виде функции"),
+          node("p", "Загрузите файл .py или введите только определение функции. Каждый пример передаётся одним аргументом. Верните результат через return. Ввод и печать выполнит система."),
+          node("pre", "def " + current.function_name + "(data):\n    ..."));
+      }
       for (const [field, label] of [["input_format", "Входные данные"],
                                     ["output_format", "Выходные данные"], ["constraints", "Ограничения"]]) {
         if (current[field]) contents.append(node("h4", label), node("p", current[field]));

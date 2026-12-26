@@ -5,7 +5,8 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.models import Homework, HomeworkRecipient
 from app.programming.models import Attempt, TestCase, TestSuite
-from app.programming.schemas import RUNTIME_VERSION, AttemptInput, TestSuiteInput
+from app.programming.grading import function_source
+from app.programming.schemas import MAX_SOURCE_BYTES, RUNTIME_VERSION, AttemptInput, TestSuiteInput
 
 IN_PROGRESS = ("queued", "running")
 STALE_VERSION_MESSAGE = "Преподаватель обновил задание. Обновите условие перед повторной отправкой"
@@ -35,7 +36,7 @@ def statement_view(suite: TestSuite) -> dict:
     return {
         "version": suite.version, "language": suite.language,
         "input_format": suite.input_format, "output_format": suite.output_format,
-        "constraints": suite.constraints,
+        "constraints": suite.constraints, "function_name": suite.function_name,
     }
 
 
@@ -110,6 +111,8 @@ def new_attempt(db: Session, recipient: HomeworkRecipient, data: AttemptInput) -
     suite = latest_suite(db, homework_id)
     if data.version != suite.version:
         raise ValueError(STALE_VERSION_MESSAGE)
+    if suite.function_name and len(function_source(data.source, suite.function_name).encode()) > MAX_SOURCE_BYTES:
+        raise ValueError("Код вместе с вызовом функции превышает 64 КиБ. Сократите решение.")
     if recipient.status == "COMPLETED":
         raise ValueError("Работа уже принята преподавателем")
     if db.scalar(select(func.count()).select_from(Attempt).where(
