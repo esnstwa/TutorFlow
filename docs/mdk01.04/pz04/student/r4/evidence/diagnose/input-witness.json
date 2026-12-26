@@ -1,0 +1,55 @@
+{
+  "input_sha256": "5cf0691a80d27e2d2231cc7e8f97c7eb4166bbdebb47c92a26fb0acb9dd26d2d",
+  "manifest": {
+    "workers": 2,
+    "count": 2,
+    "blocks": [
+      {
+        "start_id": 0,
+        "stop_id_exclusive": 1
+      },
+      {
+        "start_id": 1,
+        "stop_id_exclusive": 2
+      }
+    ],
+    "records": [
+      [
+        0,
+        "application/pdf",
+        1024
+      ],
+      [
+        1,
+        "application/pdf",
+        1088
+      ]
+    ]
+  },
+  "expected": {
+    "pdf": [
+      2,
+      2112
+    ],
+    "image": [
+      0,
+      0
+    ],
+    "audio": [
+      0,
+      0
+    ],
+    "video": [
+      0,
+      0
+    ],
+    "other": [
+      0,
+      0
+    ],
+    "unspecified": [
+      0,
+      0
+    ]
+  }
+}
