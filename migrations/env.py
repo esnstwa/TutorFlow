@@ -15,6 +15,8 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
+import app.schedule.models  # noqa: F401
+
 target_metadata = Base.metadata
 
 

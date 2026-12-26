@@ -10,7 +10,7 @@
 {% endblock %}
 
 {% block teacher_content %}
-<div class="schedule-page" data-schedule-root data-today="{{ calendar_today }}" data-current-time="{{ calendar_time }}">
+<div class="schedule-page" data-schedule-root data-today="{{ calendar_today }}" data-current-time="{{ calendar_time }}" data-display-start-minute="{{ calendar_preferences.display_start_minute }}" data-display-end-minute="{{ calendar_preferences.display_end_minute }}">
   <section class="schedule-calendar-card" aria-label="Календарь занятий">
     <div class="schedule-toolbar">
       <div class="schedule-period-controls">
@@ -26,6 +26,10 @@
       </div>
     </div>
     <p class="schedule-calendar-status" data-calendar-status role="status">Загрузка расписания…</p>
+    <div class="schedule-range-notice" data-range-notice role="status" aria-live="polite" hidden>
+      <span data-range-notice-text></span>
+      <button type="button" data-range-expand>Показать полный день</button>
+    </div>
     <div class="schedule-canvas-wrap">
       <div class="schedule-canvas" data-calendar-canvas aria-live="polite"></div>
     </div>
@@ -38,12 +42,29 @@
       <div class="schedule-mini-grid" data-mini-grid></div>
     </section>
 
+    <section class="schedule-side-card schedule-settings" aria-labelledby="schedule-settings-title">
+      <h2 id="schedule-settings-title">Рабочие часы</h2>
+      <p class="schedule-settings-hint">Часы видны в режимах «День» и «Неделя». Занятия вне диапазона сохраняются.</p>
+      <div class="schedule-range-fields">
+        <label><span>Начало дня</span><select data-schedule-start aria-label="Начало отображаемого дня">
+          {% for hour in range(24) %}
+          <option value="{{ hour * 60 }}" {% if calendar_preferences.display_start_minute == hour * 60 %}selected{% endif %}>{{ "%02d:00"|format(hour) }}</option>
+          {% endfor %}
+        </select></label>
+        <label><span>Конец дня</span><select data-schedule-end aria-label="Конец отображаемого дня">
+          {% for hour in range(1, 25) %}
+          <option value="{{ hour * 60 }}" {% if calendar_preferences.display_end_minute == hour * 60 %}selected{% endif %}>{{ "%02d:00"|format(hour) }}</option>
+          {% endfor %}
+        </select></label>
+      </div>
+      <p class="schedule-settings-status" data-settings-status role="status" aria-live="polite"></p>
+    </section>
+
     <section class="schedule-side-card schedule-calendars">
       <h2>Мои календари</h2>
       <label><input type="checkbox" value="lessons" data-calendar-filter checked><span class="schedule-check schedule-check--lessons">{{ icon('check') }}</span><span>Занятия TutorFlow</span></label>
       <label><input type="checkbox" value="reviews" data-calendar-filter checked><span class="schedule-check schedule-check--reviews">{{ icon('check') }}</span><span>Проверка заданий</span></label>
     </section>
-
 
   </aside>
 

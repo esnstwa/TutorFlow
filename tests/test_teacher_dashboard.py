@@ -197,6 +197,25 @@ def test_dashboard_reflects_persisted_create_reschedule_and_cancel(dashboard):
     assert db.get(Lesson, lesson_id).status == "cancelled"
 
 
+def test_schedule_hours_are_private_and_persisted(dashboard):
+    from app.schedule.preferences import calendar_preferences
+
+    client, db, teacher, _ = dashboard
+    url = "/api/schedule/preferences"
+    initial = {"display_start_minute": 540, "display_end_minute": 1260}
+    assert client.get(url).json()["preferences"] == initial
+    change = {"display_start_minute": 600}
+    assert client.patch(url, json=change, headers={"X-CSRF-Token": "bad"}).status_code == 403
+    assert client.patch(url, json=change).json()["preferences"] == {**initial, **change}
+    for end in (600, 540, 1261, 1500, True, None):
+        assert client.patch(url, json={"display_end_minute": end}).status_code == 422
+    assert 'data-display-start-minute="600"' in client.get("/schedule").text
+    assert calendar_preferences(db, teacher.id + 1) == initial
+    full_day = {"display_start_minute": 0, "display_end_minute": 1440}
+    assert client.patch(url, json=full_day).status_code == 200
+    assert client.get(url).json()["preferences"] == full_day
+
+
 def test_save_teacher_settings_and_validate_csrf(dashboard):
     client, db, teacher, _ = dashboard
     payload = {"first_name": " Ирина ", "last_name": " Смирнова "}

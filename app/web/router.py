@@ -38,6 +38,7 @@ from app.homework.service import (
 from app.materials import (accessible_file, delete_stored_material, download_response, file_metadata,
                            persist_upload, upload_headers, upload_targets)
 from app.models import Conversation, FileResource, Homework, HomeworkRecipient, HomeworkSubmission, Lesson, Student, User
+from app.schedule.preferences import CalendarPreferencesPatch, calendar_preferences, save_display_range
 from app.services import (
     assignment_dict,
     cabinet_data,
@@ -107,7 +108,40 @@ def dashboard(request: Request, db: Session = Depends(get_db), teacher: User = D
 
 @router.get("/schedule", response_class=HTMLResponse, name="schedule")
 def schedule(request: Request, db: Session = Depends(get_db), teacher: User = Depends(get_current_teacher)):
-    return render_teacher(request, "pages/schedule.html", section="schedule", db=db, teacher=teacher, calendar_events=calendar_events(db, teacher))
+    return render_teacher(
+        request,
+        "pages/schedule.html",
+        section="schedule",
+        db=db,
+        teacher=teacher,
+        calendar_events=calendar_events(db, teacher),
+        calendar_preferences=calendar_preferences(db, teacher.id),
+    )
+
+
+@router.get("/api/schedule/preferences")
+def get_schedule_preferences(db: Session = Depends(get_db), teacher: User = Depends(get_current_teacher)):
+    return {"ok": True, "preferences": calendar_preferences(db, teacher.id)}
+
+
+@router.patch("/api/schedule/preferences")
+def patch_schedule_preferences(
+    payload: CalendarPreferencesPatch,
+    db: Session = Depends(get_db),
+    teacher: User = Depends(get_current_teacher),
+):
+    try:
+        preferences = save_display_range(
+            db,
+            teacher.id,
+            display_start_minute=payload.display_start_minute,
+            display_end_minute=payload.display_end_minute,
+        )
+        commit_or_422(db)
+    except ValueError as error:
+        db.rollback()
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    return {"ok": True, "preferences": preferences}
 
 
 @router.get("/students", response_class=HTMLResponse, name="students")

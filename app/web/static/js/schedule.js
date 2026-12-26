@@ -1,7 +1,5 @@
 (() => {
   const locale = "ru-RU";
-  const minHour = 0;
-  const maxHour = 24;
   const dayMs = 86400000;
   const statusLabels = {
     scheduled: "Запланировано",
@@ -33,6 +31,10 @@
       currentTime: root.dataset.currentTime,
       view: "week",
       filters: new Set(["lessons", "reviews"]),
+      displayStartMinute: Number(root.dataset.displayStartMinute || 0),
+      displayEndMinute: Number(root.dataset.displayEndMinute || 1440),
+      showFullDay: false,
+      settingsPending: false,
       events: JSON.parse(root.querySelector("[data-calendar-events]").textContent || "[]"),
     };
 
@@ -44,6 +46,12 @@
     const lessonForm = root.querySelector("[data-lesson-form]");
     const materialList = root.querySelector("[data-material-list]");
     const noteCount = root.querySelector("[data-note-count]");
+    const scheduleStart = root.querySelector("[data-schedule-start]");
+    const scheduleEnd = root.querySelector("[data-schedule-end]");
+    const settingsStatus = root.querySelector("[data-settings-status]");
+    const rangeNotice = root.querySelector("[data-range-notice]");
+    const rangeNoticeText = root.querySelector("[data-range-notice-text]");
+    const rangeExpand = root.querySelector("[data-range-expand]");
     let activeLessonEvent = null;
     let initialSnapshot = "";
     let pending = false;
@@ -58,6 +66,11 @@
     }
 
     const visibleEvents = () => state.events.filter((event) => state.filters.has(event.type));
+    const effectiveRange = () => state.showFullDay
+      ? {start: 0, end: 1440}
+      : {start: state.displayStartMinute, end: state.displayEndMinute};
+    const formatClock = (minute) => minute === 1440 ? "24:00" : `${String(Math.floor(minute / 60)).padStart(2, "0")}:00`;
+    const formatRange = (start, end) => `${formatClock(start)}–${formatClock(end)}`;
     function eventsOn(dateIso) {
       const dayStart = wallStamp(dateIso, "00:00");
       const dayEnd = dayStart + dayMs;
@@ -69,11 +82,91 @@
       });
     }
     const kindLabel = (type) => ({ lessons: "Занятие TutorFlow", reviews: "Проверка заданий" })[type] || "Событие";
+    const lessonStatusMarkup = (event) => {
+      if (event.type !== "lessons") return "";
+      const status = Object.hasOwn(statusLabels, event.status) ? event.status : "scheduled";
+      return ` data-lesson-status="${status}" title="${escapeHtml(statusLabels[status])}"`;
+    };
 
     function rangeDays() {
       if (state.view === "day") return [state.selected];
       const start = startOfWeek(state.selected);
       return Array.from({ length: 7 }, (_, index) => addDays(start, index));
+    }
+
+    function hiddenEventIds() {
+      if (state.view === "month" || state.showFullDay) return [];
+      const range = effectiveRange();
+      const hidden = new Set();
+      rangeDays().forEach((date) => {
+        eventsOn(isoDate(date)).forEach((event) => {
+          if (minutes(event.start) < range.start || minutes(event.end) > range.end) hidden.add(event.id);
+        });
+      });
+      return [...hidden];
+    }
+
+    function renderScheduleSettings() {
+      if (scheduleStart) scheduleStart.value = String(state.displayStartMinute);
+      if (scheduleEnd) scheduleEnd.value = String(state.displayEndMinute);
+      scheduleStart.disabled = scheduleEnd.disabled = state.settingsPending;
+      if (!rangeNotice) return;
+      const hidden = hiddenEventIds();
+      if (state.view === "month") {
+        rangeNotice.hidden = true;
+        return;
+      }
+      if (state.showFullDay) {
+        rangeNotice.hidden = false;
+        rangeNoticeText.textContent = `Показан полный день. Настроенный диапазон: ${formatRange(state.displayStartMinute, state.displayEndMinute)}.`;
+        rangeExpand.textContent = "Вернуть выбранный диапазон";
+      } else if (hidden.length) {
+        rangeNotice.hidden = false;
+        rangeNoticeText.textContent = `За пределами ${formatRange(state.displayStartMinute, state.displayEndMinute)} есть события (${hidden.length}).`;
+        rangeExpand.textContent = "Показать полный день";
+      } else {
+        rangeNotice.hidden = true;
+      }
+    }
+
+    function setSettingsStatus(message, isError = false) {
+      if (!settingsStatus) return;
+      settingsStatus.textContent = message;
+      settingsStatus.classList.toggle("is-error", isError);
+    }
+
+    async function saveDisplayRange() {
+      if (state.settingsPending) return;
+      const start = Number(scheduleStart?.value);
+      const end = Number(scheduleEnd?.value);
+      if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end > 1440 || start >= end || start % 60 || end % 60) {
+        renderScheduleSettings();
+        setSettingsStatus("Конец дня должен быть позже начала.", true);
+        return;
+      }
+      state.settingsPending = true;
+      scheduleStart.disabled = scheduleEnd.disabled = true;
+      setSettingsStatus("Сохраняем…");
+      try {
+        const response = await fetch("/api/schedule/preferences", {
+          method: "PATCH",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({display_start_minute: start, display_end_minute: end}),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.detail || result.error || "Не удалось сохранить диапазон");
+        state.displayStartMinute = result.preferences.display_start_minute;
+        state.displayEndMinute = result.preferences.display_end_minute;
+        state.showFullDay = false;
+        render();
+        setSettingsStatus("Диапазон сохранён.");
+      } catch (error) {
+        renderScheduleSettings();
+        setSettingsStatus(error.message, true);
+      } finally {
+        state.settingsPending = false;
+        renderScheduleSettings();
+      }
     }
 
     function renderPeriodLabel() {
@@ -94,22 +187,27 @@
     }
 
     function eventMarkup(event) {
-      const duration = Math.max(minutes(event.end) - minutes(event.start), 1);
-      const top = (minutes(event.start) - minHour * 60) / 60;
-      const span = duration / 60;
+      const range = effectiveRange();
+      const clippedStart = Math.max(minutes(event.start), range.start);
+      const clippedEnd = Math.min(minutes(event.end), range.end);
+      if (clippedEnd <= clippedStart) return "";
+      const top = (clippedStart - range.start) / 60;
+      const span = (clippedEnd - clippedStart) / 60;
       const isLesson = event.type === "lessons";
       const subtitle = event.subtitle;
       const tag = isLesson || !event.url ? "button" : "a";
       const action = tag === "a" ? `href="${escapeHtml(event.url)}" data-spa` : `type="button" data-event-id="${escapeHtml(event.id)}"`;
       const identity = event.avatar ? `<span class="schedule-event-avatar">${escapeHtml(event.avatar)}</span>` : `<span class="schedule-event-icon" aria-hidden="true">${event.type === "reviews" ? "✓" : "•"}</span>`;
-      const status = isLesson ? ` data-lesson-status="${escapeHtml(event.status || "scheduled")}" title="${escapeHtml(statusLabels[event.status] || statusLabels.scheduled)}"` : "";
+      const status = lessonStatusMarkup(event);
       return `<${tag} class="schedule-event schedule-event--${escapeHtml(event.type)}" ${action}${status} ${event.draggable ? 'draggable="true" data-drag-event' : ""} data-calendar-event="${escapeHtml(event.id)}" style="--event-top:${top};--event-span:${span}">${identity}<span class="schedule-event-copy"><time>${escapeHtml(event.start)}–${escapeHtml(event.end)}</time><strong>${escapeHtml(event.title)}</strong><span>${escapeHtml(subtitle)}</span></span></${tag}>`;
     }
 
     function renderTimeline() {
       const days = rangeDays();
       const todayIso = isoDate(state.today);
-      const hours = Array.from({ length: maxHour - minHour + 1 }, (_, index) => minHour + index);
+      const range = effectiveRange();
+      const visibleHours = (range.end - range.start) / 60;
+      const hours = Array.from({ length: Math.round(visibleHours) + 1 }, (_, index) => range.start / 60 + index);
       const headers = days.map((date) => {
         const current = isoDate(date);
         return `<div class="schedule-day-header${current === todayIso ? " is-today" : ""}"><strong>${new Intl.DateTimeFormat(locale, { weekday: "short" }).format(date)}</strong><span>${new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" }).format(date)}</span></div>`;
@@ -117,12 +215,16 @@
       const columns = days.map((date) => {
         const dateIso = isoDate(date);
         const events = eventsOn(dateIso);
-        const slots = Array.from({ length: maxHour - minHour }, (_, index) => `<button type="button" class="schedule-time-slot" data-empty-slot data-date="${dateIso}" data-time="${String(minHour + index).padStart(2, "0")}:00" style="--slot-index:${index}" aria-label="Создать занятие: ${dateIso}, ${minHour + index}:00"></button>`).join("");
-        const nowTop = (minutes(state.currentTime) - minHour * 60) / 60;
-        const nowLine = dateIso === todayIso && nowTop >= 0 && nowTop <= maxHour - minHour ? `<div class="schedule-now-line" style="--now-top:${nowTop}" aria-label="Текущее время ${state.currentTime}"></div>` : "";
+        const slots = Array.from({ length: Math.round(visibleHours) }, (_, index) => {
+          const slotMinute = range.start + index * 60;
+          const timeLabel = formatClock(slotMinute);
+          return `<button type="button" class="schedule-time-slot" data-empty-slot data-date="${dateIso}" data-time="${timeLabel}" style="--slot-index:${index}" aria-label="Создать занятие: ${dateIso}, ${timeLabel}"></button>`;
+        }).join("");
+        const nowTop = (minutes(state.currentTime) - range.start) / 60;
+        const nowLine = dateIso === todayIso && nowTop >= 0 && nowTop <= visibleHours ? `<div class="schedule-now-line" style="--now-top:${nowTop}" aria-label="Текущее время ${state.currentTime}"></div>` : "";
         return `<div class="schedule-day-column${dateIso === todayIso ? " is-today" : ""}" data-day-column="${dateIso}">${slots}${events.map(eventMarkup).join("")}${nowLine}</div>`;
       }).join("");
-      canvas.innerHTML = `<div class="schedule-calendar-grid${state.view === "day" ? " is-day" : ""}" style="--day-count:${days.length}"><div class="schedule-day-headers">${headers}</div><div class="schedule-time-scale">${hours.map((hour, index) => `<span style="--hour-index:${index}">${String(hour).padStart(2, "0")}:00</span>`).join("")}</div><div class="schedule-days-grid">${columns}</div></div>`;
+      canvas.innerHTML = `<div class="schedule-calendar-grid${state.view === "day" ? " is-day" : ""}" style="--day-count:${days.length};--visible-hours:${visibleHours}"><div class="schedule-day-headers">${headers}</div><div class="schedule-time-scale">${hours.map((hour, index) => `<span style="--hour-index:${index}">${formatClock(hour * 60)}</span>`).join("")}</div><div class="schedule-days-grid">${columns}</div></div>`;
     }
 
     function renderMonth() {
@@ -140,7 +242,8 @@
           const isLesson = item.type === "lessons";
           const tag = isLesson || !item.url ? "button" : "a";
           const action = tag === "a" ? `href="${escapeHtml(item.url)}" data-spa` : `type="button" data-event-id="${escapeHtml(item.id)}"`;
-          return `<${tag} class="schedule-month-event schedule-month-event--${escapeHtml(item.type)}" ${action}>${escapeHtml(item.start)} ${escapeHtml(item.title)}</${tag}>`;
+          const status = lessonStatusMarkup(item);
+          return `<${tag} class="schedule-month-event schedule-month-event--${escapeHtml(item.type)}" ${action}${status}>${escapeHtml(item.start)} ${escapeHtml(item.title)}</${tag}>`;
         }).join("");
         return `<div class="${classes}"><button type="button" class="schedule-month-day-button" data-month-day="${dateIso}" aria-label="Открыть ${dateIso}"><strong>${date.getDate()}</strong></button><div class="schedule-month-events">${items}</div></div>`;
       }).join("");
@@ -164,6 +267,7 @@
       renderPeriodLabel();
       if (state.view === "month") renderMonth(); else renderTimeline();
       renderMiniCalendar();
+      renderScheduleSettings();
       const dates = state.view === "month"
         ? Array.from({ length: 42 }, (_, index) => isoDate(addDays(startOfWeek(new Date(state.selected.getFullYear(), state.selected.getMonth(), 1, 12)), index)))
         : rangeDays().map(isoDate);
@@ -308,6 +412,7 @@
       if (event.target.closest("[data-calendar-prev]")) movePeriod(-1);
       else if (event.target.closest("[data-calendar-next]")) movePeriod(1);
       else if (event.target.closest("[data-calendar-today]")) { state.selected = new Date(state.today); state.miniMonth = new Date(state.today); render(); }
+      else if (event.target.closest("[data-range-expand]")) { state.showFullDay = !state.showFullDay; render(); }
       else if (event.target.closest("[data-calendar-view]")) { state.view = event.target.closest("[data-calendar-view]").dataset.calendarView; render(); }
       else if (event.target.closest("[data-mini-prev]")) { state.miniMonth = new Date(state.miniMonth.getFullYear(), state.miniMonth.getMonth() - 1, 1, 12); renderMiniCalendar(); }
       else if (event.target.closest("[data-mini-next]")) { state.miniMonth = new Date(state.miniMonth.getFullYear(), state.miniMonth.getMonth() + 1, 1, 12); renderMiniCalendar(); }
@@ -358,11 +463,15 @@
       }
     });
 
-    root.addEventListener("change", (event) => {
+    root.addEventListener("change", async (event) => {
       const filter = event.target.closest("[data-calendar-filter]");
       if (filter) {
         if (filter.checked) state.filters.add(filter.value); else state.filters.delete(filter.value);
         render();
+        return;
+      }
+      if (event.target.matches("[data-schedule-start]") || event.target.matches("[data-schedule-end]")) {
+        await saveDisplayRange();
         return;
       }
       if (event.target.matches('input[name="status"]')) syncStatusSelection();

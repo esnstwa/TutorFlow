@@ -28,9 +28,9 @@
 .schedule-day-header strong { color: #2e354a; font-size: 13px; font-weight: 600; }
 .schedule-day-header.is-today { color: var(--color-primary); background: linear-gradient(180deg, var(--dashboard-soft-blue), rgb(240 243 255 / 20%)); }
 .schedule-day-header.is-today strong { color: var(--color-primary); }
-.schedule-time-scale { grid-column: 1; position: relative; height: calc(24 * var(--hour-height)); border-right: 1px solid var(--dashboard-border); color: #788096; font-size: 12px; }
+.schedule-time-scale { grid-column: 1; position: relative; height: calc(var(--visible-hours, 24) * var(--hour-height)); border-right: 1px solid var(--dashboard-border); color: #788096; font-size: 12px; }
 .schedule-time-scale span { position: absolute; top: calc(var(--hour-index) * var(--hour-height)); right: 10px; transform: translateY(-50%); }
-.schedule-days-grid { grid-column: 2; display: grid; grid-template-columns: repeat(var(--day-count), minmax(110px, 1fr)); height: calc(24 * var(--hour-height)); }
+.schedule-days-grid { grid-column: 2; display: grid; grid-template-columns: repeat(var(--day-count), minmax(110px, 1fr)); height: calc(var(--visible-hours, 24) * var(--hour-height)); }
 .schedule-day-column { position: relative; border-right: 1px solid var(--dashboard-border); background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--hour-height) - 1px), var(--dashboard-border) calc(var(--hour-height) - 1px), var(--dashboard-border) var(--hour-height)); }
 .schedule-day-column.is-today { background-color: rgb(240 243 255 / 42%); }
 .schedule-time-slot { position: absolute; z-index: 0; left: 0; right: 0; top: calc(var(--slot-index) * var(--hour-height)); height: var(--hour-height); width: 100%; padding: 0; border: 0; background: transparent; cursor: crosshair; }
@@ -39,6 +39,10 @@
 .schedule-event:hover { transform: translateY(-1px); box-shadow: 0 7px 16px rgb(44 58 96 / 10%); }
 .schedule-event.is-dragging { opacity: .45; }
 .schedule-event--lessons { border-color: #4bb3ff; background: #eaf5ff; }
+.schedule-event--lessons[data-lesson-status="scheduled"] { border-color: #4bb3ff; background: #eaf5ff; }
+.schedule-event--lessons[data-lesson-status="completed_unpaid"] { border-color: #d99a24; background: #fff5dc; }
+.schedule-event--lessons[data-lesson-status="completed_paid"] { border-color: #279766; background: #e9f8ef; }
+.schedule-event--lessons[data-lesson-status="cancelled"] { border-color: #d95858; background: #fff1f1; }
 .schedule-event--reviews { border-color: #8a5bd3; background: #f1ebff; }
 .schedule-event-avatar { display: grid; place-items: center; flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--color-primary); font-size: 9px; font-weight: 700; box-shadow: 0 1px 4px rgb(34 46 80 / 10%); }
 .schedule-calendar-grid:not(.is-day) .schedule-event-avatar { display: none; }
@@ -66,6 +70,10 @@
 .schedule-month-events { display: grid; gap: 3px; margin-top: 5px; }
 .schedule-month-event { overflow: hidden; padding: 5px 7px; border: 0; border-radius: 6px; color: #33405a; font: inherit; font-size: 10px; text-align: left; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
 .schedule-month-event--lessons { background: #eaf5ff; }
+.schedule-month-event--lessons[data-lesson-status="scheduled"] { border-left: 3px solid #4bb3ff; padding-left: 4px; background: #eaf5ff; }
+.schedule-month-event--lessons[data-lesson-status="completed_unpaid"] { border-left: 3px solid #d99a24; padding-left: 4px; background: #fff5dc; }
+.schedule-month-event--lessons[data-lesson-status="completed_paid"] { border-left: 3px solid #279766; padding-left: 4px; background: #e9f8ef; }
+.schedule-month-event--lessons[data-lesson-status="cancelled"] { border-left: 3px solid #d95858; padding-left: 4px; background: #fff1f1; }
 .schedule-month-event--reviews { background: #f1ebff; }
 
 .schedule-sidebar { display: grid; gap: 10px; }
@@ -90,6 +98,22 @@
 .schedule-check--lessons { background: #3d8cff; }
 .schedule-check--reviews { background: #8054c8; }
 .schedule-calendars input:checked + .schedule-check { opacity: 1; transform: scale(1.03); }
+
+.schedule-range-notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 14px; border-bottom: 1px solid #f2e5c6; background: #fffaf0; color: #735b2f; font-size: 12px; }
+.schedule-range-notice[hidden] { display: none; }
+.schedule-range-notice button { flex: 0 0 auto; padding: 6px 9px; border: 1px solid #e8d7ae; border-radius: 7px; background: #fff; color: #6b5428; font-size: 11px; cursor: pointer; }
+.schedule-range-notice button:hover { background: #fff4d9; }
+.schedule-settings { display: grid; gap: 11px; }
+.schedule-settings h2 { margin: 0; }
+.schedule-settings-hint { margin: 0; color: var(--dashboard-muted); font-size: 11px; line-height: 1.5; }
+.schedule-range-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.schedule-range-fields label { display: grid; gap: 6px; color: #596176; font-size: 11px; }
+.schedule-range-fields select { width: 100%; min-height: 38px; padding: 7px 8px; border: 1px solid #dfe3eb; border-radius: 8px; background: #fff; color: var(--color-text); font: inherit; font-size: 12px; }
+.schedule-range-fields select:focus { outline: 2px solid color-mix(in srgb, var(--color-primary) 35%, transparent); outline-offset: 1px; }
+.schedule-range-fields select:disabled { cursor: wait; opacity: .65; }
+.schedule-settings-status { margin: 0; color: var(--color-primary); font-size: 11px; line-height: 1.45; }
+.schedule-settings-status:empty { display: none; }
+.schedule-settings-status.is-error { color: #b34242; }
 
 .schedule-lesson-dialog { width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: hidden; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 28px 90px rgb(20 28 55 / 24%); }
 .schedule-lesson-dialog::backdrop { background: rgb(23 30 51 / 42%); backdrop-filter: blur(3px); }
@@ -204,3 +228,4 @@
 .schedule-time-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .schedule-field-hint { color: var(--dashboard-muted); font-size: 12px; }
 .schedule-month-events { max-height: 145px; overflow-y: auto; }
+.schedule-range-notice { flex-wrap: wrap; }

@@ -27,10 +27,12 @@ class FormDataStub {
 const lesson = (extra = {}) => ({id: 7, student_id: 1, student: {id: 1, name: 'Анна', initials: 'АН', subject: 'Алгебра', grade: '9'}, subject: 'Алгебра', topic: 'Дроби', date_iso: '2035-01-12', end_date_iso: '2035-01-12', start: '10:00', end: '11:00', status: 'scheduled', location: 'Кабинет', meeting_url: '', teacher_note: '', materials: [], homeworks: [], ...extra});
 const calendarEvent = row => ({id: `lesson-${row.id}`, entity_id: row.id, type: 'lessons', title: row.student.name, avatar: row.student.initials, subtitle: row.topic, date: row.date_iso, start: row.start, end: row.end, status: row.status, url: `/lessons/${row.id}`, draggable: true, lesson: row});
 const trigger = (selector, dataset = {}) => Object.assign(new Node(dataset), {selectors: [selector]});
-function schedule({lessons = [lesson()], raw, search = ''} = {}) {
-  const root = new Node({today: '2035-01-12', currentTime: '12:00'});
+function schedule({lessons = [lesson()], raw, search = '', rangeStart = 0, rangeEnd = 1440} = {}) {
+  const root = new Node({today: '2035-01-12', currentTime: '12:00', displayStartMinute: String(rangeStart), displayEndMinute: String(rangeEnd)});
   const nodes = new Map();
-  for (const key of ['calendar-canvas', 'period-label', 'mini-title', 'mini-grid', 'lesson-dialog', 'lesson-form', 'material-list', 'note-count', 'lesson-avatar', 'lesson-student', 'lesson-meta', 'lesson-date', 'lesson-time', 'lesson-error', 'lesson-save', 'lesson-delete', 'lesson-homeworks', 'event-dialog', 'lesson-close', 'calendar-status']) nodes.set(`[data-${key}]`, new Node());
+  for (const key of ['calendar-canvas', 'period-label', 'mini-title', 'mini-grid', 'lesson-dialog', 'lesson-form', 'material-list', 'note-count', 'lesson-avatar', 'lesson-student', 'lesson-meta', 'lesson-date', 'lesson-time', 'lesson-error', 'lesson-save', 'lesson-delete', 'lesson-homeworks', 'event-dialog', 'lesson-close', 'calendar-status', 'schedule-start', 'schedule-end', 'settings-status', 'range-notice', 'range-notice-text', 'range-expand']) nodes.set(`[data-${key}]`, new Node());
+  nodes.get('[data-schedule-start]').value = String(rangeStart);
+  nodes.get('[data-schedule-end]').value = String(rangeEnd);
   nodes.set('[data-calendar-events]', {textContent: raw ?? JSON.stringify(lessons.map(calendarEvent))});
   root.querySelector = selector => nodes.get(selector) || null;
   const form = nodes.get('[data-lesson-form]');
@@ -47,10 +49,11 @@ function schedule({lessons = [lesson()], raw, search = ''} = {}) {
   let answer = true;
   let response = async () => ({ok: true, json: async () => ({ok: true, lesson: lesson()})});
   const window = {confirm: message => { confirms.push(message); return answer; }, TutorFlow: {showToast: message => toasts.push(message)}, location: {search}};
-  vm.runInNewContext(source('static/js/schedule.js'), {document, window, location: window.location, URLSearchParams, FormData: FormDataStub, fetch: async (url, options) => { requests.push({url, ...options}); return response(); }, CustomEvent: class {constructor(type, options) { this.type = type; Object.assign(this, options); }}, console});
+  vm.runInNewContext(source('static/js/schedule.js'), {document, window, location: window.location, URLSearchParams, FormData: FormDataStub, fetch: async (url, options) => { requests.push({url, ...options}); return response(url, options); }, CustomEvent: class {constructor(type, options) { this.type = type; Object.assign(this, options); }}, console});
   return {root, nodes, form, requests, toasts, confirms, document,
     node: key => nodes.get(`[data-${key}]`),
     click: (selector, dataset) => root.emit('click', {target: trigger(selector, dataset)}),
+    change: (key) => { const target = nodes.get(`[data-${key}]`); target.selectors = [`[data-${key}]`]; return root.emit('change', {target}); },
     open: (id = 'lesson-7') => root.emit('click', {target: trigger('[data-event-id]', {eventId: id})}),
     submit: () => form.emit('submit'),
     input: name => root.emit('input', {target: form.elements[name]}),
@@ -187,6 +190,81 @@ test('empty period has an honest state and no excluded integration UI', () => {
   const p = schedule({lessons: []});
   assert.match(p.node('calendar-status').textContent, /Нет событий/);
   assert.doesNotMatch(source('templates/pages/schedule.html') + source('static/js/schedule.js') + source('static/css/schedule.css'), /google|oauth/i);
+});
+
+test('visible day range clips the timeline, warns about hidden lessons, and can expand to the full day', async () => {
+  const p = schedule({
+    rangeStart: 540,
+    rangeEnd: 1260,
+    lessons: [
+      lesson({id: 7, start: '08:30', end: '10:00'}),
+      lesson({id: 8, start: '22:00', end: '23:00'}),
+      lesson({id: 9, start: '12:00', end: '13:00'}),
+    ],
+  });
+  const initial = p.node('calendar-canvas').innerHTML;
+  assert.match(initial, />09:00</);
+  assert.match(initial, />21:00</);
+  assert.doesNotMatch(initial, />00:00</);
+  assert.match(initial, /data-calendar-event="lesson-7"/);
+  assert.match(initial, /08:30–10:00/);
+  assert.doesNotMatch(initial, /data-calendar-event="lesson-8"/);
+  assert.equal(p.node('range-notice').hidden, false);
+  assert.match(p.node('range-notice-text').textContent, /2/);
+
+  await p.click('[data-range-expand]');
+  const fullDay = p.node('calendar-canvas').innerHTML;
+  assert.match(fullDay, />00:00</);
+  assert.match(fullDay, /data-calendar-event="lesson-8"/);
+
+  await p.click('[data-range-expand]');
+  assert.doesNotMatch(p.node('calendar-canvas').innerHTML, /data-calendar-event="lesson-8"/);
+});
+
+test('calendar range change persists to the teacher preferences API', async () => {
+  const p = schedule({rangeStart: 540, rangeEnd: 1260});
+  p.node('schedule-start').value = '600';
+  p.respond(async () => ({ok: true, json: async () => ({ok: true, preferences: {display_start_minute: 600, display_end_minute: 1260, auto_repeat_enabled: false, source_week_start: null}})}));
+  await p.change('schedule-start');
+  assert.equal(p.requests[0].url, '/api/schedule/preferences');
+  assert.equal(p.requests[0].method, 'PATCH');
+  assert.deepEqual(JSON.parse(p.requests[0].body), {display_start_minute: 600, display_end_minute: 1260});
+  assert.equal(p.node('schedule-start').value, '600');
+});
+
+test('lesson status colors are mapped in week and month views', async () => {
+  const colors = {
+    scheduled: ['#4bb3ff', '#eaf5ff'],
+    completed_unpaid: ['#d99a24', '#fff5dc'],
+    completed_paid: ['#279766', '#e9f8ef'],
+    cancelled: ['#d95858', '#fff1f1'],
+  };
+  const statuses = Object.keys(colors);
+  const p = schedule({lessons: statuses.map((status, index) => lesson({id: index + 1, status}))});
+  const css = source('static/css/schedule.css');
+
+  for (const [status, [border, background]] of Object.entries(colors)) {
+    assert.match(p.node('calendar-canvas').innerHTML, new RegExp(`data-lesson-status="${status}"`));
+    assert.ok(css.includes(`.schedule-event--lessons[data-lesson-status="${status}"] { border-color: ${border}; background: ${background}; }`), `week color missing for ${status}`);
+    assert.ok(css.includes(`.schedule-month-event--lessons[data-lesson-status="${status}"] { border-left: 3px solid ${border}; padding-left: 4px; background: ${background}; }`), `month color missing for ${status}`);
+  }
+
+  await p.click('[data-calendar-view]', {calendarView: 'month'});
+  for (const status of statuses) {
+    assert.match(p.node('calendar-canvas').innerHTML, new RegExp(`data-lesson-status="${status}"`));
+  }
+});
+
+test('editing a lesson status refreshes its status marker in week and month views', async () => {
+  const p = schedule();
+  await p.open();
+  p.form.elements.status.value = 'completed_paid';
+  p.respond(async () => ({ok: true, json: async () => ({ok: true, lesson: lesson({status: 'completed_paid'})})}));
+
+  await p.submit();
+  assert.match(p.node('calendar-canvas').innerHTML, /data-lesson-status="completed_paid"/);
+  await p.click('[data-calendar-view]', {calendarView: 'month'});
+  assert.match(p.node('calendar-canvas').innerHTML, /data-lesson-status="completed_paid"/);
 });
 
 test('lesson deep-link opens its date and editor', () => {
