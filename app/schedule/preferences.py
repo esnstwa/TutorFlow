@@ -1,10 +1,8 @@
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
-from sqlalchemy.orm import Session
+from datetime import date
 
-from app.models import User
-from app.schedule.models import CalendarPreference
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, model_validator
 
 
 class CalendarPreferencesPatch(BaseModel):
@@ -30,25 +28,16 @@ class CalendarPreferencesPatch(BaseModel):
         return self
 
 
+class WeeklyRepeatPatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
 
-def calendar_preferences(db: Session, teacher_id: int) -> dict[str, int]:
-    item = db.get(CalendarPreference, teacher_id)
-    return {
-        "display_start_minute": item.display_start_minute if item else 9 * 60,
-        "display_end_minute": item.display_end_minute if item else 21 * 60,
-    }
+    enabled: StrictBool
+    source_week_start: date | None = None
+    replace_source: StrictBool = False
 
 
-def save_display_range(db: Session, teacher_id: int, *, display_start_minute: int | None,
-                       display_end_minute: int | None) -> dict[str, int]:
-    # Serialize the first insert and concurrent edits of opposite boundaries.
-    db.get(User, teacher_id, with_for_update=True)
-    values = calendar_preferences(db, teacher_id)
-    if display_start_minute is not None:
-        values["display_start_minute"] = display_start_minute
-    if display_end_minute is not None:
-        values["display_end_minute"] = display_end_minute
-    if values["display_start_minute"] >= values["display_end_minute"]:
-        raise ValueError("Конец дня должен быть позже начала")
-    db.merge(CalendarPreference(user_id=teacher_id, **values))
-    return values
+class WeeklyScheduleCopy(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source_week_start: date
+    weeks: StrictInt = Field(ge=1, le=52)

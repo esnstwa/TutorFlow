@@ -33,8 +33,11 @@
       filters: new Set(["lessons", "reviews"]),
       displayStartMinute: Number(root.dataset.displayStartMinute || 0),
       displayEndMinute: Number(root.dataset.displayEndMinute || 1440),
+      autoRepeatEnabled: root.dataset.repeatEnabled === "true",
+      sourceWeekStart: root.dataset.repeatSourceWeek || "",
       showFullDay: false,
       settingsPending: false,
+      copyPending: false,
       events: JSON.parse(root.querySelector("[data-calendar-events]").textContent || "[]"),
     };
 
@@ -48,7 +51,12 @@
     const noteCount = root.querySelector("[data-note-count]");
     const scheduleStart = root.querySelector("[data-schedule-start]");
     const scheduleEnd = root.querySelector("[data-schedule-end]");
+    const repeatToggle = root.querySelector("[data-repeat-enabled]");
+    const repeatSource = root.querySelector("[data-repeat-source]");
     const settingsStatus = root.querySelector("[data-settings-status]");
+    const copyWeeks = root.querySelector("[data-copy-weeks]");
+    const copyButton = root.querySelector("[data-copy-week]");
+    const copySource = root.querySelector("[data-copy-source]");
     const rangeNotice = root.querySelector("[data-range-notice]");
     const rangeNoticeText = root.querySelector("[data-range-notice-text]");
     const rangeExpand = root.querySelector("[data-range-expand]");
@@ -71,6 +79,21 @@
       : {start: state.displayStartMinute, end: state.displayEndMinute};
     const formatClock = (minute) => minute === 1440 ? "24:00" : `${String(Math.floor(minute / 60)).padStart(2, "0")}:00`;
     const formatRange = (start, end) => `${formatClock(start)}–${formatClock(end)}`;
+    const formatWeek = (weekStart) => {
+      const start = typeof weekStart === "string" ? parseDate(weekStart) : startOfWeek(weekStart);
+      const end = addDays(start, 6);
+      const formatDate = (value) => new Intl.DateTimeFormat(locale, {day: "numeric", month: "short"}).format(value);
+      return `${formatDate(start)}–${formatDate(end)} ${end.getFullYear()}`;
+    };
+
+    const weekWord = (count) => {
+      const lastTwo = count % 100;
+      const last = count % 10;
+      if (last === 1 && lastTwo !== 11) return "неделю";
+      if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return "недели";
+      return "недель";
+    };
+
     function eventsOn(dateIso) {
       const dayStart = wallStamp(dateIso, "00:00");
       const dayEnd = dayStart + dayMs;
@@ -109,7 +132,15 @@
     function renderScheduleSettings() {
       if (scheduleStart) scheduleStart.value = String(state.displayStartMinute);
       if (scheduleEnd) scheduleEnd.value = String(state.displayEndMinute);
-      scheduleStart.disabled = scheduleEnd.disabled = state.settingsPending;
+      if (repeatToggle) repeatToggle.checked = state.autoRepeatEnabled;
+      const settingsBusy = state.settingsPending || state.copyPending;
+      [scheduleStart, scheduleEnd, repeatToggle, copyWeeks, copyButton].filter(Boolean).forEach((control) => { control.disabled = settingsBusy; });
+      if (repeatSource) {
+        repeatSource.textContent = state.autoRepeatEnabled && state.sourceWeekStart
+          ? `Шаблон повторения: ${formatWeek(state.sourceWeekStart)}.`
+          : `Выбрана неделя ${formatWeek(state.selected)}.`;
+      }
+      if (copySource) copySource.textContent = `Источник: ${formatWeek(startOfWeek(state.selected))}.`;
       if (!rangeNotice) return;
       const hidden = hiddenEventIds();
       if (state.view === "month") {
@@ -136,7 +167,7 @@
     }
 
     async function saveDisplayRange() {
-      if (state.settingsPending) return;
+      if (state.settingsPending || state.copyPending) return;
       const start = Number(scheduleStart?.value);
       const end = Number(scheduleEnd?.value);
       if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end > 1440 || start >= end || start % 60 || end % 60) {
@@ -145,7 +176,9 @@
         return;
       }
       state.settingsPending = true;
-      scheduleStart.disabled = scheduleEnd.disabled = true;
+      renderScheduleSettings();
+      scheduleStart.value = String(start);
+      scheduleEnd.value = String(end);
       setSettingsStatus("Сохраняем…");
       try {
         const response = await fetch("/api/schedule/preferences", {
@@ -165,6 +198,132 @@
         setSettingsStatus(error.message, true);
       } finally {
         state.settingsPending = false;
+        renderScheduleSettings();
+      }
+    }
+
+    function setWeekStatus(message, isError = false) {
+      const node = root.querySelector("[data-week-status]");
+      if (!node) return;
+      node.textContent = message;
+      node.classList.toggle("is-error", isError);
+    }
+
+    async function refreshCalendarLessons() {
+      const response = await fetch("/api/lessons");
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.detail || result.error || "Не удалось обновить занятия");
+      const lessons = (result.lessons || []).map((lesson) => ({
+        id: `lesson-${lesson.id}`,
+        entity_id: lesson.id,
+        type: "lessons",
+        title: lesson.student?.name || "Занятие",
+        subtitle: `${lesson.subject || ""} · ${lesson.topic || ""}`,
+        avatar: lesson.student?.initials || "",
+        date: lesson.date_iso,
+        start: lesson.start,
+        end: lesson.end,
+        end_date: lesson.end_date_iso,
+        status: lesson.status,
+        url: `/lessons/${lesson.id}`,
+        draggable: true,
+        lesson,
+      }));
+      state.events = [...state.events.filter((event) => event.type !== "lessons"), ...lessons];
+      render();
+    }
+
+    async function saveRepeatSetting(enabled) {
+      if (state.settingsPending || state.copyPending) return;
+      const previousValue = state.autoRepeatEnabled;
+      const sourceWeekStart = isoDate(startOfWeek(state.selected));
+      if (enabled && !window.confirm(`Использовать занятия недели ${formatWeek(sourceWeekStart)} как шаблон? Будут повторяться только занятия со статусом «Запланировано». Созданные копии можно будет редактировать независимо.`)) {
+        renderScheduleSettings();
+        return;
+      }
+
+      state.settingsPending = true;
+      renderScheduleSettings();
+      try {
+        const send = async (replaceSource) => {
+          const payload = {enabled, replace_source: replaceSource};
+          if (enabled) payload.source_week_start = sourceWeekStart;
+          const response = await fetch("/api/schedule/repeat", {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(payload),
+          });
+          return {response, result: await response.json()};
+        };
+
+        let {response, result} = await send(false);
+        if (response.status === 409 && result.requires_replace) {
+          const currentWeek = formatWeek(result.current_source_week);
+          if (!window.confirm(`Сейчас используется шаблон недели ${currentWeek}. Заменить его неделей ${formatWeek(sourceWeekStart)}? Уже созданные занятия останутся без изменений.`)) {
+            state.autoRepeatEnabled = previousValue;
+            renderScheduleSettings();
+            return;
+          }
+          ({response, result} = await send(true));
+        }
+        if (!response.ok || !result.ok) throw new Error(result.error || result.detail || "Не удалось изменить автоповторение");
+        state.autoRepeatEnabled = result.preferences.auto_repeat_enabled;
+        state.sourceWeekStart = result.preferences.source_week_start || "";
+        renderScheduleSettings();
+        if (enabled) {
+          setWeekStatus(`Повторение включено. Создано занятий: ${result.created_occurrences || 0}.`);
+          try {
+            await refreshCalendarLessons();
+          } catch {
+            setWeekStatus("Повторение включено. Обновите страницу, чтобы увидеть созданные занятия.", true);
+          }
+        } else {
+          setWeekStatus("Повторение отключено. Уже созданные занятия сохранены.");
+        }
+      } catch (error) {
+        state.autoRepeatEnabled = previousValue;
+        renderScheduleSettings();
+        setWeekStatus(error.message, true);
+      } finally {
+        state.settingsPending = false;
+        renderScheduleSettings();
+      }
+    }
+
+    async function copySelectedWeek() {
+      if (state.settingsPending || state.copyPending) return;
+      const weeks = Number(copyWeeks?.value);
+      if (!Number.isInteger(weeks) || weeks < 1 || weeks > 52) {
+        setWeekStatus("Укажите число недель от 1 до 52.", true);
+        return;
+      }
+
+      const sourceWeekStart = isoDate(startOfWeek(state.selected));
+      const period = weeks === 1 ? "следующую неделю" : `следующие ${weeks} ${weekWord(weeks)}`;
+      if (!window.confirm(`Скопировать запланированные занятия недели ${formatWeek(sourceWeekStart)} на ${period}? Отменённые и проведённые занятия, личные заметки, материалы и домашние задания не копируются. Занятые слоты и уже прошедшие занятия будут пропущены.`)) return;
+
+      state.copyPending = true;
+      renderScheduleSettings();
+      setWeekStatus("Копируем расписание…");
+      try {
+        const response = await fetch("/api/schedule/copy-week", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({source_week_start: sourceWeekStart, weeks}),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || result.detail || "Не удалось скопировать расписание");
+        try {
+          await refreshCalendarLessons();
+        } catch {
+          setWeekStatus("Расписание скопировано, но календарь не обновился. Перезагрузите страницу.", true);
+          return;
+        }
+        setWeekStatus(`Создано занятий: ${result.created_occurrences || 0}. Пропущено: ${result.skipped_occurrences || 0}. Уже прошли: ${result.skipped_past || 0}.`);
+      } catch (error) {
+        setWeekStatus(error.message, true);
+      } finally {
+        state.copyPending = false;
         renderScheduleSettings();
       }
     }
@@ -409,7 +568,8 @@
 
     root.addEventListener("click", (event) => {
       if (pending) return;
-      if (event.target.closest("[data-calendar-prev]")) movePeriod(-1);
+      if (event.target.closest("[data-copy-week]")) return copySelectedWeek();
+      else if (event.target.closest("[data-calendar-prev]")) movePeriod(-1);
       else if (event.target.closest("[data-calendar-next]")) movePeriod(1);
       else if (event.target.closest("[data-calendar-today]")) { state.selected = new Date(state.today); state.miniMonth = new Date(state.today); render(); }
       else if (event.target.closest("[data-range-expand]")) { state.showFullDay = !state.showFullDay; render(); }
@@ -474,13 +634,17 @@
         await saveDisplayRange();
         return;
       }
+      if (event.target.matches("[data-repeat-enabled]")) {
+        await saveRepeatSetting(event.target.checked);
+        return;
+      }
       if (event.target.matches('input[name="status"]')) syncStatusSelection();
     });
 
     lessonDialog.addEventListener("cancel", (event) => { event.preventDefault(); closeLesson(); });
     document.addEventListener("tutorflow:before-navigate", (event) => {
       if (!root.isConnected) return;
-      if (pending || (hasUnsavedChanges() && !window.confirm("Уйти без сохранения изменений занятия?"))) event.preventDefault();
+      if (pending || state.copyPending || state.settingsPending || (hasUnsavedChanges() && !window.confirm("Уйти без сохранения изменений занятия?"))) event.preventDefault();
     });
     document.addEventListener("tutorflow:homework-created", (event) => {
       if (!activeLessonEvent?.lesson || Number(event.detail.lesson?.id) !== Number(activeLessonEvent.lesson.id)) return;

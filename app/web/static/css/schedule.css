@@ -105,15 +105,27 @@
 .schedule-range-notice button:hover { background: #fff4d9; }
 .schedule-settings { display: grid; gap: 11px; }
 .schedule-settings h2 { margin: 0; }
-.schedule-settings-hint { margin: 0; color: var(--dashboard-muted); font-size: 11px; line-height: 1.5; }
+.schedule-settings-hint, .schedule-repeat-source { margin: 0; color: var(--dashboard-muted); font-size: 11px; line-height: 1.5; }
 .schedule-range-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .schedule-range-fields label { display: grid; gap: 6px; color: #596176; font-size: 11px; }
 .schedule-range-fields select { width: 100%; min-height: 38px; padding: 7px 8px; border: 1px solid #dfe3eb; border-radius: 8px; background: #fff; color: var(--color-text); font: inherit; font-size: 12px; }
 .schedule-range-fields select:focus { outline: 2px solid color-mix(in srgb, var(--color-primary) 35%, transparent); outline-offset: 1px; }
-.schedule-range-fields select:disabled { cursor: wait; opacity: .65; }
+.schedule-repeat-toggle { display: flex; align-items: flex-start; gap: 9px; color: #36405a; font-size: 12px; line-height: 1.45; cursor: pointer; }
+.schedule-repeat-toggle input { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--color-primary); }
+.schedule-repeat-toggle input:disabled, .schedule-range-fields select:disabled { cursor: wait; opacity: .65; }
+.schedule-repeat-source { color: #4e5b76; }
 .schedule-settings-status { margin: 0; color: var(--color-primary); font-size: 11px; line-height: 1.45; }
 .schedule-settings-status:empty { display: none; }
 .schedule-settings-status.is-error { color: #b34242; }
+.schedule-copy-week { display: grid; gap: 9px; padding-top: 11px; border-top: 1px solid var(--dashboard-border); }
+.schedule-copy-week h3 { margin: 0; font-size: 13px; }
+.schedule-copy-source { margin: 0; color: #4e5b76; font-size: 11px; }
+.schedule-copy-fields { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: end; gap: 8px; }
+.schedule-copy-fields label { display: grid; gap: 6px; color: #596176; font-size: 11px; }
+.schedule-copy-fields input { width: 100%; min-width: 0; min-height: 38px; padding: 7px 8px; border: 1px solid #dfe3eb; border-radius: 8px; background: #fff; color: var(--color-text); font: inherit; font-size: 12px; }
+.schedule-copy-fields input:focus { outline: 2px solid color-mix(in srgb, var(--color-primary) 35%, transparent); outline-offset: 1px; }
+.schedule-copy-button { width: 100%; min-height: 38px; padding: 7px 9px; font-size: 11px; line-height: 1.3; }
+.schedule-copy-fields :disabled { cursor: wait; opacity: .65; }
 
 .schedule-lesson-dialog { width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: hidden; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 28px 90px rgb(20 28 55 / 24%); }
 .schedule-lesson-dialog::backdrop { background: rgb(23 30 51 / 42%); backdrop-filter: blur(3px); }
@@ -189,7 +201,7 @@
 
 @media (max-width: 1300px) {
   .schedule-page { grid-template-columns: minmax(0, 1fr); }
-  .schedule-sidebar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .schedule-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
@@ -228,4 +240,13 @@
 .schedule-time-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .schedule-field-hint { color: var(--dashboard-muted); font-size: 12px; }
 .schedule-month-events { max-height: 145px; overflow-y: auto; }
+
 .schedule-range-notice { flex-wrap: wrap; }
+.schedule-weekly .schedule-copy-fields { grid-template-columns: minmax(0, 1fr); }
+.schedule-weekly .schedule-copy-fields label { grid-template-columns: 1fr 76px; align-items: center; }
+.schedule-weekly .schedule-copy-button { white-space: normal; }
+.schedule-weekly .schedule-repeat-toggle { align-items: center; }
+.schedule-weekly .schedule-repeat-toggle input { margin: 0; }
+.schedule-weekly .schedule-settings-hint, .schedule-weekly .schedule-copy-source,
+.schedule-weekly .schedule-repeat-source, .schedule-weekly .schedule-settings-status { font-size: 12px; }
+.schedule-sidebar { align-items: start; }

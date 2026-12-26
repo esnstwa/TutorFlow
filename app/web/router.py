@@ -38,7 +38,17 @@ from app.homework.service import (
 from app.materials import (accessible_file, delete_stored_material, download_response, file_metadata,
                            persist_upload, upload_headers, upload_targets)
 from app.models import Conversation, FileResource, Homework, HomeworkRecipient, HomeworkSubmission, Lesson, Student, User
-from app.schedule.preferences import CalendarPreferencesPatch, calendar_preferences, save_display_range
+from app.schedule.recurrence import (
+    TemplateSourceConflict,
+    calendar_preferences,
+    copy_schedule_to_future_weeks,
+    lock_schedule_writes,
+    mark_occurrence_deleted,
+    reconcile_weekly_repeats,
+    save_display_range,
+    set_weekly_repeat,
+)
+from app.schedule.preferences import CalendarPreferencesPatch, WeeklyRepeatPatch, WeeklyScheduleCopy
 from app.services import (
     assignment_dict,
     cabinet_data,
@@ -108,6 +118,8 @@ def dashboard(request: Request, db: Session = Depends(get_db), teacher: User = D
 
 @router.get("/schedule", response_class=HTMLResponse, name="schedule")
 def schedule(request: Request, db: Session = Depends(get_db), teacher: User = Depends(get_current_teacher)):
+    reconcile_weekly_repeats(db, teacher.id)
+    db.commit()
     return render_teacher(
         request,
         "pages/schedule.html",
@@ -142,6 +154,77 @@ def patch_schedule_preferences(
         db.rollback()
         raise HTTPException(status_code=422, detail=str(error)) from error
     return {"ok": True, "preferences": preferences}
+
+
+@router.put("/api/schedule/repeat")
+def put_schedule_repeat(
+    payload: WeeklyRepeatPatch,
+    db: Session = Depends(get_db),
+    teacher: User = Depends(get_current_teacher),
+):
+    try:
+        preferences = set_weekly_repeat(
+            db,
+            teacher.id,
+            enabled=payload.enabled,
+            source_week_start=payload.source_week_start,
+            replace_source=payload.replace_source,
+        )
+        reconciliation = reconcile_weekly_repeats(db, teacher.id) if payload.enabled else None
+        commit_or_422(db)
+    except TemplateSourceConflict as error:
+        db.rollback()
+        return JSONResponse(
+            {
+                "ok": False,
+                "error": str(error),
+                "requires_replace": True,
+                "current_source_week": error.current_source_week.isoformat(),
+            },
+            status_code=409,
+        )
+    except OverflowError:
+        db.rollback()
+        return JSONResponse({"ok": False, "error": "Выбранный период выходит за допустимые даты"}, status_code=422)
+    except ValueError as error:
+        db.rollback()
+        return JSONResponse({"ok": False, "error": str(error)}, status_code=422)
+    return {
+        "ok": True,
+        "preferences": preferences,
+        "created_occurrences": reconciliation.created if reconciliation else 0,
+        "skipped_occurrences": reconciliation.skipped if reconciliation else 0,
+    }
+
+
+@router.post("/api/schedule/copy-week")
+def post_schedule_copy(
+    payload: WeeklyScheduleCopy,
+    db: Session = Depends(get_db),
+    teacher: User = Depends(get_current_teacher),
+):
+    try:
+        result = copy_schedule_to_future_weeks(
+            db,
+            teacher.id,
+            source_week_start=payload.source_week_start,
+            weeks=payload.weeks,
+        )
+        commit_or_422(db)
+    except OverflowError:
+        db.rollback()
+        return JSONResponse({"ok": False, "error": "Выбранный период выходит за допустимые даты"}, status_code=422)
+    except ValueError as error:
+        db.rollback()
+        return JSONResponse({"ok": False, "error": str(error)}, status_code=422)
+    return {
+        "ok": True,
+        "source_week_start": payload.source_week_start.isoformat(),
+        "weeks": payload.weeks,
+        "created_occurrences": result.created,
+        "skipped_occurrences": result.skipped,
+        "skipped_past": result.skipped_past,
+    }
 
 
 @router.get("/students", response_class=HTMLResponse, name="students")
@@ -321,6 +404,7 @@ async def create_compatible_entity(request: Request, kind: str, db: Session = De
 async def reschedule(request: Request, lesson_id: int, db: Session = Depends(get_db), teacher: User = Depends(get_current_teacher)):
     try:
         payload = payload_dict(await request.json())
+        lock_schedule_writes(db, teacher.id)
         item = scoped_lesson(db, teacher.id, lesson_id)
         if not item:
             raise ValueError("Занятие не найдено")
@@ -346,6 +430,7 @@ async def reschedule(request: Request, lesson_id: int, db: Session = Depends(get
 async def update_compatible_lesson(request: Request, lesson_id: int, db: Session = Depends(get_db), teacher: User = Depends(get_current_teacher)):
     try:
         payload = payload_dict(await request.json())
+        lock_schedule_writes(db, teacher.id)
         item = scoped_lesson(db, teacher.id, lesson_id)
         if not item:
             raise ValueError("Занятие не найдено")
@@ -366,9 +451,11 @@ async def update_compatible_lesson(request: Request, lesson_id: int, db: Session
 @router.delete("/api/lessons/{lesson_id}", response_class=JSONResponse)
 @router.delete("/api/mock/lessons/{lesson_id}", response_class=JSONResponse, name="delete_mock_lesson")
 def delete_compatible_lesson(lesson_id: int, db: Session = Depends(get_db), teacher: User = Depends(get_current_teacher)):
+    lock_schedule_writes(db, teacher.id)
     item = scoped_lesson(db, teacher.id, lesson_id)
     if not item:
         return JSONResponse({"ok": False, "error": "Занятие не найдено"}, status_code=404)
+    mark_occurrence_deleted(db, teacher.id, item.id)
     db.delete(item)
     db.commit()
     return {"ok": True}
@@ -450,6 +537,8 @@ def delete_student(student_id: int, db: Session = Depends(get_db), teacher: User
 
 @router.get("/api/lessons")
 def list_lessons(date_from: date | None = Query(None), date_to: date | None = Query(None), db: Session = Depends(get_db), teacher: User = Depends(get_current_teacher)):
+    reconcile_weekly_repeats(db, teacher.id)
+    db.commit()
     return {"ok": True, "lessons": [item["lesson"] for item in calendar_events(db, teacher, date_from=date_from, date_to=date_to) if item["type"] == "lessons"]}
 
 

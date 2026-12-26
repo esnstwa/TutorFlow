@@ -27,12 +27,13 @@ class FormDataStub {
 const lesson = (extra = {}) => ({id: 7, student_id: 1, student: {id: 1, name: 'Анна', initials: 'АН', subject: 'Алгебра', grade: '9'}, subject: 'Алгебра', topic: 'Дроби', date_iso: '2035-01-12', end_date_iso: '2035-01-12', start: '10:00', end: '11:00', status: 'scheduled', location: 'Кабинет', meeting_url: '', teacher_note: '', materials: [], homeworks: [], ...extra});
 const calendarEvent = row => ({id: `lesson-${row.id}`, entity_id: row.id, type: 'lessons', title: row.student.name, avatar: row.student.initials, subtitle: row.topic, date: row.date_iso, start: row.start, end: row.end, status: row.status, url: `/lessons/${row.id}`, draggable: true, lesson: row});
 const trigger = (selector, dataset = {}) => Object.assign(new Node(dataset), {selectors: [selector]});
-function schedule({lessons = [lesson()], raw, search = '', rangeStart = 0, rangeEnd = 1440} = {}) {
-  const root = new Node({today: '2035-01-12', currentTime: '12:00', displayStartMinute: String(rangeStart), displayEndMinute: String(rangeEnd)});
+function schedule({lessons = [lesson()], raw, search = '', rangeStart = 0, rangeEnd = 1440, repeatEnabled = false, repeatSource = ''} = {}) {
+  const root = new Node({today: '2035-01-12', currentTime: '12:00', displayStartMinute: String(rangeStart), displayEndMinute: String(rangeEnd), repeatEnabled: String(repeatEnabled), repeatSourceWeek: repeatSource});
   const nodes = new Map();
-  for (const key of ['calendar-canvas', 'period-label', 'mini-title', 'mini-grid', 'lesson-dialog', 'lesson-form', 'material-list', 'note-count', 'lesson-avatar', 'lesson-student', 'lesson-meta', 'lesson-date', 'lesson-time', 'lesson-error', 'lesson-save', 'lesson-delete', 'lesson-homeworks', 'event-dialog', 'lesson-close', 'calendar-status', 'schedule-start', 'schedule-end', 'settings-status', 'range-notice', 'range-notice-text', 'range-expand']) nodes.set(`[data-${key}]`, new Node());
+  for (const key of ['calendar-canvas', 'period-label', 'mini-title', 'mini-grid', 'lesson-dialog', 'lesson-form', 'material-list', 'note-count', 'lesson-avatar', 'lesson-student', 'lesson-meta', 'lesson-date', 'lesson-time', 'lesson-error', 'lesson-save', 'lesson-delete', 'lesson-homeworks', 'event-dialog', 'lesson-close', 'calendar-status', 'schedule-start', 'schedule-end', 'repeat-enabled', 'repeat-source', 'settings-status', 'week-status', 'range-notice', 'range-notice-text', 'range-expand', 'copy-weeks', 'copy-week', 'copy-source']) nodes.set(`[data-${key}]`, new Node());
   nodes.get('[data-schedule-start]').value = String(rangeStart);
   nodes.get('[data-schedule-end]').value = String(rangeEnd);
+  nodes.get('[data-repeat-enabled]').checked = repeatEnabled;
   nodes.set('[data-calendar-events]', {textContent: raw ?? JSON.stringify(lessons.map(calendarEvent))});
   root.querySelector = selector => nodes.get(selector) || null;
   const form = nodes.get('[data-lesson-form]');
@@ -230,6 +231,65 @@ test('calendar range change persists to the teacher preferences API', async () =
   assert.equal(p.requests[0].method, 'PATCH');
   assert.deepEqual(JSON.parse(p.requests[0].body), {display_start_minute: 600, display_end_minute: 1260});
   assert.equal(p.node('schedule-start').value, '600');
+});
+
+test('weekly-repeat toggle uses the visible week as an explicit source and confirms source replacement', async () => {
+  const p = schedule({repeatSource: '2035-01-01'});
+  p.node('repeat-enabled').checked = true;
+  let count = 0;
+  p.respond(async (url) => {
+    if (url === '/api/lessons') return {ok: true, json: async () => ({ok: true, lessons: [lesson({id: 20, topic: 'Свежий урок', date_iso: '2035-01-09'})]})};
+    count += 1;
+    if (count === 1) return {ok: false, status: 409, json: async () => ({ok: false, requires_replace: true, current_source_week: '2035-01-01', error: 'Другой шаблон'})};
+    return {ok: true, json: async () => ({ok: true, preferences: {display_start_minute: 0, display_end_minute: 1440, auto_repeat_enabled: true, source_week_start: '2035-01-08'}, created_occurrences: 1})};
+  });
+  await p.change('repeat-enabled');
+  const repeatRequests = p.requests.filter(request => request.url === '/api/schedule/repeat');
+  assert.equal(repeatRequests.length, 2);
+  assert.equal(repeatRequests[0].method, 'PUT');
+  assert.deepEqual(JSON.parse(repeatRequests[0].body), {enabled: true, source_week_start: '2035-01-08', replace_source: false});
+  assert.deepEqual(JSON.parse(repeatRequests[1].body), {enabled: true, source_week_start: '2035-01-08', replace_source: true});
+  assert.equal(p.node('repeat-enabled').checked, true);
+  assert.match(p.node('calendar-canvas').innerHTML, /Свежий урок/);
+  assert.equal(p.confirms.length, 2);
+});
+
+test('copying the selected week posts the requested horizon, confirms, and refreshes lessons', async () => {
+  const p = schedule();
+  p.node('copy-weeks').value = '3';
+  p.respond(async url => {
+    if (url === '/api/lessons') return {ok: true, json: async () => ({ok: true, lessons: [lesson({id: 20, topic: 'Скопированный урок', date_iso: '2035-01-19'})]})};
+    return {ok: true, json: async () => ({ok: true, source_week_start: '2035-01-08', weeks: 3, created_occurrences: 2, skipped_occurrences: 1})};
+  });
+
+  await p.click('[data-copy-week]');
+
+  assert.equal(p.requests[0].url, '/api/schedule/copy-week');
+  assert.equal(p.requests[0].method, 'POST');
+  assert.deepEqual(JSON.parse(p.requests[0].body), {source_week_start: '2035-01-08', weeks: 3});
+  assert.match(p.confirms[0], /следующие 3 недели/);
+  assert.equal(p.requests[1].url, '/api/lessons');
+  assert.match(p.node('week-status').textContent, /Создано занятий: 2. Пропущено: 1. Уже прошли: 0/);
+});
+
+test('copying a week is single-flight while the request is pending', async () => {
+  const p = schedule();
+  p.node('copy-weeks').value = '2';
+  let finishCopy;
+  p.respond(async url => {
+    if (url === '/api/schedule/copy-week') return new Promise(resolve => { finishCopy = resolve; });
+    return {ok: true, json: async () => ({ok: true, lessons: [lesson()]})};
+  });
+
+  const pending = p.click('[data-copy-week]');
+  assert.equal(p.node('copy-week').disabled, true);
+  await p.click('[data-copy-week]');
+  assert.equal(p.requests.length, 1);
+
+  finishCopy({ok: true, json: async () => ({ok: true, created_occurrences: 1, skipped_occurrences: 0, skipped_past: 0})});
+  await pending;
+  assert.equal(p.requests.length, 2);
+  assert.equal(p.node('copy-week').disabled, false);
 });
 
 test('lesson status colors are mapped in week and month views', async () => {

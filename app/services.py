@@ -32,6 +32,7 @@ from app.models import (
     Student,
     User,
 )
+from app.schedule import recurrence
 from app.schedule.calendar import CalendarEventService, MOSCOW, localize
 from app.schedule.sqlalchemy_source import SQLAlchemyCalendarEventSource
 
@@ -386,6 +387,7 @@ def ensure_lesson_slot(
 ) -> None:
     if end_at <= start_at:
         raise ValueError("Окончание занятия должно быть позже начала")
+    recurrence.lock_schedule_writes(db, teacher_id)
     if status == "cancelled":
         return
     statement = select(Lesson.id).where(

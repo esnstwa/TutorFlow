@@ -496,7 +496,7 @@ def test_a_sch_19_database_integrity_failure_rolls_back_creation(schedule_case):
     engine = case["session_factory"].kw["bind"]
 
     def add_invalid_status_before_commit(db):
-        if db.get_bind() is engine:
+        if db.get_bind() is engine and not db.in_nested_transaction():
             db.add(
                 Lesson(
                     teacher_id=case["teacher_id"],

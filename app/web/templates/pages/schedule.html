@@ -10,7 +10,7 @@
 {% endblock %}
 
 {% block teacher_content %}
-<div class="schedule-page" data-schedule-root data-today="{{ calendar_today }}" data-current-time="{{ calendar_time }}" data-display-start-minute="{{ calendar_preferences.display_start_minute }}" data-display-end-minute="{{ calendar_preferences.display_end_minute }}">
+<div class="schedule-page" data-schedule-root data-today="{{ calendar_today }}" data-current-time="{{ calendar_time }}" data-display-start-minute="{{ calendar_preferences.display_start_minute }}" data-display-end-minute="{{ calendar_preferences.display_end_minute }}" data-repeat-enabled="{{ 'true' if calendar_preferences.auto_repeat_enabled else 'false' }}" data-repeat-source-week="{{ calendar_preferences.source_week_start or '' }}">
   <section class="schedule-calendar-card" aria-label="Календарь занятий">
     <div class="schedule-toolbar">
       <div class="schedule-period-controls">
@@ -58,6 +58,23 @@
         </select></label>
       </div>
       <p class="schedule-settings-status" data-settings-status role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="schedule-side-card schedule-settings schedule-weekly" aria-labelledby="schedule-weekly-title">
+      <h2 id="schedule-weekly-title">Повтор занятий</h2>
+      <label class="schedule-repeat-toggle"><input type="checkbox" data-repeat-enabled {% if calendar_preferences.auto_repeat_enabled %}checked{% endif %}><span class="schedule-repeat-switch" aria-hidden="true"></span><span>Повторять каждую неделю</span></label>
+      <p class="schedule-repeat-source" data-repeat-source></p>
+      <p class="schedule-settings-hint">Повторяются только запланированные занятия. Каждую копию можно изменить отдельно.</p>
+      <section class="schedule-copy-week" aria-labelledby="schedule-copy-week-title">
+        <h3 id="schedule-copy-week-title">Разовое копирование</h3>
+        <p class="schedule-copy-source" data-copy-source></p>
+        <div class="schedule-copy-fields">
+          <label><span>Недель вперёд (1–52)</span><input type="number" data-copy-weeks min="1" max="52" step="1" value="4" inputmode="numeric"></label>
+          <button class="dashboard-secondary schedule-copy-button" type="button" data-copy-week>Скопировать неделю</button>
+        </div>
+        <p class="schedule-settings-hint">Занятые часы пропускаются. Заметки, материалы и задания остаются в исходной неделе.</p>
+      </section>
+      <p class="schedule-settings-status" data-week-status role="status" aria-live="polite"></p>
     </section>
 
     <section class="schedule-side-card schedule-calendars">
