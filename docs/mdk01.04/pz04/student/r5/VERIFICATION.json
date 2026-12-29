@@ -135,7 +135,6 @@
     40712800,
     42269900
   ],
-  "normal_exit_code_expected": 0,
   "operation_events": 71,
   "parameters": {
     "encoding": "utf-8",
@@ -152,7 +151,11 @@
   "r6_threshold_factor": 1.5,
   "session_id": "TutorFlow-pz04-r5-baseline-20261229-204747-684",
   "sha": "ed7bf025c2bf31d27ac4a5f0eccfd8370b1e640e",
-  "shell_exit_code_recorded": false,
+  "shell_transcript": {
+    "file": "evidence/powershell-transcript.md",
+    "sha256": "7982e75b4ce753f8c4c669c2a8356b720072e2913e51e334a749f184c3752d4a",
+    "shell_exit_code": 0
+  },
   "status": "COMPLETED",
   "successful_calls": 34,
   "summary": {

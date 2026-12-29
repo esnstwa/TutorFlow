@@ -7,6 +7,7 @@ import hashlib
 from itertools import pairwise
 import json
 import math
+import re
 from pathlib import Path, PureWindowsPath
 from statistics import median
 import sys
@@ -223,6 +224,46 @@ def verify_admission(rows, preliminary, calls):
                                  cpu_percent=ready_cpu[0], finished_utc=preliminary["finished_utc"]))
 
 
+def verify_transcript(archive, conditions):
+    """Match the separate shell evidence to the historical session."""
+    parent = archive.parent
+    manifest = json.loads((parent / "supplemental-manifest.json").read_bytes())
+    proof = manifest["transcript"]
+    require(manifest["algorithm"] == "sha256" and manifest["session_id"] == SESSION
+            and manifest["experiment_sha"] == SHA and manifest["hypothesis_commit"] == HYPOTHESIS
+            and proof["file"] == "powershell-transcript.md", "Transcript manifest identity mismatch")
+    raw = (parent / proof["file"]).read_bytes()
+    require(len(raw) == proof["size_bytes"] and hashlib.sha256(raw).hexdigest() == proof["sha256"],
+            "Transcript checksum mismatch")
+    lines = raw.decode("utf-8-sig").splitlines()
+    prompt = f"PS {conditions['cwd']}> "
+    command = conditions["command"]
+    args = dict(zip(command[4::2], command[5::2], strict=True))
+    require(PureWindowsPath(conditions["cwd"], r".\.venv\Scripts\python.exe") == PureWindowsPath(command[0])
+            and prompt + r"$Python = '.\.venv\Scripts\python.exe'" in lines
+            and any(line.startswith(f"Python {conditions['python']} ") for line in lines),
+            "Transcript interpreter mismatch")
+    setup = lines.index(prompt + "git rev-parse HEAD")
+    invocation = lines.index(prompt + "& $Python -B -m experiments.password_verify_r5 --out $Run "
+                             "--windows-power-mode $PowerMode --laptop-position $Position --cooling $Cooling")
+    exit_line = lines.index(prompt + "$LASTEXITCODE")
+    run_line = lines.index(prompt + "$Run")
+    require(setup < invocation < exit_line < run_line and lines[setup + 1] == SHA
+            and lines[invocation + 1] == f"COMPLETED: {args['--out']}"
+            and lines[run_line + 1] == args["--out"], "Transcript command or chronology mismatch")
+    exit_code = int(lines[exit_line + 1])
+    require(exit_code == proof["shell_exit_code"] == 0, "Transcript exit code mismatch")
+    for label, key in (("Подрежим питания Windows", "windows_power_mode"),
+                       ("Положение ноутбука", "laptop_position"), ("Условия охлаждения", "cooling")):
+        require(f"{label}: {conditions['manual'][key]}" in lines[:invocation],
+                "Transcript manual conditions mismatch")
+    for item in archive.iterdir():
+        recorded = str(PureWindowsPath(args["--out"], item.name))
+        regex = re.compile(re.escape(recorded) + r"\s+" + str(item.stat().st_size))
+        require(any(regex.fullmatch(line.strip()) for line in lines[run_line + 2:]),
+                f"Transcript file length mismatch: {item.name}")
+    return {"file": "evidence/" + proof["file"], "sha256": proof["sha256"], "shell_exit_code": exit_code}
+
 def verify(path=ARCHIVE):
     data, hashes = read_archive(path)
     identity, conditions = verify_context(data)
@@ -240,7 +281,7 @@ def verify(path=ARCHIVE):
                    relative_range_percent=100 * (max(main) - min(main)) / median(main))
     require(data["summary.json"] == {**identity, **summary}, "Archived statistics do not match raw times")
     return dict(verification="PASS", **identity, artifacts_sha256=hashes, status=completion["status"],
-                normal_exit_code_expected=0, shell_exit_code_recorded=False, completed_utc=completion["finished_utc"],
+                shell_transcript=verify_transcript(path, conditions), completed_utc=completion["finished_utc"],
                 conditions={key: conditions[key] for key in ("python", "os", "hardware", "manual", "uv_lock_blob")},
                 parameters=PARAMETERS, operation_events=len(operations), successful_calls=len(calls),
                 functional_pass=len(EXPECTED_CASES), warmup=warmups, main_times_ns=main, summary=summary,

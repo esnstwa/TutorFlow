@@ -80,3 +80,37 @@ def test_call_before_ready_rejected(source):
     calls[0]["start"] = source["preliminary.json"]["finished_utc"]
     with pytest.raises(ValueError, match="Call before READY"):
         report.verify_admission(source["admission.jsonl"], source["preliminary.json"], calls)
+
+def test_supplemental_figures_and_shell_transcript(result):
+    from PIL import Image
+    import hashlib
+
+    folder = report.ARCHIVE.parent
+    manifest = json.loads((folder / "supplemental-manifest.json").read_bytes())
+    assert result["shell_transcript"]["shell_exit_code"] == 0
+    assert result["shell_transcript"]["sha256"] == manifest["transcript"]["sha256"]
+    assert {row["view"] for row in manifest["figures"]} == {"conditions", "series"}
+    for row in manifest["figures"]:
+        image_path = folder / row["file"]
+        assert hashlib.sha256(image_path.read_bytes()).hexdigest() == row["sha256"]
+        with Image.open(image_path) as image:
+            assert image.format == row["format"] and image.size == (row["width_px"], row["height_px"])
+            image.verify()
+
+
+def test_nonzero_shell_exit_rejected_even_with_updated_checksum(tmp_path, source):
+    import hashlib
+
+    folder = report.ARCHIVE.parent
+    manifest = json.loads((folder / "supplemental-manifest.json").read_bytes())
+    row = manifest["transcript"]
+    raw = (folder / row["file"]).read_bytes()
+    decoded = raw.decode("utf-8-sig")
+    altered = decoded.replace("$LASTEXITCODE" + ("\r\n" if "\r\n" in decoded else "\n") + "0",
+                              "$LASTEXITCODE\n1").encode("utf-8")
+    assert b"$LASTEXITCODE\n1" in altered
+    row.update(size_bytes=len(altered), sha256=hashlib.sha256(altered).hexdigest())
+    (tmp_path / row["file"]).write_bytes(altered)
+    (tmp_path / "supplemental-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="Transcript exit code mismatch"):
+        report.verify_transcript(tmp_path / "baseline", source["conditions.json"])

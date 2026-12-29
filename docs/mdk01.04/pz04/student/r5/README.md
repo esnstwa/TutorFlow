@@ -45,3 +45,5 @@ $LASTEXITCODE
 [Результаты](RESULTS.md) · [Первичные файлы сессии](evidence/baseline) · [Манифест и независимый пересчёт](VERIFICATION.json) · [Рисунок 6](FIGURE-06.md)
 
 Исторический SHA сессии — `ed7bf025c2bf31d27ac4a5f0eccfd8370b1e640e`. Представления для рисунка читают сохранённый архив и не запускают верификатор паролей.
+
+[Рисунок 6а](evidence/figure-06a.png) · [Рисунок 6б](evidence/figure-06b.png) · [Исходный протокол PowerShell](evidence/powershell-transcript.md) · [Итоговая комплектность](COMPLETENESS.md)

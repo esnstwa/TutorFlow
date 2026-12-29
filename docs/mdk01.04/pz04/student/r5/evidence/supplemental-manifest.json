@@ -1,0 +1,40 @@
+{
+  "algorithm": "sha256",
+  "experiment_sha": "ed7bf025c2bf31d27ac4a5f0eccfd8370b1e640e",
+  "hypothesis_commit": "48f9d239e362e3ef0e433ca79975804e6c433836",
+  "session_id": "TutorFlow-pz04-r5-baseline-20261229-204747-684",
+  "report_sha": "0de7665aed1746f9d89461bdfcd9fd0a94a7f871",
+  "source": "Оригиналы автора. Снимки получены чтением сохранённых журналов.",
+  "figures": [
+    {
+      "file": "figure-06a.png",
+      "caption": "Рисунок 6а – Условия и корректность базовой линии.",
+      "source_filename": "Рисунок 6а – Условия и корректность базовой линии.png",
+      "format": "PNG",
+      "width_px": 1016,
+      "height_px": 417,
+      "size_bytes": 90543,
+      "sha256": "7083f39eada8ab968db4328090c8eb8fbcaf8ac409a0a7d330b5d98b00e69e2e",
+      "view": "conditions"
+    },
+    {
+      "file": "figure-06b.png",
+      "caption": "Рисунок 6б – Результаты измерения базовой линии.",
+      "source_filename": "Рисунок 6б – Результаты измерения базовой линии.png",
+      "format": "PNG",
+      "width_px": 871,
+      "height_px": 375,
+      "size_bytes": 73135,
+      "sha256": "60387eda347c5a5a1f38693d1d68c73aeae06c17b6ee251d25ac0cc30225a5c0",
+      "view": "series"
+    }
+  ],
+  "transcript": {
+    "file": "powershell-transcript.md",
+    "source_filename": "result.md",
+    "size_bytes": 3181,
+    "sha256": "7982e75b4ce753f8c4c669c2a8356b720072e2913e51e334a749f184c3752d4a",
+    "shell_exit_code": 0,
+    "source": "Приложенный протокол result.md, обозначенный автором как result(10).md."
+  }
+}
