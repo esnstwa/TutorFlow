@@ -70,3 +70,5 @@ $LASTEXITCODE
 [Результаты и интерпретация](RESULTS.md) · [Манифест и независимый пересчёт](VERIFICATION.json) · [Рисунки 4, 5а и 5б](FIGURES-04-05.md)
 
 В архиве две отдельные сессии: [diagnose](evidence/diagnose) (9 файлов) и [benchmark](evidence/benchmark) (8 файлов). Исходные манифесты сохранены вместе с журналами. Команды для рисунков читают эти файлы и пересчитывают показатели без запуска рабочих сценариев.
+
+[Рисунок 4](evidence/figure-04.png) · [Рисунок 5а](evidence/figure-05a.png) · [Рисунок 5б](evidence/figure-05b.png) · [Проверка полноты](COMPLETENESS.md)
