@@ -1,0 +1,12 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "admission.jsonl": "68b51b76a0325297739e2892f31e052068e92ca61ca5e8881d6997a9c374d820",
+    "conditions.json": "dc5ae1bb1c4a4d25c4d09afa76ce09675f5ff5d8e667ce09cc06204a9f88b44e",
+    "input.json": "aefc378fc1907172f2874b814af6f0bf1ac8a72c6d29bd03887c0723b30406bf",
+    "operations.jsonl": "b061076a40d1c63a613fc21ad03c7c59ab5d790b9ee9b6c20312549080612da8",
+    "preliminary.json": "506729bb2d7dd0b9dc1500782d08dba5f98cb77d4460cbc665a6e6ed29d5255a",
+    "status.json": "ba8d626aef62f7e033a3e57b6e9e7c82081650a472b0686121c10266890935f8",
+    "summary.json": "a32cf94bd3a38db45ca6987f2bf08d73c9d4c81cfcd29038ba08b056ae045d2d"
+  }
+}

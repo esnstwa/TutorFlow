@@ -1,0 +1,2 @@
+evidence/** -text -filter -ident -working-tree-encoding
+evidence/powershell-transcript.md whitespace=cr-at-eol

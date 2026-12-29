@@ -1,0 +1,210 @@
+{
+  "admission": {
+    "counts": {
+      "CPU_BUSY": 22,
+      "READY": 35
+    },
+    "max_ready_cpu_percent": 4.797331965110308,
+    "min_available_ram_bytes": 8053854208,
+    "preliminary": {
+      "cpu_percent": 3.1769518670032193,
+      "elapsed_s": 30.09299999999348,
+      "finished_utc": "2026-12-29T17:48:26.232417+00:00",
+      "status": "READY"
+    },
+    "retries": [
+      {
+        "busy_cpu_percent": [
+          8.695652173913048
+        ],
+        "elapsed_s": 10.186999999976251,
+        "ready_cpu_percent": 4.797331965110308,
+        "tag": {
+          "phase": "main",
+          "repeat": 4
+        }
+      },
+      {
+        "busy_cpu_percent": [
+          6.462858675248051,
+          5.948193156379922,
+          5.480833893745796
+        ],
+        "elapsed_s": 20.375,
+        "ready_cpu_percent": 3.1108699584011523,
+        "tag": {
+          "phase": "main",
+          "repeat": 15
+        }
+      },
+      {
+        "busy_cpu_percent": [
+          5.935439083651506
+        ],
+        "elapsed_s": 10.170999999972992,
+        "ready_cpu_percent": 4.005140286999353,
+        "tag": {
+          "phase": "main",
+          "repeat": 16
+        }
+      },
+      {
+        "busy_cpu_percent": [
+          5.0324174127817205,
+          20.5002337540907,
+          43.00126103404792,
+          28.723687716493473,
+          27.729693741677764,
+          19.010416666666664,
+          24.586608837083222,
+          20.436105476673426,
+          17.9519595448799,
+          9.12375790424571,
+          15.158606344253766,
+          10.658713692946053,
+          14.546580006190036,
+          9.725348941918055,
+          9.457441513190645,
+          12.111494819930934,
+          8.923346986541835
+        ],
+        "elapsed_s": 91.93699999997625,
+        "ready_cpu_percent": 3.1458531935176337,
+        "tag": {
+          "phase": "main",
+          "repeat": 20
+        }
+      }
+    ],
+    "total": 57
+  },
+  "artifacts_sha256": {
+    "admission.jsonl": "68b51b76a0325297739e2892f31e052068e92ca61ca5e8881d6997a9c374d820",
+    "artifact-manifest.json": "d4d14a06d4bc494e63900ce44ed83d4e1cc72049c516716387f694b4bb80982f",
+    "conditions.json": "dc5ae1bb1c4a4d25c4d09afa76ce09675f5ff5d8e667ce09cc06204a9f88b44e",
+    "input.json": "aefc378fc1907172f2874b814af6f0bf1ac8a72c6d29bd03887c0723b30406bf",
+    "operations.jsonl": "b061076a40d1c63a613fc21ad03c7c59ab5d790b9ee9b6c20312549080612da8",
+    "preliminary.json": "506729bb2d7dd0b9dc1500782d08dba5f98cb77d4460cbc665a6e6ed29d5255a",
+    "status.json": "ba8d626aef62f7e033a3e57b6e9e7c82081650a472b0686121c10266890935f8",
+    "summary.json": "a32cf94bd3a38db45ca6987f2bf08d73c9d4c81cfcd29038ba08b056ae045d2d"
+  },
+  "completed_utc": "2026-12-29T17:53:12.900261+00:00",
+  "conditions": {
+    "hardware": {
+      "cpu": [
+        {
+          "Name": "13th Gen Intel(R) Core(TM) i5-13420H",
+          "NumberOfCores": 8,
+          "NumberOfLogicalProcessors": 12
+        }
+      ],
+      "total_ram_bytes": 16890716160
+    },
+    "manual": {
+      "cooling": "Штатное охлаждение, без дополнительной подставки, вентиляционные отверстия свободны",
+      "laptop_position": "На столе, на ровной твёрдой поверхности",
+      "windows_power_mode": "Сбалансированный"
+    },
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "uv_lock_blob": "8cd0cff79615ee8b030b764e02bec86f67ee4a8f"
+  },
+  "conditions_sha256": "eff675c28515edb9ed68013da6a150966a22ae662bf1dfe638f3db12913675a2",
+  "functional_pass": 5,
+  "hypothesis_commit": "48f9d239e362e3ef0e433ca79975804e6c433836",
+  "input_sha256": "fd4d8df860fd03e6da2d42ef3666e39cd35488a3c55d36e127cbec975bd3a10f",
+  "main_times_ns": [
+    43073000,
+    40408700,
+    40357900,
+    42333100,
+    46250700,
+    40480000,
+    39028700,
+    45392800,
+    45279300,
+    39769700,
+    42874700,
+    42895600,
+    40751300,
+    42083300,
+    44674300,
+    44117700,
+    44051300,
+    46803200,
+    40712800,
+    42269900
+  ],
+  "operation_events": 71,
+  "parameters": {
+    "encoding": "utf-8",
+    "hash_len": 32,
+    "memory_cost": 65536,
+    "parallelism": 4,
+    "salt_len": 16,
+    "time_cost": 3,
+    "type": "argon2id",
+    "version": 19
+  },
+  "protocol": "r5-baseline-v1",
+  "r6_reference_ms": 63.90585,
+  "r6_threshold_factor": 1.5,
+  "session_id": "TutorFlow-pz04-r5-baseline-20261229-204747-684",
+  "sha": "ed7bf025c2bf31d27ac4a5f0eccfd8370b1e640e",
+  "shell_transcript": {
+    "file": "evidence/powershell-transcript.md",
+    "sha256": "7982e75b4ce753f8c4c669c2a8356b720072e2913e51e334a749f184c3752d4a",
+    "shell_exit_code": 0
+  },
+  "status": "COMPLETED",
+  "successful_calls": 34,
+  "summary": {
+    "main_calls": 20,
+    "max_ns": 46803200,
+    "median_ns": 42603900.0,
+    "min_ns": 39028700,
+    "relative_range_percent": 18.248329378296354,
+    "warmup_blocks": 3,
+    "warmup_medians_ns": [
+      39958900,
+      43156100,
+      43659300
+    ]
+  },
+  "verification": "PASS",
+  "warmup": [
+    {
+      "block": 1,
+      "median_ns": 39958900,
+      "relative_change": null,
+      "stabilized": false,
+      "times_ns": [
+        47467500,
+        38598900,
+        39958900
+      ]
+    },
+    {
+      "block": 2,
+      "median_ns": 43156100,
+      "relative_change": 0.08001221254839347,
+      "stabilized": false,
+      "times_ns": [
+        43644300,
+        39047000,
+        43156100
+      ]
+    },
+    {
+      "block": 3,
+      "median_ns": 43659300,
+      "relative_change": 0.01165999708036639,
+      "stabilized": true,
+      "times_ns": [
+        43659300,
+        42087800,
+        46184400
+      ]
+    }
+  ]
+}
