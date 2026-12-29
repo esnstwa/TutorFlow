@@ -1,0 +1,18 @@
+{
+  "input_sha256": "fd4d8df860fd03e6da2d42ef3666e39cd35488a3c55d36e127cbec975bd3a10f",
+  "fixture": {
+    "password": "Password123",
+    "salt_hex": "5475746f72466c6f772d52352d763031",
+    "phc": "$argon2id$v=19$m=65536,t=3,p=4$VHV0b3JGbG93LVI1LXYwMQ$7d+aLkbYdpxdlK9ecNV8mRMqb0mO9JDo9FbKhFchwTk",
+    "parameters": {
+      "memory_cost": 65536,
+      "time_cost": 3,
+      "parallelism": 4,
+      "salt_len": 16,
+      "hash_len": 32,
+      "encoding": "utf-8",
+      "type": "argon2id",
+      "version": 19
+    }
+  }
+}

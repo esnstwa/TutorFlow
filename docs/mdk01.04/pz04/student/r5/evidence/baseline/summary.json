@@ -1,0 +1,19 @@
+{
+  "session_id": "TutorFlow-pz04-r5-baseline-20261229-204747-684",
+  "sha": "ed7bf025c2bf31d27ac4a5f0eccfd8370b1e640e",
+  "protocol": "r5-baseline-v1",
+  "hypothesis_commit": "48f9d239e362e3ef0e433ca79975804e6c433836",
+  "input_sha256": "fd4d8df860fd03e6da2d42ef3666e39cd35488a3c55d36e127cbec975bd3a10f",
+  "conditions_sha256": "eff675c28515edb9ed68013da6a150966a22ae662bf1dfe638f3db12913675a2",
+  "main_calls": 20,
+  "warmup_blocks": 3,
+  "warmup_medians_ns": [
+    39958900,
+    43156100,
+    43659300
+  ],
+  "min_ns": 39028700,
+  "median_ns": 42603900.0,
+  "max_ns": 46803200,
+  "relative_range_percent": 18.248329378296354
+}
