@@ -1,0 +1,39 @@
+{
+  "session_id": "TutorFlow-pz04-r4-diagnose-20261226-113542-386",
+  "mode": "diagnose",
+  "sha": "f59856730b6446f39622a3eb564acf0016a85884",
+  "protocol": "r4-race-v1",
+  "input_sha256": {
+    "witness": "5cf0691a80d27e2d2231cc7e8f97c7eb4166bbdebb47c92a26fb0acb9dd26d2d",
+    "stress": "40ae09a4e0ba13a670037117b78bdd72c7a9409ee8dce89f94825007b173b372"
+  },
+  "finished_utc": "2026-12-26T08:36:22.152317+00:00",
+  "status": "READY",
+  "elapsed_s": 30.125,
+  "checks": 1,
+  "state": {
+    "utc": "2026-12-26T08:36:22.152317+00:00",
+    "ram_bytes": 9669894144,
+    "free_bytes": 206741233664,
+    "ac_online": true,
+    "power_scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "initial_resources": {
+      "utc": "2026-12-26T08:35:52.103791+00:00",
+      "ram_bytes": 9644052480,
+      "free_bytes": 206741233664,
+      "ac_online": true,
+      "power_scheme": "381b4222-f694-41f0-9685-ff5bb260df2e"
+    },
+    "cpu_raw_start": [
+      2265086406250,
+      2328455156250
+    ],
+    "cpu_raw_end": [
+      2268509062500,
+      2332039531250
+    ],
+    "sample_elapsed_s": 30.06300000000192,
+    "cpu_percent": 4.5117698343504795
+  },
+  "reasons": []
+}

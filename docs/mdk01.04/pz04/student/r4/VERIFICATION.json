@@ -1,0 +1,342 @@
+{
+  "benchmark": {
+    "admission": {
+      "busy": [
+        {
+          "check": 1,
+          "cpu_percent": 7.167403043691704,
+          "ready_cpu_percent": 1.1406844106463878,
+          "tag": {
+            "pair": 6,
+            "phase": "main",
+            "position": 2,
+            "variant": "local"
+          },
+          "total_admission_s": 15.26600000000326
+        },
+        {
+          "check": 2,
+          "cpu_percent": 10.346695557963164,
+          "ready_cpu_percent": 1.1406844106463878,
+          "tag": {
+            "pair": 6,
+            "phase": "main",
+            "position": 2,
+            "variant": "local"
+          },
+          "total_admission_s": 15.26600000000326
+        }
+      ],
+      "min_free_bytes": 206723379200,
+      "min_ram_bytes": 6063468544,
+      "preliminary_cpu_percent": 1.4724297249449458,
+      "preliminary_elapsed_s": 30.0940000000046,
+      "probes": 29,
+      "ready": 27
+    },
+    "artifacts_sha256": {
+      "admission.jsonl": "670c8b313ca906fc7de559b335e06bea1f17040b6f9e9d8aed23f9ac16d255f9",
+      "artifact-manifest.json": "dac6c7f99f98f6a6922e12261caa6478f705565e65b46922ad261c2af88ddc7c",
+      "conditions.json": "854dda66a10b399a6db8f98811340707b9051caa388a8adadc341ac9487e8405",
+      "input-benchmark.json": "cfb5e74466f0aa35424add5e0450b38c8b212f10c302aa30c4b326601786a21d",
+      "operations.jsonl": "2b06295d3060c4fe272f6586ab42e9ac14c52fd63673b0426afe7348ed3e0384",
+      "preliminary.json": "1dc7397e12033a305931e139bd7f95d047a9df6c2798a43b6fc0f63f400c0d0e",
+      "status.json": "364e1069b2f5de7c34739147d0e125d91cb03df4238240044789ed0cd70bb7af",
+      "summary.json": "b353e3b0ed19d229db2f6cbff7a8d0817c1bcb19766f5b6af17595da22cdeaac"
+    },
+    "completed_utc": "2026-12-26T08:53:13.966777+00:00",
+    "conditions_sha256": "614a7fb9ef9c3bee1b3f6939285080fa4813306001a9d0aea5b4e6d919b6b3eb",
+    "first_probe_utc": "2026-12-26T08:50:18.771173+00:00",
+    "inputs": {
+      "benchmark": {
+        "block_size": 30000,
+        "categories": {
+          "audio": [
+            40000,
+            307238400000
+          ],
+          "image": [
+            40000,
+            307235840000
+          ],
+          "other": [
+            40000,
+            307243520000
+          ],
+          "pdf": [
+            40000,
+            307233280000
+          ],
+          "unspecified": [
+            40000,
+            307246080000
+          ],
+          "video": [
+            40000,
+            307240960000
+          ]
+        },
+        "records": 240000,
+        "sha256": "4b177fa2afc65ba48dd71cd5f4aedde1581f79867aebc874f312918115b01a7e",
+        "totals": {
+          "count": 240000,
+          "size_bytes": 1843438080000
+        },
+        "workers": 8
+      }
+    },
+    "operations_verified": 26,
+    "session_id": "TutorFlow-pz04-r4-benchmark-20261226-115014-658",
+    "summary": {
+      "direction": "различие не установлено",
+      "lock_minus_local_ns": -1809000.0,
+      "lock_minus_local_percent": -1.7603852022545388,
+      "main_pairs": 10,
+      "series": {
+        "local": {
+          "max_ns": 108597700,
+          "median_ns": 102761600.0,
+          "min_ns": 102077700,
+          "relative_range_percent": 6.344782486843335
+        },
+        "lock": {
+          "max_ns": 105984400,
+          "median_ns": 100952600.0,
+          "min_ns": 99917600,
+          "relative_range_percent": 6.009552998139721
+        }
+      },
+      "warmup_pairs": 2
+    },
+    "times_ns": {
+      "correctness": {
+        "local": [
+          102772800
+        ],
+        "lock": [
+          100275100
+        ]
+      },
+      "main": {
+        "local": [
+          102683800,
+          103061400,
+          102521700,
+          102077700,
+          102552100,
+          103829100,
+          102439400,
+          102967600,
+          108597700,
+          102839400
+        ],
+        "lock": [
+          100385200,
+          99917600,
+          101426500,
+          100694000,
+          101068600,
+          100469300,
+          105984400,
+          100836600,
+          101567500,
+          101180300
+        ]
+      },
+      "warmup": {
+        "local": [
+          102583100,
+          103424100
+        ],
+        "lock": [
+          99737900,
+          100158000
+        ]
+      }
+    },
+    "warmup_change_percent": {
+      "local": 0.819823148257364,
+      "lock": 0.42120397562010026
+    }
+  },
+  "conditions": {
+    "hardware": {
+      "Name": "13th Gen Intel(R) Core(TM) i5-13420H",
+      "NumberOfCores": 8,
+      "NumberOfLogicalProcessors": 12
+    },
+    "manual": {
+      "cooling": "Штатное охлаждение, без дополнительной подставки, вентиляционные отверстия свободны",
+      "laptop_position": "На столе, на ровной твёрдой поверхности",
+      "windows_power_mode": "Сбалансированный"
+    },
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13"
+  },
+  "diagnose": {
+    "admission": {
+      "busy": [],
+      "min_free_bytes": 206741233664,
+      "min_ram_bytes": 9644052480,
+      "preliminary_cpu_percent": 4.511769834350476,
+      "preliminary_elapsed_s": 30.125,
+      "probes": 1,
+      "ready": 1
+    },
+    "affected_categories": {
+      "audio": 100,
+      "image": 100,
+      "other": 100,
+      "pdf": 100,
+      "unspecified": 100,
+      "video": 100
+    },
+    "artifacts_sha256": {
+      "admission.jsonl": "001c6dd9182545850783627dba912b7f9d65e7d72e49bd0a634f51eb72f073cc",
+      "artifact-manifest.json": "abac57543d186a3eecc1f3a2b1ff67841ecd5cb6664b46c51e1a5e483e92787d",
+      "conditions.json": "bdedb23aa5f6c339b1bf8baf1f59b6478c0f931793278822327ca76192d619d4",
+      "input-stress.json": "0a5ed54ac3aeb1cc375fdfb4ac33aa693d37a15dc1adaec6accb41113f36b0b2",
+      "input-witness.json": "c1c39b6321a362a6cd2d8e30a58ca2023b8db8ae5a5fbecdf52afd005fc73c0f",
+      "operations.jsonl": "ce6722898811178fa7666dba24f6540d09d7c0ec776b094430ffc406a28c0fbd",
+      "preliminary.json": "c07c4f96c90715f0699cfbf9bce2c13f34e3ff739db1f451fbe2c524a2a5e735",
+      "status.json": "eefc5d3d1f8107a869ed3da463b37fa54e39f6173d09e8e1e33e2f2ec2dccb96",
+      "summary.json": "4cf583a80e361aebcefc21d5ecf548965a6f210e1826d6ecb20ff5fe11249b8b"
+    },
+    "completed_utc": "2026-12-26T08:36:33.153460+00:00",
+    "conditions_sha256": "e4388dbfe072a46cf46d1459f0b8fc83b0044c4438dec647ba4c72c71b4318b5",
+    "first_probe_utc": "2026-12-26T08:35:52.028042+00:00",
+    "inputs": {
+      "stress": {
+        "block_size": 120,
+        "categories": {
+          "audio": [
+            160,
+            5068800
+          ],
+          "image": [
+            160,
+            5058560
+          ],
+          "other": [
+            160,
+            5089280
+          ],
+          "pdf": [
+            160,
+            5048320
+          ],
+          "unspecified": [
+            160,
+            5099520
+          ],
+          "video": [
+            160,
+            5079040
+          ]
+        },
+        "records": 960,
+        "sha256": "40ae09a4e0ba13a670037117b78bdd72c7a9409ee8dce89f94825007b173b372",
+        "totals": {
+          "count": 960,
+          "size_bytes": 30443520
+        },
+        "workers": 8
+      },
+      "witness": {
+        "block_size": 1,
+        "categories": {
+          "audio": [
+            0,
+            0
+          ],
+          "image": [
+            0,
+            0
+          ],
+          "other": [
+            0,
+            0
+          ],
+          "pdf": [
+            2,
+            2112
+          ],
+          "unspecified": [
+            0,
+            0
+          ],
+          "video": [
+            0,
+            0
+          ]
+        },
+        "records": 2,
+        "sha256": "5cf0691a80d27e2d2231cc7e8f97c7eb4166bbdebb47c92a26fb0acb9dd26d2d",
+        "totals": {
+          "count": 2,
+          "size_bytes": 2112
+        },
+        "workers": 2
+      }
+    },
+    "lost_range": [
+      173,
+      212
+    ],
+    "retained": [
+      748,
+      785.0,
+      787
+    ],
+    "session_id": "TutorFlow-pz04-r4-diagnose-20261226-113542-386",
+    "stress": {
+      "local": {
+        "completed": 100,
+        "errors": 0,
+        "not_started": 0,
+        "planned": 100,
+        "started": 100,
+        "timeouts": 0,
+        "unfinished": 0,
+        "violation_fraction": 0.0,
+        "violations": 0
+      },
+      "lock": {
+        "completed": 100,
+        "errors": 0,
+        "not_started": 0,
+        "planned": 100,
+        "started": 100,
+        "timeouts": 0,
+        "unfinished": 0,
+        "violation_fraction": 0.0,
+        "violations": 0
+      },
+      "unsafe": {
+        "completed": 100,
+        "errors": 0,
+        "not_started": 0,
+        "planned": 100,
+        "started": 100,
+        "timeouts": 0,
+        "unfinished": 0,
+        "violation_fraction": 1.0,
+        "violations": 100
+      }
+    },
+    "witness": {
+      "actual": [
+        1,
+        1024
+      ],
+      "expected": [
+        2,
+        2112
+      ]
+    }
+  },
+  "expectations_commit": "842893bacc04275ba2bde52383ac124fd55dd153",
+  "experiment_sha": "f59856730b6446f39622a3eb564acf0016a85884",
+  "protocol": "r4-race-v1",
+  "verification": "PASS"
+}

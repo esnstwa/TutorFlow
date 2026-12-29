@@ -1,0 +1,38 @@
+{
+  "session_id": "TutorFlow-pz04-r4-benchmark-20261226-115014-658",
+  "mode": "benchmark",
+  "sha": "f59856730b6446f39622a3eb564acf0016a85884",
+  "protocol": "r4-race-v1",
+  "input_sha256": {
+    "benchmark": "4b177fa2afc65ba48dd71cd5f4aedde1581f79867aebc874f312918115b01a7e"
+  },
+  "finished_utc": "2026-12-26T08:50:48.860340+00:00",
+  "status": "READY",
+  "elapsed_s": 30.0940000000046,
+  "checks": 1,
+  "state": {
+    "utc": "2026-12-26T08:50:48.858349+00:00",
+    "ram_bytes": 6150311936,
+    "free_bytes": 206723457024,
+    "ac_online": true,
+    "power_scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "initial_resources": {
+      "utc": "2026-12-26T08:50:18.809364+00:00",
+      "ram_bytes": 6063468544,
+      "free_bytes": 206723457024,
+      "ac_online": true,
+      "power_scheme": "381b4222-f694-41f0-9685-ff5bb260df2e"
+    },
+    "cpu_raw_start": [
+      2354806718750,
+      2432423906250
+    ],
+    "cpu_raw_end": [
+      2358372031250,
+      2436042500000
+    ],
+    "sample_elapsed_s": 30.047000000005937,
+    "cpu_percent": 1.4724297249449458
+  },
+  "reasons": []
+}

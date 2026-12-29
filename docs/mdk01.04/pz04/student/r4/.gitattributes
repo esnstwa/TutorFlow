@@ -1,0 +1,2 @@
+evidence/** -text -filter -ident -working-tree-encoding
+evidence/benchmark/input-benchmark.json -diff

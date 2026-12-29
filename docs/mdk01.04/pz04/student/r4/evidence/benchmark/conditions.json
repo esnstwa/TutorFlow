@@ -1,0 +1,307 @@
+{
+  "protocol": "r4-race-v1",
+  "mode": "benchmark",
+  "base": "ca6cd21a202d1157764fa8aa98099fd2cadb6cd3",
+  "sha": "f59856730b6446f39622a3eb564acf0016a85884",
+  "branch": "feature/0104-pz04-r4-race",
+  "session_id": "TutorFlow-pz04-r4-benchmark-20261226-115014-658",
+  "command": [
+    "D:\\TutorFlow-pz04-r4-race\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "experiments.attachment_summary_r4_run",
+    "benchmark",
+    "--out",
+    "D:\\TutorFlow-pz04-r4-benchmark-20261226-115014-658",
+    "--windows-power-mode",
+    "Сбалансированный",
+    "--laptop-position",
+    "На столе, на ровной твёрдой поверхности",
+    "--cooling",
+    "Штатное охлаждение, без дополнительной подставки, вентиляционные отверстия свободны"
+  ],
+  "cwd": "D:\\TutorFlow-pz04-r4-race",
+  "input_sha256": {
+    "benchmark": "4b177fa2afc65ba48dd71cd5f4aedde1581f79867aebc874f312918115b01a7e"
+  },
+  "expectations_commit": "842893bacc04275ba2bde52383ac124fd55dd153",
+  "expectations_blob": "ad697a5c215f083e6d1d5c57a8fe80a8b92c72cf",
+  "python": "3.12.13",
+  "os": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "Name": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "NumberOfCores": 8,
+    "NumberOfLogicalProcessors": 12
+  },
+  "uv_lock_blob": "8cd0cff79615ee8b030b764e02bec86f67ee4a8f",
+  "dependencies": [
+    [
+      "Jinja2",
+      "3.1.6"
+    ],
+    [
+      "Mako",
+      "1.4.3"
+    ],
+    [
+      "MarkupSafe",
+      "3.0.4"
+    ],
+    [
+      "PyYAML",
+      "6.0.3"
+    ],
+    [
+      "Pygments",
+      "2.21.0"
+    ],
+    [
+      "SQLAlchemy",
+      "2.1.4"
+    ],
+    [
+      "alembic",
+      "1.20.0"
+    ],
+    [
+      "amqp",
+      "5.4.2"
+    ],
+    [
+      "annotated-doc",
+      "0.0.5"
+    ],
+    [
+      "annotated-types",
+      "0.8.0"
+    ],
+    [
+      "anyio",
+      "4.15.1"
+    ],
+    [
+      "argon2-cffi",
+      "25.1.0"
+    ],
+    [
+      "argon2-cffi-bindings",
+      "26.1.0"
+    ],
+    [
+      "billiard",
+      "4.3.2"
+    ],
+    [
+      "celery",
+      "5.7.0"
+    ],
+    [
+      "certifi",
+      "2026.7.22"
+    ],
+    [
+      "cffi",
+      "2.1.1"
+    ],
+    [
+      "click",
+      "8.5.0"
+    ],
+    [
+      "click-didyoumean",
+      "0.3.1"
+    ],
+    [
+      "click-plugins",
+      "1.1.1.2"
+    ],
+    [
+      "click-repl",
+      "0.4.1"
+    ],
+    [
+      "colorama",
+      "0.4.6"
+    ],
+    [
+      "coverage",
+      "7.16.2"
+    ],
+    [
+      "dnspython",
+      "2.9.0"
+    ],
+    [
+      "email-validator",
+      "2.3.0"
+    ],
+    [
+      "fastapi",
+      "0.143.2"
+    ],
+    [
+      "h11",
+      "0.16.0"
+    ],
+    [
+      "httpcore",
+      "1.0.9"
+    ],
+    [
+      "httptools",
+      "0.9.0"
+    ],
+    [
+      "httpx",
+      "0.28.1"
+    ],
+    [
+      "idna",
+      "3.20"
+    ],
+    [
+      "iniconfig",
+      "2.3.1"
+    ],
+    [
+      "kombu",
+      "5.7.0"
+    ],
+    [
+      "opentelemetry-api",
+      "1.45.1"
+    ],
+    [
+      "packaging",
+      "26.3"
+    ],
+    [
+      "pillow",
+      "13.0.0"
+    ],
+    [
+      "pluggy",
+      "1.7.0"
+    ],
+    [
+      "prompt_toolkit",
+      "3.0.53"
+    ],
+    [
+      "psycopg",
+      "3.3.6"
+    ],
+    [
+      "psycopg-binary",
+      "3.3.6"
+    ],
+    [
+      "pycparser",
+      "3.11"
+    ],
+    [
+      "pydantic",
+      "2.14.1"
+    ],
+    [
+      "pydantic-settings",
+      "2.16.0"
+    ],
+    [
+      "pydantic_core",
+      "2.50.1"
+    ],
+    [
+      "pypdf",
+      "6.21.2"
+    ],
+    [
+      "pytest",
+      "8.4.2"
+    ],
+    [
+      "pytest-cov",
+      "7.1.0"
+    ],
+    [
+      "python-dateutil",
+      "2.9.0.post0"
+    ],
+    [
+      "python-dotenv",
+      "1.2.4"
+    ],
+    [
+      "redis",
+      "8.2.0"
+    ],
+    [
+      "six",
+      "1.17.0"
+    ],
+    [
+      "starlette",
+      "1.8.0"
+    ],
+    [
+      "tutorflow",
+      "0.1.0"
+    ],
+    [
+      "tutorflow",
+      "0.1.0"
+    ],
+    [
+      "typing-inspection",
+      "0.4.4"
+    ],
+    [
+      "typing_extensions",
+      "4.16.0"
+    ],
+    [
+      "tzdata",
+      "2026.5"
+    ],
+    [
+      "tzlocal",
+      "5.4.5"
+    ],
+    [
+      "uvicorn",
+      "0.54.0"
+    ],
+    [
+      "vine",
+      "5.1.0"
+    ],
+    [
+      "watchfiles",
+      "1.3.0"
+    ],
+    [
+      "wcwidth",
+      "0.9.6"
+    ],
+    [
+      "websockets",
+      "17.2"
+    ]
+  ],
+  "automatic_thresholds": {
+    "cpu_percent_max": 5.0,
+    "ram_bytes_min": 1073741824,
+    "target_free_bytes_min": 1073741824,
+    "wait_limit_s": 120.0,
+    "ac_required": true,
+    "power_scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "preliminary_seconds": 30,
+    "operation_seconds": 5
+  },
+  "manual": {
+    "windows_power_mode": "Сбалансированный",
+    "laptop_position": "На столе, на ровной твёрдой поверхности",
+    "cooling": "Штатное охлаждение, без дополнительной подставки, вентиляционные отверстия свободны"
+  },
+  "conditions_sha256": "614a7fb9ef9c3bee1b3f6939285080fa4813306001a9d0aea5b4e6d919b6b3eb"
+}

@@ -1,0 +1,21 @@
+{
+  "warmup_pairs": 2,
+  "main_pairs": 10,
+  "series": {
+    "local": {
+      "min_ns": 102077700,
+      "median_ns": 102761600.0,
+      "max_ns": 108597700,
+      "relative_range_percent": 6.344782486843335
+    },
+    "lock": {
+      "min_ns": 99917600,
+      "median_ns": 100952600.0,
+      "max_ns": 105984400,
+      "relative_range_percent": 6.009552998139721
+    }
+  },
+  "lock_minus_local_ns": -1809000.0,
+  "lock_minus_local_percent": -1.7603852022545388,
+  "direction": "различие не установлено"
+}

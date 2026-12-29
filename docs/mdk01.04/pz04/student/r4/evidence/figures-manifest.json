@@ -1,0 +1,53 @@
+{
+  "algorithm": "sha256",
+  "experiment_sha": "f59856730b6446f39622a3eb564acf0016a85884",
+  "report_sha": "81c573669a2a96e066307b84f1bbac738e2a4cea",
+  "source": "Снимки терминала Ксении Ивановой. Отчёт построен в режиме чтения из первичных журналов.",
+  "archived_session_verification": "../VERIFICATION.json",
+  "figures": [
+    {
+      "file": "figure-04.png",
+      "caption": "Рисунок 4 – Воспроизведение гонки при формировании общей сводки вложений.",
+      "source_filename": "Рисунок 4 – Воспроизведение гонки при формировании общей сводки вложений.png",
+      "format": "PNG",
+      "width_px": 1062,
+      "height_px": 371,
+      "size_bytes": 99802,
+      "sha256": "7df555113ad05e5048317128cab3dd69c68373b83037b98c5c6c91e56319ef15",
+      "view": "race",
+      "sessions": [
+        "TutorFlow-pz04-r4-diagnose-20261226-113542-386"
+      ]
+    },
+    {
+      "file": "figure-05a.png",
+      "caption": "Рисунок 5а – Повторная проверка корректных реализаций и серии измерений.",
+      "source_filename": "Рисунок 5а – Повторная проверка корректных реализаций и серии измерений.png",
+      "format": "PNG",
+      "width_px": 1057,
+      "height_px": 442,
+      "size_bytes": 90247,
+      "sha256": "bc2b534857c0d1bfb7feeea16d245620c01f7f42480356bbda2e48458bf7068f",
+      "view": "series",
+      "sessions": [
+        "TutorFlow-pz04-r4-diagnose-20261226-113542-386",
+        "TutorFlow-pz04-r4-benchmark-20261226-115014-658"
+      ]
+    },
+    {
+      "file": "figure-05b.png",
+      "caption": "Рисунок 5б – Результаты измерения стоимости синхронизации.",
+      "source_filename": "Рисунок 5б – Результаты измерения стоимости синхронизации.png",
+      "format": "PNG",
+      "width_px": 1061,
+      "height_px": 375,
+      "size_bytes": 73978,
+      "sha256": "47affc845cfc1e05f3556eff5297f80a60761d2fe346964e74315e7b338f18b3",
+      "view": "comparison",
+      "sessions": [
+        "TutorFlow-pz04-r4-diagnose-20261226-113542-386",
+        "TutorFlow-pz04-r4-benchmark-20261226-115014-658"
+      ]
+    }
+  ]
+}
